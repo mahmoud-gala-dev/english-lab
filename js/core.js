@@ -1,0 +1,298 @@
+// core.js — storage, text utils, speech, small UI helpers
+export const LS_KEY = 'englishlab.v1';
+
+export const PROVIDER_DEFAULT_MODELS = {
+  gemini: 'gemini-2.5-flash',
+  groq: 'llama-3.3-70b-versatile',
+  openrouter: 'meta-llama/llama-3.3-70b-instruct:free',
+  openai: 'gpt-4o-mini',
+  custom: '',
+};
+
+export const PROVIDER_KEY_URL = {
+  gemini: 'https://aistudio.google.com/apikey',
+  groq: 'https://console.groq.com/keys',
+  openrouter: 'https://openrouter.ai/keys',
+  openai: 'https://platform.openai.com/api-keys',
+  custom: '',
+};
+
+const DEFAULT = {
+  version: 1,
+  settings: {
+    theme: 'dark',
+    fontScale: 1,
+    autoSave: true,
+    provider: 'gemini',
+    keys: {},
+    models: { ...PROVIDER_DEFAULT_MODELS },
+    baseUrl: '',
+    voiceURI: '',
+    rate: 0.9,
+  },
+  bank: [],
+  daily: { date: '', done: 0 },
+};
+
+function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+export const store = {
+  state: clone(DEFAULT),
+  load() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        this.state = {
+          ...clone(DEFAULT),
+          ...parsed,
+          settings: { ...clone(DEFAULT.settings), ...(parsed.settings || {}) },
+        };
+        this.state.settings.keys = { ...(parsed.settings?.keys || {}) };
+        this.state.settings.models = { ...PROVIDER_DEFAULT_MODELS, ...(parsed.settings?.models || {}) };
+        this.state.bank = Array.isArray(parsed.bank) ? parsed.bank : [];
+      }
+    } catch (e) {
+      console.warn('load failed', e);
+    }
+    return this.state;
+  },
+  save() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(this.state));
+    } catch (e) {
+      toast('المساحة في المتصفح امتلت — صدّر المحصلة وامسح شوية', 'bad');
+    }
+  },
+  get settings() { return this.state.settings; },
+  get bank() { return this.state.bank; },
+};
+
+export function uid() {
+  return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+export function nowISO() { return new Date().toISOString(); }
+
+/* ---------- text helpers ---------- */
+export function normAr(s) {
+  return (s || '')
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+export function normEn(s) {
+  return (s || '')
+    .toLowerCase()
+    .replace(/[’']/g, "'")
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function tokenize(s) {
+  return (s || '').trim().split(/\s+/).filter(Boolean);
+}
+
+export function detectLang(text) {
+  const ar = (text.match(/[\u0600-\u06FF]/g) || []).length;
+  const en = (text.match(/[A-Za-z]/g) || []).length;
+  return ar > en ? 'ar' : 'en';
+}
+
+export function sameWord(a, b) {
+  return normEn(a) === normEn(b) && normEn(a) !== '';
+}
+
+/* LCS alignment of expected vs typed words.
+   returns ops: {type:'ok'|'sub'|'del'|'ins', exp, got} */
+export function alignWords(expected, typed) {
+  const a = expected.map(normEn);
+  const b = typed.map(normEn);
+  const n = a.length, m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i][j] = a[i] === b[j] && a[i] !== ''
+        ? dp[i + 1][j + 1] + 1
+        : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const ops = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j] && a[i] !== '') {
+      ops.push({ type: 'ok', exp: expected[i], got: typed[j] }); i++; j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      ops.push({ type: 'del', exp: expected[i], got: '' }); i++;
+    } else {
+      ops.push({ type: 'ins', exp: '', got: typed[j] }); j++;
+    }
+  }
+  while (i < n) { ops.push({ type: 'del', exp: expected[i], got: '' }); i++; }
+  while (j < m) { ops.push({ type: 'ins', exp: '', got: typed[j] }); j++; }
+  // fold "del followed by ins" into a substitution for readability
+  const out = [];
+  for (let k = 0; k < ops.length; k++) {
+    if (ops[k].type === 'del' && ops[k + 1] && ops[k + 1].type === 'ins') {
+      out.push({ type: 'sub', exp: ops[k].exp, got: ops[k + 1].got }); k++;
+    } else out.push(ops[k]);
+  }
+  return out;
+}
+
+export function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* ---------- bank ---------- */
+export function addToBank(entry) {
+  const s = store.state;
+  const en = (entry.en || '').trim();
+  const ar = (entry.ar || '').trim();
+  if (!en && !ar) return null;
+  const hit = s.bank.find(
+    (e) => normEn(e.en) === normEn(en) && (!ar || !e.ar || normAr(e.ar) === normAr(ar))
+  );
+  if (hit) {
+    hit.hits = (hit.hits || 1) + 1;
+    hit.lastSeen = nowISO();
+    if (!hit.ar && ar) hit.ar = ar;
+    if (!hit.example_en && entry.example_en) hit.example_en = entry.example_en;
+    if (!hit.example_ar && entry.example_ar) hit.example_ar = entry.example_ar;
+    if (entry.notes) hit.notes = entry.notes;
+    store.save();
+    return hit;
+  }
+  const row = {
+    id: uid(),
+    kind: entry.kind || 'word',
+    en,
+    ar,
+    example_en: entry.example_en || '',
+    example_ar: entry.example_ar || '',
+    category: entry.category || 'عام',
+    source: entry.source || 'manual',
+    notes: entry.notes || '',
+    starred: !!entry.starred,
+    hits: 1,
+    createdAt: nowISO(),
+    lastSeen: nowISO(),
+  };
+  s.bank.unshift(row);
+  store.save();
+  return row;
+}
+
+export function bankStats() {
+  const b = store.state.bank;
+  return {
+    words: b.filter((e) => e.kind === 'word').length,
+    sentences: b.filter((e) => e.kind === 'sentence').length,
+    stories: b.filter((e) => e.kind === 'story').length,
+    total: b.length,
+  };
+}
+
+export function exportJSON() {
+  const data = {
+    app: 'english-lab',
+    version: 1,
+    exportedAt: nowISO(),
+    settings: { ...store.state.settings, keys: {} },
+    bank: store.state.bank,
+  };
+  download('english-lab-' + dateStamp() + '.json', JSON.stringify(data, null, 2), 'application/json');
+}
+
+export function exportCSV() {
+  const rows = [['kind', 'english', 'arabic', 'example_en', 'example_ar', 'category', 'source', 'starred', 'created']];
+  for (const e of store.state.bank) {
+    rows.push([e.kind, e.en, e.ar, e.example_en, e.example_ar, e.category, e.source, e.starred ? '1' : '', e.createdAt]);
+  }
+  const csv = '\uFEFF' + rows.map((r) => r.map((c) => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  download('english-lab-' + dateStamp() + '.csv', csv, 'text/csv;charset=utf-8');
+}
+
+export function importJSON(text) {
+  const data = JSON.parse(text);
+  const incoming = Array.isArray(data) ? data : data.bank;
+  if (!Array.isArray(incoming)) throw new Error('الملف مش فيه محصلة');
+  let added = 0;
+  for (const e of incoming) {
+    const before = store.state.bank.length;
+    addToBank({
+      kind: e.kind, en: e.en, ar: e.ar, example_en: e.example_en, example_ar: e.example_ar,
+      category: e.category, source: e.source || 'import', starred: e.starred, notes: e.notes,
+    });
+    if (store.state.bank.length > before) added++;
+  }
+  store.save();
+  return added;
+}
+
+function dateStamp() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+}
+
+export function download(filename, content, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (e) { /* ignore */ } }, 2000);
+}
+
+/* ---------- speech ---------- */
+let voicesCache = [];
+export function loadVoices() {
+  if (!('speechSynthesis' in window)) return [];
+  voicesCache = window.speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  return voicesCache;
+}
+export function englishVoices() { return voicesCache.length ? voicesCache : loadVoices(); }
+
+export function speak(text, rateOverride) {
+  if (!text) return;
+  if (!('speechSynthesis' in window)) { toast('المتصفح ده مش بيدعم النطق', 'bad'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const s = store.state.settings;
+  u.lang = 'en-US';
+  u.rate = rateOverride || s.rate || 0.9;
+  const v = englishVoices().find((x) => x.voiceURI === s.voiceURI);
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+export function toast(msg, kind) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'toast show' + (kind === 'bad' ? ' bad' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast' + (kind === 'bad' ? ' bad' : ''); }, 2400);
+}
+
+/* ---------- theme / font ---------- */
+export function applyTheme() {
+  const s = store.state.settings;
+  document.documentElement.dataset.theme = s.theme;
+  document.documentElement.style.setProperty('--fs', s.fontScale || 1);
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = s.theme === 'dark' ? '🌙' : '☀️';
+}

@@ -1,0 +1,15 @@
+{
+  "name": "English Lab — معمل الإنجليزي",
+  "short_name": "English Lab",
+  "description": "أداة شخصية لتعلم الإنجليزي: ترجمة، محصلة كلمات وجمل، جمل بالذكاء الاصطناعي، ووضع الكتابة كلمة بكلمة.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f1e",
+  "theme_color": "#0a0f1e",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

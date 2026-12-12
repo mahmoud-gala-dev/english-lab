@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Lab | معمل الإنجليزي</title>
+<meta name="description" content="أداة شخصية لتعلم الإنجليزي: ترجمة، محصلة كلمات وجمل، جمل وقصص بالذكاء الاصطناعي، ووضع الكتابة كلمة بكلمة.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">EL</span>
+    <div>
+      <b>English Lab</b>
+      <small>معمل الإنجليزي</small>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-view="translate">ترجمة <em>Translate</em></button>
+    <button class="tab" data-view="bank">المحصلة <em>Word bank</em></button>
+    <button class="tab" data-view="ai">ذكاء اصطناعي <em>AI</em></button>
+    <button class="tab" data-view="write">اكتب كلمة بكلمة <em>Write</em></button>
+    <button class="tab" data-view="settings">الإعدادات <em>Settings</em></button>
+    <button class="tab" data-view="guide">شرح <em>Guide</em></button>
+  </nav>
+
+  <div class="top-actions">
+    <button class="btn icon" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
+    <button class="btn icon" id="fontBtn" title="حجم الخط">A±</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ TRANSLATE ============ -->
+<section class="view on" id="view-translate">
+  <div class="hero">
+    <div>
+      <h1>ترجمة عربي ↔ إنجليزي</h1>
+      <p>اكتب في أي خانة، واضغط «ترجم». كل ترجمة بتتحفظ في المحصلة لوحدها، وكل كلمة تضغط عليها تتحفظ كلمة جديدة.</p>
+    </div>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+
+  <div class="tr-grid">
+    <div class="pane">
+      <div class="pane-head">
+        <span class="tag" id="srcTag">عربي</span>
+        <div class="pane-tools">
+          <button class="btn sm" id="srcSpeak" title="اسمع">🔊</button>
+          <button class="btn sm" id="srcCopy" title="انسخ">⧉</button>
+        </div>
+      </div>
+      <textarea id="srcText" dir="auto" placeholder="اكتب هنا بالعربي أو بالإنجليزي..."></textarea>
+    </div>
+
+    <div class="mid">
+      <button class="btn round" id="swapBtn" title="بدّل الاتجاه">⇄</button>
+      <button class="btn primary" id="translateBtn">ترجم <em>Translate</em></button>
+    </div>
+
+    <div class="pane">
+      <div class="pane-head">
+        <span class="tag" id="dstTag">إنجليزي</span>
+        <div class="pane-tools">
+          <button class="btn sm" id="dstSpeak" title="اسمع">🔊</button>
+          <button class="btn sm" id="dstCopy" title="انسخ">⧉</button>
+          <button class="btn sm" id="dstSave" title="احفظ في المحصلة">💾</button>
+        </div>
+      </div>
+      <div class="out" id="dstText" dir="auto"><span class="ph">الترجمة هتظهر هنا…</span></div>
+      <div class="hint-line" id="glossHint">اضغط على أي كلمة إنجليزية تحت عشان تشوف معناها وتتحفظ في المحصلة.</div>
+    </div>
+  </div>
+
+  <div class="row between">
+    <div class="status" id="trStatus"></div>
+    <div class="row">
+      <label class="switch"><input type="checkbox" id="autoSave" checked><span></span>حفظ تلقائي في المحصلة</label>
+      <button class="btn" id="sendToWrite">اكتبها كلمة بكلمة ←</button>
+    </div>
+  </div>
+
+  <div class="card" id="wordCard" hidden>
+    <div class="row between">
+      <div>
+        <div class="wc-en" dir="ltr" id="wcEn"></div>
+        <div class="wc-ar" id="wcAr"></div>
+      </div>
+      <div class="row">
+        <button class="btn sm" id="wcSpeak">🔊</button>
+        <button class="btn sm primary" id="wcSave">احفظ الكلمة</button>
+      </div>
+    </div>
+    <div class="wc-meta" id="wcMeta"></div>
+  </div>
+</section>
+
+<!-- ============ BANK ============ -->
+<section class="view" id="view-bank">
+  <div class="hero">
+    <div>
+      <h1>المحصلة <em>Word bank</em></h1>
+      <p>كل كلمة وجملة اتحفظت من الترجمة أو الذكاء الاصطناعي أو وضع الكتابة. فيها ترجمة ومثال وتصنيف، وبحث، وتصدير.</p>
+    </div>
+    <div class="hero-stats" id="bankStats"></div>
+  </div>
+
+  <div class="card">
+    <div class="row wrap gap">
+      <input class="input grow" id="bankSearch" type="search" placeholder="ابحث في العربي أو الإنجليزي…">
+      <select class="input" id="bankKind">
+        <option value="">كل الأنواع</option>
+        <option value="word">كلمات</option>
+        <option value="sentence">جمل</option>
+        <option value="story">قصص</option>
+      </select>
+      <select class="input" id="bankCat"><option value="">كل التصنيفات</option></select>
+      <label class="switch"><input type="checkbox" id="bankStar"><span></span>المفضلة بس</label>
+      <button class="btn" id="bankAdd">+ إضافة يدوية</button>
+    </div>
+    <div class="row between mt">
+      <div class="status" id="bankStatus"></div>
+      <div class="row gap">
+        <button class="btn sm" id="exportJson">تصدير JSON</button>
+        <button class="btn sm" id="exportCsv">تصدير CSV</button>
+        <button class="btn sm" id="importBtn">استيراد</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </div>
+
+  <div id="bankList" class="bank-list"></div>
+  <div class="empty" id="bankEmpty" hidden>المحصلة فاضية لسه. اترجم حاجة أو ولّد جملة، وهتلاقيها هنا.</div>
+</section>
+
+<!-- ============ AI ============ -->
+<section class="view" id="view-ai">
+  <div class="hero">
+    <div>
+      <h1>جمل وقصص بالذكاء الاصطناعي <em>AI sentences</em></h1>
+      <p>الذكاء الاصطناعي يكتب جملة أو قصة قصيرة بمستوى مبتدئ، والعربي والإنجليزي ظاهرين مع بعض. من غير مفتاح، الأداة بتشتغل بمكتبة جمل جاهزة.</p>
+    </div>
+    <div class="key-badge" id="aiBadge">مفيش مفتاح — جمل جاهزة</div>
+  </div>
+
+  <div class="card">
+    <div class="row wrap gap">
+      <select class="input" id="aiKind">
+        <option value="sentence">جمل مفردة</option>
+        <option value="story">قصة قصيرة</option>
+      </select>
+      <select class="input" id="aiLevel">
+        <option value="مبتدئ خالص">مبتدئ خالص</option>
+        <option value="مبتدئ">مبتدئ</option>
+        <option value="مبتدئ متقدم">مبتدئ متقدم</option>
+      </select>
+      <input class="input grow" id="aiTopic" placeholder="موضوع اختياري: مطعم، سفر، شغل، أسرة…">
+      <button class="btn primary" id="aiGen">ولّد <em>Generate</em></button>
+      <button class="btn" id="aiReady">جمل جاهزة</button>
+    </div>
+    <div class="status mt" id="aiStatus"></div>
+  </div>
+
+  <div id="aiOut" class="ai-out"></div>
+</section>
+
+<!-- ============ WRITE ============ -->
+<section class="view" id="view-write">
+  <div class="hero">
+    <div>
+      <h1>اكتب الترجمة كلمة بكلمة <em>Word by word</em></h1>
+      <p>العربي قدامك، وانت بتكتب الإنجليزي. الأداة بتمشي معاك كلمة بكلمة، بتوريك مكانك بالظبط، وبتعلم الكلمة الصح باللون الأخضر والغلط بالأحمر، وفي الآخر تصحيح كامل.</p>
+    </div>
+    <div class="hero-stats" id="writeStats"></div>
+  </div>
+
+  <div class="card">
+    <div class="row wrap gap">
+      <button class="btn" id="drillFromBank">من المحصلة</button>
+      <button class="btn" id="drillFromReady">جملة جاهزة</button>
+      <button class="btn" id="drillFromAi">من الذكاء الاصطناعي</button>
+      <input class="input grow" id="drillCustom" placeholder="أو اكتب جملة إنجليزية بنفسك والصق ترجمتها العربية…">
+      <button class="btn" id="drillCustomBtn">ابدأ بيها</button>
+    </div>
+  </div>
+
+  <div class="card drill" id="drillBox" hidden>
+    <div class="drill-head">
+      <span class="tag">اكتب بالإنجليزي</span>
+      <div class="row gap">
+        <span class="pill" id="drillPos">0 / 0</span>
+        <button class="btn sm" id="drillSpeakSrc">🔊</button>
+      </div>
+    </div>
+    <div class="drill-ar" id="drillAr"></div>
+
+    <div class="strip" id="strip"></div>
+
+    <div class="bar"><i id="drillBar"></i></div>
+
+    <textarea id="drillInput" dir="ltr" rows="2" placeholder="Type the English sentence here…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+
+    <div class="row wrap gap mt">
+      <button class="btn" id="drillHint">كلمة تلميح</button>
+      <button class="btn primary" id="drillCheck">تحقق <em>Check</em></button>
+      <button class="btn" id="drillRestart">من الأول</button>
+      <button class="btn" id="drillNext">جملة تانية →</button>
+    </div>
+
+    <div id="drillResult" class="drill-result" hidden></div>
+  </div>
+
+  <div class="empty" id="drillEmpty">اختار جملة من فوق عشان تبدأ التمرين.</div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="view" id="view-settings">
+  <div class="hero">
+    <div>
+      <h1>الإعدادات <em>Settings</em></h1>
+      <p>المفتاح والموديل والبيانات كلها على جهازك، مفيش سيرفر ومفيش حساب.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>الذكاء الاصطناعي <em>AI provider</em></h2>
+    <div class="row wrap gap">
+      <label class="field">
+        <span>المزوّد</span>
+        <select class="input" id="aiProvider">
+          <option value="gemini">Google Gemini</option>
+          <option value="groq">Groq</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">مخصص (OpenAI-compatible)</option>
+        </select>
+      </label>
+      <label class="field grow">
+        <span>المفتاح <em>API key</em></span>
+        <input class="input" id="aiKey" type="password" dir="ltr" placeholder="الصق المفتاح هنا">
+      </label>
+      <label class="field">
+        <span>الموديل</span>
+        <input class="input" id="aiModel" dir="ltr" list="modelList">
+        <datalist id="modelList"></datalist>
+      </label>
+      <label class="field grow" id="baseWrap" hidden>
+        <span>Base URL</span>
+        <input class="input" id="aiBase" dir="ltr" placeholder="https://api.example.com/v1">
+      </label>
+    </div>
+    <div class="row wrap gap mt">
+      <button class="btn primary" id="aiSave">حفظ الإعدادات</button>
+      <button class="btn" id="aiTest">اختبر المفتاح</button>
+      <a class="btn link" id="keyLink" target="_blank" rel="noopener">هات مفتاح من هنا ↗</a>
+    </div>
+    <div class="status mt" id="aiTestStatus"></div>
+    <p class="muted">المفتاح بيتخزن في متصفحك بس (localStorage) وبيتبعت للمزوّد اللي انت اختارته، مفيش حاجة بتتبعت لمكان تاني.</p>
+  </div>
+
+  <div class="card">
+    <h2>النطق <em>Speech</em></h2>
+    <div class="row wrap gap">
+      <label class="field grow">
+        <span>الصوت</span>
+        <select class="input" id="voiceSel"><option value="">افتراضي</option></select>
+      </label>
+      <label class="field grow">
+        <span>السرعة: <b id="rateVal">0.9</b></span>
+        <input type="range" id="rateRange" min="0.5" max="1.3" step="0.05" value="0.9">
+      </label>
+      <button class="btn" id="voiceTest">جرّب الصوت</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>الشكل <em>Look</em></h2>
+    <div class="row wrap gap">
+      <button class="btn" id="themeBtn2">تبديل الوضع الليلي / النهاري</button>
+      <label class="field grow">
+        <span>حجم الخط: <b id="fontVal">100%</b></span>
+        <input type="range" id="fontRange" min="90" max="130" step="5" value="100">
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>البيانات <em>Data</em></h2>
+    <div class="status" id="dataStatus"></div>
+    <div class="row wrap gap mt">
+      <button class="btn" id="exportJson2">تصدير JSON</button>
+      <button class="btn" id="exportCsv2">تصدير CSV</button>
+      <button class="btn" id="importBtn2">استيراد</button>
+      <button class="btn danger" id="resetBtn">مسح كل حاجة</button>
+    </div>
+    <p class="muted">كل حاجة محفوظة في المتصفح على الجهاز. لو مسحت بيانات المتصفح هتتمسح، فصدّر نسخة من وقت للتاني.</p>
+  </div>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section class="view" id="view-guide">
+  <div class="hero">
+    <div>
+      <h1>شرح سريع <em>Guide</em></h1>
+      <p>خمس دقايق وتكون عارف كل حاجة في الأداة.</p>
+    </div>
+  </div>
+
+  <div class="guide">
+    <article class="card">
+      <h2>١) ترجمة <em>Translate</em></h2>
+      <p>اكتب العربي في الخانة اليمين واضغط «ترجم». تقدر تكتب إنجليزي والأداة تعرف الاتجاه لوحدها، أو تستخدم زرار ⇄ للتبديل.</p>
+      <p>تحت الترجمة، كل كلمة إنجليزية قابلة للضغط: بيظهر معناها العربي، وزرار «احفظ الكلمة» بيحطها في المحصلة مع الجملة كمثال.</p>
+    </article>
+    <article class="card">
+      <h2>٢) المحصلة <em>Word bank</em></h2>
+      <p>كل ترجمة أو جملة أو قصة بتتسجل لوحدها (الحفظ التلقائي). كل عنصر فيه الترجمة والمثال والتصنيف.</p>
+      <p>فيها بحث بالعربي والإنجليزي، فلتر بالنوع والتصنيف، ونجمة للمفضلة، وتصدير JSON أو CSV، واستيراد يرجع كل حاجة.</p>
+    </article>
+    <article class="card">
+      <h2>٣) الذكاء الاصطناعي <em>AI</em></h2>
+      <p>روح للإعدادات، اختار المزوّد، الصق المفتاح، واضغط «اختبر المفتاح» — لازم يرد عليك بزمن الرد والموديل.</p>
+      <p>بعد كده من تبويب الذكاء الاصطناعي: اختار جمل أو قصة، المستوى، وموضوع لو عايز. كل نتيجة عربي + إنجليزي مع بعض وبتتحفظ في المحصلة.</p>
+      <p>من غير مفتاح: الأداة بتشتغل عادي بمكتبة جمل وقصص جاهزة، والترجمة المجانية شغالة.</p>
+    </article>
+    <article class="card">
+      <h2>٤) اكتب كلمة بكلمة <em>Write</em></h2>
+      <p>اختار جملة (من المحصلة، أو جاهزة، أو من الذكاء الاصطناعي). العربي ظاهر قدامك وانت بتكتب الإنجليزي.</p>
+      <p>وانت بتكتب: الكلمة الصح بتخضر، الغلط بتحمر، ومكانك الحالي بينور. في الآخر «تحقق» بيوريك الدرجة، والتصحيح الكامل، والكلمات اللي غلطت فيها.</p>
+    </article>
+    <article class="card">
+      <h2>٥) نصائح <em>Tips</em></h2>
+      <p>اسمع كل جملة بصوت المتصفح (زرار 🔊) قبل ما تكتبها. التمرين ١٠ دقايق كل يوم أحسن من ساعة مرة في الأسبوع.</p>
+      <p>صدّر المحصلة كل فترة كنسخة احتياطية على جهازك.</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <h3 id="modalTitle">إضافة</h3>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="row gap mt end">
+      <button class="btn" id="modalCancel">إلغاء</button>
+      <button class="btn primary" id="modalOk">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
