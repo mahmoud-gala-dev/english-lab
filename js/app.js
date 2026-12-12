@@ -4,7 +4,7 @@ import {
   loadVoices, englishVoices, applyTheme, exportJSON, exportCSV, importJSON, detectLang, sameWord,
 } from './core.js';
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
-import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI } from './ai.js';
+import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refreshModels } from './ai.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
 
 const $ = (id) => document.getElementById(id);
@@ -143,11 +143,13 @@ async function doTranslate() {
   $('trStatus').textContent = 'بترجم…';
   $('wordCard').hidden = true;
   try {
-    let out, engine;
+    let out, engine, note = '';
     if (hasKey()) {
       try {
-        out = await translateAI(text, tr.from, tr.to);
-        engine = PROVIDERS[currentConfig().provider].label;
+        const aiOut = await translateAI(text, tr.from, tr.to);
+        out = aiOut.text;
+        engine = PROVIDERS[currentConfig().provider].label + ' · ' + aiOut.model;
+        note = aiOut.note || '';
       } catch (aiErr) {
         const r = await translateFree(text, tr.from, tr.to);
         out = r.text; engine = r.engine + ' (الذكاء الاصطناعي: ' + aiErr.message.slice(0, 70) + ')';
@@ -159,8 +161,9 @@ async function doTranslate() {
     tr.src = text;
     tr.out = out;
     renderOut();
-    $('trStatus').className = 'status ok';
-    $('trStatus').textContent = 'ترجمة: ' + engine;
+    $('trStatus').className = note ? 'status warn' : 'status ok';
+    $('trStatus').textContent = 'ترجمة: ' + engine + (note ? ' — ' + note : '');
+    if (note) { renderAIBadge(); fillSettings(); }
     if (settings().autoSave) {
       const en = tr.to === 'en' ? out : text;
       const ar = tr.to === 'en' ? text : out;
@@ -466,6 +469,12 @@ $('aiGen').addEventListener('click', async () => {
   try {
     const result = await generate({ kind, level, topic });
     renderAIResult(result, `اتولدت ${result.items.length} ${kind === 'story' ? 'سطر' : 'جملة'} — ${result.model} في ${result.ms}ms — واتحفظت في المحصلة`);
+    if (result.note) {
+      $('aiStatus').className = 'status warn';
+      $('aiStatus').textContent += ' — ' + result.note;
+      renderAIBadge();
+      fillSettings();
+    }
   } catch (err) {
     $('aiStatus').className = 'status bad';
     $('aiStatus').textContent = err.message;
@@ -677,6 +686,7 @@ function fillSettings() {
   onProviderChange(false);
   $('aiKey').value = (s.keys && s.keys[s.provider]) || '';
   $('aiModel').value = (s.models && s.models[s.provider]) || '';
+  fillModelSelect((s.modelLists && s.modelLists[s.provider]) || [], $('aiModel').value);
   $('aiBase').value = s.baseUrl || '';
   $('rateRange').value = s.rate || 0.9;
   $('rateVal').textContent = (s.rate || 0.9).toFixed(2);
@@ -687,11 +697,21 @@ function fillSettings() {
   fillVoices();
 }
 
+function fillModelSelect(models, current) {
+  const sel = $('aiModelSel');
+  const list = Array.isArray(models) ? models : [];
+  sel.innerHTML = list.length
+    ? '<option value="">— ' + list.length + ' موديل متاح لحسابك —</option>' + list.map((m) => `<option value="${esc(m)}" ${m === current ? 'selected' : ''}>${esc(m)}${m === current ? '  ✓ مقترح' : ''}</option>`).join('')
+    : '<option value="">— اضغط «جيب الموديلات المتاحة» الأول —</option>';
+  $('modelList').innerHTML = list.map((m) => `<option value="${esc(m)}">`).join('');
+}
+
 function onProviderChange(fillKey = true) {
   const p = $('aiProvider').value;
   const info = PROVIDERS[p];
   const s = settings();
-  $('modelList').innerHTML = (info?.models || []).map((m) => `<option value="${esc(m)}">`).join('');
+  $('modelList').innerHTML = '';
+  fillModelSelect((s.modelLists && s.modelLists[p]) || [], (s.models && s.models[p]) || '');
   $('baseWrap').hidden = p !== 'custom';
   const link = $('keyLink');
   if (info?.keyUrl) { link.href = info.keyUrl; link.hidden = false; } else { link.hidden = true; }
@@ -702,17 +722,69 @@ function onProviderChange(fillKey = true) {
 
 $('aiProvider').addEventListener('change', () => onProviderChange(true));
 
-$('aiSave').addEventListener('click', () => {
+function saveAiForm() {
   const p = $('aiProvider').value;
   const s = settings();
   s.provider = p;
   s.keys = s.keys || {};
   s.keys[p] = $('aiKey').value.trim();
   s.models = s.models || {};
-  s.models[p] = $('aiModel').value.trim() || PROVIDERS[p]?.models?.[0] || '';
+  const typed = $('aiModel').value.trim();
+  if (typed) s.models[p] = typed;
   s.baseUrl = $('aiBase').value.trim();
   store.save();
+  return { provider: p, model: s.models[p] || '' };
+}
+
+$('aiModelSel').addEventListener('change', (e) => {
+  if (!e.target.value) return;
+  $('aiModel').value = e.target.value;
+  saveAiForm();
+  $('aiTestStatus').className = 'status ok';
+  $('aiTestStatus').textContent = 'الموديل بقى: ' + e.target.value;
+});
+
+$('aiModels').addEventListener('click', async () => {
+  const btn = $('aiModels');
+  saveAiForm();
+  btn.disabled = true;
+  $('aiTestStatus').className = 'status';
+  $('aiTestStatus').textContent = 'بجيب موديلات حسابك…';
+  try {
+    const { models, model } = await refreshModels();
+    $('aiModel').value = model;
+    fillModelSelect(models, model);
+    $('aiTestStatus').className = 'status ok';
+    $('aiTestStatus').textContent = `لقيت ${models.length} موديل شغال بمفتاحك، واخترت ${model} — تقدر تغيّره من الدروب داون أو تكتبه بنفسك`;
+    renderAIBadge();
+  } catch (err) {
+    $('aiTestStatus').className = 'status bad';
+    $('aiTestStatus').textContent = 'مش قادر أجيب الموديلات: ' + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('aiSave').addEventListener('click', async () => {
+  const { model } = saveAiForm();
   renderAIBadge();
+  if (!model && $('aiKey').value.trim()) {
+    $('aiTestStatus').className = 'status';
+    $('aiTestStatus').textContent = 'المفتاح اتحفظ — بجيب الموديلات المتاحة لحسابك…';
+    try {
+      const { models, model: picked } = await refreshModels();
+      $('aiModel').value = picked;
+      fillModelSelect(models, picked);
+      $('aiTestStatus').className = 'status ok';
+      $('aiTestStatus').textContent = `اتحفظ، واخترت ${picked} من ${models.length} موديل متاح. جرّب «اختبر المفتاح».`;
+      renderAIBadge();
+      return;
+    } catch (err) {
+      $('aiTestStatus').className = 'status bad';
+      $('aiTestStatus').textContent = 'المفتاح اتحفظ بس مش قادر أجيب الموديلات: ' + err.message;
+      return;
+    }
+  }
   $('aiTestStatus').className = 'status ok';
   $('aiTestStatus').textContent = 'اتحفظ. جرّب «اختبر المفتاح» عشان تتأكد إنه شغال.';
 });
@@ -724,16 +796,12 @@ $('aiTest').addEventListener('click', async () => {
   $('aiTestStatus').textContent = 'بيختبر…';
   try {
     // make sure what is typed in the form is what gets tested
-    const p = $('aiProvider').value;
-    const s = settings();
-    s.provider = p;
-    s.keys = s.keys || {}; s.keys[p] = $('aiKey').value.trim();
-    s.models = s.models || {}; s.models[p] = $('aiModel').value.trim() || PROVIDERS[p]?.models?.[0] || '';
-    s.baseUrl = $('aiBase').value.trim();
-    store.save();
+    saveAiForm();
     const out = await testKey();
-    $('aiTestStatus').className = 'status ok';
-    $('aiTestStatus').textContent = `شغال ✅ — ${PROVIDERS[out.provider]?.label || out.provider} · ${out.model} · ${out.ms}ms · رد: "${out.text.slice(0, 40)}"`;
+    $('aiModel').value = out.model || $('aiModel').value;
+    $('aiTestStatus').className = out.note ? 'status warn' : 'status ok';
+    $('aiTestStatus').textContent = `شغال ✅ — ${PROVIDERS[out.provider]?.label || out.provider} · ${out.model} · ${out.ms}ms · رد: "${out.text.slice(0, 40)}"` + (out.note ? ' — ' + out.note : '');
+    fillSettings();
     renderAIBadge();
   } catch (err) {
     $('aiTestStatus').className = 'status bad';

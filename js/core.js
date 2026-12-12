@@ -1,14 +1,6 @@
 // core.js — storage, text utils, speech, small UI helpers
 export const LS_KEY = 'englishlab.v1';
 
-export const PROVIDER_DEFAULT_MODELS = {
-  gemini: 'gemini-2.5-flash',
-  groq: 'llama-3.3-70b-versatile',
-  openrouter: 'meta-llama/llama-3.3-70b-instruct:free',
-  openai: 'gpt-4o-mini',
-  custom: '',
-};
-
 export const PROVIDER_KEY_URL = {
   gemini: 'https://aistudio.google.com/apikey',
   groq: 'https://console.groq.com/keys',
@@ -25,7 +17,8 @@ const DEFAULT = {
     autoSave: true,
     provider: 'gemini',
     keys: {},
-    models: { ...PROVIDER_DEFAULT_MODELS },
+    models: {},
+    modelLists: {},
     baseUrl: '',
     voiceURI: '',
     rate: 0.9,
@@ -49,7 +42,8 @@ export const store = {
           settings: { ...clone(DEFAULT.settings), ...(parsed.settings || {}) },
         };
         this.state.settings.keys = { ...(parsed.settings?.keys || {}) };
-        this.state.settings.models = { ...PROVIDER_DEFAULT_MODELS, ...(parsed.settings?.models || {}) };
+        this.state.settings.models = { ...(parsed.settings?.models || {}) };
+        this.state.settings.modelLists = { ...(parsed.settings?.modelLists || {}) };
         this.state.bank = Array.isArray(parsed.bank) ? parsed.bank : [];
       }
     } catch (e) {

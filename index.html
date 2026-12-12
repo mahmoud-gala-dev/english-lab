@@ -247,9 +247,12 @@
         <span>المفتاح <em>API key</em></span>
         <input class="input" id="aiKey" type="password" dir="ltr" placeholder="الصق المفتاح هنا">
       </label>
-      <label class="field">
-        <span>الموديل</span>
-        <input class="input" id="aiModel" dir="ltr" list="modelList">
+      <label class="field grow">
+        <span>الموديل <em>model</em></span>
+        <select class="input" id="aiModelSel">
+          <option value="">— اضغط «جيب الموديلات المتاحة» الأول —</option>
+        </select>
+        <input class="input" id="aiModel" dir="ltr" list="modelList" placeholder="أو اكتب اسم الموديل بنفسك">
         <datalist id="modelList"></datalist>
       </label>
       <label class="field grow" id="baseWrap" hidden>
@@ -259,6 +262,7 @@
     </div>
     <div class="row wrap gap mt">
       <button class="btn primary" id="aiSave">حفظ الإعدادات</button>
+      <button class="btn" id="aiModels">جيب الموديلات المتاحة</button>
       <button class="btn" id="aiTest">اختبر المفتاح</button>
       <a class="btn link" id="keyLink" target="_blank" rel="noopener">هات مفتاح من هنا ↗</a>
     </div>
