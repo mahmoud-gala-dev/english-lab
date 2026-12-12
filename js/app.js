@@ -1,6 +1,6 @@
 // app.js — views and wiring
 import {
-  store, addToBank, bankStats, normAr, normEn, tokenize, alignWords, esc, speak, toast,
+  store, addToBank, bankStats, normAr, normEn, tokenize, compareWords, esc, speak, toast,
   loadVoices, englishVoices, applyTheme, exportJSON, exportCSV, importJSON, detectLang, sameWord,
 } from './core.js';
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
@@ -578,10 +578,16 @@ function checkDrill() {
   const typedRaw = $('drillInput').value.trim();
   if (!typedRaw) { toast('اكتب الترجمة الأول', 'bad'); return; }
   const typed = tokenize(typedRaw);
-  const ops = alignWords(drill.tokens, typed);
+  const ops = compareWords(drill.tokens, typed);
   const ok = ops.filter((o) => o.type === 'ok').length;
   const score = Math.max(0, Math.round((ok / drill.tokens.length) * 100));
   const wrong = ops.filter((o) => o.type === 'sub' || o.type === 'del');
+  const extra = ops.filter((o) => o.type === 'ins');
+  const countNote = typed.length < drill.tokens.length
+    ? `انت كتبت ${typed.length} كلمة والمطلوب ${drill.tokens.length} — ناقص ${drill.tokens.length - typed.length}`
+    : typed.length > drill.tokens.length
+      ? `انت كتبت ${typed.length} كلمة والمطلوب ${drill.tokens.length} — زيادة ${typed.length - drill.tokens.length}`
+      : `${drill.tokens.length} كلمة زي المطلوب`;
 
   const chip = (o) => {
     if (o.type === 'ok') return `<span class="ok">${esc(o.exp)}</span>`;
@@ -592,10 +598,11 @@ function checkDrill() {
 
   const verdict = score === 100 ? 'تمام كده! 👏' : score >= 70 ? 'قريب جدًا' : 'محتاجة مراجعة';
   $('drillResult').innerHTML = `
-    <div class="score"><b>${score}%</b><span>${verdict} — ${ok} من ${drill.tokens.length} كلمة صح</span></div>
+    <div class="score"><b>${score}%</b><span>${verdict} — ${ok} من ${drill.tokens.length} كلمة صح · ${countNote}</span></div>
     <div class="correct-line" dir="ltr">${esc(drill.en)}</div>
     <div class="diff">${ops.map(chip).join('')}</div>
-    ${wrong.length ? `<div class="status bad">الكلمات اللي محتاجة تركيز: ${wrong.map((o) => esc(o.exp)).join(' · ')}</div>` : ''}
+    ${wrong.length ? `<div class="status bad">الكلمات اللي محتاجة تركيز: ${wrong.map((o) => esc(o.exp) + (o.got ? ' (كتبت: ' + esc(o.got) + ')' : ' (ناقصة)')).join(' · ')}</div>` : ''}
+    ${extra.length ? `<div class="status warn">كلمات زيادة مش في الجملة: ${extra.map((o) => esc(o.got)).join(' · ')}</div>` : ''}
     <div class="row wrap gap">
       <button class="btn sm" id="drillSaveWords">أضف الكلمات الغلط للمحصلة</button>
       <button class="btn sm" id="drillAgain">جرّب تاني</button>

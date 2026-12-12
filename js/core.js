@@ -111,41 +111,23 @@ export function sameWord(a, b) {
   return normEn(a) === normEn(b) && normEn(a) !== '';
 }
 
-/* LCS alignment of expected vs typed words.
+/* Compare expected vs typed words position by position (the way a learner types).
    returns ops: {type:'ok'|'sub'|'del'|'ins', exp, got} */
-export function alignWords(expected, typed) {
-  const a = expected.map(normEn);
-  const b = typed.map(normEn);
-  const n = a.length, m = b.length;
-  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
-  for (let i = n - 1; i >= 0; i--) {
-    for (let j = m - 1; j >= 0; j--) {
-      dp[i][j] = a[i] === b[j] && a[i] !== ''
-        ? dp[i + 1][j + 1] + 1
-        : Math.max(dp[i + 1][j], dp[i][j + 1]);
-    }
-  }
+export function compareWords(expected, typed) {
+  const n = expected.length, m = typed.length;
   const ops = [];
-  let i = 0, j = 0;
-  while (i < n && j < m) {
-    if (a[i] === b[j] && a[i] !== '') {
-      ops.push({ type: 'ok', exp: expected[i], got: typed[j] }); i++; j++;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      ops.push({ type: 'del', exp: expected[i], got: '' }); i++;
+  for (let i = 0; i < Math.max(n, m); i++) {
+    if (i < n && i < m) {
+      ops.push(sameWord(typed[i], expected[i])
+        ? { type: 'ok', exp: expected[i], got: typed[i] }
+        : { type: 'sub', exp: expected[i], got: typed[i] });
+    } else if (i < n) {
+      ops.push({ type: 'del', exp: expected[i], got: '' });
     } else {
-      ops.push({ type: 'ins', exp: '', got: typed[j] }); j++;
+      ops.push({ type: 'ins', exp: '', got: typed[i] });
     }
   }
-  while (i < n) { ops.push({ type: 'del', exp: expected[i], got: '' }); i++; }
-  while (j < m) { ops.push({ type: 'ins', exp: '', got: typed[j] }); j++; }
-  // fold "del followed by ins" into a substitution for readability
-  const out = [];
-  for (let k = 0; k < ops.length; k++) {
-    if (ops[k].type === 'del' && ops[k + 1] && ops[k + 1].type === 'ins') {
-      out.push({ type: 'sub', exp: ops[k].exp, got: ops[k + 1].got }); k++;
-    } else out.push(ops[k]);
-  }
-  return out;
+  return ops;
 }
 
 export function esc(s) {
