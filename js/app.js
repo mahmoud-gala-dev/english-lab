@@ -150,7 +150,7 @@ async function doTranslate() {
         engine = PROVIDERS[currentConfig().provider].label;
       } catch (aiErr) {
         const r = await translateFree(text, tr.from, tr.to);
-        out = r.text; engine = r.engine + ' (الذكاء الاصطناعي: ' + aiErr.message + ')';
+        out = r.text; engine = r.engine + ' (الذكاء الاصطناعي: ' + aiErr.message.slice(0, 70) + ')';
       }
     } else {
       const r = await translateFree(text, tr.from, tr.to);

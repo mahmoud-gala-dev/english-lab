@@ -287,6 +287,10 @@ textarea.input{resize:vertical}
 @keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ac2) 12%, transparent)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
 @media (max-width:900px){
+  .top{flex-wrap:wrap; gap:8px; padding:8px 12px}
+  .tabs{order:3; width:100%; flex-wrap:wrap; overflow:visible; gap:4px}
+  .tab{padding:6px 9px; font-size:.82rem}
+  .top-actions{margin-inline-start:auto}
   .tr-grid{grid-template-columns:1fr}
   .mid{flex-direction:row}
   .brand small{display:none}
