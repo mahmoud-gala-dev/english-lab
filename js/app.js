@@ -661,9 +661,12 @@ $('drillFromAi').addEventListener('click', () => {
   startDrill({ en: it.en, ar: it.ar });
 });
 $('drillCustomBtn').addEventListener('click', () => {
-  const en = $('drillCustom').value.trim();
-  if (!en) { toast('اكتب جملة إنجليزية', 'bad'); return; }
-  startDrill({ en, ar: '' });
+  const raw = $('drillCustom').value.trim();
+  if (!raw) { toast('اكتب جملة إنجليزية', 'bad'); return; }
+  const parts = raw.split('|').map((x) => x.trim());
+  const en = parts[0];
+  const ar = parts[1] || '';
+  startDrill({ en, ar });
   $('drillCustom').value = '';
 });
 
