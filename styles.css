@@ -835,3 +835,9 @@ textarea.input{resize:vertical}
 .mem-card.open .mem-face, .mem-card.hit .mem-face { opacity: 1; }
 .mem-card.open { border-color: #4fc3f7; }
 .mem-card.hit { border-color: #4cd97b; background: rgba(76,217,123,.18); cursor: default; }
+
+/* ---------- roleplay ---------- */
+.rp-log { max-height: 260px; overflow-y: auto; display: grid; gap: 8px; margin-top: 8px; }
+.rp-line { padding: 8px 12px; border-radius: 12px; max-width: 85%; font-size: .92rem; }
+.rp-line.ai { background: rgba(79,195,247,.16); justify-self: start; }
+.rp-line.me { background: rgba(255,255,255,.08); justify-self: end; }
