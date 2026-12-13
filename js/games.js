@@ -252,4 +252,218 @@ export function initGames() {
   renderMemory();
   renderMissing();
   renderRapid();
+  renderDictation();
+  renderFindError();
+  renderChain();
+}
+
+/* ==================== 4) listening dictation ==================== */
+let dic = null;
+
+export function renderDictation() {
+  const host = $('dicCard');
+  if (!host) return;
+  const list = (store.state.bank || []).filter((e) => String(e.en || '').split(/\s+/).length >= 3);
+  host.innerHTML = `
+    <div class="plan-head">
+      <span class="plan-title">إملاء بالسماع <em>Dictation</em></span>
+      <span class="pill">${list.length} جملة</span>
+    </div>
+    <p class="muted">هتسمع جملة من محصلتك وتكتبها زي ما سمعتها. التصحيح حرف بحرف.</p>
+    <div class="row gap wrap mt">
+      <button class="btn primary" id="dicStart" ${list.length ? '' : 'disabled'}>${list.length ? 'ابدأ الإملاء' : 'محتاج جملة'}</button>
+    </div>
+    <div id="dicArea" class="mt" hidden></div>`;
+  const b = $('dicStart');
+  if (b) b.onclick = startDictation;
+}
+
+export function startDictation() {
+  const list = (store.state.bank || []).filter((e) => String(e.en || '').split(/\s+/).length >= 3);
+  if (!list.length) { toast('محتاج جملة في المحصلة', 'bad'); return; }
+  const e = list[Math.floor(Math.random() * list.length)];
+  dic = { entry: e, target: String(e.en).trim() };
+  const area = $('dicArea');
+  area.hidden = false;
+  area.innerHTML = `
+    <div class="row gap wrap"><button class="btn sm" id="dicPlay">🔊 اسمع</button><button class="btn sm" id="dicSlow">🐢 أبطأ</button></div>
+    <input class="input mt" id="dicInput" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب اللي سمعته…">
+    <div class="row gap wrap mt"><button class="btn primary" id="dicOk">صحّح</button></div>
+    <div id="dicFb" class="mt"></div>`;
+  const play = $('dicPlay');
+  play.onclick = () => speak(dic.target);
+  const slow = $('dicSlow');
+  slow.onclick = () => speak(dic.target, 0.65);
+  const inp = $('dicInput');
+  inp.focus();
+  inp.onkeydown = (ev) => { if (ev.key === 'Enter') checkDictation(); };
+  $('dicOk').onclick = checkDictation;
+  speak(dic.target);
+}
+
+function checkDictation() {
+  if (!dic) return;
+  const given = $('dicInput').value.trim();
+  if (!given) return;
+  const t = dic.target;
+  let ok = 0;
+  const n = Math.min(t.length, given.length);
+  for (let i = 0; i < n; i += 1) if (t[i].toLowerCase() === given[i].toLowerCase()) ok += 1;
+  const acc = Math.round((ok / Math.max(t.length, given.length)) * 100);
+  const xp = acc === 100 ? 8 : acc >= 80 ? 5 : 2;
+  award(xp, 'dictation');
+  recordResult({ type: 'dictation', score: acc, total: t.split(/\s+/).length, correct: 0, weak: [], label: 'الإملاء' });
+  if (acc < 100) recordMistake({ correct: t, given, prompt: 'إملاء بالسماع', source: 'dictation' });
+  $('dicFb').innerHTML = `
+    <div class="status ${acc === 100 ? 'ok' : acc >= 80 ? '' : 'bad'}">${acc}% مطابقة حرف بحرف · +${xp} نقطة</div>
+    <div class="pc-line mt"><b>الأصل</b> <span dir="ltr">${esc(t)}</span></div>
+    <div class="pc-line"><b>انت</b> <span dir="ltr">${esc(given)}</span></div>
+    <div class="row gap wrap mt"><button class="btn sm primary" id="dicNext">جملة تانية</button></div>`;
+  $('dicNext').onclick = startDictation;
+}
+
+/* ==================== 5) find the error ==================== */
+let fte = null;
+
+export function renderFindError() {
+  const host = $('fteCard');
+  if (!host) return;
+  const list = (store.state.bank || []).filter((e) => String(e.en || '').split(/\s+/).length >= 3);
+  host.innerHTML = `
+    <div class="plan-head">
+      <span class="plan-title">فيه غلطة فين؟ <em>Find the error</em></span>
+      <span class="pill">${list.length} جملة</span>
+    </div>
+    <p class="muted">الجملة دي فيها غلطة واحدة متعمدة. اكتبها صح.</p>
+    <div class="row gap wrap mt">
+      <button class="btn primary" id="fteStart" ${list.length ? '' : 'disabled'}>${list.length ? 'ابدأ' : 'محتاج جملة'}</button>
+    </div>
+    <div id="fteArea" class="mt" hidden></div>`;
+  const b = $('fteStart');
+  if (b) b.onclick = startFindError;
+}
+
+function corrupt(sentence) {
+  const words = String(sentence).split(/\s+/);
+  const i = words.findIndex((w) => w.length > 3);
+  if (i > 0 && words.length > 3) { const t = words[i]; words[i] = words[i - 1]; words[i - 1] = t; return words.join(' '); }
+  if (i >= 0) { const w = words[i]; words[i] = w.slice(0, 1) + w.slice(2); return words.join(' '); }
+  return sentence;
+}
+
+export function startFindError() {
+  const list = (store.state.bank || []).filter((e) => String(e.en || '').split(/\s+/).length >= 3);
+  if (!list.length) { toast('محتاج جملة', 'bad'); return; }
+  const e = list[Math.floor(Math.random() * list.length)];
+  const correct = String(e.en).trim();
+  fte = { correct };
+  const broken = corrupt(correct);
+  const area = $('fteArea');
+  area.hidden = false;
+  area.innerHTML = `
+    <div class="srs-front" dir="ltr">${esc(broken)}</div>
+    <input class="input" id="fteInput" dir="ltr" autocomplete="off" spellcheck="false" placeholder="اكتب الجملة الصح…">
+    <div class="row gap wrap mt"><button class="btn primary" id="fteOk">تحقق</button></div>
+    <div id="fteFb" class="mt"></div>`;
+  const inp = $('fteInput');
+  inp.focus();
+  inp.onkeydown = (ev) => { if (ev.key === 'Enter') checkFindError(); };
+  $('fteOk').onclick = checkFindError;
+}
+
+function checkFindError() {
+  if (!fte) return;
+  const given = $('fteInput').value.trim();
+  if (!given) return;
+  const ok = normEn(given) === normEn(fte.correct);
+  const xp = ok ? 7 : 1;
+  award(xp, 'finderror');
+  recordResult({ type: 'finderror', score: ok ? 100 : 0, total: 1, correct: ok ? 1 : 0, weak: [], label: 'فيه غلطة' });
+  if (!ok) recordMistake({ correct: fte.correct, given, prompt: 'فيه غلطة فين', source: 'finderror' });
+  $('fteFb').innerHTML = ok
+    ? `<div class="status ok">صح ✅ +${xp} نقطة</div><div class="row gap wrap mt"><button class="btn sm primary" id="fteNext">جملة تانية</button></div>`
+    : `<div class="status bad">الصح: <b dir="ltr">${esc(fte.correct)}</b></div><div class="row gap wrap mt"><button class="btn sm" id="fteNext">جملة تانية</button></div>`;
+  $('fteNext').onclick = startFindError;
+}
+
+/* ==================== 6) word chain ==================== */
+let wc = null;
+
+export function renderChain() {
+  const host = $('wcCard');
+  if (!host) return;
+  const words = (store.state.bank || []).filter((e) => /^[a-z]+$/i.test(String(e.en).trim()));
+  host.innerHTML = `
+    <div class="plan-head">
+      <span class="plan-title">سلسلة الكلمات <em>Word chain</em></span>
+      <span class="pill">${words.length} كلمة</span>
+    </div>
+    <p class="muted">كل كلمة لازم تبدأ بآخر حرف في اللي قبلها، من كلمات محصلتك. ٤٥ ثانية.</p>
+    <div class="row gap wrap mt">
+      <button class="btn primary" id="wcStart" ${words.length >= 3 ? '' : 'disabled'}>${words.length >= 3 ? 'ابدأ السلسلة' : 'محتاج ٣ كلمات'}</button>
+    </div>
+    <div id="wcArea" class="mt" hidden></div>`;
+  const b = $('wcStart');
+  if (b) b.onclick = startChain;
+}
+
+export function startChain() {
+  const words = (store.state.bank || []).filter((e) => /^[a-z]+$/i.test(String(e.en).trim()));
+  if (words.length < 3) { toast('محتاج ٣ كلمات على الأقل', 'bad'); return; }
+  const first = words[Math.floor(Math.random() * words.length)];
+  wc = { words, chain: [first.en], used: new Set([first.id]), left: 45, score: 0 };
+  const area = $('wcArea');
+  area.hidden = false;
+  area.innerHTML = `
+    <div class="row gap wrap"><span class="pill" id="wcTime">⏱ 45</span><span class="pill" id="wcScore">⭐ 0</span><span class="pill" id="wcLast">آخر حرف: ${esc(String(first.en).slice(-1))}</span></div>
+    <div class="srs-front" dir="ltr" id="wcWord">${esc(first.en)}</div>
+    <input class="input" id="wcInput" dir="ltr" autocomplete="off" placeholder="كلمة تبدأ بـ ${esc(String(first.en).slice(-1))}…">
+    <div id="wcFb" class="mt"></div>`;
+  const inp = $('wcInput');
+  inp.focus();
+  inp.onkeydown = (ev) => { if (ev.key === 'Enter') chainStep(); };
+  wc.timer = setInterval(() => {
+    if (!wc) return;
+    wc.left -= 1;
+    const t = $('wcTime');
+    if (t) t.textContent = '⏱ ' + Math.max(0, wc.left);
+    if (wc.left <= 0) finishChain();
+  }, 1000);
+}
+
+function chainStep() {
+  if (!wc) return;
+  const given = normEn($('wcInput').value);
+  if (!given) return;
+  const last = String(wc.chain[wc.chain.length - 1]).slice(-1).toLowerCase();
+  const hit = wc.words.find((e) => normEn(e.en) === given && !wc.used.has(e.id));
+  const fb = $('wcFb');
+  if (!hit) { fb.innerHTML = '<div class="status bad">مش من كلماتك</div>'; return; }
+  if (String(hit.en).slice(0, 1).toLowerCase() !== last) {
+    fb.innerHTML = `<div class="status bad">لازم تبدأ بـ «${esc(last)}»</div>`;
+    return;
+  }
+  wc.used.add(hit.id);
+  wc.chain.push(hit.en);
+  wc.score += 3;
+  $('wcWord').textContent = hit.en;
+  $('wcLast').textContent = 'آخر حرف: ' + String(hit.en).slice(-1);
+  $('wcScore').textContent = '⭐ ' + wc.score;
+  $('wcInput').value = '';
+  $('wcInput').placeholder = `كلمة تبدأ بـ ${String(hit.en).slice(-1)}…`;
+  fb.innerHTML = '<div class="status ok">تمام ✅</div>';
+}
+
+function finishChain() {
+  clearInterval(wc.timer);
+  const r = wc;
+  wc = null;
+  award(r.score, 'chain');
+  recordResult({ type: 'chain', score: Math.min(100, r.chain.length * 20), total: r.chain.length, correct: r.chain.length - 1, weak: [], label: 'سلسلة الكلمات' });
+  const area = $('wcArea');
+  area.innerHTML = `
+    <div class="status ok">وصلت ${r.chain.length} كلمة في السلسلة · +${r.score} نقطة</div>
+    <div class="muted mt" dir="ltr">${esc(r.chain.join(' → '))}</div>
+    <div class="row gap wrap mt"><button class="btn sm primary" id="wcAgain">العب تاني</button></div>`;
+  $('wcAgain').onclick = startChain;
 }
