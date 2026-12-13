@@ -136,6 +136,8 @@ function hintFor(err) {
   const status = (err && err.status) || 0;
   const msg = String((err && (err.googleMessage || err.message)) || '');
   // the probe already told us whether the network or the key is the problem
+  if (reason === 'BLOCKED') return 'جرّب صياغة أو موضوع تاني، أو قلّل عدد الجمل.';
+  if (!status && !(err && err.networkProbe) && !(err && err.attempts)) return 'كمّل الخانات الناقصة فوق (المفتاح، أو الموديل، أو Base URL) واضغط «حفظ الإعدادات» تاني.';
   if (err && err.networkProbe === 'blocked') return FIX_HINTS.NETWORK;
   if (err && err.networkProbe === 'ok' && (!status || reason === 'NETWORK')) return FIX_HINTS.NETWORK_GOOGLE_OK;
   if (FIX_HINTS[reason]) return FIX_HINTS[reason];
@@ -164,8 +166,11 @@ export function aiErrorReport(err) {
       : String(a.message || 'الطلب مخرجش من المتصفح').slice(0, 160),
   }));
 
+  const networkish = !!e.networkProbe || attempts.some((a) => a.status === 0);
   let title;
-  if (/^API_KEY/.test(reason)) title = `المفتاح مش مقبول (HTTP ${status} · ${reason})`;
+  if (reason === 'BLOCKED') title = 'جوجل رفضت المحتوى (safety)';
+  else if (!status && !networkish) title = 'مشكلة في الإعدادات، مش من جوجل';
+  else if (/^API_KEY/.test(reason)) title = `المفتاح مش مقبول (HTTP ${status} · ${reason})`;
   else if (reason === 'EMPTY_LIST') title = 'جوجل ردت بس من غير موديلات';
   else if (!status) title = e.networkProbe === 'ok'
     ? 'جوجل شغال، بس الطلب ده اترفض قبل ما يرجّع رد'
