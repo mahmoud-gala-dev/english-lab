@@ -33,6 +33,7 @@ import { renderMeeting, renderCloze, renderListenSpeeds } from './extras.js';
 import { renderStarter } from './starter.js';
 import { initGrammar, renderGrammar } from './grammar.js';
 import { initMore, trackMinutes } from './more.js';
+import { initKeyboard, toggle as toggleKeyboard, highlight as highlightKey } from './keyboard.js';
 import { initCsv } from './csvimport.js';
 import { initChatbot } from './chatbot.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
@@ -1126,6 +1127,7 @@ function renderLetters() {
   }
   const next = nextExpected(L);
   if (!next) return;
+  if (next.kind !== 'space') highlightKey(next.ch);
   const label = next.kind === 'space' ? 'مسافة' : next.kind === 'punct' ? `علامة <b>${esc(next.ch)}</b>` : `<b>${esc(next.ch)}</b>`;
   now.innerHTML = `الحرف الجاي (${L.pos + 1} من ${L.chars.length}): ${label}`;
 }
@@ -2325,6 +2327,9 @@ initSyncUI();
 initInstall();
 initPwaUI();
 trackMinutes();
+initKeyboard();
+const kbBtn = $('kbBtn');
+if (kbBtn) kbBtn.addEventListener('click', () => toggleKeyboard());
 renderHome();
 renderWriteBar();
 if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;

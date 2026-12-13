@@ -876,3 +876,80 @@ textarea.input{resize:vertical}
   border: 1px solid var(--bd); display: block; margin-bottom: 8px;
 }
 .srs-front { font-size: 20px; font-weight: 700; margin: 10px 0; line-height: 1.6; }
+
+/* ================= wide screens: use the width, scale the interface ================= */
+@media (min-width: 1024px){
+  body{font-size:calc(17.5px * var(--fs,1))}
+  main{max-width:1740px; padding:22px 26px 90px}
+  .card{padding:20px 22px; border-radius:20px}
+  h1{font-size:2rem}
+  h2{font-size:1.4rem}
+  .btn{font-size:1rem; padding:11px 18px; min-height:46px}
+  .btn.sm{font-size:.94rem; padding:9px 14px; min-height:40px}
+  .btn.round{width:46px; height:46px}
+  .input{font-size:1rem; padding:12px 15px; min-height:48px}
+  .tab{font-size:1rem; padding:10px 15px}
+  .pill{font-size:.85rem; padding:6px 12px}
+  .muted{font-size:.95em}
+  .hero{padding:24px 26px}
+  .hero p{font-size:1rem; max-width:66ch}
+  .hero-stats .st b{font-size:1.5rem}
+  .hero-stats .st{min-width:112px; padding:12px 18px}
+  textarea{font-size:1.05rem; min-height:200px}
+}
+
+@media (min-width: 1500px){
+  body{font-size:calc(19px * var(--fs,1))}
+  main{max-width:1920px}
+  .card{padding:24px 26px}
+}
+
+/* shelves: cards sit side by side instead of one endless column */
+@media (min-width: 1024px){
+  #view-play.on, #view-train.on, #view-games.on, #view-ai.on,
+  #view-review.on, #view-notebook.on, #view-write.on, #view-bank.on{
+    display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:16px; align-items:start;
+  }
+  #view-play.on > .card, #view-train.on > .card, #view-games.on > .card,
+  #view-ai.on > .card, #view-review.on > .card, #view-notebook.on > .card,
+  #view-write.on > .card, #view-bank.on > .card{ margin-bottom:0; }
+  #playHero, #playQuiz, #playResults, .span2,
+  #view-play.on > .hero, #view-bank.on > #bankListWrap{ grid-column:1 / -1; }
+  #view-bank.on > .bank-tools{ grid-column:1 / -1; }
+}
+@media (min-width: 1500px){
+  #view-play.on, #view-train.on, #view-games.on, #view-ai.on,
+  #view-review.on, #view-notebook.on, #view-write.on, #view-bank.on{
+    grid-template-columns:repeat(2, minmax(0,1fr));
+  }
+}
+
+/* ================= on-screen keyboard ================= */
+.kb{
+  position:fixed; inset-inline:0; bottom:0; z-index:60; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb, var(--bg2) 96%, transparent); border-top:1px solid var(--bd);
+  backdrop-filter:blur(12px); box-shadow:0 -14px 40px #0007;
+  transform:translateY(105%); transition:transform .22s ease;
+}
+.kb.on{transform:none}
+.kb-row{display:flex; gap:6px; justify-content:center; margin-bottom:6px}
+.kb-key{
+  font:inherit; font-size:1rem; font-weight:600; color:var(--tx); cursor:pointer;
+  background:var(--card); border:1px solid var(--bd); border-radius:10px;
+  min-width:46px; height:46px; padding:0 10px; display:grid; place-items:center;
+  transition:background .1s, transform .08s, border-color .1s; user-select:none;
+}
+.kb-key.wide{min-width:78px}
+.kb-key.space{min-width:280px}
+.kb-key:hover{border-color:var(--ac)}
+.kb-key:active,.kb-key.hit{background:linear-gradient(135deg,var(--ac),var(--ac2)); color:#fff; border-color:transparent; transform:translateY(1px)}
+.kb-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 auto 8px; max-width:900px}
+.kb-head b{font-size:.9rem; color:var(--mu); font-weight:600}
+body.kb-open{padding-bottom:250px}
+@media (max-width: 700px){
+  .kb-key{min-width:0; flex:1; height:44px; font-size:.95rem}
+  .kb-key.space{flex:4}
+  .kb-key.wide{flex:1.6}
+  body.kb-open{padding-bottom:230px}
+}

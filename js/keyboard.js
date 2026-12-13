@@ -1,0 +1,180 @@
+// keyboard.js — an on-screen keyboard that lights up as he types and can be tapped.
+// It writes into whatever text field has focus, so it works everywhere in the app:
+// the letter-by-letter trainer, the typing screen, cloze, short answers, the level test.
+import { store, toast } from './core.js';
+
+const ROWS = [
+  ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+  ['z', 'x', 'c', 'v', 'b', 'n', 'm'],
+];
+
+const HINT = {
+  q: 'ض', w: 'ص', e: 'ث', r: 'ق', t: 'ف', y: 'غ', u: 'ع', i: 'ه', o: 'خ', p: 'ح',
+  a: 'ش', s: 'س', d: 'ي', f: 'ب', g: 'ل', h: 'ا', j: 'ت', k: 'ن', l: 'م',
+  z: 'ئ', x: 'ء', c: 'ؤ', v: 'ر', b: 'لا', n: 'ى', m: 'ة',
+};
+
+let panel = null;
+let target = null;
+let shift = false;
+let auto = true;
+
+const isText = (el) => {
+  if (!el) return false;
+  if (el.tagName === 'TEXTAREA') return true;
+  if (el.tagName !== 'INPUT') return false;
+  const t = (el.type || 'text').toLowerCase();
+  return ['text', 'search', 'email', 'url', 'tel', ''].includes(t);
+};
+
+function build() {
+  if (panel) return panel;
+  panel = document.createElement('div');
+  panel.className = 'kb';
+  panel.id = 'onScreenKb';
+  panel.innerHTML = `
+    <div class="kb-head">
+      <b>كيبورد على الشاشة — دوس على الحرف</b>
+      <div class="row gap">
+        <button class="btn sm" data-kb="hide">إخفاء</button>
+      </div>
+    </div>
+    ${ROWS.map((row) => `<div class="kb-row">${row.map((k) => `<button class="kb-key" data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
+    <div class="kb-row">
+      <button class="kb-key wide" data-kb="shift">Shift</button>
+      <button class="kb-key" data-key=",">,</button>
+      <button class="kb-key space" data-key=" ">مسافة</button>
+      <button class="kb-key" data-key=".">.</button>
+      <button class="kb-key wide" data-kb="back">⌫</button>
+    </div>`;
+  document.body.appendChild(panel);
+
+  // taps must not steal focus from the field he is typing in
+  panel.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    e.preventDefault();
+    const k = btn.dataset.key;
+    if (btn.dataset.kb === 'hide') { hide(); return; }
+    if (btn.dataset.kb === 'shift') { shift = !shift; paintShift(); return; }
+    if (btn.dataset.kb === 'back') { typeKey('back'); return; }
+    if (k != null) typeKey(k);
+  });
+  return panel;
+}
+
+function paintShift() {
+  const b = panel && panel.querySelector('[data-kb="shift"]');
+  if (!b) return;
+  b.classList.toggle('hit', shift);
+  for (const key of panel.querySelectorAll('[data-key]')) {
+    const c = key.dataset.key;
+    key.textContent = shift && /^[a-z]$/.test(c) ? c.toUpperCase() : c === ' ' ? 'مسافة' : c;
+  }
+}
+
+function field() {
+  const el = document.activeElement;
+  if (isText(el) && el.dataset.kb !== 'off' && !el.disabled && !el.readOnly) return el;
+  if (target && document.contains(target) && isText(target)) return target;
+  return null;
+}
+
+function typeKey(k) {
+  const el = field();
+  if (!el) { toast('دوس على خانة الكتابة الأول', 'bad'); return; }
+  el.focus();
+  const start = el.selectionStart == null ? el.value.length : el.selectionStart;
+  const end = el.selectionEnd == null ? el.value.length : el.selectionEnd;
+
+  if (k === 'back') {
+    if (start === end && start === 0) return;
+    const from = start === end ? start - 1 : start;
+    el.value = el.value.slice(0, from) + el.value.slice(end);
+    el.setSelectionRange(from, from);
+  } else {
+    const ch = shift && /^[a-z]$/.test(k) ? k.toUpperCase() : k;
+    el.value = el.value.slice(0, start) + ch + el.value.slice(end);
+    const at = start + ch.length;
+    el.setSelectionRange(at, at);
+    if (shift) { shift = false; paintShift(); }
+  }
+  // the app listens for input, so a tap behaves exactly like a keystroke
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.dispatchEvent(new KeyboardEvent('keyup', { key: k, bubbles: true }));
+}
+
+function flash(key) {
+  if (!panel || !key) return;
+  const k = String(key);
+  const sel = k === ' ' ? '[data-key=" "]' : `[data-key="${k.toLowerCase()}"]`;
+  const btn = panel.querySelector(sel);
+  if (!btn) return;
+  btn.classList.add('hit');
+  setTimeout(() => btn.classList.remove('hit'), 130);
+}
+
+export function show() {
+  build().classList.add('on');
+  document.body.classList.add('kb-open');
+}
+
+export function hide() {
+  if (panel) panel.classList.remove('on');
+  document.body.classList.remove('kb-open');
+}
+
+export function toggle() {
+  if (panel && panel.classList.contains('on')) hide();
+  else show();
+}
+
+export function isOpen() {
+  return !!(panel && panel.classList.contains('on'));
+}
+
+/** Light a key without typing it — used when the app shows the next expected letter. */
+export function highlight(ch) {
+  flash(ch);
+}
+
+export function initKeyboard() {
+  build();
+  if (store.state.settings.kbAuto === undefined) store.state.settings.kbAuto = true;
+  auto = store.state.settings.kbAuto !== false;
+
+  document.addEventListener('focusin', (e) => {
+    const el = e.target;
+    if (!isText(el) || el.dataset.kb === 'off') return;
+    target = el;
+    if (auto) show();
+  });
+  document.addEventListener('focusout', () => {
+    // keep the panel open while he taps it; only the pointerdown on a key matters
+    setTimeout(() => {
+      const el = document.activeElement;
+      if (!isText(el) && !(panel && panel.contains(el))) { /* stay open, he may tap back */ }
+    }, 0);
+  });
+
+  // every physical keystroke lights the matching key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { hide(); return; }
+    const el = document.activeElement;
+    if (!isText(el) || el.dataset.kb === 'off') return;
+    if (e.key.length === 1) flash(e.key);
+    else if (e.key === 'Backspace') flashKey('back');
+    else if (e.key === ' ') flash(' ');
+  });
+}
+
+function flashKey(kind) {
+  if (!panel) return;
+  const b = panel.querySelector(`[data-kb="${kind}"]`);
+  if (!b) return;
+  b.classList.add('hit');
+  setTimeout(() => b.classList.remove('hit'), 130);
+}
+
+export { HINT };
