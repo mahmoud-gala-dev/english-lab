@@ -826,3 +826,12 @@ textarea.input{resize:vertical}
 .ch-day.today { outline: 1px solid #4fc3f7; }
 .ch-day b { display: block; font-size: 1rem; }
 .ch-summary { white-space: pre-wrap; font-size: .85rem; line-height: 1.7; background: rgba(255,255,255,.04); padding: 10px 12px; border-radius: 12px; margin: 0; }
+
+/* ---------- games ---------- */
+.mem-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+@media (min-width: 700px) { .mem-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.mem-card { min-height: 74px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: inherit; cursor: pointer; font-size: .95rem; padding: 10px; }
+.mem-card .mem-face { opacity: 0; transition: opacity .18s; }
+.mem-card.open .mem-face, .mem-card.hit .mem-face { opacity: 1; }
+.mem-card.open { border-color: #4fc3f7; }
+.mem-card.hit { border-color: #4cd97b; background: rgba(76,217,123,.18); cursor: default; }
