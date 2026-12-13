@@ -19,6 +19,7 @@ import { renderWordGameCard } from './wordgame.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
 import { renderReport } from './report.js';
+import { initTrain } from './train.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -49,6 +50,7 @@ function showView(name) {
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); }
   if (name === 'review') renderReview();
   if (name === 'notebook') renderNotebook();
+  if (name === 'train') initTrain();
   if (name === 'ai') renderAIBadge();
   if (name === 'settings') fillSettings();
   if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }

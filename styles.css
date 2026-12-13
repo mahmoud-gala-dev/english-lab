@@ -800,3 +800,11 @@ textarea.input{resize:vertical}
 
 /* ---------- typing speed ---------- */
 .ty-target { font-size: 1.15rem; line-height: 1.6; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+
+/* ---------- train: sentence builder ---------- */
+.sb-built { min-height: 46px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; border: 1px dashed rgba(255,255,255,.2); font-size: 1.05rem; }
+.sb-built.ok { border-color: #4cd97b; }
+.sb-built.miss { border-color: #ff6363; }
+.sb-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sb-word { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: inherit; cursor: pointer; }
+.sb-word:disabled { opacity: .3; }
