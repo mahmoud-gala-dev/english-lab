@@ -759,3 +759,11 @@ textarea.input{resize:vertical}
 .plan-ico { font-size: 1.1rem; }
 .plan-txt { display: flex; flex-direction: column; flex: 1; }
 .plan-txt small { opacity: .65; font-size: .78rem; }
+
+/* ---------- work packs ---------- */
+.pack-row { padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.pack-row:last-child { border-bottom: 0; }
+.pack-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pack-title { font-weight: 700; }
+.pack-title em { font-style: normal; opacity: .6; font-size: .85rem; font-weight: 400; }
+.pack-note { opacity: .7; font-size: .85rem; margin-top: 2px; }
