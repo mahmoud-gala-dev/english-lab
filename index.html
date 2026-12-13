@@ -160,9 +160,10 @@
       <input class="input grow" id="bankSearch" type="search" placeholder="ابحث في العربي أو الإنجليزي…">
       <select class="input" id="bankKind">
         <option value="">كل الأنواع</option>
-        <option value="word">كلمات</option>
-        <option value="sentence">جمل</option>
-        <option value="story">قصص</option>
+        <option value="word">كلمة / Word</option>
+        <option value="phrase">عبارة / Phrase</option>
+        <option value="sentence">جملة / Sentence</option>
+        <option value="story">قصة / Story</option>
       </select>
       <select class="input" id="bankCat"><option value="">كل التصنيفات</option></select>
       <label class="switch"><input type="checkbox" id="bankStar"><span></span>المفضلة بس</label>
@@ -177,6 +178,27 @@
         <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
     </div>
+  </div>
+
+  <div class="card bulk-card">
+    <h2>تعديل دفعي <em>Bulk</em></h2>
+    <p class="muted">اختار كلمات من القايمة تحت (العلامة جنب كل كلمة)، وبعدها «ترجمة دفعية» تملأ العربي، أو «تصحيح دفعي» تصلّح الإنجليزي والعربي. مفيش حاجة بتتحفظ قبل ما تشوف المعاينة وتوافق، والكلمة اللي عدّلتها بإيدك مش بتتغيّر غير لو علّمت عليها بنفسك.</p>
+    <div class="row wrap gap">
+      <label class="switch"><input type="checkbox" id="bulkAll"><span></span>تحديد المعروض</label>
+      <button class="btn sm" id="bulkAllEvery">تحديد المحصلة كلها</button>
+      <button class="btn sm" id="bulkNone">مسح التحديد</button>
+      <span class="pill" id="bulkCount">مفيش تحديد</span>
+      <button class="btn primary" id="bulkTranslate">ترجمة دفعية</button>
+      <button class="btn" id="bulkCorrect">تصحيح دفعي</button>
+    </div>
+    <div class="bulk-progress" id="bulkProgress" hidden>
+      <div class="bulk-bar"><i id="bulkBar"></i></div>
+      <div class="row between mt">
+        <span class="status" id="bulkProgressText"></span>
+        <button class="btn sm" id="bulkStop">وقّف</button>
+      </div>
+    </div>
+    <div id="bulkPreview" class="bulk-preview" hidden></div>
   </div>
 
   <div id="bankList" class="bank-list"></div>

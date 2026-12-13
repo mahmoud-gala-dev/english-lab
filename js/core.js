@@ -1,6 +1,18 @@
 // core.js — storage, text utils, speech, small UI helpers
 export const LS_KEY = 'englishlab.v1';
 
+export const KIND_LABELS = {
+  word: 'كلمة / Word',
+  phrase: 'عبارة / Phrase',
+  sentence: 'جملة / Sentence',
+  story: 'قصة / Story',
+};
+
+/** Bilingual label for a bank kind. The stored value never changes. */
+export function kindLabel(kind) {
+  return KIND_LABELS[kind] || kind || '';
+}
+
 export const PROVIDER_KEY_URL = {
   gemini: 'https://aistudio.google.com/apikey',
   groq: 'https://console.groq.com/keys',

@@ -2,9 +2,11 @@
 import {
   store, addToBank, bankStats, normAr, normEn, tokenize, compareWords, esc, speak, toast,
   loadVoices, englishVoices, applyTheme, exportJSON, exportCSV, importJSON, detectLang, sameWord,
+  kindLabel, nowISO,
 } from './core.js';
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
 import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refreshModels, aiErrorReport } from './ai.js';
+import { runBulk } from './bulk.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
 import * as game from './game.js';
 import { parseJSONText, previewItems, applyItems, summaryText } from './importer.js';
@@ -272,10 +274,12 @@ function renderBank() {
     return (qa && normAr(hay).includes(qa)) || (qe && normEn(hay).includes(qe));
   });
 
+  bulkShownIds = rows.map((e) => e.id);
+  renderBulkCount();
   $('bankStatus').textContent = rows.length ? `${rows.length} عنصر` : '';
   $('bankEmpty').hidden = rows.length > 0;
   $('bankList').innerHTML = rows.map((e) => {
-    const kindLabel = { word: 'كلمة', sentence: 'جملة', story: 'قصة' }[e.kind] || e.kind;
+    const kindText = kindLabel(e.kind);
     const lines = Array.isArray(e.lines) && e.lines.length
       ? `<div class="entry-ex">${e.lines.map((l) => `<div><b dir="ltr">${esc(l.en)}</b><br><span>${esc(l.ar)}</span></div>`).join('')}</div>`
       : '';
@@ -283,8 +287,9 @@ function renderBank() {
       ? `<div class="entry-ex"><b dir="ltr">${esc(e.example_en)}</b>${e.example_ar ? '<br>' + esc(e.example_ar) : ''}</div>`
       : '';
     return `
-      <div class="entry" data-id="${e.id}">
+      <div class="entry ${bulkSel.has(e.id) ? 'picked' : ''}" data-id="${e.id}">
         <div class="entry-top">
+          <label class="pick" title="اختار العنصر"><input type="checkbox" data-act="pick" ${bulkSel.has(e.id) ? 'checked' : ''}></label>
           <div>
             <div class="entry-en" dir="ltr">${esc(e.en)}</div>
             <div class="entry-ar">${esc(e.ar)}</div>
@@ -300,7 +305,7 @@ function renderBank() {
         ${lines}
         ${example}
         <div class="entry-foot">
-          <span class="chip kind-${e.kind}">${kindLabel}</span>
+          <span class="chip kind-${e.kind}">${esc(kindText)}</span>
           ${e.category ? `<span class="chip">${esc(e.category)}</span>` : ''}
           <span class="chip">${esc(sourceLabel(e.source))}</span>
           ${e.hits > 1 ? `<span class="chip">×${e.hits}</span>` : ''}
@@ -332,6 +337,7 @@ $('bankList').addEventListener('click', (e) => {
   if (act === 'del') {
     if (!confirm('تمسح العنصر ده؟')) return;
     store.state.bank = store.state.bank.filter((x) => x.id !== id);
+    bulkSel.delete(id);
     store.save(); renderBank(); renderStats(); toast('اتمسح');
   }
   if (act === 'edit') openEditEntry(entry);
@@ -340,6 +346,247 @@ $('bankList').addEventListener('click', (e) => {
 ['bankSearch', 'bankKind', 'bankCat', 'bankStar'].forEach((id) => {
   $(id).addEventListener('input', renderBank);
   $(id).addEventListener('change', renderBank);
+});
+
+/* ================= bulk translate / correct ================= */
+const bulkSel = new Set();
+const bulkRun = { running: false, stop: false };
+let bulkRows = null;
+let bulkUndo = null;
+let bulkShownIds = [];
+let bulkMeta = {};
+
+function bulkSelected() {
+  return store.state.bank.filter((e) => bulkSel.has(e.id));
+}
+
+function renderBulkCount() {
+  const n = bulkSelected().length;
+  $('bulkCount').textContent = n ? `${n} محدّد` : 'مفيش تحديد';
+  $('bulkAll').checked = bulkShownIds.length > 0 && bulkShownIds.every((id) => bulkSel.has(id));
+}
+
+function bulkProgress(info) {
+  const total = info.total || 1;
+  $('bulkBar').style.width = Math.round(((info.done || 0) / total) * 100) + '%';
+  if (info.phase === 'stopped') {
+    $('bulkProgressText').textContent = `وقفت — ${info.done} من ${info.total} اتجهزوا، والباقي ماتبعتش`;
+  } else if (info.phase === 'batch-start') {
+    $('bulkProgressText').textContent = `بشتغل على الدفعة ${info.batch} من ${info.batches} — ${info.done} من ${info.total}`;
+  } else {
+    $('bulkProgressText').textContent = `${info.done} من ${info.total} اتجهزوا` + (info.failed ? ` · ${info.failed} فشلوا` : '');
+  }
+}
+
+function setBulkRunning(on) {
+  bulkRun.running = on;
+  $('bulkProgress').hidden = !on;
+  $('bulkTranslate').disabled = on;
+  $('bulkCorrect').disabled = on;
+  if (on) {
+    $('bulkBar').style.width = '0%';
+    $('bulkProgressText').textContent = 'بجهّز الطلب…';
+  }
+}
+
+function bulkRowHtml(row) {
+  const b = row.before;
+  const a = row.after;
+  const enChanged = !!a.en && a.en !== b.en;
+  const arChanged = !!a.ar && a.ar !== b.ar;
+  return `
+    <div class="bulk-row ${row.picked ? 'picked' : ''}" data-bid="${esc(row.id)}">
+      <label class="pick"><input type="checkbox" data-bulk-pick="${esc(row.id)}" ${row.picked ? 'checked' : ''}></label>
+      <div class="bulk-body">
+        <div class="b-en">${enChanged ? `<span class="b-old">${esc(b.en)}</span> ← <span class="b-new">${esc(a.en)}</span>` : esc(b.en)}</div>
+        ${(arChanged || a.ar) ? `<div class="b-ar">${arChanged ? `<span class="b-old">${esc(b.ar || '—')}</span> ← <span class="b-new">${esc(a.ar)}</span>` : esc(a.ar)}</div>` : ''}
+        ${row.note ? `<div class="b-note">${esc(row.note)}</div>` : ''}
+        ${row.edited ? '<div class="b-tag">✍ الكلمة دي معدّلة بإيدك — مش هتتغيّر غير لو علّمت عليها</div>' : ''}
+      </div>
+    </div>`;
+}
+
+function renderBulkPreview(meta = bulkMeta) {
+  bulkMeta = meta || {};
+  const box = $('bulkPreview');
+  if (!bulkRows || !bulkRows.length) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  const changed = bulkRows.filter((r) => r.changed && !r.error);
+  const same = bulkRows.filter((r) => !r.changed && !r.error);
+  const failed = bulkRows.filter((r) => r.error);
+  const pickedN = changed.filter((r) => r.picked).length;
+  const title = (bulkMeta.mode === 'correct' ? 'تصحيح دفعي' : 'ترجمة دفعية') + ' — معاينة قبل الحفظ';
+  const failList = failed.length
+    ? `<details class="bulk-fail"><summary>${failed.length} عنصر فشلوا — التفاصيل</summary><ul>${failed.map((r) => `<li>${esc(r.before.en || r.id)} — ${esc(String((r.error && (r.error.message || r.error)) || ''))}</li>`).join('')}</ul></details>`
+    : '';
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="bulk-head">
+      <div>
+        <b>${esc(title)}</b>
+        <div class="muted">${changed.length} فيهم تغيير · ${same.length} زي ما هما · ${failed.length} فشلوا${bulkMeta.stopped ? ' · وقفت قبل ما تخلص' : ''}</div>
+      </div>
+      <div class="row gap wrap">
+        <button class="btn sm" id="bulkPickAll">حدد الكل</button>
+        <button class="btn sm" id="bulkPickNone">مفيش تحديد</button>
+        <button class="btn primary sm" id="bulkApply" ${pickedN ? '' : 'disabled'}>طبّق ${pickedN} تغيير</button>
+        <button class="btn sm" id="bulkCancel">إلغاء</button>
+      </div>
+    </div>
+    ${changed.map(bulkRowHtml).join('')}
+    ${failList}`;
+
+  const applyBtn = $('bulkApply');
+  const refreshApply = () => {
+    const n = changed.filter((r) => r.picked).length;
+    applyBtn.textContent = `طبّق ${n} تغيير`;
+    applyBtn.disabled = !n;
+  };
+  box.querySelectorAll('[data-bulk-pick]').forEach((cb) => cb.addEventListener('change', () => {
+    const row = bulkRows.find((r) => r.id === cb.dataset.bulkPick);
+    if (!row) return;
+    row.picked = cb.checked;
+    cb.closest('.bulk-row')?.classList.toggle('picked', cb.checked);
+    refreshApply();
+  }));
+  $('bulkPickAll').addEventListener('click', () => { changed.forEach((r) => { r.picked = true; }); renderBulkPreview(bulkMeta); });
+  $('bulkPickNone').addEventListener('click', () => { changed.forEach((r) => { r.picked = false; }); renderBulkPreview(bulkMeta); });
+  applyBtn.addEventListener('click', () => applyBulk());
+  $('bulkCancel').addEventListener('click', () => { bulkRows = null; renderBulkPreview(); });
+}
+
+async function startBulk(mode) {
+  if (bulkRun.running) return;
+  const picked = bulkSelected();
+  if (!picked.length) {
+    toast('اختار كلمات الأول (العلامة جنب كل كلمة)', 'bad');
+    return;
+  }
+  if (!hasKey()) {
+    toast('الترجمة والتصحيح الدفعي محتاجين مفتاح من الإعدادات', 'bad');
+    showView('settings');
+    return;
+  }
+  bulkRows = null;
+  bulkUndo = null;
+  bulkMeta = { mode };
+  renderBulkPreview();
+  setBulkRunning(true);
+  bulkRun.stop = false;
+  const items = picked.map((e) => ({ id: e.id, en: e.en, ar: e.ar, kind: e.kind }));
+  try {
+    const { results, stopped } = await runBulk(items, {
+      mode,
+      onProgress: bulkProgress,
+      shouldStop: () => bulkRun.stop,
+    });
+    bulkRows = results.map((r) => {
+      const e = store.state.bank.find((x) => x.id === r.id);
+      if (!e) return null;
+      if (!r.ok) {
+        return { id: r.id, before: { en: e.en, ar: e.ar }, after: { en: '', ar: '' }, changed: false, picked: false, edited: !!e.edited, error: r.error };
+      }
+      const nextEn = mode === 'correct' ? (r.en || e.en) : e.en;
+      const nextAr = r.ar || e.ar;
+      const changed = nextEn !== e.en || nextAr !== e.ar;
+      return {
+        id: r.id,
+        before: { en: e.en, ar: e.ar },
+        after: { en: nextEn, ar: nextAr },
+        note: r.note || '',
+        changed,
+        edited: !!e.edited,
+        // a word he edited by hand stays unchecked until he ticks it himself
+        picked: changed && !e.edited,
+      };
+    }).filter(Boolean);
+    renderBulkPreview({ mode, stopped });
+    if (!bulkRows.some((r) => r.changed)) toast('مفيش تغييرات مقترحة');
+  } catch (err) {
+    toast(err.message || 'الطلب فشل', 'bad');
+  } finally {
+    setBulkRunning(false);
+  }
+}
+
+function applyBulk() {
+  const picks = (bulkRows || []).filter((r) => r.picked && r.changed && !r.error);
+  if (!picks.length) { toast('مفيش حاجة محددة', 'bad'); return; }
+  bulkUndo = picks.map((r) => {
+    const e = store.state.bank.find((x) => x.id === r.id);
+    return e ? { id: r.id, en: e.en, ar: e.ar } : null;
+  }).filter(Boolean);
+  let n = 0;
+  for (const r of picks) {
+    const e = store.state.bank.find((x) => x.id === r.id);
+    if (!e) continue;
+    if (r.after.en) e.en = r.after.en;
+    if (r.after.ar) e.ar = r.after.ar;
+    e.bulkAt = nowISO();
+    e.edited = false;
+    e.aiFixed = true;
+    n++;
+  }
+  store.save();
+  bulkRows = null;
+  renderBank();
+  renderStats();
+  const box = $('bulkPreview');
+  box.hidden = false;
+  box.innerHTML = `<div class="bulk-head"><div class="status ok">اتغيّر ${n} عنصر في المحصلة.</div>
+    <div class="row gap"><button class="btn sm" id="bulkUndo">↩ تراجع</button></div></div>`;
+  $('bulkUndo').addEventListener('click', undoBulk);
+  toast(`اتغيّر ${n} عنصر`);
+}
+
+function undoBulk() {
+  if (!bulkUndo || !bulkUndo.length) { toast('مفيش تطبيق أتراجع عنه', 'bad'); return; }
+  const n = bulkUndo.length;
+  for (const snap of bulkUndo) {
+    const e = store.state.bank.find((x) => x.id === snap.id);
+    if (!e) continue;
+    e.en = snap.en;
+    e.ar = snap.ar;
+    delete e.bulkAt;
+    delete e.aiFixed;
+  }
+  bulkUndo = null;
+  store.save();
+  $('bulkPreview').hidden = true;
+  $('bulkPreview').innerHTML = '';
+  renderBank();
+  renderStats();
+  toast(`رجعت ${n} عنصر زي ما كانوا`);
+}
+
+$('bulkAll').addEventListener('change', () => {
+  if ($('bulkAll').checked) bulkShownIds.forEach((id) => bulkSel.add(id));
+  else bulkShownIds.forEach((id) => bulkSel.delete(id));
+  renderBank();
+});
+$('bulkAllEvery').addEventListener('click', () => {
+  store.state.bank.forEach((e) => bulkSel.add(e.id));
+  renderBank();
+});
+$('bulkNone').addEventListener('click', () => { bulkSel.clear(); renderBank(); });
+$('bulkTranslate').addEventListener('click', () => startBulk('translate'));
+$('bulkCorrect').addEventListener('click', () => startBulk('correct'));
+$('bulkStop').addEventListener('click', () => {
+  bulkRun.stop = true;
+  $('bulkProgressText').textContent = 'بوقف بعد الدفعة الحالية…';
+});
+$('bankList').addEventListener('change', (e) => {
+  const cb = e.target.closest('input[data-act="pick"]');
+  if (!cb) return;
+  const card = e.target.closest('.entry');
+  const id = card?.dataset.id;
+  if (!id) return;
+  if (cb.checked) bulkSel.add(id); else bulkSel.delete(id);
+  card.classList.toggle('picked', cb.checked);
+  renderBulkCount();
 });
 
 $('bankAdd').addEventListener('click', () => openEditEntry(null));
@@ -370,7 +617,10 @@ function openModal({ title, fields, okText = 'حفظ' }, onOk) {
   $('modalBody').innerHTML = fields.map((f) => `
     <label>${esc(f.label)}
       ${f.type === 'select'
-        ? `<select class="input" data-k="${f.key}">${f.options.map((o) => `<option value="${esc(o)}" ${o === f.value ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+        ? `<select class="input" data-k="${f.key}">${f.options.map((o) => {
+            const opt = typeof o === 'string' ? { value: o, label: o } : o;
+            return `<option value="${esc(opt.value)}" ${opt.value === f.value ? 'selected' : ''}>${esc(opt.label)}</option>`;
+          }).join('')}</select>`
         : `<input class="input" data-k="${f.key}" dir="${f.dir || 'auto'}" value="${esc(f.value || '')}" placeholder="${esc(f.placeholder || '')}">`}
     </label>`).join('');
   modalOk = onOk;
@@ -399,12 +649,22 @@ function openEditEntry(entry) {
       { key: 'example_en', label: 'مثال إنجليزي (اختياري)', value: entry?.example_en || '', dir: 'ltr' },
       { key: 'example_ar', label: 'المثال بالعربي', value: entry?.example_ar || '', dir: 'rtl' },
       { key: 'category', label: 'التصنيف', value: entry?.category || (cats[0] || 'عام') },
-      { key: 'kind', label: 'النوع', type: 'select', options: ['word', 'sentence', 'story'], value: entry?.kind || 'word' },
+      {
+        key: 'kind', label: 'النوع', type: 'select', value: entry?.kind || 'word',
+        options: [
+          { value: 'word', label: 'كلمة / Word' },
+          { value: 'phrase', label: 'عبارة / Phrase' },
+          { value: 'sentence', label: 'جملة / Sentence' },
+          { value: 'story', label: 'قصة / Story' },
+        ],
+      },
     ],
   }, (v) => {
     if (!v.en && !v.ar) { toast('اكتب كلمة أو جملة', 'bad'); return; }
     if (entry) {
       Object.assign(entry, v);
+      entry.edited = true;          // touched by hand: bulk runs never overwrite it silently
+      entry.editedAt = nowISO();
       store.save();
     } else {
       addToBank({ ...v, source: 'manual' });
