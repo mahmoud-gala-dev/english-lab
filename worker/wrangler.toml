@@ -1,0 +1,9 @@
+name = "english-lab-sync"
+main = "sync-worker.js"
+compatibility_date = "2026-12-01"
+
+# create it first:  wrangler kv namespace create EL_KV
+# then paste the id below
+[[kv_namespaces]]
+binding = "EL_KV"
+id = "PUT_THE_NAMESPACE_ID_HERE"

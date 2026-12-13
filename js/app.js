@@ -14,6 +14,7 @@ import { renderNotebook, initNotebook } from './notebook.js';
 import { renderPlan } from './plan.js';
 import { renderPacks, initPacks } from './packs.js';
 import { renderSpeech, initSpeech } from './speech.js';
+import { initSync, syncNow, saveSyncConfig, syncConfig, syncStatusLine } from './sync.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -2228,12 +2229,44 @@ document.addEventListener('keydown', (e) => {
 });
 $('levelUp')?.addEventListener('click', () => { $('levelUp').hidden = true; });
 
+
+/* ================= sync settings ================= */
+function paintSync() {
+  const c = syncConfig();
+  const on = document.getElementById('syncEnabled');
+  if (on) on.checked = !!c.enabled;
+  const u = document.getElementById('syncUrl'); if (u) u.value = c.url || '';
+  const sec = document.getElementById('syncSecret'); if (sec) sec.value = c.secret || '';
+  const n = document.getElementById('syncName'); if (n) n.value = c.name || 'default';
+  const st = document.getElementById('syncStatus'); if (st) st.textContent = syncStatusLine();
+}
+
+function initSyncUI() {
+  const save = document.getElementById('syncSave');
+  if (save) {
+    save.onclick = () => {
+      saveSyncConfig({
+        enabled: !!document.getElementById('syncEnabled')?.checked,
+        url: (document.getElementById('syncUrl')?.value || '').trim(),
+        secret: (document.getElementById('syncSecret')?.value || '').trim(),
+        name: (document.getElementById('syncName')?.value || 'default').trim() || 'default',
+      });
+      paintSync();
+      toast('إعدادات التزامن اتحفظت');
+    };
+  }
+  const now = document.getElementById('syncNow');
+  if (now) now.onclick = async () => { await syncNow(); paintSync(); };
+  paintSync();
+}
+
 /* ================= GAME boot ================= */
 game.initGame();
 initReview();
 initNotebook();
 initPacks();
 initSpeech();
+initSyncUI();
 renderHome();
 renderWriteBar();
 if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;
