@@ -139,7 +139,15 @@ function hintFor(err) {
   const reason = (err && err.reason) || '';
   const status = (err && err.status) || 0;
   const msg = String((err && (err.googleMessage || err.message)) || '');
+  const model = (err && err.model) || '';
   if (/Multiple authentication credentials|Expected OAuth2 access token|not supported by this API/i.test(msg)) return FIX_HINTS.MIXED_CREDENTIALS;
+  // a busy model is not a key problem: say so, name the model, suggest a way out
+  if (isModelBusy(err)) {
+    const why = status === 429 || reason === 'RESOURCE_EXHAUSTED'
+      ? `تعدى الحد المسموح لحسابك دلوقتي (HTTP ${status || 429})`
+      : `مشغول عند جوجل دلوقتي (${status ? 'HTTP ' + status + ' · ' : ''}high demand)`;
+    return `الموديل ${model || 'ده'} ${why}، وده مش عيب في المفتاح. اضغط «جيب الموديلات المتاحة» واختار موديل تاني، أو استنى دقيقة وجرّب تاني.`;
+  }
   // the probe already told us whether the network or the key is the problem
   if (reason === 'BLOCKED') return 'جرّب صياغة أو موضوع تاني، أو قلّل عدد الجمل.';
   if (!status && !(err && err.networkProbe) && !(err && err.attempts)) return 'كمّل الخانات الناقصة فوق (المفتاح، أو الموديل، أو Base URL) واضغط «حفظ الإعدادات» تاني.';
@@ -147,13 +155,12 @@ function hintFor(err) {
   if (err && err.networkProbe === 'ok' && (!status || reason === 'NETWORK')) return FIX_HINTS.NETWORK_GOOGLE_OK;
   if (FIX_HINTS[reason]) return FIX_HINTS[reason];
   if (status === 0) return FIX_HINTS.NETWORK;
-  if (status === 429) return FIX_HINTS.RESOURCE_EXHAUSTED;
   if (status === 403) return FIX_HINTS.PERMISSION_DENIED;
   if (status === 400 && /api key/i.test(msg)) return FIX_HINTS.API_KEY_INVALID;
   if (status === 404) return FIX_HINTS.MODEL_GONE;
   if (/referer|referrer/i.test(msg)) return FIX_HINTS.API_KEY_HTTP_REFERRER_BLOCKED;
   if (/has not been used|is disabled|not enabled/i.test(msg)) return FIX_HINTS.SERVICE_DISABLED;
-  return 'افتح aistudio.google.com/apikey وجرّب المفتاح هناك. لو شغال عندهم ومش شغال هنا، المشكلة في restrictions المفتاح.';
+  return 'افتح aistudio.google.com/apikey وجرّب المفتاح هناك. لو شغال عندهم ومش شغال هنا، ابعت الرسالة اللي فوق زي ما هي.';
 }
 
 /** Everything the settings screen needs to show a real reason instead of
@@ -164,7 +171,10 @@ export function aiErrorReport(err) {
   const reason = e.reason || '';
   const message = String(e.googleMessage || e.message || '').replace(/^HTTP \d+ — /, '').slice(0, 400);
   const attempts = Array.isArray(e.attempts) ? e.attempts : [];
-  const tried = attempts.map((a) => ({
+  const modelTries = Array.isArray(e.tried) ? e.tried : [];
+  const tried = modelTries.length
+    ? modelTries.map((t) => ({ label: String(t.model || ''), detail: String(t.why || '') }))
+    : attempts.map((a) => ({
     label: a.label,
     detail: a.status
       ? `HTTP ${a.status}${a.reason ? ' · ' + a.reason : ''}${a.message ? ' · ' + String(a.message).replace(/^HTTP \d+ — /, '').slice(0, 160) : ''}`
@@ -174,6 +184,7 @@ export function aiErrorReport(err) {
   const networkish = !!e.networkProbe || attempts.some((a) => a.status === 0);
   let title;
   if (reason === 'BLOCKED') title = 'جوجل رفضت المحتوى (safety)';
+  else if (isModelBusy(e)) title = `الموديل ${e.model || ''} مشغول عند جوجل (HTTP ${status}${e.googleStatus ? ' ' + e.googleStatus : ''})`.replace('  ', ' ');
   else if (!status && !networkish) title = 'مشكلة في الإعدادات، مش من جوجل';
   else if (reason === 'ACCESS_TOKEN_TYPE_UNSUPPORTED') title = `المفتاح ناقص أو متقطع (HTTP ${status} · ${reason})`;
   else if (/^API_KEY/.test(reason)) title = `المفتاح مش مقبول (HTTP ${status} · ${reason})`;
@@ -186,7 +197,7 @@ export function aiErrorReport(err) {
   else if (status === 404) title = `مش موجود (HTTP 404${reason ? ' · ' + reason : ''})`;
   else title = `جوجل رجّعت خطأ (HTTP ${status}${e.googleStatus ? ' ' + e.googleStatus : ''}${reason ? ' · ' + reason : ''})`;
 
-  return { title, message, hint: hintFor(e), reason, status, tried };
+  return { title, message, hint: hintFor(e), reason, status, tried, triedLabel: modelTries.length ? 'موديل' : 'طريقة' };
 }
 
 /* ---------- model discovery ---------- */
@@ -477,6 +488,40 @@ function isModelGone(err) {
   return /no longer available|not found|does not exist|unsupported model|invalid model|unknown model/i.test(err.message || '');
 }
 
+/** Overloaded or rate-limited: another model from the same account may answer. */
+function isModelBusy(err) {
+  if (!err) return false;
+  if (err.status === 503 || err.status === 429) return true;
+  const reason = err.reason || '';
+  if (reason === 'UNAVAILABLE' || reason === 'RESOURCE_EXHAUSTED') return true;
+  return /high demand|overloaded|try again later|currently experiencing|temporarily unavailable/i.test(err.googleMessage || err.message || '');
+}
+
+function busyWhy(err) {
+  const bits = [];
+  if (err.status) bits.push('HTTP ' + err.status);
+  const msg = String(err.googleMessage || '').replace(/^HTTP \d+ — /, '').split(/\.\s/)[0].trim();
+  if (msg) bits.push(msg.slice(0, 70));
+  return bits.join(' · ') || 'مشغول';
+}
+
+/** Same family first, then other flash models, then the rest. */
+function rankFallbacks(busyModel, models, exclude) {
+  const skip = new Set(exclude || []);
+  const family = String(busyModel || '').split('-').slice(0, 2).join('-');
+  const score = (m) => {
+    const s = String(m);
+    if (family && s.startsWith(family)) return 0;
+    if (/flash/i.test(s) && !/lite/i.test(s)) return 1;
+    if (/flash/i.test(s)) return 2;
+    return 3;
+  };
+  return (models || [])
+    .filter((m) => m && !skip.has(m) && m !== busyModel)
+    .slice()
+    .sort((a, b) => score(a) - score(b));
+}
+
 /** Send one prompt. Resolves the model from the account when needed and
     switches automatically when the saved model is gone. */
 export async function chat(prompt, opts = {}) {
@@ -491,23 +536,54 @@ export async function chat(prompt, opts = {}) {
     note = 'اخترت الموديل ' + model + ' من موديلات حسابك';
   }
 
-  try {
-    const out = await once(model, prompt, opts);
-    return note ? { ...out, note } : out;
-  } catch (err) {
-    if (!isModelGone(err)) throw err;
-    const models = await listModels();
-    const next = pickDefaultModel(models.filter((m) => m !== model));
-    if (!next) throw err;
-    saveModel(cfg.provider, next, models);
-    const out = await once(next, prompt, opts);
-    return {
-      ...out,
-      model: next,
-      note: `الموديل ${model} مش متاح لحسابك (${err.message.replace(/^HTTP \d+ — /, '').slice(0, 90)}), فغيّرته تلقائي لـ ${next}`,
-      switchedFrom: model,
-    };
+  const tried = [];
+  let current = model;
+  let lastErr = null;
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const out = await once(current, prompt, opts);
+      if (!tried.length) return note ? { ...out, note } : out;
+      const first = tried[0];
+      const switched = `الموديل ${first.model} مش نافع دلوقتي (${first.why})، فجربت ${current}`
+        + (tried.length > 1 ? ` بعد ${tried.length} محاولة` : '');
+      return {
+        ...out,
+        model: current,
+        note: note ? note + ' · ' + switched : switched,
+        switchedFrom: first.model,
+        tried,
+      };
+    } catch (err) {
+      lastErr = err;
+      err.model = current;
+
+      if (isModelGone(err)) {
+        const models = await listModels();
+        const next = pickDefaultModel(models.filter((m) => m !== current));
+        if (!next) throw err;
+        saveModel(cfg.provider, next, models);
+        tried.push({ model: current, why: 'مش متاح لحسابك' });
+        current = next;
+        continue;
+      }
+
+      // a busy or rate-limited model: try another one from the same account
+      if (!isModelBusy(err)) throw err;
+      tried.push({ model: current, why: busyWhy(err) });
+      if (tried.length >= 3) break;
+      let models = (store.state.settings.modelLists || {})[cfg.provider] || [];
+      if (!models.length) {
+        try { models = await listModels(); } catch (e) { break; }
+      }
+      const next = rankFallbacks(current, models, tried.map((t) => t.model))[0];
+      if (!next) break;
+      current = next;
+    }
   }
+
+  if (lastErr && tried.length) lastErr.tried = tried;
+  throw lastErr || new Error('مفيش موديل رد على الطلب');
 }
 
 /** Test the saved key with a tiny real request. */

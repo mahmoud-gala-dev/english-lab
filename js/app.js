@@ -777,7 +777,7 @@ $('drillCustomBtn').addEventListener('click', () => {
 function aiErrorHtml(err) {
   const r = aiErrorReport(err);
   const tried = (r.tried && r.tried.length)
-    ? `<details class="errTried"><summary>جرّبت ${r.tried.length} طريقة — التفاصيل</summary><ul>`
+    ? `<details class="errTried"><summary>جرّبت ${r.tried.length} ${esc(r.triedLabel || 'طريقة')} — التفاصيل</summary><ul>`
       + r.tried.map((t) => `<li><b>${esc(t.label)}</b> — ${esc(t.detail)}</li>`).join('')
       + '</ul></details>'
     : '';
