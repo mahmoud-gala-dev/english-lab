@@ -80,26 +80,61 @@ function googleErrorInfo(body) {
   return info;
 }
 
-async function httpError(res, url) {
-  let body = '';
-  try { body = await res.text(); } catch (e) { /* ignore */ }
+function httpErrorFromBody(status, body, url, statusText) {
   const info = googleErrorInfo(body);
-  const msg = String(info.message || res.statusText || '').slice(0, 300);
-  const err = new Error(`HTTP ${res.status} — ${msg}`);
-  err.status = res.status;
+  const msg = String(info.message || statusText || '').slice(0, 300);
+  const err = new Error(`HTTP ${status} — ${msg}`);
+  err.status = status;
   err.reason = info.reason || '';
   err.googleStatus = info.status || '';
   err.googleMessage = msg;
   err.body = String(body).slice(0, 2000);
-  err.url = url || '';
+  err.url = redactUrl(url);
   return err;
+}
+
+async function httpError(res, url) {
+  let body = '';
+  try { body = await res.text(); } catch (e) { /* ignore */ }
+  return httpErrorFromBody(res.status, body, url, res.statusText);
 }
 
 function networkError(e, url) {
   const err = new Error('مقدرتش أوصل لجوجل: ' + (e && e.message ? e.message : String(e)));
   err.status = 0;
   err.reason = 'NETWORK';
-  err.url = url || '';
+  err.url = redactUrl(url);
+  return err;
+}
+
+/** Never put the key on screen: URLs shown to the user carry key=*** */
+function redactUrl(url) {
+  return String(url || '').replace(/([?&]key=)[^&]*/i, '$1***');
+}
+
+/** Something the app itself is missing (key, base URL), not Google's answer. */
+function localError(msg) {
+  const err = new Error(msg);
+  err.status = 0;
+  err.reason = 'LOCAL';
+  return err;
+}
+
+function snippet(text, n = 180) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  return t.slice(0, n);
+}
+
+/** 200 OK with nothing we can read: still Google's answer, never a settings gap. */
+function emptyBodyError(status, raw, url) {
+  const body = snippet(raw);
+  const shown = redactUrl(url) || 'الموديل';
+  const err = new Error(`رد فاضي أو غير مقروء من جوجل (HTTP ${status || 200} من ${shown})`
+    + (body ? ` — أول ${body.length} حرف: ${body}` : ' — الـ body كان فاضي خالص'));
+  err.status = status || 200;
+  err.reason = body ? 'UNREADABLE_BODY' : 'EMPTY_BODY';
+  err.url = shown;
+  err.rawSnippet = body;
   return err;
 }
 
@@ -130,6 +165,10 @@ const FIX_HINTS = {
   PERMISSION_DENIED: 'جوجل رفضت المفتاح على خدمة الموديلات. أشهر سبب: المشروع مش مفعّل عليه Generative Language API، أو المفتاح مقفول على APIs تانية من API restrictions.',
   RESOURCE_EXHAUSTED: 'الحد المسموح خلص (حصة المشروع). استنى دقيقة وجرّب، أو استخدم مفتاح من مشروع تاني.',
   EMPTY_LIST: 'المفتاح وصل بس الحساب مرجّعش أي موديل نص. جرّب مفتاح تاني من مشروع فيه Generative Language API مفعّل.',
+  EMPTY_REPLY: 'جوجل رجعت رد من غير أي نص. جرّب تاني؛ لو اتكرر غيّر الموديل من «جيب الموديلات المتاحة» أو جرّب مفتاح تاني. الرابط والكود ظاهرين فوق في الرسالة.',
+  EMPTY_BODY: 'جوجل رجعت 200 برد فاضي. ده غالبًا حجب من الشبكة أو بروكسي بيرجع صفحة فاضية، مش عيب في المفتاح. جرّب شبكة تانية أو من غير إضافات، وبعدها جرّب تاني.',
+  UNREADABLE_BODY: 'جوجل رجعت 200 بجسم مش JSON (غالبًا صفحة حجب من الشبكة أو بروكسي). الرابط والكود فوق. جرّب شبكة تانية أو من غير إضافات، وبعدها جرّب تاني.',
+  LOCAL: 'كمّل الخانات الناقصة فوق (المفتاح، أو الموديل، أو Base URL) واضغط «حفظ الإعدادات» تاني.',
   NETWORK: 'المتصفح مقدر يوصل لـ generativelanguage.googleapis.com: يا إما النت أو الـ DNS قافل الدومين، يا إما إضافة حجب (AdBlock أو مانع تتبع) بتمنع الطلب. جرّب من غير إضافات أو من شبكة تانية.',
   NETWORK_GOOGLE_OK: 'الشبكة وجوجل شغالين، بس الطلب للموديلات نفسه مقدرش يرجّع رد مقروء. ده بيحصل لما المفتاح يكون مقفول على referrers أو على خدمات تانية، فجوجل بترفض قبل ما تبعت رد. عدّل الـ restrictions زي ما فوق وجرّب تاني.',
   MODEL_GONE: 'الموديل ده مش موجود لحسابك. اضغط «جيب الموديلات المتاحة» واختار موديل من القايمة.',
@@ -150,7 +189,7 @@ function hintFor(err) {
   }
   // the probe already told us whether the network or the key is the problem
   if (reason === 'BLOCKED') return 'جرّب صياغة أو موضوع تاني، أو قلّل عدد الجمل.';
-  if (!status && !(err && err.networkProbe) && !(err && err.attempts)) return 'كمّل الخانات الناقصة فوق (المفتاح، أو الموديل، أو Base URL) واضغط «حفظ الإعدادات» تاني.';
+  if (reason === 'LOCAL') return FIX_HINTS.LOCAL;
   if (err && err.networkProbe === 'blocked') return FIX_HINTS.NETWORK;
   if (err && err.networkProbe === 'ok' && (!status || reason === 'NETWORK')) return FIX_HINTS.NETWORK_GOOGLE_OK;
   if (FIX_HINTS[reason]) return FIX_HINTS[reason];
@@ -181,11 +220,13 @@ export function aiErrorReport(err) {
       : String(a.message || 'الطلب مخرجش من المتصفح').slice(0, 160),
   }));
 
-  const networkish = !!e.networkProbe || attempts.some((a) => a.status === 0);
   let title;
   if (reason === 'BLOCKED') title = 'جوجل رفضت المحتوى (safety)';
+  else if (reason === 'EMPTY_REPLY' || reason === 'EMPTY_BODY' || reason === 'UNREADABLE_BODY') {
+    title = `جوجل رجعت رد فاضي أو غير مقروء (HTTP ${status || 200})`;
+  }
   else if (isModelBusy(e)) title = `الموديل ${e.model || ''} مشغول عند جوجل (HTTP ${status}${e.googleStatus ? ' ' + e.googleStatus : ''})`.replace('  ', ' ');
-  else if (!status && !networkish) title = 'مشكلة في الإعدادات، مش من جوجل';
+  else if (reason === 'LOCAL') title = 'محتاج بيانات في الإعدادات';
   else if (reason === 'ACCESS_TOKEN_TYPE_UNSUPPORTED') title = `المفتاح ناقص أو متقطع (HTTP ${status} · ${reason})`;
   else if (/^API_KEY/.test(reason)) title = `المفتاح مش مقبول (HTTP ${status} · ${reason})`;
   else if (reason === 'EMPTY_LIST') title = 'جوجل ردت بس من غير موديلات';
@@ -222,14 +263,15 @@ function textModelsOf(data) {
     either as ?key= or as the x-goog-api-key header. One blocked way must not
     take the whole screen down, so they are tried in order. */
 function geminiModelPlan() {
+  // per version: with pageSize, then without it, for each way of sending the key.
+  // An empty or rejected body on one shape gets one retry on the next shape.
   const plan = [];
-  for (const version of GEMINI_VERSIONS) {
-    plan.push({ version, auth: 'query', pageSize: MODELS_PAGE_SIZE });
-    plan.push({ version, auth: 'header', pageSize: MODELS_PAGE_SIZE });
+  for (const auth of ['query', 'header']) {
+    for (const version of GEMINI_VERSIONS) {
+      plan.push({ version, auth, pageSize: MODELS_PAGE_SIZE });
+      plan.push({ version, auth, pageSize: 0 });
+    }
   }
-  // last resorts: some projects reject a big pageSize
-  plan.push({ version: 'v1beta', auth: 'query', pageSize: 0 });
-  plan.push({ version: 'v1beta', auth: 'header', pageSize: 0 });
   return plan;
 }
 
@@ -253,6 +295,7 @@ async function geminiListModels(key) {
   let winner = null;
   let names = [];
   let sawEmpty = false;
+  let emptyBodyTries = 0;
 
   for (const step of geminiModelPlan()) {
     const label = stepLabel(step);
@@ -269,12 +312,18 @@ async function geminiListModels(key) {
         failed = networkError(e, url);
         break;
       }
+      const raw = await res.text();
       if (!res.ok) {
-        failed = await httpError(res, url);
+        failed = httpErrorFromBody(res.status, raw, url, res.statusText);
         break;
       }
-      let data;
-      try { data = await res.json(); } catch (e) { data = null; }
+      let data = null;
+      try { data = JSON.parse(raw); } catch (e) { data = null; }
+      if (!data || typeof data !== 'object') {
+        // 200 with nothing readable: keep the URL and the body so the UI can say what came back
+        failed = emptyBodyError(res.status, raw, url);
+        break;
+      }
       collected.push(...textModelsOf(data));
       pageToken = (data && data.nextPageToken) || '';
       if (!pageToken) break;
@@ -285,13 +334,18 @@ async function geminiListModels(key) {
         label, url: failed.url, status: failed.status, reason: failed.reason,
         googleStatus: failed.googleStatus, message: failed.message,
       });
-      // a truncated key body answers the same way on every path
-      if (failed.reason === 'ACCESS_TOKEN_TYPE_UNSUPPORTED') break;
+      if (failed.reason === 'EMPTY_BODY' || failed.reason === 'UNREADABLE_BODY') {
+        emptyBodyTries += 1;
+        if (emptyBodyTries >= 3) break;
+      }
+      // a key-content problem, or a definitive answer, reads the same on every
+      // shape; an empty/unreadable body is the case that deserves another try
+      if (definitiveFailure(failed)) break;
       continue;
     }
     if (!collected.length) {
       sawEmpty = true;
-      attempts.push({ label, status: 200, reason: 'EMPTY_LIST', message: 'الرد وصل بس مفيش موديلات نص' });
+      attempts.push({ label, url: '', status: 200, reason: 'EMPTY_LIST', message: 'الرد وصل بس مفيش موديلات نص في القايمة' });
       continue;
     }
     attempts.push({ label, status: 200, message: 'تمام' });
@@ -305,12 +359,14 @@ async function geminiListModels(key) {
   // nothing worked: report the most informative failure, and check whether the
   // browser can reach Google at all so the hint is the real one
   const answered = attempts.filter((a) => a.status && a.status !== 200);
-  const primary = answered[0] || attempts[0] || { status: 0, reason: 'NETWORK', message: 'الطلب مخرجش من المتصفح' };
+  const emptyBody = attempts.find((a) => a.reason === 'EMPTY_BODY' || a.reason === 'UNREADABLE_BODY');
+  const primary = answered[0] || emptyBody || attempts[0] || { status: 0, reason: 'NETWORK', message: 'الطلب مخرجش من المتصفح' };
   const err = new Error(primary.message || 'مش قادر أجيب الموديلات');
   err.status = primary.status || 0;
   err.reason = sawEmpty && !answered.length ? 'EMPTY_LIST' : (primary.reason || '');
   err.googleStatus = primary.googleStatus || '';
   err.googleMessage = primary.message || '';
+  err.url = primary.url || '';
   err.attempts = attempts;
   if (!err.status) err.networkProbe = await probeGoogle();
   throw err;
@@ -319,7 +375,7 @@ async function geminiListModels(key) {
 /** Every model the saved key can actually use for text generation. */
 export async function listModels() {
   const cfg = currentConfig();
-  if (!cfg.key) throw new Error('مفيش مفتاح محفوظ — الصق المفتاح واحفظه الأول');
+  if (!cfg.key) throw localError('مفيش مفتاح محفوظ — الصق المفتاح واحفظه الأول');
 
   if (cfg.provider === 'gemini') {
     const { models } = await geminiListModels(cfg.key);
@@ -327,7 +383,7 @@ export async function listModels() {
   }
 
   const base = baseFor(cfg.provider, cfg.baseUrl);
-  if (!base) throw new Error('اكتب Base URL في الإعدادات');
+  if (!base) throw localError('اكتب Base URL في الإعدادات');
   const headers = { Authorization: `Bearer ${cfg.key}` };
   if (cfg.provider === 'openrouter') { headers['HTTP-Referer'] = location.origin; headers['X-Title'] = 'English Lab'; }
   const url = base + '/models';
@@ -342,7 +398,7 @@ export async function listModels() {
   const ids = (data.data || data.models || [])
     .map((m) => m.id || m.name || '')
     .filter((id) => id && !/embed|whisper|tts|dall-e|moderation|audio|realtime|image/i.test(id));
-  if (!ids.length) throw new Error('مفيش موديلات في الرد');
+  if (!ids.length) throw localError('مفيش موديلات في الرد');
   return dedupe(ids);
 }
 
@@ -396,6 +452,13 @@ function worthAnotherPath(err) {
   return /^API_KEY/.test(err.reason || '');
 }
 
+/** A definitive answer reads the same on every call shape, so stop there. */
+function definitiveFailure(err) {
+  if (!err) return false;
+  if (err.reason === 'ACCESS_TOKEN_TYPE_UNSUPPORTED' || err.reason === 'API_KEY_INVALID') return true;
+  return [400, 401, 403, 404, 429, 503].includes(err.status);
+}
+
 async function geminiGenerate(model, key, body) {
   const attempts = [];
   let last = null;
@@ -406,13 +469,14 @@ async function geminiGenerate(model, key, body) {
       res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
     } catch (e) {
       last = networkError(e, url);
-      attempts.push({ label: `${step.version} · ${step.auth}`, status: 0, message: last.message });
+      attempts.push({ label: `${step.version} · ${step.auth}`, url, status: 0, message: last.message });
       continue;
     }
+    const raw = await res.text();
     if (!res.ok) {
-      const err = await httpError(res, url);
+      const err = httpErrorFromBody(res.status, raw, url, res.statusText);
       attempts.push({
-        label: `${step.version} · ${step.auth}`, status: err.status, reason: err.reason,
+        label: `${step.version} · ${step.auth}`, url, status: err.status, reason: err.reason,
         googleStatus: err.googleStatus, message: err.message,
       });
       last = err;
@@ -420,10 +484,18 @@ async function geminiGenerate(model, key, body) {
       err.attempts = attempts;
       throw err;
     }
-    const data = await res.json();
-    return { data, label: `${step.version} · ${step.auth}` };
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      const err = emptyBodyError(res.status, raw, url);
+      attempts.push({ label: `${step.version} · ${step.auth}`, url, status: err.status, reason: err.reason, message: err.message });
+      last = err;
+      continue;
+    }
+    return { data, raw, url, status: res.status, label: `${step.version} · ${step.auth}` };
   }
-  if (!last) last = new Error('مفيش مسار اشتغل');
+  if (!last) last = localError('مفيش مسار اشتغل للطلب');
   last.attempts = attempts;
   if (!last.status) last.networkProbe = await probeGoogle();
   throw last;
@@ -442,20 +514,32 @@ async function once(model, prompt, { system = '', maxTokens = 1200, temperature 
         ...(json ? { responseMimeType: 'application/json' } : {}),
       },
     };
-    const { data } = await geminiGenerate(model, cfg.key, body);
+    const { data, raw, url, status } = await geminiGenerate(model, cfg.key, body);
     const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
     if (!text) {
       const blocked = data?.promptFeedback?.blockReason;
-      const err = new Error(blocked ? 'جوجل رفضت الطلب: ' + blocked : 'رد فاضي من جوجل');
-      err.status = 0;
-      err.reason = blocked ? 'BLOCKED' : 'EMPTY_REPLY';
+      if (blocked) {
+        const err = new Error('جوجل رفضت الطلب: ' + blocked);
+        err.status = status || 200;
+        err.reason = 'BLOCKED';
+        err.url = url;
+        throw err;
+      }
+      // a 200 that carries no text is Google's answer, not a missing setting
+      const finish = data?.candidates?.[0]?.finishReason || '';
+      const err = emptyBodyError(status || 200, raw, url);
+      err.reason = 'EMPTY_REPLY';
+      err.finishReason = finish;
+      err.message = `رد من جوجل من غير أي نص (HTTP ${status || 200} من ${redactUrl(url)}`
+        + (finish ? ` · finishReason=${finish}` : '') + ')'
+        + (err.rawSnippet ? ` — أول ${err.rawSnippet.length} حرف: ${err.rawSnippet}` : ' — الـ body كان فاضي خالص');
       throw err;
     }
     return { text, model, ms: Math.round(performance.now() - started) };
   }
 
   const base = baseFor(cfg.provider, cfg.baseUrl);
-  if (!base) throw new Error('اكتب Base URL في الإعدادات');
+  if (!base) throw localError('اكتب Base URL في الإعدادات');
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.key}` };
   if (cfg.provider === 'openrouter') { headers['HTTP-Referer'] = location.origin; headers['X-Title'] = 'English Lab'; }
   const body = {
@@ -475,10 +559,17 @@ async function once(model, prompt, { system = '', maxTokens = 1200, temperature 
   } catch (e) {
     throw networkError(e, url);
   }
-  if (!res.ok) throw await httpError(res, url);
-  const data = await res.json();
+  const raw = await res.text();
+  if (!res.ok) throw httpErrorFromBody(res.status, raw, url, res.statusText);
+  let data = null;
+  try { data = JSON.parse(raw); } catch (e) { data = null; }
+  if (!data || typeof data !== 'object') throw emptyBodyError(res.status, raw, url);
   const text = (data?.choices?.[0]?.message?.content || '').trim();
-  if (!text) throw new Error('رد فاضي من المزوّد');
+  if (!text) {
+    const err = emptyBodyError(res.status || 200, raw, url);
+    err.reason = 'EMPTY_REPLY';
+    throw err;
+  }
   return { text, model: data?.model || model, ms: Math.round(performance.now() - started) };
 }
 
@@ -526,14 +617,22 @@ function rankFallbacks(busyModel, models, exclude) {
     switches automatically when the saved model is gone. */
 export async function chat(prompt, opts = {}) {
   const cfg = currentConfig();
-  if (!cfg.key) throw new Error('مفيش مفتاح محفوظ. روح الإعدادات وحط مفتاح ' + providerLabel(cfg.provider));
+  if (!cfg.key) throw localError('مفيش مفتاح محفوظ. روح الإعدادات وحط مفتاح ' + providerLabel(cfg.provider));
 
   let model = cfg.model;
   let note = '';
   if (!model) {
-    const picked = await refreshModels();
-    model = picked.model;
-    note = 'اخترت الموديل ' + model + ' من موديلات حسابك';
+    // a model list we already fetched is enough; the typed model always wins
+    const cached = (store.state.settings.modelLists || {})[cfg.provider] || [];
+    if (cached.length) {
+      model = pickDefaultModel(cached);
+      saveModel(cfg.provider, model, cached);
+      note = 'اخترت الموديل ' + model + ' من قايمة حسابك';
+    } else {
+      const picked = await refreshModels();
+      model = picked.model;
+      note = 'اخترت الموديل ' + model + ' من موديلات حسابك';
+    }
   }
 
   const tried = [];
@@ -589,7 +688,7 @@ export async function chat(prompt, opts = {}) {
 /** Test the saved key with a tiny real request. */
 export async function testKey() {
   const cfg = currentConfig();
-  if (!cfg.key) throw new Error('مفيش مفتاح محفوظ للاختبار');
+  if (!cfg.key) throw localError('مفيش مفتاح محفوظ للاختبار');
   const out = await chat('Reply with exactly one word: ready', { maxTokens: 20, temperature: 0 });
   return { ...out, provider: cfg.provider };
 }
@@ -652,10 +751,10 @@ export async function generate({ kind = 'sentence', level = 'مبتدئ خالص
   try {
     data = extractJSON(out.text);
   } catch (e) {
-    throw new Error('الرد مش JSON مفهوم: ' + out.text.slice(0, 120));
+    throw localError('الرد مش JSON مفهوم: ' + out.text.slice(0, 120));
   }
   const items = (data.items || []).filter((x) => x && x.en && x.ar).map((x) => ({ en: String(x.en).trim(), ar: String(x.ar).trim() }));
-  if (!items.length) throw new Error('مفيش جمل في الرد');
+  if (!items.length) throw localError('مفيش جمل في الرد');
   return {
     kind,
     title_en: data.title_en || '',

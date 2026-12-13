@@ -514,8 +514,7 @@ $('aiGen').addEventListener('click', async () => {
       fillSettings();
     }
   } catch (err) {
-    $('aiStatus').className = 'status bad';
-    $('aiStatus').textContent = err.message;
+    showAiError($('aiStatus'), 'مش قادر أولّد جمل — ده رد المزوّد:', err);
   } finally {
     btn.disabled = false;
   }
