@@ -7,7 +7,8 @@ import {
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
 import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refreshModels, aiErrorReport } from './ai.js';
 import { runBulk } from './bulk.js';
-import { buildQuestions, gradeAnswer, weakSpots, summarize, TYPE_LABEL } from './quiz.js';
+import { buildQuestions, gradeAnswer, weakSpots, summarize, availability, TYPE_LABEL, KIND_LABEL as QKIND_LABEL } from './quiz.js';
+import { findGroups, resultsFor, whyKeep } from './dupes.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
 import * as game from './game.js';
@@ -280,6 +281,7 @@ function renderBank() {
 
   bulkShownIds = rows.map((e) => e.id);
   renderBulkCount();
+  renderDupes();
   $('bankStatus').textContent = rows.length ? `${rows.length} عنصر` : '';
   $('bankEmpty').hidden = rows.length > 0;
   $('bankList').innerHTML = rows.map((e) => {
@@ -350,6 +352,112 @@ $('bankList').addEventListener('click', (e) => {
 ['bankSearch', 'bankKind', 'bankCat', 'bankStar'].forEach((id) => {
   $(id).addEventListener('input', renderBank);
   $(id).addEventListener('change', renderBank);
+});
+
+/* ================= duplicates ================= */
+let dupeGroups = null;
+let dupeUndo = null;
+
+function renderDupes() {
+  const out = $('dupesOut');
+  if (!out) return;
+  const all = $('dupesRemoveAll');
+  if (!dupeGroups) {
+    out.innerHTML = '';
+    if (all) all.hidden = true;
+    return;
+  }
+  if (!dupeGroups.length) {
+    out.innerHTML = '<div class="status ok">مفيش مكرر — المحصلة نضيفة 👌</div>';
+    if (all) all.hidden = true;
+    return;
+  }
+  const totalRemove = dupeGroups.reduce((n, g) => n + (g.entries.length - 1), 0);
+  if (all) { all.hidden = false; all.textContent = `امسح كل المكرر (${totalRemove})`; }
+  out.innerHTML = dupeGroups.map((g, gi) => `
+    <div class="dupe-group" data-g="${gi}">
+      <div class="dupe-head">
+        <span class="dupe-label" dir="ltr">${esc(g.label)}</span>
+        <div class="row gap wrap">
+          <span class="pill">${g.entries.length} نسخ</span>
+          <button class="btn sm" data-dupe-remove="${gi}">امسح ${g.entries.length - 1} نسخة</button>
+        </div>
+      </div>
+      ${g.entries.map((e) => {
+        const inResults = resultsFor(e, store.state.results);
+        return `<label class="dupe-row ${e.id === g.keepId ? 'keep' : ''}">
+          <input type="radio" name="keep-${gi}" value="${esc(e.id)}" ${e.id === g.keepId ? 'checked' : ''} data-dupe-keep="${gi}">
+          <span class="dupe-fields">
+            <span class="dupe-en">${esc(e.en || '—')}</span>
+            <span class="dupe-ar">${esc(e.ar || '(مفيش ترجمة)')}</span>
+            <span class="dupe-meta">${esc(e.category || 'عام')}${e.hits > 1 ? ' · ×' + e.hits : ''} — ${e.id === g.keepId ? 'هتفضل: ' + esc(whyKeep(e)) : 'هتتمسح'}</span>
+            ${inResults ? `<span class="dupe-warn">⚠ ظهرت في ${inResults} نتيجة — بعد المسح النتيجة هتفضل من غير الكلمة</span>` : ''}
+          </span>
+          <span class="pill">${esc(kindLabel(e.kind))}</span>
+        </label>`;
+      }).join('')}
+    </div>`).join('')
+    + (dupeUndo ? '<div class="row gap mt"><button class="btn sm" id="dupesUndo">↩ تراجع عن المسح</button></div>' : '');
+
+  out.querySelectorAll('[data-dupe-keep]').forEach((r) => r.addEventListener('change', () => {
+    const gi = Number(r.dataset.dupeKeep);
+    if (dupeGroups[gi]) { dupeGroups[gi].keepId = r.value; renderDupes(); }
+  }));
+  out.querySelectorAll('[data-dupe-remove]').forEach((b) => b.addEventListener('click', () => {
+    removeDupes(Number(b.dataset.dupeRemove));
+  }));
+  const undo = $('dupesUndo');
+  if (undo) undo.addEventListener('click', undoDupes);
+}
+
+function removeDupes(groupIndex) {
+  const groups = groupIndex === 'all' ? dupeGroups : [dupeGroups[groupIndex]];
+  const removed = [];
+  for (const g of groups) {
+    g.entries.forEach((e) => {
+      if (e.id === g.keepId) return;
+      const at = store.state.bank.findIndex((x) => x.id === e.id);
+      if (at < 0) return;
+      removed.push({ entry: store.state.bank[at], at });
+    });
+  }
+  if (!removed.length) { toast('مفيش حاجة تتمسح', 'bad'); return; }
+  removed.sort((a, b) => a.at - b.at);
+  for (const r of removed.slice().reverse()) store.state.bank.splice(r.at, 1);
+  dupeUndo = removed;
+  store.save();
+  dupeGroups = findGroups(store.state.bank);
+  renderBank();
+  renderStats();
+  renderDupes();
+  toast(`اتمسح ${removed.length} نسخة مكررة`);
+}
+
+function undoDupes() {
+  if (!dupeUndo || !dupeUndo.length) { toast('مفيش مسح أتراجع عنه', 'bad'); return; }
+  for (const r of dupeUndo.slice().sort((a, b) => a.at - b.at)) {
+    store.state.bank.splice(Math.min(r.at, store.state.bank.length), 0, r.entry);
+  }
+  const n = dupeUndo.length;
+  dupeUndo = null;
+  store.save();
+  dupeGroups = findGroups(store.state.bank);
+  renderBank();
+  renderStats();
+  renderDupes();
+  toast(`رجعت ${n} نسخة زي ما كانت`);
+}
+
+$('dupesFind').addEventListener('click', () => {
+  dupeGroups = findGroups(store.state.bank);
+  dupeUndo = null;
+  renderDupes();
+  const total = dupeGroups.reduce((n, g) => n + (g.entries.length - 1), 0);
+  toast(total ? `لقيت ${dupeGroups.length} مجموعة فيها ${total} نسخة زيادة` : 'مفيش مكرر 👌');
+});
+$('dupesRemoveAll').addEventListener('click', () => {
+  if (!dupeGroups || !dupeGroups.length) return;
+  removeDupes('all');
 });
 
 /* ================= bulk translate / correct ================= */
@@ -1208,7 +1316,8 @@ $('drillCustomBtn').addEventListener('click', () => {
 });
 
 /* ================= full test + results ================= */
-const quizCfg = { count: 10, timer: true };
+const quizCfg = { plan: { word: 3, phrase: 1, sentence: 1, story: 0 }, types: ['en2ar', 'ar2en', 'spell'], timer: true };
+const QUIZ_KINDS = ['word', 'phrase', 'sentence', 'story'];
 let quiz = null;
 
 const KIND_TEXT = { quiz: 'اختبار كامل', words: 'تمرين كلمات', letters: 'حرف بحرف', drill: 'تمرين' };
@@ -1259,30 +1368,74 @@ function renderResultsCard() {
   </div>`;
 }
 
+function quizPlanTotal() {
+  const av = availability(store.state.bank);
+  return QUIZ_KINDS.reduce((n, k) => {
+    const want = Math.min(Number(quizCfg.plan[k]) || 0, av.by[k] || 0);
+    return n + want;
+  }, 0);
+}
+
 function renderQuizCard() {
   const el = $('playQuiz');
   if (!el) return;
   if (quiz) { renderQuizQuestion(); return; }
-  const pool = store.state.bank.filter((e) => e.en && e.ar);
-  const enough = pool.length >= 3;
-  el.innerHTML = `<div class="card quiz-card">
+  const av = availability(store.state.bank);
+  const total = quizPlanTotal();
+  const typesOn = quizCfg.types.length;
+  const ready = total > 0 && typesOn > 0;
+  const kindRows = QUIZ_KINDS.map((k) => {
+    const have = av.by[k] || 0;
+    const want = Number(quizCfg.plan[k]) || 0;
+    const capped = Math.min(want, have);
+    return `<div class="quiz-kind-row">
+      <span class="quiz-kind-name">${esc(QKIND_LABEL[k])}</span>
+      <span class="pill">متاح ${have}</span>
+      <input class="input quiz-kind-count" type="number" min="0" max="${have}" value="${capped}" data-kind="${k}" ${have ? '' : 'disabled'}>
+      ${want > have ? `<span class="status warn">عندك ${have} بس، فهياخد ${capped}</span>` : ''}
+      ${have === 0 ? '<span class="status warn">مفيش عناصر من النوع ده</span>' : ''}
+    </div>`;
+  }).join('');
+  const typeRows = [['en2ar', 'إنجليزي ← عربي'], ['ar2en', 'عربي ← إنجليزي'], ['spell', 'اكتب الكلمة']].map(([t, label]) => `
+    <label class="switch"><input type="checkbox" data-type="${t}" ${quizCfg.types.includes(t) ? 'checked' : ''}><span></span>${esc(label)}</label>`).join('');
+
+  el.innerHTML = `<div class="card quiz-card" id="quizCardTop">
     <div class="row between wrap">
       <h2>اختبار كامل <em>Full test</em></h2>
-      <span class="pill">${pool.length} عنصر جاهز للاختبار</span>
+      <span class="pill">${av.total} عنصر جاهز في المحصلة</span>
     </div>
-    <p class="muted">اختبار من كلماتك وجملك: معنى، وعكس، وكتابة. سؤال ورا سؤال بتصحيح فوري، ومؤقت اختياري، وفي الآخر تفصيلة كل غلطة.</p>
-    <div class="row wrap gap">
-      <label class="field"><span>عدد الأسئلة</span>
-        <select class="input" id="quizCount">
-          ${[5, 10, 15, 20].map((n) => `<option value="${n}" ${n === quizCfg.count ? 'selected' : ''}>${n}</option>`).join('')}
-        </select>
-      </label>
+    <p class="muted">اختار أنواع العناصر وعدد الأسئلة من كل نوع، وشكل السؤال، والمؤقت. الاختبار بياخد من محصلتك انت، وبيتصحح سؤال ورا سؤال، وفي الآخر تفصيلة كل غلطة.</p>
+    <div class="quiz-builder">
+      ${kindRows}
+    </div>
+    <div class="row wrap gap mt">${typeRows}
       <label class="switch"><input type="checkbox" id="quizTimer" ${quizCfg.timer ? 'checked' : ''}><span></span>مؤقت ٢٠ ثانية للسؤال</label>
-      <button class="btn primary" id="quizStart" ${enough ? '' : 'disabled'}>ابدأ الاختبار</button>
-      ${enough ? '' : '<span class="status warn">محتاج ٣ عناصر على الأقل في المحصلة فيها إنجليزي وعربي</span>'}
+    </div>
+    <div class="row between wrap mt">
+      <div class="status" id="quizTotal">
+        ${ready
+          ? `إجمالي الأسئلة: <b class="num">${total}</b>`
+          : av.total === 0
+            ? 'المحصلة فاضية — اترجم أو استورد كلمات الأول، وبعدها الاختبار بيشتغل من محصلتك.'
+            : 'اختار نوع سؤال واحد على الأقل وعدد أسئلة أكبر من صفر.'}
+      </div>
+      <button class="btn primary" id="quizStart" ${ready ? '' : 'disabled'}>ابدأ الاختبار</button>
     </div>
   </div>`;
-  $('quizCount').addEventListener('change', (e) => { quizCfg.count = Number(e.target.value); });
+
+  el.querySelectorAll('[data-kind]').forEach((inp) => inp.addEventListener('change', () => {
+    const k = inp.dataset.kind;
+    const have = av.by[k] || 0;
+    quizCfg.plan[k] = Math.max(0, Math.min(Number(inp.value) || 0, have));
+    renderQuizCard();
+  }));
+  el.querySelectorAll('[data-type]').forEach((cb) => cb.addEventListener('change', () => {
+    const t = cb.dataset.type;
+    const set = new Set(quizCfg.types);
+    if (cb.checked) set.add(t); else set.delete(t);
+    quizCfg.types = ['en2ar', 'ar2en', 'spell'].filter((x) => set.has(x));
+    renderQuizCard();
+  }));
   $('quizTimer').addEventListener('change', (e) => { quizCfg.timer = e.target.checked; });
   $('quizStart').addEventListener('click', startQuiz);
 }
@@ -1292,7 +1445,11 @@ function stopQuizTimer() {
 }
 
 function startQuiz() {
-  const questions = buildQuestions(store.state.bank, { count: quizCfg.count });
+  const av = availability(store.state.bank);
+  const plan = QUIZ_KINDS
+    .map((k) => ({ kind: k, count: Math.min(Number(quizCfg.plan[k]) || 0, av.by[k] || 0) }))
+    .filter((x) => x.count > 0);
+  const questions = buildQuestions(store.state.bank, { plan, types: quizCfg.types });
   if (!questions.length) { toast('محتاج ٣ عناصر على الأقل في المحصلة', 'bad'); return; }
   quiz = {
     questions, idx: 0, answers: [], combo: 0, bestCombo: 0,
@@ -1698,12 +1855,18 @@ function renderHome() {
           ? `<button class="btn primary big" data-unit="${nu.unit.id}" data-idx="0">▶️ كمّل: ${nu.unit.icon} ${nu.unit.title}</button>`
           : `<button class="btn primary big" data-go="write">▶️ تمرين كتابة جديد</button>`}
         <div class="gh-cta-row">
+          <button class="btn" id="heroQuiz">🧪 اختبار كامل</button>
           <button class="btn" data-go="translate">🌐 ترجم</button>
           <button class="btn" data-go="ai">🤖 جمل AI</button>
           <button class="btn" data-go="bank" data-scroll="paste">📥 استيراد JSON</button>
         </div>
       </div>
     </div>`;
+
+  $('heroQuiz')?.addEventListener('click', () => {
+    const target = $('quizCardTop') || $('playQuiz');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   renderQuizCard();
   renderResultsCard();

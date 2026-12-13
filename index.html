@@ -59,11 +59,11 @@
 <!-- ============ PLAY (home) ============ -->
 <section class="view on" id="view-play">
   <div id="playHero"></div>
+  <div id="playQuiz"></div>
+  <div id="playResults"></div>
   <div id="playMissions"></div>
   <div id="playMap"></div>
   <div id="playBadges"></div>
-  <div id="playQuiz"></div>
-  <div id="playResults"></div>
   <div id="playStats"></div>
   <div id="playQuick"></div>
 </section>
@@ -201,6 +201,18 @@
       </div>
     </div>
     <div id="bulkPreview" class="bulk-preview" hidden></div>
+  </div>
+
+  <div class="card" id="dupesCard">
+    <div class="row between wrap">
+      <h2>كلمات مكررة <em>Duplicates</em></h2>
+      <div class="row gap wrap">
+        <button class="btn sm" id="dupesFind">دوّر على المكرر</button>
+        <button class="btn sm primary" id="dupesRemoveAll" hidden>امسح كل المكرر</button>
+      </div>
+    </div>
+    <p class="muted">بيجمّع العناصر اللي إنجليزيها واحد بعد تجاهل الحروف الكبيرة والمسافات والعلامات، والعربي بعد توحيد الهمزات والتاء المربوطة والألف المقصورة. بتختار النسخة اللي تفضل وتمسح الباقي، وفيه تراجع.</p>
+    <div id="dupesOut" class="dupes-out"></div>
   </div>
 
   <div id="bankList" class="bank-list"></div>

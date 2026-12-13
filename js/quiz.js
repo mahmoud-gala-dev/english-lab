@@ -9,6 +9,13 @@ export const TYPE_LABEL = {
   spell: 'اكتب الكلمة',
 };
 
+export const KIND_LABEL = {
+  word: 'كلمات',
+  phrase: 'عبارات',
+  sentence: 'جمل',
+  story: 'قصص',
+};
+
 function shuffle(list) {
   const a = list.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -23,43 +30,66 @@ function same(a, b, kind) {
   return normEn(a) === normEn(b);
 }
 
+/** What the bank can actually supply, per kind. */
+export function availability(bank) {
+  const pool = (bank || []).filter((e) => e && e.en && e.ar);
+  const by = { word: 0, phrase: 0, sentence: 0, story: 0 };
+  for (const e of pool) {
+    const k = e.kind || 'word';
+    by[k] = (by[k] || 0) + 1;
+  }
+  return { by, total: pool.length };
+}
+
+function makeQuestion(entry, type, pool, index) {
+  if (type === 'spell') {
+    return {
+      id: 'q' + index, type, entryId: entry.id,
+      prompt: entry.ar || '', promptDir: 'rtl',
+      answer: entry.en, answerKind: 'en',
+      en: entry.en, ar: entry.ar, choices: null,
+    };
+  }
+  const answer = type === 'en2ar' ? entry.ar : entry.en;
+  const answerKind = type === 'en2ar' ? 'ar' : 'en';
+  const others = shuffle(pool.filter((x) => x.id !== entry.id))
+    .map((x) => (type === 'en2ar' ? x.ar : x.en))
+    .filter((v) => v && !same(v, answer, answerKind));
+  const choices = shuffle([answer, ...others.slice(0, 3)])
+    .filter((v, idx, arr) => arr.indexOf(v) === idx);
+  return {
+    id: 'q' + index, type, entryId: entry.id,
+    prompt: type === 'en2ar' ? entry.en : entry.ar,
+    promptDir: type === 'en2ar' ? 'ltr' : 'rtl',
+    answer, answerKind, en: entry.en, ar: entry.ar, choices,
+  };
+}
+
 /**
- * Build a test from the bank: mixed types, one question per entry.
- * opts: { count, types }
+ * Build a test from the bank.
+ * opts.plan: [{ kind: 'word'|'phrase'|'sentence'|'story'|null, count }]
+ * opts.types: any of TYPES
  */
 export function buildQuestions(bank, opts = {}) {
-  const wanted = Math.max(3, Math.min(Number(opts.count) || 10, 30));
   const types = Array.isArray(opts.types) && opts.types.length ? opts.types : TYPES;
   const pool = (bank || []).filter((e) => e && e.en && e.ar);
-  if (pool.length < 3) return [];
+  if (!pool.length) return [];
 
-  const picks = shuffle(pool).slice(0, Math.min(wanted, pool.length));
+  const plan = Array.isArray(opts.plan) && opts.plan.length
+    ? opts.plan
+    : [{ kind: null, count: Math.max(1, Math.min(Number(opts.count) || 10, 30)) }];
+
   const out = [];
-  picks.forEach((e, i) => {
-    const type = types[i % types.length];
-    if (type === 'spell') {
-      out.push({
-        id: 'q' + i, type, entryId: e.id,
-        prompt: e.ar || '', promptDir: 'rtl',
-        answer: e.en, answerKind: 'en',
-        en: e.en, ar: e.ar, choices: null,
-      });
-      return;
+  let ti = 0;
+  for (const step of plan) {
+    const want = Math.max(0, Math.min(Number(step.count) || 0, 30));
+    if (!want) continue;
+    const kindPool = step.kind ? pool.filter((e) => (e.kind || 'word') === step.kind) : pool;
+    for (const entry of shuffle(kindPool).slice(0, want)) {
+      out.push(makeQuestion(entry, types[ti % types.length], pool, out.length));
+      ti += 1;
     }
-    const answer = type === 'en2ar' ? e.ar : e.en;
-    const answerKind = type === 'en2ar' ? 'ar' : 'en';
-    const others = shuffle(pool.filter((x) => x.id !== e.id))
-      .map((x) => (type === 'en2ar' ? x.ar : x.en))
-      .filter((v) => v && !same(v, answer, answerKind));
-    const choices = shuffle([answer, ...others.slice(0, 3)])
-      .filter((v, idx, arr) => arr.indexOf(v) === idx);
-    out.push({
-      id: 'q' + i, type, entryId: e.id,
-      prompt: type === 'en2ar' ? e.en : e.ar,
-      promptDir: type === 'en2ar' ? 'ltr' : 'rtl',
-      answer, answerKind, en: e.en, ar: e.ar, choices,
-    });
-  });
+  }
   return out;
 }
 
@@ -67,7 +97,6 @@ export function gradeAnswer(q, given) {
   const value = String(given == null ? '' : given).trim();
   if (!value) return { ok: false, expected: q.answer, given: '' };
   if (q.type === 'spell') {
-    // spelling: ignore case, punctuation and extra spaces
     const clean = (s) => normEn(String(s || '').replace(/[.,!?;:'"…،؛]/g, ' '));
     return { ok: clean(value) === clean(q.answer), expected: q.answer, given: value };
   }

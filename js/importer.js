@@ -157,7 +157,9 @@ export function previewItems(items) {
     if (!en && !ar) { empty += 1; continue; }
     const key = normEn(en) + '|' + normAr(ar);
     const keyEn = normEn(en);
-    const inBank = keyEn && bank.some((e) => normEn(e.en) === keyEn && (!ar || !e.ar || normAr(e.ar) === normAr(ar)));
+    // the same English anywhere in the bank counts as a duplicate, even with a
+    // different Arabic, so a paste cannot bring duplicates back
+    const inBank = keyEn && bank.some((e) => normEn(e.en) === keyEn);
     if (inBank) { dupBank += 1; rows.push({ ...it, status: 'bank' }); continue; }
     if (seen.has(key)) { dupText += 1; rows.push({ ...it, status: 'text' }); continue; }
     seen.add(key);

@@ -640,3 +640,23 @@ textarea.input{resize:vertical}
 .res-score.bad{color:var(--bad)}
 .res-when{font-family:Inter,sans-serif; font-size:.78rem}
 .bad-chip{color:var(--bad); border-color:color-mix(in srgb,var(--bad) 35%,var(--bd))}
+
+/* ---------- duplicates ---------- */
+.dupes-out{display:grid; gap:10px; margin-top:10px}
+.dupe-group{border:1px solid var(--bd); border-radius:12px; background:var(--card2); padding:10px 12px}
+.dupe-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between}
+.dupe-label{font-family:Inter,sans-serif; font-weight:600}
+.dupe-row{display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center; padding:8px 10px; border:1px solid var(--bd); border-radius:10px; margin-top:8px; background:var(--card)}
+.dupe-row.keep{border-color:color-mix(in srgb,var(--ok) 45%,var(--bd))}
+.dupe-row input[type=radio]{width:18px; height:18px; accent-color:var(--ac); cursor:pointer}
+.dupe-fields{display:grid; gap:2px; min-width:0}
+.dupe-en{font-family:Inter,sans-serif; direction:ltr; text-align:right; font-size:.95rem; overflow-wrap:anywhere}
+.dupe-ar{font-size:.9rem}
+.dupe-meta{font-size:.76rem; color:var(--mu)}
+.dupe-warn{font-size:.76rem; color:var(--warn)}
+
+/* ---------- test builder ---------- */
+.quiz-builder{display:grid; gap:8px; margin-top:12px}
+.quiz-kind-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 10px; border:1px solid var(--bd); border-radius:10px; background:var(--card2)}
+.quiz-kind-name{min-width:70px; font-weight:600}
+.quiz-kind-count{width:74px; text-align:center; font-family:Inter,sans-serif}
