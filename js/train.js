@@ -58,8 +58,9 @@ function nextMistake() {
   if (!mq.queue.length) return finishMistakeQuiz();
   mq.current = mq.queue.shift();
   const m = mq.current;
-  const promptIsEnglish = /[a-z]/i.test(m.prompt || '') && normEn(m.prompt);
-  const question = promptIsEnglish ? m.prompt : (m.correct);
+  // the question is whatever he saw last time; the answer is what it should have been
+  const p = String(m.prompt || '').trim();
+  const question = p && normEn(p) !== normEn(m.correct) ? p : m.correct;
   const area = $('mqArea');
   area.hidden = false;
   area.innerHTML = `
