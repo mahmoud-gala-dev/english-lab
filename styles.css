@@ -841,3 +841,12 @@ textarea.input{resize:vertical}
 .rp-line { padding: 8px 12px; border-radius: 12px; max-width: 85%; font-size: .92rem; }
 .rp-line.ai { background: rgba(79,195,247,.16); justify-self: start; }
 .rp-line.me { background: rgba(255,255,255,.08); justify-self: end; }
+
+/* ---------- achievements ---------- */
+.ach-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+@media (min-width: 700px) { .ach-grid { grid-template-columns: repeat(5, minmax(0,1fr)); } }
+.ach { text-align: center; padding: 12px 6px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); opacity: .55; }
+.ach.on { opacity: 1; border-color: rgba(76,217,123,.5); background: rgba(76,217,123,.12); }
+.ach-ico { display: block; font-size: 1.4rem; margin-bottom: 4px; }
+.ach b { display: block; font-size: .82rem; }
+.ach small { opacity: .65; font-size: .72rem; }

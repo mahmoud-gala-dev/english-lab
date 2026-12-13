@@ -26,6 +26,7 @@ import { renderExport } from './exportlab.js';
 import { initLevelTest } from './leveltest.js';
 import { initGames } from './games.js';
 import { initGames2 } from './games2.js';
+import { initLearn } from './learn.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -56,7 +57,7 @@ function showView(name) {
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); }
   if (name === 'review') renderReview();
   if (name === 'notebook') renderNotebook();
-  if (name === 'train') { initTrain(); initListen(); initLevelTest(); }
+  if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); }
   if (name === 'games') { initGames(); initGames2(); }
   if (name === 'ai') renderAIBadge();
   if (name === 'settings') fillSettings();
