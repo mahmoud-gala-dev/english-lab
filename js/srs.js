@@ -14,7 +14,8 @@ const NEW_PER_DAY = 8;
 export function dayPlus(n = 0) {
   const d = new Date();
   d.setDate(d.getDate() + n);
-  return todayKey(d);
+  const p = (x) => String(x).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
 /** A fresh schedule for an entry that has never been reviewed. */

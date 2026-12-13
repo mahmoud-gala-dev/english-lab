@@ -48,6 +48,18 @@ export function startReview() {
   showCard();
 }
 
+/** Keep the header pills honest while he grades. */
+function refreshStats() {
+  const o = overview(store.state.bank || [], map());
+  const stats = $('srsStats');
+  if (!stats) return;
+  stats.innerHTML = `
+    <span class="pill">مستني دلوقتي: <b>${o.due}</b></span>
+    <span class="pill">جديد: <b>${o.fresh}</b></span>
+    <span class="pill">بيتعلم: <b>${o.learning}</b></span>
+    <span class="pill">مراجعة: <b>${o.review}</b></span>`;
+}
+
 function showCard() {
   const e = cards[at];
   if (!e) return finish();
@@ -83,6 +95,7 @@ function gradeCard(g) {
   if (!e) return;
   grade(map(), e.id, g);
   store.save();
+  refreshStats();
   graded += 1;
   xp += (GRADES[g] && GRADES[g].xp) || 1;
   at += 1;
