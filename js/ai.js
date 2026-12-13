@@ -166,6 +166,8 @@ const FIX_HINTS = {
   RESOURCE_EXHAUSTED: 'الحد المسموح خلص (حصة المشروع). استنى دقيقة وجرّب، أو استخدم مفتاح من مشروع تاني.',
   EMPTY_LIST: 'المفتاح وصل بس الحساب مرجّعش أي موديل نص. جرّب مفتاح تاني من مشروع فيه Generative Language API مفعّل.',
   EMPTY_REPLY: 'جوجل رجعت رد من غير أي نص. جرّب تاني؛ لو اتكرر غيّر الموديل من «جيب الموديلات المتاحة» أو جرّب مفتاح تاني. الرابط والكود ظاهرين فوق في الرسالة.',
+  THINKING_BUDGET: 'الموديل صرف ميزانية التوكينات كلها على التفكير ومطلّعش نص (finishReason=MAX_TOKENS). جرّب موديل مش thinking من «جيب الموديلات المتاحة»، أو زوّد حد التوكينات في الطلب.',
+  SAFETY_STOP: 'جوجل وقفت الرد لأسباب محتوى (finishReason=SAFETY أو زيها). جرّب صياغة أو موضوع تاني، أو قلّل عدد الجمل.',
   EMPTY_BODY: 'جوجل رجعت 200 برد فاضي. ده غالبًا حجب من الشبكة أو بروكسي بيرجع صفحة فاضية، مش عيب في المفتاح. جرّب شبكة تانية أو من غير إضافات، وبعدها جرّب تاني.',
   UNREADABLE_BODY: 'جوجل رجعت 200 بجسم مش JSON (غالبًا صفحة حجب من الشبكة أو بروكسي). الرابط والكود فوق. جرّب شبكة تانية أو من غير إضافات، وبعدها جرّب تاني.',
   LOCAL: 'كمّل الخانات الناقصة فوق (المفتاح، أو الموديل، أو Base URL) واضغط «حفظ الإعدادات» تاني.',
@@ -222,6 +224,8 @@ export function aiErrorReport(err) {
 
   let title;
   if (reason === 'BLOCKED') title = 'جوجل رفضت المحتوى (safety)';
+  else if (reason === 'THINKING_BUDGET') title = 'الموديل خلّص الميزانية على التفكير (finishReason=MAX_TOKENS)';
+  else if (reason === 'SAFETY_STOP') title = `جوجل وقفت الرد (finishReason=${e.finishReason || 'SAFETY'})`;
   else if (reason === 'EMPTY_REPLY' || reason === 'EMPTY_BODY' || reason === 'UNREADABLE_BODY') {
     title = `جوجل رجعت رد فاضي أو غير مقروء (HTTP ${status || 200})`;
   }
@@ -501,22 +505,65 @@ async function geminiGenerate(model, key, body) {
   throw last;
 }
 
-async function once(model, prompt, { system = '', maxTokens = 1200, temperature = 0.7, json = false } = {}) {
+/** A thinking model can spend the whole output budget on reasoning and return
+    no text at all. That is Google's answer, and it has a name. */
+function emptyAnswerError(info) {
+  const { finish, status, url, raw, budget, usage } = info || {};
+  const tokenNote = usage && usage.totalTokenCount
+    ? ` · استخدم ${usage.totalTokenCount} توكين (منهم ${usage.promptTokenCount || 0} في الطلب) من أصل ${budget}`
+    : '';
+  let reason = 'EMPTY_REPLY';
+  let head = `رد من جوجل من غير أي نص (HTTP ${status || 200} من ${redactUrl(url)}`;
+  if (finish) head += ` · finishReason=${finish}`;
+  head += tokenNote + ')';
+  if (finish === 'MAX_TOKENS') {
+    reason = 'THINKING_BUDGET';
+    head = `الموديل صرف ميزانية التوكينات كلها على التفكير ومطلّعش نص (HTTP ${status || 200} من ${redactUrl(url)} · finishReason=MAX_TOKENS`
+      + tokenNote + ')';
+  } else if (finish === 'SAFETY' || finish === 'PROHIBITED_CONTENT' || finish === 'BLOCKLIST' || finish === 'RECITATION') {
+    reason = 'SAFETY_STOP';
+    head = `جوجل وقفت الرد قبل ما يطلع نص (HTTP ${status || 200} من ${redactUrl(url)} · finishReason=${finish})`;
+  }
+  const err = emptyBodyError(status || 200, raw, url);
+  err.reason = reason;
+  err.finishReason = finish || '';
+  err.message = head + (err.rawSnippet ? ` — أول ${err.rawSnippet.length} حرف: ${err.rawSnippet}` : ' — الـ body كان فاضي خالص');
+  return err;
+}
+
+async function once(model, prompt, { system = '', maxTokens = 1200, temperature = 0.7, json = false, thinking = null } = {}) {
   const cfg = currentConfig();
   const started = performance.now();
 
   if (cfg.provider === 'gemini') {
-    const body = {
-      contents: [{ role: 'user', parts: [{ text: system ? `${system}\n\n${prompt}` : prompt }] }],
-      generationConfig: {
-        temperature,
-        maxOutputTokens: maxTokens,
-        ...(json ? { responseMimeType: 'application/json' } : {}),
-      },
-    };
-    const { data, raw, url, status } = await geminiGenerate(model, cfg.key, body);
-    const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
-    if (!text) {
+    // never leave a thinking model with a tiny budget
+    let budget = Math.max(maxTokens, 1024);
+    let think = thinking;            // e.g. { thinkingBudget: 0 } for the key probe
+    let lastEmpty = null;
+
+    for (let step = 0; step < 3; step++) {
+      const body = {
+        contents: [{ role: 'user', parts: [{ text: system ? `${system}\n\n${prompt}` : prompt }] }],
+        generationConfig: {
+          temperature,
+          maxOutputTokens: budget,
+          ...(json ? { responseMimeType: 'application/json' } : {}),
+          ...(think ? { thinkingConfig: think } : {}),
+        },
+      };
+      let out;
+      try {
+        out = await geminiGenerate(model, cfg.key, body);
+      } catch (err) {
+        // a model that refuses this thinking budget: send the same request without it
+        const msg = String(err.googleMessage || err.message || '');
+        if (think && err.status === 400 && /thinking|thought|budget/i.test(msg) && step < 2) { think = null; continue; }
+        throw err;
+      }
+      const { data, raw, url, status } = out;
+      const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
+      if (text) return { text, model, ms: Math.round(performance.now() - started), maxOutputTokens: budget, thinking: think };
+
       const blocked = data?.promptFeedback?.blockReason;
       if (blocked) {
         const err = new Error('جوجل رفضت الطلب: ' + blocked);
@@ -525,17 +572,14 @@ async function once(model, prompt, { system = '', maxTokens = 1200, temperature 
         err.url = url;
         throw err;
       }
-      // a 200 that carries no text is Google's answer, not a missing setting
       const finish = data?.candidates?.[0]?.finishReason || '';
-      const err = emptyBodyError(status || 200, raw, url);
-      err.reason = 'EMPTY_REPLY';
-      err.finishReason = finish;
-      err.message = `رد من جوجل من غير أي نص (HTTP ${status || 200} من ${redactUrl(url)}`
-        + (finish ? ` · finishReason=${finish}` : '') + ')'
-        + (err.rawSnippet ? ` — أول ${err.rawSnippet.length} حرف: ${err.rawSnippet}` : ' — الـ body كان فاضي خالص');
-      throw err;
+      lastEmpty = { finish, status, url, raw, budget, usage: data?.usageMetadata };
+      // the budget went on thinking: double it once and stop asking the model to think
+      if (finish === 'MAX_TOKENS' && step < 2) { budget = Math.max(budget * 2, 2048); think = null; continue; }
+      if (think && step < 2) { think = null; continue; }
+      break;
     }
-    return { text, model, ms: Math.round(performance.now() - started) };
+    throw emptyAnswerError(lastEmpty);
   }
 
   const base = baseFor(cfg.provider, cfg.baseUrl);
@@ -689,7 +733,11 @@ export async function chat(prompt, opts = {}) {
 export async function testKey() {
   const cfg = currentConfig();
   if (!cfg.key) throw localError('مفيش مفتاح محفوظ للاختبار');
-  const out = await chat('Reply with exactly one word: ready', { maxTokens: 20, temperature: 0 });
+  const out = await chat('Reply with exactly one word: ready', {
+    maxTokens: 1024,
+    temperature: 0,
+    thinking: { thinkingBudget: 0 },
+  });
   return { ...out, provider: cfg.provider };
 }
 
@@ -698,7 +746,7 @@ export async function translateAI(text, from, to) {
   const src = from === 'ar' ? 'Arabic' : 'English';
   const dst = to === 'ar' ? 'Arabic' : 'English';
   const system = `You translate ${src} to ${dst} for a complete beginner. Keep it natural and simple. Reply with the ${dst} translation only — no notes, no quotes, no transliteration.`;
-  const out = await chat(text, { system, maxTokens: 400, temperature: 0.2 });
+  const out = await chat(text, { system, maxTokens: 1024, temperature: 0.2, thinking: { thinkingBudget: 0 } });
   return { text: out.text.replace(/^["'“”]+|["'“”]+$/g, '').trim(), model: out.model, note: out.note || '' };
 }
 
@@ -746,7 +794,7 @@ export async function generate({ kind = 'sentence', level = 'مبتدئ خالص
         `Exactly ${count} items. No extra keys.`,
       ].join('\n');
 
-  const out = await chat(prompt, { system, maxTokens: kind === 'story' ? 900 : 700, temperature: 0.8, json: true });
+  const out = await chat(prompt, { system, maxTokens: kind === 'story' ? 3072 : 2048, temperature: 0.8, json: true });
   let data;
   try {
     data = extractJSON(out.text);
