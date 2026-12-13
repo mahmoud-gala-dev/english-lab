@@ -118,6 +118,8 @@ function finish() {
     <button class="btn primary" id="srsAgain">ارجع للمراجعة</button>`;
   const again = $('srsAgain');
   if (again) again.onclick = renderReview;
+  // if this review was started from the daily plan, hand him to the next step
+  document.dispatchEvent(new CustomEvent('plan:step-done', { detail: { ids: ['review', 'new'] } }));
 }
 
 /** Wire the buttons once, at boot. */

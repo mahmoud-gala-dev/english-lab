@@ -41,6 +41,34 @@ function runStep(id) {
   }, 250);
 }
 
+/* ---- a running plan: steps complete and it carries him to the next one ---- */
+let active = null;
+
+export function startPlanRun(steps) {
+  active = (steps || []).map((s) => s.id);
+}
+
+export function planActive() {
+  return !!(active && active.length);
+}
+
+/** Called when a step finishes; runs the next one if the plan is still going. */
+export function planAdvance(doneIds) {
+  if (!active) return false;
+  const done = Array.isArray(doneIds) ? doneIds : [doneIds];
+  active = active.filter((id) => !done.includes(id));
+  // the review queue already covers the new items, so that step counts as done
+  if (done.includes('review')) active = active.filter((id) => id !== 'new');
+  if (!active.length) { active = null; return false; }
+  const next = active[0];
+  setTimeout(() => runStep(next), 900);
+  return true;
+}
+
+document.addEventListener('plan:step-done', (e) => {
+  planAdvance((e.detail && e.detail.ids) || (e.detail && e.detail.id) || []);
+});
+
 export function renderPlan() {
   const host = document.getElementById('planCard');
   if (!host) return;
@@ -71,6 +99,7 @@ export function renderPlan() {
     btn.onclick = () => {
       const first = steps[0];
       if (!first) return;
+      startPlanRun(steps);
       runStep(first.id);
     };
   }
