@@ -11,6 +11,7 @@ import { buildQuestions, gradeAnswer, weakSpots, summarize, availability, TYPE_L
 import { findGroups, resultsFor, whyKeep } from './dupes.js';
 import { renderReview, initReview } from './review.js';
 import { renderNotebook, initNotebook } from './notebook.js';
+import { renderPlan } from './plan.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -1996,6 +1997,8 @@ function renderHome() {
       <button class="quick" data-go="guide"><span>❓</span><b>الشرح</b><small>كل حاجة في ٥ دقايق</small></button>
     </div>`;
 }
+  renderPlan();
+
 
 function renderWriteBar() {
   const h = game.hearts();
