@@ -15,6 +15,13 @@ const OPENAI_BASES = {
   openai: 'https://api.openai.com/v1',
 };
 
+const GEMINI_HOST = 'https://generativelanguage.googleapis.com';
+const GEMINI_VERSIONS = ['v1beta', 'v1'];
+const MODELS_PAGE_SIZE = 1000;
+// a plain Google endpoint that always answers with CORS headers — used only to
+// tell "the whole network is blocked" apart from "Google refused this request"
+const GOOGLE_PROBE = 'https://www.googleapis.com/discovery/v1/apis?preferred=true';
+
 export function currentConfig() {
   const s = store.state.settings;
   const provider = s.provider || 'gemini';
@@ -46,23 +53,129 @@ function saveModel(provider, model, models) {
   store.save();
 }
 
-async function httpError(res) {
+/* ================= errors: what Google actually said ================= */
+
+/** Pull the useful bits out of a Google API error body. */
+function googleErrorInfo(body) {
+  const info = { code: 0, status: '', reason: '', message: '', localized: '' };
+  const text = String(body || '');
+  try {
+    const j = JSON.parse(text);
+    const e = (j && j.error) || j;
+    if (e && typeof e === 'object') {
+      info.code = e.code || 0;
+      info.status = e.status || '';
+      info.message = e.message || '';
+      const details = Array.isArray(e.details) ? e.details : [];
+      for (const d of details) {
+        if (!d || typeof d !== 'object') continue;
+        if (d.reason && !info.reason) info.reason = String(d.reason);
+        if (/LocalizedMessage/.test(String(d['@type'] || '')) && d.message) info.localized = String(d.message);
+      }
+    }
+  } catch (err) { /* not JSON — keep the raw text */ }
+  if (!info.message) info.message = text.slice(0, 300);
+  return info;
+}
+
+async function httpError(res, url) {
   let body = '';
   try { body = await res.text(); } catch (e) { /* ignore */ }
-  let msg = body;
-  try {
-    const j = JSON.parse(body);
-    msg = j?.error?.message || j?.message || (Array.isArray(j) ? j[0]?.error?.message : '') || body;
-  } catch (e) { /* keep raw */ }
-  const err = new Error(`HTTP ${res.status} — ${String(msg).slice(0, 300)}`);
+  const info = googleErrorInfo(body);
+  const msg = String(info.message || res.statusText || '').slice(0, 300);
+  const err = new Error(`HTTP ${res.status} — ${msg}`);
   err.status = res.status;
+  err.reason = info.reason || '';
+  err.googleStatus = info.status || '';
+  err.googleMessage = msg;
+  err.body = String(body).slice(0, 2000);
+  err.url = url || '';
   return err;
 }
 
-function isModelGone(err) {
-  if (!err) return false;
-  if (err.status === 404) return true;
-  return /no longer available|not found|does not exist|unsupported model|invalid model|unknown model/i.test(err.message || '');
+function networkError(e, url) {
+  const err = new Error('مقدرتش أوصل لجوجل: ' + (e && e.message ? e.message : String(e)));
+  err.status = 0;
+  err.reason = 'NETWORK';
+  err.url = url || '';
+  return err;
+}
+
+/** Does the browser reach Google at all? Distinguishes a dead network or a
+    content blocker from Google refusing this particular key/request. */
+async function probeGoogle() {
+  try {
+    const res = await fetch(GOOGLE_PROBE, { cache: 'no-store' });
+    return res.ok ? 'ok' : 'reachable';
+  } catch (e) {
+    return 'blocked';
+  }
+}
+
+const FIX_HINTS = {
+  API_KEY_INVALID: 'المفتاح مش صالح. انسخه من جديد من aistudio.google.com/apikey (من غير مسافات، والكامل بيبدأ بـ AIza).',
+  API_KEY_MISSING: 'مفيش مفتاح وصل لجوجل — الصق المفتاح في الخانة واضغط «حفظ الإعدادات» تاني.',
+  API_KEY_EXPIRED: 'المفتاح منتهي أو اتمسح. اعمل مفتاح جديد من aistudio.google.com/apikey.',
+  API_KEY_HTTP_REFERRER_BLOCKED: 'المفتاح مقفول على مواقع معيّنة. Google Cloud Console → APIs & Services → Credentials → مفتاحك → Application restrictions: ضيف https://mahmoud-gala-dev.github.io/* أو اختار None، واحفظ وبعدها استنى دقيقة.',
+  API_KEY_IP_ADDRESS_BLOCKED: 'المفتاح مقفول على IP ومش هينفع من المتصفح. من Credentials غيّر Application restrictions لـ None أو HTTP referrers.',
+  API_KEY_SERVICE_BLOCKED: 'المفتاح مقفول على خدمات تانية. من Credentials → API restrictions اختار «Generative Language API» أو سيبها Don’t restrict key.',
+  API_KEY_ANDROID_APP_BLOCKED: 'المفتاح مقفول على تطبيق أندرويد ومش هينفع من المتصفح. من Credentials غيّر Application restrictions لـ None أو HTTP referrers.',
+  API_KEY_IOS_APP_BLOCKED: 'المفتاح مقفول على تطبيق iOS ومش هينفع من المتصفح. من Credentials غيّر Application restrictions لـ None أو HTTP referrers.',
+  SERVICE_DISABLED: 'الـ Generative Language API مقفول في المشروع. افتح console.cloud.google.com → APIs & Services → Library → «Generative Language API» → Enable، واستنى دقيقة وجرّب.',
+  ACCESS_DENIED: 'جوجل رفضت المفتاح على خدمة الموديلات. أشهر سبب: المشروع مش مفعّل عليه Generative Language API، أو المفتاح مقفول على APIs تانية من API restrictions.',
+  PERMISSION_DENIED: 'جوجل رفضت المفتاح على خدمة الموديلات. أشهر سبب: المشروع مش مفعّل عليه Generative Language API، أو المفتاح مقفول على APIs تانية من API restrictions.',
+  RESOURCE_EXHAUSTED: 'الحد المسموح خلص (حصة المشروع). استنى دقيقة وجرّب، أو استخدم مفتاح من مشروع تاني.',
+  EMPTY_LIST: 'المفتاح وصل بس الحساب مرجّعش أي موديل نص. جرّب مفتاح تاني من مشروع فيه Generative Language API مفعّل.',
+  NETWORK: 'المتصفح مقدر يوصل لـ generativelanguage.googleapis.com: يا إما النت أو الـ DNS قافل الدومين، يا إما إضافة حجب (AdBlock أو مانع تتبع) بتمنع الطلب. جرّب من غير إضافات أو من شبكة تانية.',
+  NETWORK_GOOGLE_OK: 'الشبكة وجوجل شغالين، بس الطلب للموديلات نفسه مقدرش يرجّع رد مقروء. ده بيحصل لما المفتاح يكون مقفول على referrers أو على خدمات تانية، فجوجل بترفض قبل ما تبعت رد. عدّل الـ restrictions زي ما فوق وجرّب تاني.',
+  MODEL_GONE: 'الموديل ده مش موجود لحسابك. اضغط «جيب الموديلات المتاحة» واختار موديل من القايمة.',
+};
+
+function hintFor(err) {
+  const reason = (err && err.reason) || '';
+  const status = (err && err.status) || 0;
+  const msg = String((err && (err.googleMessage || err.message)) || '');
+  // the probe already told us whether the network or the key is the problem
+  if (err && err.networkProbe === 'blocked') return FIX_HINTS.NETWORK;
+  if (err && err.networkProbe === 'ok' && (!status || reason === 'NETWORK')) return FIX_HINTS.NETWORK_GOOGLE_OK;
+  if (FIX_HINTS[reason]) return FIX_HINTS[reason];
+  if (status === 0) return FIX_HINTS.NETWORK;
+  if (status === 429) return FIX_HINTS.RESOURCE_EXHAUSTED;
+  if (status === 403) return FIX_HINTS.PERMISSION_DENIED;
+  if (status === 400 && /api key/i.test(msg)) return FIX_HINTS.API_KEY_INVALID;
+  if (status === 404) return FIX_HINTS.MODEL_GONE;
+  if (/referer|referrer/i.test(msg)) return FIX_HINTS.API_KEY_HTTP_REFERRER_BLOCKED;
+  if (/has not been used|is disabled|not enabled/i.test(msg)) return FIX_HINTS.SERVICE_DISABLED;
+  return 'افتح aistudio.google.com/apikey وجرّب المفتاح هناك. لو شغال عندهم ومش شغال هنا، المشكلة في restrictions المفتاح.';
+}
+
+/** Everything the settings screen needs to show a real reason instead of
+    "مش قادر أجيب". Keeps Google's own words. */
+export function aiErrorReport(err) {
+  const e = err || {};
+  const status = e.status || 0;
+  const reason = e.reason || '';
+  const message = String(e.googleMessage || e.message || '').replace(/^HTTP \d+ — /, '').slice(0, 400);
+  const attempts = Array.isArray(e.attempts) ? e.attempts : [];
+  const tried = attempts.map((a) => ({
+    label: a.label,
+    detail: a.status
+      ? `HTTP ${a.status}${a.reason ? ' · ' + a.reason : ''}${a.message ? ' · ' + String(a.message).replace(/^HTTP \d+ — /, '').slice(0, 160) : ''}`
+      : String(a.message || 'الطلب مخرجش من المتصفح').slice(0, 160),
+  }));
+
+  let title;
+  if (/^API_KEY/.test(reason)) title = `المفتاح مش مقبول (HTTP ${status} · ${reason})`;
+  else if (reason === 'EMPTY_LIST') title = 'جوجل ردت بس من غير موديلات';
+  else if (!status) title = e.networkProbe === 'ok'
+    ? 'جوجل شغال، بس الطلب ده اترفض قبل ما يرجّع رد'
+    : 'الطلب مقدرش يوصل لجوجل';
+  else if (status === 401 || status === 403) title = `جوجل رفضت المفتاح (HTTP ${status}${e.googleStatus ? ' ' + e.googleStatus : ''}${reason ? ' · ' + reason : ''})`;
+  else if (status === 429) title = 'تعديت الحد المسموح (HTTP 429)';
+  else if (status === 404) title = `مش موجود (HTTP 404${reason ? ' · ' + reason : ''})`;
+  else title = `جوجل رجّعت خطأ (HTTP ${status}${e.googleStatus ? ' ' + e.googleStatus : ''}${reason ? ' · ' + reason : ''})`;
+
+  return { title, message, hint: hintFor(e), reason, status, tried };
 }
 
 /* ---------- model discovery ---------- */
@@ -70,41 +183,137 @@ function dedupe(list) { return [...new Set(list.filter(Boolean))]; }
 
 const NON_TEXT = /(^|[-.])(tts|image|audio|live|transcribe|embedding|embed|realtime|vision|video)([-.]|$)/i;
 
+/** Text models out of one ListModels page. */
+function textModelsOf(data) {
+  const out = [];
+  for (const m of (data && data.models) || []) {
+    const methods = m.supportedGenerationMethods || [];
+    if (methods.length && !methods.includes('generateContent')) continue;
+    const name = String(m.name || '').replace(/^models\//, '');
+    // text chat only: drop tts / image / audio / live / embedding models
+    if (name && !NON_TEXT.test(name)) out.push(name);
+  }
+  return out;
+}
+
+/** The documented ways to call ListModels: both API versions, and the key
+    either as ?key= or as the x-goog-api-key header. One blocked way must not
+    take the whole screen down, so they are tried in order. */
+function geminiModelPlan() {
+  const plan = [];
+  for (const version of GEMINI_VERSIONS) {
+    plan.push({ version, auth: 'query', pageSize: MODELS_PAGE_SIZE });
+    plan.push({ version, auth: 'header', pageSize: MODELS_PAGE_SIZE });
+  }
+  // last resorts: some projects reject a big pageSize
+  plan.push({ version: 'v1beta', auth: 'query', pageSize: 0 });
+  plan.push({ version: 'v1beta', auth: 'header', pageSize: 0 });
+  return plan;
+}
+
+function modelsRequest(step, key, pageToken) {
+  const qs = [];
+  if (step.pageSize) qs.push('pageSize=' + step.pageSize);
+  if (step.auth === 'query') qs.push('key=' + encodeURIComponent(key));
+  if (pageToken) qs.push('pageToken=' + encodeURIComponent(pageToken));
+  const url = `${GEMINI_HOST}/${step.version}/models` + (qs.length ? '?' + qs.join('&') : '');
+  const opts = step.auth === 'header' ? { headers: { 'x-goog-api-key': key } } : undefined;
+  return { url, opts };
+}
+
+function stepLabel(step) {
+  return `${step.version} · ${step.auth === 'header' ? 'x-goog-api-key' : '?key='}${step.pageSize ? '' : ' · من غير pageSize'}`;
+}
+
+/** Gemini model list, resilient across the documented call shapes. */
+async function geminiListModels(key) {
+  const attempts = [];
+  let winner = null;
+  let names = [];
+  let sawEmpty = false;
+
+  for (const step of geminiModelPlan()) {
+    const label = stepLabel(step);
+    let pageToken = '';
+    const collected = [];
+    let failed = null;
+
+    for (let page = 0; page < 3; page++) {
+      const { url, opts } = modelsRequest(step, key, pageToken);
+      let res;
+      try {
+        res = await fetch(url, opts);
+      } catch (e) {
+        failed = networkError(e, url);
+        break;
+      }
+      if (!res.ok) {
+        failed = await httpError(res, url);
+        break;
+      }
+      let data;
+      try { data = await res.json(); } catch (e) { data = null; }
+      collected.push(...textModelsOf(data));
+      pageToken = (data && data.nextPageToken) || '';
+      if (!pageToken) break;
+    }
+
+    if (failed) {
+      attempts.push({
+        label, url: failed.url, status: failed.status, reason: failed.reason,
+        googleStatus: failed.googleStatus, message: failed.message,
+      });
+      continue;
+    }
+    if (!collected.length) {
+      sawEmpty = true;
+      attempts.push({ label, status: 200, reason: 'EMPTY_LIST', message: 'الرد وصل بس مفيش موديلات نص' });
+      continue;
+    }
+    attempts.push({ label, status: 200, message: 'تمام' });
+    winner = label;
+    names = dedupe(collected);
+    break;
+  }
+
+  if (names.length) return { models: names, winner, attempts };
+
+  // nothing worked: report the most informative failure, and check whether the
+  // browser can reach Google at all so the hint is the real one
+  const answered = attempts.filter((a) => a.status && a.status !== 200);
+  const primary = answered[0] || attempts[0] || { status: 0, reason: 'NETWORK', message: 'الطلب مخرجش من المتصفح' };
+  const err = new Error(primary.message || 'مش قادر أجيب الموديلات');
+  err.status = primary.status || 0;
+  err.reason = sawEmpty && !answered.length ? 'EMPTY_LIST' : (primary.reason || '');
+  err.googleStatus = primary.googleStatus || '';
+  err.googleMessage = primary.message || '';
+  err.attempts = attempts;
+  if (!err.status) err.networkProbe = await probeGoogle();
+  throw err;
+}
+
 /** Every model the saved key can actually use for text generation. */
 export async function listModels() {
   const cfg = currentConfig();
   if (!cfg.key) throw new Error('مفيش مفتاح محفوظ — الصق المفتاح واحفظه الأول');
 
   if (cfg.provider === 'gemini') {
-    const names = [];
-    let pageToken = '';
-    for (let page = 0; page < 3; page++) {
-      const url = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000'
-        + '&key=' + encodeURIComponent(cfg.key)
-        + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
-      const res = await fetch(url);
-      if (!res.ok) throw await httpError(res);
-      const data = await res.json();
-      for (const m of data.models || []) {
-        const methods = m.supportedGenerationMethods || [];
-        if (methods.length && !methods.includes('generateContent')) continue;
-        const name = String(m.name || '').replace(/^models\//, '');
-        // text chat only: drop tts / image / audio / live / embedding models
-        if (name && !NON_TEXT.test(name)) names.push(name);
-      }
-      pageToken = data.nextPageToken || '';
-      if (!pageToken) break;
-    }
-    if (!names.length) throw new Error('الحساب رجع قايمة فاضية — المفتاح مش متاح لموديلات نص');
-    return dedupe(names);
+    const { models } = await geminiListModels(cfg.key);
+    return models;
   }
 
   const base = baseFor(cfg.provider, cfg.baseUrl);
   if (!base) throw new Error('اكتب Base URL في الإعدادات');
   const headers = { Authorization: `Bearer ${cfg.key}` };
   if (cfg.provider === 'openrouter') { headers['HTTP-Referer'] = location.origin; headers['X-Title'] = 'English Lab'; }
-  const res = await fetch(base + '/models', { headers });
-  if (!res.ok) throw await httpError(res);
+  const url = base + '/models';
+  let res;
+  try {
+    res = await fetch(url, { headers });
+  } catch (e) {
+    throw networkError(e, url);
+  }
+  if (!res.ok) throw await httpError(res, url);
   const data = await res.json();
   const ids = (data.data || data.models || [])
     .map((m) => m.id || m.name || '')
@@ -118,9 +327,9 @@ export async function listModels() {
     list, else the first model. No model name is assumed to exist. */
 export function pickDefaultModel(models) {
   if (!Array.isArray(models) || !models.length) return '';
-  const preferred = models.find((m) => /^gemini-3\.8-flash$/.test(String(m)));
+  const preferred = models.find((m) => /^gemini-3[.\-]8-flash$/i.test(String(m)));
   if (preferred) return preferred;
-  const flash = models.find((m) => /flash/i.test(String(m)));
+  const flash = models.find((m) => /flash/i.test(String(m)) && !/lite|image|tts|audio/i.test(String(m)));
   if (flash) return flash;
   return models[0];
 }
@@ -135,12 +344,70 @@ export async function refreshModels() {
 }
 
 /* ---------- one request ---------- */
+function geminiGeneratePlan() {
+  return [
+    { version: 'v1beta', auth: 'query' },
+    { version: 'v1beta', auth: 'header' },
+    { version: 'v1', auth: 'query' },
+    { version: 'v1', auth: 'header' },
+  ];
+}
+
+function geminiGenerateRequest(step, model, key, body) {
+  const url = `${GEMINI_HOST}/${step.version}/models/${encodeURIComponent(model)}:generateContent`
+    + (step.auth === 'query' ? '?key=' + encodeURIComponent(key) : '');
+  const headers = { 'Content-Type': 'application/json' };
+  if (step.auth === 'header') headers['x-goog-api-key'] = key;
+  return { url, headers };
+}
+
+/** Worth trying another call shape? Only for key/transport trouble — a bad
+    model name or a quota error answers the same way on every path. */
+function worthAnotherPath(err) {
+  if (!err) return false;
+  if (!err.status) return true;
+  if (err.status === 401 || err.status === 403) return true;
+  return /^API_KEY/.test(err.reason || '');
+}
+
+async function geminiGenerate(model, key, body) {
+  const attempts = [];
+  let last = null;
+  for (const step of geminiGeneratePlan()) {
+    const { url, headers } = geminiGenerateRequest(step, model, key, body);
+    let res;
+    try {
+      res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+    } catch (e) {
+      last = networkError(e, url);
+      attempts.push({ label: `${step.version} · ${step.auth}`, status: 0, message: last.message });
+      continue;
+    }
+    if (!res.ok) {
+      const err = await httpError(res, url);
+      attempts.push({
+        label: `${step.version} · ${step.auth}`, status: err.status, reason: err.reason,
+        googleStatus: err.googleStatus, message: err.message,
+      });
+      last = err;
+      if (worthAnotherPath(err)) continue;
+      err.attempts = attempts;
+      throw err;
+    }
+    const data = await res.json();
+    return { data, label: `${step.version} · ${step.auth}` };
+  }
+  if (!last) last = new Error('مفيش مسار اشتغل');
+  last.attempts = attempts;
+  if (!last.status) last.networkProbe = await probeGoogle();
+  throw last;
+}
+
 async function once(model, prompt, { system = '', maxTokens = 1200, temperature = 0.7, json = false } = {}) {
   const cfg = currentConfig();
   const started = performance.now();
 
   if (cfg.provider === 'gemini') {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.key)}`;
     const body = {
       contents: [{ role: 'user', parts: [{ text: system ? `${system}\n\n${prompt}` : prompt }] }],
       generationConfig: {
@@ -149,14 +416,13 @@ async function once(model, prompt, { system = '', maxTokens = 1200, temperature 
         ...(json ? { responseMimeType: 'application/json' } : {}),
       },
     };
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (!res.ok) throw await httpError(res);
-    const data = await res.json();
+    const { data } = await geminiGenerate(model, cfg.key, body);
     const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
     if (!text) {
       const blocked = data?.promptFeedback?.blockReason;
       const err = new Error(blocked ? 'جوجل رفضت الطلب: ' + blocked : 'رد فاضي من جوجل');
       err.status = 0;
+      err.reason = blocked ? 'BLOCKED' : 'EMPTY_REPLY';
       throw err;
     }
     return { text, model, ms: Math.round(performance.now() - started) };
@@ -176,12 +442,24 @@ async function once(model, prompt, { system = '', maxTokens = 1200, temperature 
     ],
     ...(json ? { response_format: { type: 'json_object' } } : {}),
   };
-  const res = await fetch(base + '/chat/completions', { method: 'POST', headers, body: JSON.stringify(body) });
-  if (!res.ok) throw await httpError(res);
+  const url = base + '/chat/completions';
+  let res;
+  try {
+    res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+  } catch (e) {
+    throw networkError(e, url);
+  }
+  if (!res.ok) throw await httpError(res, url);
   const data = await res.json();
   const text = (data?.choices?.[0]?.message?.content || '').trim();
   if (!text) throw new Error('رد فاضي من المزوّد');
   return { text, model: data?.model || model, ms: Math.round(performance.now() - started) };
+}
+
+function isModelGone(err) {
+  if (!err) return false;
+  if (err.status === 404) return true;
+  return /no longer available|not found|does not exist|unsupported model|invalid model|unknown model/i.test(err.message || '');
 }
 
 /** Send one prompt. Resolves the model from the account when needed and

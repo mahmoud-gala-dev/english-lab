@@ -4,7 +4,7 @@ import {
   loadVoices, englishVoices, applyTheme, exportJSON, exportCSV, importJSON, detectLang, sameWord,
 } from './core.js';
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
-import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refreshModels } from './ai.js';
+import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refreshModels, aiErrorReport } from './ai.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
 import * as game from './game.js';
 import { parseJSONText, previewItems, applyItems, summaryText } from './importer.js';
@@ -772,6 +772,27 @@ $('drillCustomBtn').addEventListener('click', () => {
 });
 
 /* ================= settings ================= */
+
+/** Show what Google actually said, plus a one-line fix hint. */
+function aiErrorHtml(err) {
+  const r = aiErrorReport(err);
+  const tried = (r.tried && r.tried.length)
+    ? `<details class="errTried"><summary>جرّبت ${r.tried.length} طريقة — التفاصيل</summary><ul>`
+      + r.tried.map((t) => `<li><b>${esc(t.label)}</b> — ${esc(t.detail)}</li>`).join('')
+      + '</ul></details>'
+    : '';
+  return `<div class="errBox">`
+    + `<div class="errHead">${esc(r.title)}</div>`
+    + (r.message ? `<div class="errMsg" dir="ltr">${esc(r.message)}</div>` : '')
+    + (r.hint ? `<div class="errHint">💡 ${esc(r.hint)}</div>` : '')
+    + tried
+    + '</div>';
+}
+
+function showAiError(el, prefix, err) {
+  el.className = 'status bad';
+  el.innerHTML = (prefix ? `<div class="errLead">${esc(prefix)}</div>` : '') + aiErrorHtml(err);
+}
 function fillSettings() {
   const s = settings();
   $('aiProvider').value = s.provider || 'gemini';
@@ -858,8 +879,7 @@ $('aiModels').addEventListener('click', async () => {
     $('aiTestStatus').textContent = `لقيت ${models.length} موديل شغال بمفتاحك، واخترت ${model} — تقدر تغيّره من الدروب داون أو تكتبه بنفسك`;
     renderAIBadge();
   } catch (err) {
-    $('aiTestStatus').className = 'status bad';
-    $('aiTestStatus').textContent = 'مش قادر أجيب الموديلات: ' + err.message;
+    showAiError($('aiTestStatus'), 'مش قادر أجيب الموديلات من جوجل — ده اللي رجع بالظبط:', err);
   } finally {
     btn.disabled = false;
   }
@@ -880,8 +900,7 @@ $('aiSave').addEventListener('click', async () => {
       renderAIBadge();
       return;
     } catch (err) {
-      $('aiTestStatus').className = 'status bad';
-      $('aiTestStatus').textContent = 'المفتاح اتحفظ بس مش قادر أجيب الموديلات: ' + err.message;
+      showAiError($('aiTestStatus'), 'المفتاح اتحفظ، بس مش قادر أجيب الموديلات — ده رد جوجل:', err);
       return;
     }
   }
@@ -904,8 +923,7 @@ $('aiTest').addEventListener('click', async () => {
     fillSettings();
     renderAIBadge();
   } catch (err) {
-    $('aiTestStatus').className = 'status bad';
-    $('aiTestStatus').textContent = 'فشل: ' + err.message;
+    showAiError($('aiTestStatus'), 'الاختبار فشل — ده رد المزوّد:', err);
   } finally {
     btn.disabled = false;
   }
