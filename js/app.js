@@ -1,6 +1,6 @@
 // app.js — views and wiring
 import {
-  store, addToBank, findDuplicate, bankStats, normAr, normEn, tokenize, compareWords, esc, speak, toast,
+  store, addToBank, findDuplicate, recordMistake, bankStats, normAr, normEn, tokenize, compareWords, esc, speak, toast,
   loadVoices, englishVoices, applyTheme, exportJSON, exportCSV, importJSON, detectLang, sameWord,
   kindLabel, nowISO, recordResult,
 } from './core.js';
@@ -10,6 +10,7 @@ import { runBulk } from './bulk.js';
 import { buildQuestions, gradeAnswer, weakSpots, summarize, availability, TYPE_LABEL, KIND_LABEL as QKIND_LABEL } from './quiz.js';
 import { findGroups, resultsFor, whyKeep } from './dupes.js';
 import { renderReview, initReview } from './review.js';
+import { renderNotebook, initNotebook } from './notebook.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -39,6 +40,7 @@ function showView(name) {
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
   if (name === 'bank') renderBank();
   if (name === 'review') renderReview();
+  if (name === 'notebook') renderNotebook();
   if (name === 'ai') renderAIBadge();
   if (name === 'settings') fillSettings();
   if (name === 'write') { renderWriteStats(); renderWriteBar(); }
@@ -1111,6 +1113,7 @@ function finishLetterDrill() {
   const stars = game.scoreStars(score);
   const verdict = score === 100 ? 'حرف بحرف من غير غلطة 👏' : score >= 80 ? 'قريب جدًا' : 'محتاجة مراجعة';
   const missed = L.chars.map((c, i) => ({ c, i })).filter((x) => L.status[x.i] === 'wrong');
+  missed.forEach((x) => recordMistake({ correct: x.c.ch === ' ' ? 'مسافة' : x.c.ch, given: L.typed[x.i] || '', prompt: drill.en, source: 'letters' }));
   $('drillResult').innerHTML = `
     <div class="score"><b>${score}%</b><span>${verdict} — ${total} حرف · ${L.mistakes} غلطة · ${L.hints} تلميح</span></div>
     <div class="reward-line">
@@ -1225,6 +1228,7 @@ function checkDrill() {
   const ok = ops.filter((o) => o.type === 'ok').length;
   const score = Math.max(0, Math.round((ok / drill.tokens.length) * 100));
   const wrong = ops.filter((o) => o.type === 'sub' || o.type === 'del');
+  wrong.forEach((o) => recordMistake({ correct: o.exp, given: o.got || '', prompt: drill.en, source: 'drill' }));
   const extra = ops.filter((o) => o.type === 'ins');
   const countNote = typed.length < drill.tokens.length
     ? `انت كتبت ${typed.length} كلمة والمطلوب ${drill.tokens.length} — ناقص ${drill.tokens.length - typed.length}`
@@ -1570,6 +1574,7 @@ function answerQuiz(value, timedOut = false) {
   stopQuizTimer();
   const res = gradeAnswer(q, value);
   quiz.answers[quiz.idx] = { ...res, timedOut: !!timedOut };
+  if (!res.ok) recordMistake({ correct: q.answer, given: value, prompt: q.prompt, source: 'quiz' });
   if (res.ok) {
     quiz.combo += 1;
     if (quiz.combo > quiz.bestCombo) quiz.bestCombo = quiz.combo;
@@ -2221,6 +2226,7 @@ $('levelUp')?.addEventListener('click', () => { $('levelUp').hidden = true; });
 /* ================= GAME boot ================= */
 game.initGame();
 initReview();
+initNotebook();
 renderHome();
 renderWriteBar();
 if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;

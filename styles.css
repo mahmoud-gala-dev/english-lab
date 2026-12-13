@@ -741,3 +741,11 @@ textarea.input{resize:vertical}
 .srs-ex { text-align: center; opacity: .85; font-size: .95rem; margin-top: 6px; }
 .srs-hint { text-align: center; opacity: .6; font-size: .85rem; }
 #srsGrades .btn { min-width: 96px; }
+
+/* ---------- error notebook ---------- */
+.nb-row { padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.nb-row:last-child { border-bottom: 0; }
+.nb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nb-word { font-weight: 700; font-size: 1.05rem; }
+.nb-given { opacity: .85; font-size: .9rem; margin-top: 4px; }
+.nb-meta { opacity: .6; font-size: .8rem; margin-top: 4px; }

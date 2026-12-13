@@ -58,6 +58,8 @@ const DEFAULT = {
   },
   bank: [],
   results: [],
+  mistakes: [],
+  srs: {},
   daily: { date: '', done: 0 },
   game: clone(DEFAULT_GAME),
 };
@@ -248,6 +250,25 @@ export function recordResult(entry) {
   if (s.results.length > 60) s.results.length = 60;
   store.save();
   return s.results[0];
+}
+
+/** One wrong answer, kept so he can see what he keeps getting wrong. */
+export function recordMistake(m) {
+  const s = store.state;
+  if (!Array.isArray(s.mistakes)) s.mistakes = [];
+  const correct = String((m && m.correct) || '').trim();
+  if (!correct) return null;
+  s.mistakes.unshift({
+    id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+    at: nowISO(),
+    correct,
+    given: String((m && m.given) || '').trim(),
+    prompt: String((m && m.prompt) || '').trim(),
+    source: String((m && m.source) || '').trim(),
+  });
+  if (s.mistakes.length > 300) s.mistakes.length = 300;
+  store.save();
+  return s.mistakes[0];
 }
 
 export function exportJSON() {
