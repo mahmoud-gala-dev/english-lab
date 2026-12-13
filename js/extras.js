@@ -91,8 +91,9 @@ export function startCloze() {
   const idx = words.map((w, i) => ({ w, i })).filter((x) => x.w.length > 2);
   const target = idx[Math.floor(Math.random() * Math.max(1, idx.length))];
   if (!target) { toast('الجملة قصيرة', 'bad'); return; }
+  const clean = target.w.replace(/[^A-Za-z']/g, '');
   const shown = words.map((w, i) => (i === target.i ? '▢' : w)).join(' ');
-  cz = { entry: e, answer: target.w };
+  cz = { entry: e, answer: clean };
   const area = $('czArea');
   area.hidden = false;
   area.innerHTML = `
