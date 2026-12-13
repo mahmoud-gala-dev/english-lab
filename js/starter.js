@@ -724,10 +724,11 @@ function load(kinds) {
   }
   store.save();
   if (added) award(Math.min(50, Math.round(added / 5)), 'starter');
+  renderStarter();
+  // renderStarter rebuilds the card, so the message goes in after it
   const out = $('stOut');
   if (out) {
-    out.innerHTML = `<div class="status ok">اتضاف ${added} جديد${skipped ? ` · ${skipped} كان موجود فاتخطى` : ''}</div>`;
+    out.innerHTML = `<div class="status ${added ? 'ok' : 'bad'}">اتضاف ${added} جديد${skipped ? ` · ${skipped} كان موجود فاتخطى` : ''}</div>`;
   }
-  renderStarter();
   toast(`اتضاف ${added}`, added ? 'ok' : 'bad');
 }

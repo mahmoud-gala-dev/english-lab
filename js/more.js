@@ -503,12 +503,11 @@ ${st.results.length ? `<table><tr><th>التمرين</th><th>النتيجة</th>
 /* ============ 9) Student mode ============ */
 function levelOf() {
   const results = (store.state.results || []).filter((r) => r.type === 'leveltest');
-  if (results.length) return results[0].level || results[0].label || 'A2';
+  if (results.length) return { level: results[0].level || results[0].label || 'A2', estimated: false };
+  // no test yet: a guess from the bank size, said out loud as a guess
   const n = pool().length;
-  if (n < 60) return 'A1';
-  if (n < 200) return 'A2';
-  if (n < 400) return 'B1';
-  return 'B2';
+  const level = n < 100 ? 'A1' : n < 250 ? 'A2' : n < 500 ? 'B1' : 'B2';
+  return { level, estimated: true };
 }
 
 function weekPlan() {
@@ -517,7 +516,7 @@ function weekPlan() {
   if (s.plan7 && s.plan7.week === wk) return s.plan7;
   const weak = weakRules(7).map((w) => w.rule);
   const rules = weak.length ? weak : RULES.slice(0, 7);
-  const level = levelOf();
+  const level = levelOf().level;
   const perDay = level === 'A1' ? 8 : level === 'A2' ? 10 : 12;
   const days = [];
   const names = ['السبت', 'الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
@@ -534,7 +533,7 @@ function weekPlan() {
       done: false,
     });
   }
-  s.plan7 = { week: wk, level, days, madeAt: new Date().toISOString() };
+  s.plan7 = { week: wk, level, estimated: levelOf().estimated, days, madeAt: new Date().toISOString() };
   store.save();
   return s.plan7;
 }
@@ -554,9 +553,10 @@ export function renderStudent() {
   host.innerHTML = `
     <div class="plan-head">
       <span class="plan-title">وضع الطالب <em>Student mode</em></span>
-      <span class="pill">مستوى ${esc(plan.level)} · ${done}/7</span>
+      <span class="pill">مستوى ${esc(plan.level)}${plan.estimated ? ' (تقديري)' : ''} · ${done}/7</span>
     </div>
     <p class="muted">خطة أسبوع جاهزة على مستواك: كل يوم قاعدة، تمرين، سماع، ومراجعة.</p>
+    ${plan.estimated ? '<p class="muted">المستوى تقديري من حجم محصلتك. اعمل اختبار المستوى في تبويب تدريب عشان يبقى دقيق.</p>' : ''}
     <div class="mt">${plan.days.map((d, i) => `
       <div class="nb-row">
         <div class="nb-head">
