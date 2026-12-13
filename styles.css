@@ -850,3 +850,15 @@ textarea.input{resize:vertical}
 .ach-ico { display: block; font-size: 1.4rem; margin-bottom: 4px; }
 .ach b { display: block; font-size: .82rem; }
 .ach small { opacity: .65; font-size: .72rem; }
+
+/* ---------- heatmap, level chart, chat ---------- */
+.heat-wrap { overflow-x: auto; padding-bottom: 6px; }
+.heat { display: flex; gap: 3px; }
+.heat-col { display: flex; flex-direction: column; gap: 3px; }
+.heat-cell { width: 10px; height: 10px; border-radius: 2px; background: rgba(255,255,255,.07); display: block; }
+.heat-cell.l1 { background: rgba(79,195,247,.35); }
+.heat-cell.l2 { background: rgba(79,195,247,.55); }
+.heat-cell.l3 { background: rgba(79,195,247,.78); }
+.heat-cell.l4 { background: #4fc3f7; }
+.lvl-svg { width: 100%; max-width: 420px; height: auto; }
+.cb-fix { margin: 2px 0 10px; padding: 6px 10px; border-radius: 10px; background: rgba(255,183,77,.12); border: 1px solid rgba(255,183,77,.3); font-size: .82rem; }

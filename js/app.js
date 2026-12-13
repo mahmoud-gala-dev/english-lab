@@ -27,6 +27,10 @@ import { initLevelTest } from './leveltest.js';
 import { initGames } from './games.js';
 import { initGames2 } from './games2.js';
 import { initLearn } from './learn.js';
+import { initWork } from './work.js';
+import { initProgress } from './progress.js';
+import { initCsv } from './csvimport.js';
+import { initChatbot } from './chatbot.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -54,11 +58,12 @@ $('tabs').addEventListener('click', (e) => {
 function showView(name) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
-  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); }
+  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); }
   if (name === 'review') renderReview();
   if (name === 'notebook') renderNotebook();
-  if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); }
+  if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); }
   if (name === 'games') { initGames(); initGames2(); }
+  if (name === 'chat') initChatbot();
   if (name === 'ai') renderAIBadge();
   if (name === 'settings') fillSettings();
   if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }
@@ -2017,6 +2022,7 @@ function renderHome() {
   renderWordGameCard();
   renderReport();
   renderChallenge();
+  initProgress();
 }
 
 

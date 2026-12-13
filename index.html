@@ -53,6 +53,7 @@
   <button class="tab" data-view="notebook"><span class="ti">📕</span><span class="tl">أخطائي</span><em>Mistakes</em></button>
   <button class="tab" data-view="train"><span class="ti">🎯</span><span class="tl">تدريب</span><em>Train</em></button>
   <button class="tab" data-view="games"><span class="ti">🎮</span><span class="tl">ألعاب</span><em>Games</em></button>
+  <button class="tab" data-view="chat"><span class="ti">💬</span><span class="tl">محادثة</span><em>Chat</em></button>
   <button class="tab tab-more" data-view="ai"><span class="ti">🤖</span><span class="tl">ذكاء اصطناعي</span><em>AI</em></button>
   <button class="tab" data-view="write"><span class="ti">✍️</span><span class="tl">اكتب</span><em>Write</em></button>
   <button class="tab" data-view="settings"><span class="ti">⚙️</span><span class="tl">الإعدادات</span><em>Settings</em></button>
@@ -66,6 +67,9 @@
   <div id="playHero"></div>
   <div class="card plan-card" id="planCard"></div>
   <div class="card" id="wgCard"></div>
+  <div class="card" id="heatCard"></div>
+  <div class="card" id="lvlChartCard"></div>
+  <div class="card" id="dueCard"></div>
   <div class="card" id="challengeCard"></div>
   <div class="card" id="reportCard">
     <div class="plan-head"><span class="plan-title">تقرير الأسبوع <em>Weekly report</em></span></div>
@@ -146,6 +150,10 @@
 </section>
 
 <!-- ============ BANK ============ -->
+<section class="view" id="view-chat">
+  <div class="card" id="chatCard"></div>
+</section>
+
 <section class="view" id="view-games">
   <div class="card" id="memCard"></div>
   <div class="card" id="mlCard"></div>
@@ -170,6 +178,8 @@
   <div class="card" id="efCard"></div>
   <div class="card" id="dictCard"></div>
   <div class="card" id="achCard"></div>
+  <div class="card" id="cmCard"></div>
+  <div class="card" id="numCard"></div>
 </section>
 
 <section class="view" id="view-notebook">
@@ -218,6 +228,7 @@
     <div id="spOutList" class="mt"></div>
   </div>
   <div class="card" id="exportCard"></div>
+  <div class="card" id="csvCard"></div>
   <div class="card" id="packsCard">
     <h2>باقات إنجليزي الشغل <em>Work packs</em></h2>
     <p class="muted">مجموعات جاهزة للستانداب، مراجعة الكود، الإيميلات، الانترفيو وكومنتات الكود. كل باقة بتنزل المحصلة بتصنيفها، والمكرر بيتخطى لوحده.</p>
