@@ -1,6 +1,6 @@
 // extras.js — meeting summary, cloze from his own sentences, and listening at different speeds
 import { store, esc, toast, speak, tokenize, recordResult, recordMistake } from './core.js';
-import { chat, hasKey } from './ai.js';
+import { chat, chatText, hasKey } from './ai.js';
 import { award } from './game.js';
 
 const $ = (id) => document.getElementById(id);
@@ -34,7 +34,7 @@ async function summarizeMeeting() {
   const st = $('mtgStatus');
   st.textContent = 'بلخص…';
   try {
-    const raw = await chat(
+    const raw = await chatText(
       'Summarise this meeting for an Egyptian Arabic speaker who works in English. Reply with JSON only: '
       + '{"title":"<short English title>","summary":"<2-3 English sentences>","actions":[{"task":"<English action item>","owner":"<name or Unassigned>","due":"<date or empty>"}],"words":[{"en":"<useful work word from the meeting>","ar":"<Egyptian Arabic meaning>"}]}\n\n'
       + text.slice(0, 6000),

@@ -661,6 +661,79 @@ function rankFallbacks(busyModel, models, exclude) {
     .sort((a, b) => score(a) - score(b));
 }
 
+/** Send one image plus a prompt. Gemini takes inline_data; the OpenAI-shaped
+    providers take an image_url data URL. Returns { text, model }. */
+export async function chatImage(prompt, dataUrl, opts = {}) {
+  const cfg = currentConfig();
+  if (!cfg.key) throw localError('مفيش مفتاح محفوظ. روح الإعدادات وحط مفتاح ' + providerLabel(cfg.provider));
+  const m = String(dataUrl || '').match(/^data:([^;]+);base64,(.+)$/);
+  if (!m) throw localError('الصورة مش مقروءة، جرب صورة تانية');
+  const mimeType = m[1];
+  const data = m[2];
+  const maxTokens = opts.maxTokens || 900;
+
+  let model = cfg.model;
+  if (!model) {
+    const picked = await refreshModels();
+    model = picked.model;
+  }
+
+  if (cfg.provider === 'gemini') {
+    const body = {
+      contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mimeType, data } }, { text: prompt }] }],
+      generationConfig: { temperature: 0.4, maxOutputTokens: Math.max(maxTokens, 1024) },
+    };
+    const out = await geminiGenerate(model, cfg.key, body);
+    const text = (out.data?.candidates?.[0]?.content?.parts || []).map((x) => x.text || '').join('').trim();
+    if (!text) {
+      const err = emptyBodyError(out.status, out.raw, out.url);
+      err.reason = 'EMPTY_REPLY';
+      throw err;
+    }
+    return { text, model };
+  }
+
+  const base = baseFor(cfg.provider, cfg.baseUrl);
+  if (!base) throw localError('اكتب Base URL في الإعدادات');
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.key}` };
+  if (cfg.provider === 'openrouter') { headers['HTTP-Referer'] = location.origin; headers['X-Title'] = 'English Lab'; }
+  const url = base + '/chat/completions';
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        model,
+        temperature: 0.4,
+        max_tokens: maxTokens,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'text', text: prompt },
+            { type: 'image_url', image_url: { url: dataUrl } },
+          ],
+        }],
+      }),
+    });
+  } catch (e) { throw networkError(e, url); }
+  const raw = await res.text();
+  if (!res.ok) throw httpErrorFromBody(res.status, raw, url, res.statusText);
+  let parsed = null;
+  try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+  const text = (parsed?.choices?.[0]?.message?.content || '').trim();
+  if (!text) throw emptyBodyError(res.status, raw, url);
+  return { text, model: parsed?.model || model };
+}
+
+/** Send one prompt and return just the text. chat() resolves to an object
+    ({text, model, ms}); every caller that wants the words uses this. */
+export async function chatText(prompt, opts = {}) {
+  const out = await chat(prompt, opts);
+  if (out && typeof out.text === 'string') return out.text;
+  return String(out == null ? '' : out);
+}
+
 /** Send one prompt. Resolves the model from the account when needed and
     switches automatically when the saved model is gone. */
 export async function chat(prompt, opts = {}) {

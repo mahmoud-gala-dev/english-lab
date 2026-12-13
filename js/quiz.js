@@ -1,12 +1,13 @@
 // quiz.js — full test mode: questions built from his own bank (pure, no DOM)
 import { normAr, normEn } from './core.js';
 
-export const TYPES = ['en2ar', 'ar2en', 'spell'];
+export const TYPES = ['en2ar', 'ar2en', 'spell', 'short'];
 
 export const TYPE_LABEL = {
   en2ar: 'إنجليزي ← عربي',
   ar2en: 'عربي ← إنجليزي',
   spell: 'اكتب الكلمة',
+  short: 'إجابة قصيرة',
 };
 
 export const KIND_LABEL = {
@@ -42,6 +43,15 @@ export function availability(bank) {
 }
 
 function makeQuestion(entry, type, pool, index) {
+  // short: the Arabic on screen, he types the English himself (no choices)
+  if (type === 'short') {
+    return {
+      id: 'q' + index, type, entryId: entry.id,
+      prompt: entry.ar || '', promptDir: 'rtl',
+      answer: entry.en, answerKind: 'en',
+      en: entry.en, ar: entry.ar, choices: null,
+    };
+  }
   if (type === 'spell') {
     return {
       id: 'q' + index, type, entryId: entry.id,
@@ -96,7 +106,7 @@ export function buildQuestions(bank, opts = {}) {
 export function gradeAnswer(q, given) {
   const value = String(given == null ? '' : given).trim();
   if (!value) return { ok: false, expected: q.answer, given: '' };
-  if (q.type === 'spell') {
+  if (q.type === 'spell' || q.type === 'short') {
     const clean = (s) => normEn(String(s || '').replace(/[.,!?;:'"…،؛]/g, ' '));
     return { ok: clean(value) === clean(q.answer), expected: q.answer, given: value };
   }

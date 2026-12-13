@@ -30,6 +30,9 @@ import { initLearn } from './learn.js';
 import { initWork } from './work.js';
 import { initProgress } from './progress.js';
 import { renderMeeting, renderCloze, renderListenSpeeds } from './extras.js';
+import { renderStarter } from './starter.js';
+import { initGrammar, renderGrammar } from './grammar.js';
+import { initMore, trackMinutes } from './more.js';
 import { initCsv } from './csvimport.js';
 import { initChatbot } from './chatbot.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
@@ -59,16 +62,16 @@ $('tabs').addEventListener('click', (e) => {
 function showView(name) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
-  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); }
+  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); }
   if (name === 'review') { renderReview(); renderCloze(); }
   if (name === 'notebook') renderNotebook();
-  if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); }
-  if (name === 'games') { initGames(); initGames2(); }
+  if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); }
+  if (name === 'games') { initGames(); initGames2(); initMore(); }
   if (name === 'chat') initChatbot();
   if (name === 'ai') { renderAIBadge(); renderMeeting(); }
   if (name === 'settings') fillSettings();
   if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }
-  if (name === 'play') renderHome();
+  if (name === 'play') { renderHome(); initMore(); }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1714,6 +1717,8 @@ function fillSettings() {
   const data = new Blob([localStorage.getItem('englishlab.v1') || '']).size;
   $('dataStatus').textContent = `${bankStats().total} عنصر محفوظ — حجم البيانات ${(data / 1024).toFixed(1)} كيلوبايت`;
   fillVoices();
+  const acc = $('accentSel');
+  if (acc) acc.value = s.accent || 'en-US';
 }
 
 function fillModelSelect(models, current) {
@@ -1835,6 +1840,19 @@ function fillVoices() {
 }
 
 $('voiceSel').addEventListener('change', (e) => { settings().voiceURI = e.target.value; store.save(); });
+
+const accentSel = $('accentSel');
+if (accentSel) {
+  accentSel.addEventListener('change', (e) => {
+    settings().accent = e.target.value;
+    // a hand-picked voice from the other accent would win over the choice, so drop it
+    settings().voiceURI = '';
+    store.save();
+    fillVoices();
+    toast('اللهجة اتغيرت لـ ' + e.target.value);
+    speak('This is how I sound now.');
+  });
+}
 $('rateRange').addEventListener('input', (e) => {
   settings().rate = Number(e.target.value);
   $('rateVal').textContent = Number(e.target.value).toFixed(2);
@@ -2293,6 +2311,7 @@ initSpeech();
 initSyncUI();
 initInstall();
 initPwaUI();
+trackMinutes();
 renderHome();
 renderWriteBar();
 if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;

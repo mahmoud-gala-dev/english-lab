@@ -1,7 +1,7 @@
 // games2.js — the AI-flavoured shelf: work roleplay, bot match, idioms, word of the day
 import { store, esc, toast, speak, normEn, recordResult, recordMistake } from './core.js';
 import { award } from './game.js';
-import { chat, hasKey } from './ai.js';
+import { chat, chatText, hasKey } from './ai.js';
 
 const $ = (id) => document.getElementById(id);
 const Recognition = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
@@ -101,7 +101,7 @@ async function sendRoleplay() {
   fb.innerHTML = '<span class="muted">بقرأ ردك…</span>';
   try {
     const history = rp.turns.map((t) => `me: ${t.me}\n${rp.scene.title}: ${t.ai}`).join('\n');
-    const raw = await chat(
+    const raw = await chatText(
       `You are ${rp.scene.role}. The learner is an Egyptian Arabic speaker practising work English.\n`
       + `Conversation so far:\n${history}\n\nHis last reply: "${text}"\n\n`
       + 'Answer in character in 1-2 short English sentences. Then on a new line write exactly: SCORE: <0-10> and on the next line FEEDBACK: <one short sentence in Egyptian Arabic about his English, grammar or word choice>.',
@@ -339,7 +339,7 @@ async function checkWordOfDay() {
   const status = $('wodStatus');
   status.textContent = 'بصحح…';
   try {
-    const raw = await chat(`Correct this English sentence written by an Egyptian learner, using the word "${w.en}". Reply in Egyptian Arabic with one line of feedback and then the corrected sentence in English.\n\nSentence: ${text}`, { maxOutputTokens: 200 });
+    const raw = await chatText(`Correct this English sentence written by an Egyptian learner, using the word "${w.en}". Reply in Egyptian Arabic with one line of feedback and then the corrected sentence in English.\n\nSentence: ${text}`, { maxOutputTokens: 200 });
     status.textContent = '';
     store.state.wod = { day: dayKey(), word: w.en };
     store.save();

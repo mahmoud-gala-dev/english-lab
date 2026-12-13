@@ -1,6 +1,6 @@
 // work.js — the commit/PR writer (Arabic in, professional English out) and the numbers/date/currency drill
 import { store, esc, toast, recordResult, recordMistake } from './core.js';
-import { chat, hasKey } from './ai.js';
+import { chat, chatText, hasKey } from './ai.js';
 import { award } from './game.js';
 
 const $ = (id) => document.getElementById(id);
@@ -34,7 +34,7 @@ async function writeCommit(kind) {
     const prompt = kind === 'commit'
       ? 'Turn this Arabic description of a code change into a conventional commit message in English. Reply with the message only, first line under 72 characters, then an optional body of 2-3 bullet points. Then a line "WORDS:" followed by 3 useful English words from the message with their Egyptian Arabic meaning, comma separated.\n\n'
       : 'Turn this Arabic description into a pull request description in English: a short "What" paragraph, then "Changes" bullets, then "Testing" bullets. Then a line "WORDS:" followed by 3 useful English words with Egyptian Arabic meaning, comma separated.\n\n';
-    const raw = await chat(prompt + ar.slice(0, 2000), { maxOutputTokens: 700 });
+    const raw = await chatText(prompt + ar.slice(0, 2000), { maxOutputTokens: 700 });
     st.textContent = '';
     const out = String(raw || '');
     const [main, words] = out.split(/WORDS:/i);

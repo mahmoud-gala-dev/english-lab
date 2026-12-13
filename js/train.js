@@ -6,7 +6,7 @@ import {
   store, esc, toast, addToBank, normEn, normAr, recordResult, recordMistake, speak, tokenize,
 } from './core.js';
 import { award } from './game.js';
-import { chat, hasKey } from './ai.js';
+import { chat, chatText, hasKey } from './ai.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -142,7 +142,7 @@ export async function extractWorkWords() {
   status.textContent = 'بقرأ النص…';
   const known = (store.state.bank || []).map((e) => e.en).filter(Boolean).slice(0, 300).join(', ');
   try {
-    const raw = await chat(
+    const raw = await chatText(
       'من النص ده، استخرج الكلمات والعبارات الإنجليزية المفيدة لشخص بيتعلم إنجليزي الشغل (مصطلحات تقنية أو مكتبية). '
       + 'استبعد أي حاجة موجودة في القائمة دي: ' + known + '. '
       + 'رد بـ JSON فقط بالشكل: [{"en":"...","ar":"الترجمة بالمصري"}]. من ٥ لـ ١٢ عنصر.\n\nالنص:\n' + text.slice(0, 6000),

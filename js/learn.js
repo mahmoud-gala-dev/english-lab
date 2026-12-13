@@ -1,6 +1,6 @@
 // learn.js — curriculum, email corrector, personal dictionary, achievements
 import { store, esc, toast, normEn } from './core.js';
-import { chat, hasKey } from './ai.js';
+import { chat, chatText, hasKey } from './ai.js';
 import { PACKS } from './packs.js';
 import { award } from './game.js';
 
@@ -116,7 +116,7 @@ async function fixEmail() {
   const st = $('efStatus');
   st.textContent = 'بصحح…';
   try {
-    const raw = await chat(
+    const raw = await chatText(
       'Correct this work email written by an Egyptian learner. Reply in this exact shape:\n'
       + 'FIXED:\n<the corrected email in English, ready to send>\n'
       + 'CHANGES:\n- <each change, in Egyptian Arabic, one per line>\n\nEmail:\n' + text.slice(0, 4000),

@@ -1,7 +1,7 @@
 // chatbot.js — the conversation partner: pick a topic, talk in English, corrections without stopping,
 // and a scored summary at the end that feeds the error notebook.
 import { store, esc, toast, speak, recordResult, recordMistake } from './core.js';
-import { chat, hasKey } from './ai.js';
+import { chat, chatText, hasKey } from './ai.js';
 import { award } from './game.js';
 
 const $ = (id) => document.getElementById(id);
@@ -92,7 +92,7 @@ async function sendConvo() {
   fb.innerHTML = '<span class="muted">بيفكر…</span>';
   try {
     const history = convo.turns.slice(-10).map((t) => `${t.role === 'me' ? 'LEARNER' : 'PARTNER'}: ${t.text}`).join('\n');
-    const raw = await chat(`${SYSTEM(convo.level, convo.topic.en)}\n\nConversation:\n${history}`, { maxOutputTokens: 400 });
+    const raw = await chatText(`${SYSTEM(convo.level, convo.topic.en)}\n\nConversation:\n${history}`, { maxOutputTokens: 400 });
     const parsed = parseJsonLoose(raw);
     const reply = (parsed && parsed.reply) || String(raw || '').slice(0, 300);
     const corr = parsed && parsed.correction;
@@ -133,7 +133,7 @@ async function endConvo() {
   fb.innerHTML = '<span class="muted">بقيّم المحادثة…</span>';
   try {
     const transcript = convo.turns.map((t) => `${t.role === 'me' ? 'LEARNER' : 'PARTNER'}: ${t.text}`).join('\n');
-    const raw = await chat(
+    const raw = await chatText(
       `Evaluate this English conversation practice for an Egyptian Arabic speaker at level ${convo.level}. `
       + 'Reply with JSON only: {"score":<0-100>,"summary":"<2 lines in Egyptian Arabic>","strengths":["<in Arabic>"],"weak":["<specific English structures or words to work on>"],"next":["<3 concrete next steps in Arabic>"]}\n\n'
       + transcript.slice(0, 4000),

@@ -862,3 +862,17 @@ textarea.input{resize:vertical}
 .heat-cell.l4 { background: #4fc3f7; }
 .lvl-svg { width: 100%; max-width: 420px; height: auto; }
 .cb-fix { margin: 2px 0 10px; padding: 6px 10px; border-radius: 10px; background: rgba(255,183,77,.12); border: 1px solid rgba(255,183,77,.3); font-size: .82rem; }
+
+/* ---------- grammar + more (batch 4) ---------- */
+.card.soft { background: var(--card2); border: 1px solid var(--bd); }
+.gram-rule {
+  display: flex; align-items: center; gap: 8px; justify-content: space-between;
+  width: 100%; margin-bottom: 8px; text-align: right; padding: 10px 12px;
+}
+.gram-rule small { color: var(--mut); font-size: 11px; }
+.gram-opt { min-width: 110px; }
+.photo-preview {
+  max-width: 100%; max-height: 320px; border-radius: 12px;
+  border: 1px solid var(--bd); display: block; margin-bottom: 8px;
+}
+.srs-front { font-size: 20px; font-weight: 700; margin: 10px 0; line-height: 1.6; }

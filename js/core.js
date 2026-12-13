@@ -54,6 +54,7 @@ const DEFAULT = {
     modelLists: {},
     baseUrl: '',
     voiceURI: '',
+    accent: 'en-US',
     rate: 0.9,
   },
   bank: [],
@@ -248,6 +249,14 @@ export function recordResult(entry) {
     ...entry,
   });
   if (s.results.length > 60) s.results.length = 60;
+  // personal best per exercise type, so he competes with himself
+  const type = entry && entry.type;
+  if (type && typeof entry.score === 'number') {
+    if (!s.game) s.game = {};
+    if (!s.game.bests || typeof s.game.bests !== 'object') s.game.bests = {};
+    const prev = Number(s.game.bests[type]) || 0;
+    if (entry.score > prev) s.game.bests[type] = entry.score;
+  }
   store.save();
   return s.results[0];
 }
@@ -340,9 +349,15 @@ export function speak(text, rateOverride) {
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   const s = store.state.settings;
-  u.lang = 'en-US';
+  const accent = s.accent || 'en-US';
+  u.lang = accent;
   u.rate = rateOverride || s.rate || 0.9;
-  const v = englishVoices().find((x) => x.voiceURI === s.voiceURI);
+  const voices = englishVoices();
+  // a voice he picked by hand wins; otherwise the first voice for his accent
+  const picked = voices.find((x) => x.voiceURI === s.voiceURI);
+  const byAccent = voices.find((x) => String(x.lang || '').replace('_', '-').toLowerCase() === accent.toLowerCase())
+    || voices.find((x) => String(x.lang || '').toLowerCase().startsWith(accent.slice(0, 2)));
+  const v = picked || byAccent;
   if (v) u.voice = v;
   window.speechSynthesis.speak(u);
 }

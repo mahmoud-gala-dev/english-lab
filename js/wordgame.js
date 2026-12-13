@@ -3,7 +3,7 @@
 // round's theme line when a key is set; without a key the game still runs.
 import { store, esc, toast, recordMistake, recordResult } from './core.js';
 import { award } from './game.js';
-import { hasKey, chat } from './ai.js';
+import { hasKey, chat, chatText } from './ai.js';
 
 const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -69,7 +69,7 @@ export async function startWordGame() {
   startTimer();
   if (hasKey()) {
     try {
-      const line = await chat('اكتب عنوان قصير جدًا (٣ كلمات بالعربي) لتحدي مطابقة كلمات إنجليزي. رد بالعنوان بس.', { maxOutputTokens: 40 });
+      const line = await chatText('اكتب عنوان قصير جدًا (٣ كلمات بالعربي) لتحدي مطابقة كلمات إنجليزي. رد بالعنوان بس.', { maxOutputTokens: 40 });
       const t = String(line || '').trim().split('\n')[0].slice(0, 40);
       if (t && round) { round.theme = t; const el = document.getElementById('wgTheme'); if (el) el.textContent = t; }
     } catch (e) { /* the AI line is decoration: the game runs without it */ }

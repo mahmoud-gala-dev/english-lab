@@ -70,6 +70,10 @@
   <div class="card" id="heatCard"></div>
   <div class="card" id="lvlChartCard"></div>
   <div class="card" id="dueCard"></div>
+  <div class="card" id="goalCard"></div>
+  <div class="card" id="bedCard"></div>
+  <div class="card" id="studentCard"></div>
+  <div class="card" id="pdfCard"></div>
   <div class="card" id="challengeCard"></div>
   <div class="card" id="reportCard">
     <div class="plan-head"><span class="plan-title">تقرير الأسبوع <em>Weekly report</em></span></div>
@@ -155,6 +159,7 @@
 </section>
 
 <section class="view" id="view-games">
+  <div class="card" id="bestCard"></div>
   <div class="card" id="memCard"></div>
   <div class="card" id="mlCard"></div>
   <div class="card" id="rfCard"></div>
@@ -180,6 +185,10 @@
   <div class="card" id="achCard"></div>
   <div class="card" id="cmCard"></div>
   <div class="card" id="numCard"></div>
+  <div class="card" id="gramCard"></div>
+  <div class="card" id="ghCard"></div>
+  <div class="card" id="photoCard"></div>
+  <div class="card" id="saCard"></div>
   <div class="card" id="lsCard"></div>
 </section>
 
@@ -231,6 +240,7 @@
   </div>
   <div class="card" id="exportCard"></div>
   <div class="card" id="csvCard"></div>
+  <div class="card" id="starterCard"></div>
   <div class="card" id="packsCard">
     <h2>باقات إنجليزي الشغل <em>Work packs</em></h2>
     <p class="muted">مجموعات جاهزة للستانداب، مراجعة الكود، الإيميلات، الانترفيو وكومنتات الكود. كل باقة بتنزل المحصلة بتصنيفها، والمكرر بيتخطى لوحده.</p>
@@ -499,6 +509,14 @@
       <label class="field grow">
         <span>السرعة: <b id="rateVal">0.9</b></span>
         <input type="range" id="rateRange" min="0.5" max="1.3" step="0.05" value="0.9">
+      </label>
+      <label class="field grow">
+        <span>اللهجة <em>Accent</em></span>
+        <select class="input" id="accentSel">
+          <option value="en-US">أمريكي American</option>
+          <option value="en-GB">بريطاني British</option>
+          <option value="en-AU">أسترالي Australian</option>
+        </select>
       </label>
       <button class="btn" id="voiceTest">جرّب الصوت</button>
     </div>
