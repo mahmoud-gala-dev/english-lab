@@ -7,7 +7,7 @@ import {
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
 import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refreshModels, aiErrorReport } from './ai.js';
 import { runBulk } from './bulk.js';
-import { createLetterDrill, typeChar as letterType, backspace as letterBack, jumpTo as letterJump, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
+import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
 import * as game from './game.js';
 import { parseJSONText, previewItems, applyItems, summaryText } from './importer.js';
@@ -861,6 +861,7 @@ $('drillInput').addEventListener('input', () => {
   if (!drill) return;
   drill.hintIdx = -1;
   renderDrill();
+  syncLetters();
 });
 $('drillInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); checkDrill(); }
@@ -895,14 +896,32 @@ $('drillNext').addEventListener('click', () => {
 let letterDrill = null;
 let letterHintIdx = -1;
 
+function letterModeOn() { return store.state.settings.letterMode !== false; }
+
+/** Letter mode mirrors the textarea; full-text mode leaves it as it was. */
+function applyDrillMode() {
+  const on = letterModeOn();
+  $('lettersWrap').hidden = !on;
+  $('letterNow').hidden = !on;
+  $('letterBarWrap').hidden = !on;
+  $('drillCheck').hidden = on;
+  $('modeLetters').classList.toggle('primary', on);
+  $('modeWords').classList.toggle('primary', !on);
+}
+
 function startLetterDrill(text) {
   letterDrill = createLetterDrill(text);
   letterHintIdx = -1;
-  const input = $('letterInput');
-  if (!input) return;
-  input.value = '';
-  input.disabled = false;
+  applyDrillMode();
+  syncLetters();
+}
+
+/** The textarea is the only place he types: the strip is its live mirror. */
+function syncLetters() {
+  if (!letterDrill || !drill) return;
+  const res = syncFromText(letterDrill, $('drillInput').value);
   renderLetters();
+  if (res && res.finished && letterModeOn() && $('drillResult').hidden) finishLetterDrill();
 }
 
 function letterCellHtml(cell, i) {
@@ -936,7 +955,7 @@ function renderLetters() {
   }
   if (L.lastWrong >= 0) {
     const exp = L.chars[L.lastWrong].ch;
-    now.innerHTML = `الغلط في الحرف <b>${L.lastWrong + 1}</b>: انت كتبت <span class="miss">${esc(L.typed[L.lastWrong] || '')}</span> والمطلوب <b>${exp === ' ' ? 'مسافة' : esc(exp)}</b> — صحّحه وكمّل.`;
+    now.innerHTML = `الغلط في الحرف <b>${L.lastWrong + 1}</b>: كتبت <span class="miss">${esc(L.typed[L.lastWrong] || '')}</span> والمطلوب <b>${exp === ' ' ? 'مسافة' : esc(exp)}</b> — صحّحه في الخانة فوق.`;
     return;
   }
   const next = nextExpected(L);
@@ -970,7 +989,7 @@ function finishLetterDrill() {
       <button class="btn sm" id="drillAgain">جرّب الكلمات تاني</button>
     </div>`;
   $('drillResult').hidden = false;
-  $('letterInput').disabled = true;
+  $('drillInput').disabled = true;
   addToBank({
     kind: 'sentence', en: drill.en, ar: drill.ar, category: 'كتابة',
     source: 'writing', notes: `حرف بحرف: ${score}% (${L.mistakes} غلطة)`,
@@ -978,49 +997,52 @@ function finishLetterDrill() {
   renderStats();
   $('letterAgain')?.addEventListener('click', () => {
     $('drillResult').hidden = true;
+    $('drillInput').disabled = false;
+    $('drillInput').value = '';
+    renderDrill();
     startLetterDrill(drill.en);
-    $('letterInput').focus();
+    $('drillInput').focus();
   });
   $('drillAgain')?.addEventListener('click', () => {
-    $('drillInput').value = '';
-    $('drillInput').disabled = false;
     $('drillResult').hidden = true;
+    $('drillInput').disabled = false;
+    $('drillInput').value = '';
     renderDrill();
     startLetterDrill(drill.en);
     $('drillInput').focus();
   });
 }
 
-$('letterInput').addEventListener('input', (e) => {
-  if (!letterDrill || letterDrill.finished) { e.target.value = ''; return; }
-  const val = e.target.value;
-  if (!val) return;
-  const ch = Array.from(val).pop();
-  e.target.value = '';
-  letterType(letterDrill, ch);
-  letterHintIdx = -1;
-  renderLetters();
-  if (letterDrill.finished) finishLetterDrill();
+$('modeLetters').addEventListener('click', () => {
+  store.state.settings.letterMode = true;
+  store.save();
+  applyDrillMode();
+  syncLetters();
+  $('drillInput').focus();
 });
-$('letterInput').addEventListener('keydown', (e) => {
-  if (e.key === 'Backspace') {
-    e.preventDefault();
-    if (letterDrill && letterBack(letterDrill)) { letterHintIdx = -1; renderLetters(); }
-  }
-  if (e.key === 'Enter') e.preventDefault();
+$('modeWords').addEventListener('click', () => {
+  store.state.settings.letterMode = false;
+  store.save();
+  applyDrillMode();
+  $('drillInput').focus();
 });
 $('letterStrip').addEventListener('click', (e) => {
   const cell = e.target.closest('[data-i]');
   if (!cell || !letterDrill) return;
   const i = Number(cell.dataset.i);
-  if (letterJump(letterDrill, i)) { letterHintIdx = -1; renderLetters(); $('letterInput').focus(); }
-  else toast('ترجع بس للحرف اللي وصلت له، أو ابدأ من الأول', 'bad');
+  letterHint(letterDrill, i);
+  letterHintIdx = i;
+  renderLetters();
+  const ta = $('drillInput');
+  ta.focus();
+  try { ta.setSelectionRange(i, i); } catch (err) { /* ignore */ }
+  setTimeout(() => { letterHintIdx = -1; if (letterDrill) renderLetters(); }, 2200);
 });
 $('letterHint').addEventListener('click', () => {
   if (!letterDrill || letterDrill.finished) return;
-  const ch = letterHint(letterDrill, letterDrill.pos);
+  const ch = letterHint(letterDrill, letterDrill.lastWrong >= 0 ? letterDrill.lastWrong : letterDrill.pos);
   if (!ch) return;
-  letterHintIdx = letterDrill.pos;
+  letterHintIdx = letterDrill.lastWrong >= 0 ? letterDrill.lastWrong : letterDrill.pos;
   renderLetters();
   setTimeout(() => { letterHintIdx = -1; if (letterDrill) renderLetters(); }, 2200);
 });

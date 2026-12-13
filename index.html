@@ -278,22 +278,25 @@
     <div class="bar"><i id="drillBar"></i></div>
 
     <div class="letters-card">
-      <div class="row between mt">
+      <div class="row between mt wrap">
         <b class="letters-title">حرف بحرف <em>Letter by letter</em></b>
         <div class="row gap wrap">
+          <button class="btn sm" id="modeLetters">حرف بحرف</button>
+          <button class="btn sm" id="modeWords">نص كامل</button>
           <span class="pill" id="letterPos" dir="ltr">0 / 0</span>
           <span class="pill" id="letterMistakes">أخطاء: 0</span>
           <button class="btn sm" id="letterHint">تلميح الحرف</button>
         </div>
       </div>
-      <div class="letters" id="letterStrip" dir="auto"></div>
-      <div class="letter-now" id="letterNow"></div>
-      <input class="input letter-input" id="letterInput" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتب الحرف الجاي هنا…">
-      <div class="bar mt"><i id="letterBar"></i></div>
+      <div id="lettersWrap">
+        <div class="letters" id="letterStrip" dir="auto"></div>
+      </div>
     </div>
     <div class="combo-line" id="comboLine" hidden></div>
 
     <textarea id="drillInput" dir="ltr" rows="2" placeholder="Type the English sentence here…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="letter-now" id="letterNow" hidden></div>
+    <div class="bar mt" id="letterBarWrap" hidden><i id="letterBar"></i></div>
 
     <div class="row wrap gap mt">
       <button class="btn" id="drillHint">كلمة تلميح</button>

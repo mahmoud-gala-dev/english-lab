@@ -1,4 +1,6 @@
-// letters.js — letter-by-letter model for the writing drill (pure, no DOM)
+// letters.js — letter-by-letter model for the writing drill (pure, no DOM).
+// The state is derived from the textarea's text, so typing and deleting there
+// is all the trainer needs.
 export const KIND = { letter: 'letter', space: 'space', punct: 'punct' };
 
 /** Fold a single character so small Arabic/English spelling variants still match. */
@@ -39,66 +41,53 @@ export function createLetterDrill(text) {
     typed: chars.map(() => ''),
     status: chars.map(() => 'todo'),   // todo | ok | wrong
     pos: 0,
+    wrongSeen: new Set(),              // every position that was ever wrong
     mistakes: 0,
     hints: 0,
-    run: 0,
     bestRun: 0,
     finished: false,
     lastWrong: -1,
   };
 }
 
-/** Type one character at the current position. A wrong character never advances. */
-export function typeChar(L, ch) {
-  if (!L || L.finished) return { ok: false, ignored: true };
-  const i = L.pos;
-  if (i >= L.chars.length) return { ok: false, ignored: true };
-  const expected = L.chars[i].ch;
-  L.typed[i] = ch;
-  if (sameChar(expected, ch)) {
-    L.status[i] = 'ok';
-    L.pos = i + 1;
-    L.run += 1;
-    if (L.run > L.bestRun) L.bestRun = L.run;
-    L.lastWrong = -1;
-    if (L.pos >= L.chars.length) L.finished = true;
-    return { ok: true, index: i, expected, done: L.finished };
-  }
-  L.status[i] = 'wrong';
-  L.mistakes += 1;
-  L.run = 0;
-  L.lastWrong = i;
-  return { ok: false, index: i, expected, typed: ch };
-}
+/**
+ * Rebuild the strip from what the textarea currently holds.
+ * A wrong character stays marked at its exact position, and the position is
+ * remembered in the mistake count even after it is fixed.
+ */
+export function syncFromText(L, text) {
+  if (!L) return null;
+  const typed = Array.from(String(text == null ? '' : text));
+  L.typed = L.chars.map((_, i) => typed[i] || '');
+  L.status = L.chars.map((_, i) => {
+    if (i >= typed.length) return 'todo';
+    return sameChar(L.chars[i].ch, typed[i]) ? 'ok' : 'wrong';
+  });
 
-export function backspace(L) {
-  if (!L || L.finished) return false;
-  if (L.status[L.pos] === 'wrong') {
-    L.status[L.pos] = 'todo';
-    L.typed[L.pos] = '';
-    L.lastWrong = -1;
-    return true;
-  }
-  if (L.pos === 0) return false;
-  const i = L.pos - 1;
-  L.pos = i;
-  L.status[i] = 'todo';
-  L.typed[i] = '';
-  L.run = 0;
-  return true;
-}
+  let run = 0;
+  let best = 0;
+  let lastWrong = -1;
+  let wrongNow = 0;
+  L.status.forEach((st, i) => {
+    if (st === 'ok') {
+      run += 1;
+      if (run > best) best = run;
+      return;
+    }
+    run = 0;
+    if (st === 'wrong') {
+      wrongNow += 1;
+      L.wrongSeen.add(i);
+      if (lastWrong < 0) lastWrong = i;
+    }
+  });
 
-/** Jump back to a character to fix it (never forward past what he has reached). */
-export function jumpTo(L, i) {
-  if (!L || L.finished) return false;
-  if (i < 0 || i >= L.chars.length) return false;
-  if (i > L.pos) return false;
-  L.pos = i;
-  L.status[i] = 'todo';
-  L.typed[i] = '';
-  L.run = 0;
-  L.lastWrong = -1;
-  return true;
+  if (best > L.bestRun) L.bestRun = best;
+  L.lastWrong = lastWrong;
+  L.mistakes = L.wrongSeen.size;
+  L.pos = Math.min(typed.length, L.chars.length);
+  L.finished = L.chars.length > 0 && typed.length >= L.chars.length && wrongNow === 0;
+  return { lastWrong, pos: L.pos, finished: L.finished, wrongNow };
 }
 
 export function hintAt(L, i) {
