@@ -9,6 +9,7 @@ import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refre
 import { runBulk } from './bulk.js';
 import { buildQuestions, gradeAnswer, weakSpots, summarize, availability, TYPE_LABEL, KIND_LABEL as QKIND_LABEL } from './quiz.js';
 import { findGroups, resultsFor, whyKeep } from './dupes.js';
+import { renderReview, initReview } from './review.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -37,6 +38,7 @@ function showView(name) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
   if (name === 'bank') renderBank();
+  if (name === 'review') renderReview();
   if (name === 'ai') renderAIBadge();
   if (name === 'settings') fillSettings();
   if (name === 'write') { renderWriteStats(); renderWriteBar(); }
@@ -2218,6 +2220,7 @@ $('levelUp')?.addEventListener('click', () => { $('levelUp').hidden = true; });
 
 /* ================= GAME boot ================= */
 game.initGame();
+initReview();
 renderHome();
 renderWriteBar();
 if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;

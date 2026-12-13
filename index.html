@@ -49,6 +49,7 @@
   <button class="tab on" data-view="play"><span class="ti">🏠</span><span class="tl">العب</span><em>Play</em></button>
   <button class="tab" data-view="translate"><span class="ti">🌐</span><span class="tl">ترجمة</span><em>Translate</em></button>
   <button class="tab" data-view="bank"><span class="ti">📚</span><span class="tl">المحصلة</span><em>Bank</em></button>
+  <button class="tab" data-view="review"><span class="ti">📅</span><span class="tl">مراجعة</span><em>Review</em></button>
   <button class="tab tab-more" data-view="ai"><span class="ti">🤖</span><span class="tl">ذكاء اصطناعي</span><em>AI</em></button>
   <button class="tab" data-view="write"><span class="ti">✍️</span><span class="tl">اكتب</span><em>Write</em></button>
   <button class="tab" data-view="settings"><span class="ti">⚙️</span><span class="tl">الإعدادات</span><em>Settings</em></button>
@@ -134,6 +135,35 @@
 </section>
 
 <!-- ============ BANK ============ -->
+<section class="view" id="view-review">
+  <div class="card">
+    <h2>مراجعة النهاردة <em>Review</em></h2>
+    <p class="muted">كل عنصر في المحصلة له جدول: جديد، بيتعلم، ومراجعة. الشاشة دي بترجّعلك كل كلمة قبل ما تتنسي، وانت اللي بتقول حفظتها إزاي.</p>
+    <div id="srsStats" class="row gap wrap mt"></div>
+    <div class="row gap mt">
+      <button class="btn primary" id="srsStart">ابدأ المراجعة</button>
+    </div>
+  </div>
+  <div class="card" id="srsCard" hidden>
+    <div class="row gap wrap" style="justify-content:space-between">
+      <span class="pill" id="srsProgress"></span>
+      <span class="muted">قيّم نفسك بصراحة، الجدول بيتظبط على أساسها</span>
+    </div>
+    <div id="srsPrompt" class="mt"></div>
+    <div id="srsAnswer" class="mt" hidden></div>
+    <div class="row gap wrap mt">
+      <button class="btn primary" id="srsReveal">إظهار الإجابة</button>
+    </div>
+    <div class="row gap wrap mt" id="srsGrades" hidden>
+      <button class="btn sm" data-grade="again">تاني · Again</button>
+      <button class="btn sm" data-grade="hard">صعب · Hard</button>
+      <button class="btn sm primary" data-grade="good">كويس · Good</button>
+      <button class="btn sm" data-grade="easy">سهل · Easy</button>
+    </div>
+  </div>
+  <div class="card" id="srsDone" hidden></div>
+</section>
+
 <section class="view" id="view-bank">
   <div class="hero">
     <div>
