@@ -527,7 +527,11 @@ function emptyAnswerError(info) {
   const err = emptyBodyError(status || 200, raw, url);
   err.reason = reason;
   err.finishReason = finish || '';
-  err.message = head + (err.rawSnippet ? ` — أول ${err.rawSnippet.length} حرف: ${err.rawSnippet}` : ' — الـ body كان فاضي خالص');
+  // a named finish reason explains itself; only a plain empty reply needs the raw body
+  const rawNote = reason === 'EMPTY_REPLY'
+    ? (err.rawSnippet ? ` — أول ${err.rawSnippet.length} حرف: ${err.rawSnippet}` : ' — الـ body كان فاضي خالص')
+    : '';
+  err.message = head + rawNote;
   return err;
 }
 
