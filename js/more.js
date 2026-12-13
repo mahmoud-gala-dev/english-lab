@@ -513,7 +513,8 @@ function levelOf() {
 function weekPlan() {
   const s = store.state;
   const wk = weekKey();
-  if (s.plan7 && s.plan7.week === wk) return s.plan7;
+  // a plan stored before the estimate flag existed is rebuilt once
+  if (s.plan7 && s.plan7.week === wk && s.plan7.estimated !== undefined) return s.plan7;
   const weak = weakRules(7).map((w) => w.rule);
   const rules = weak.length ? weak : RULES.slice(0, 7);
   const level = levelOf().level;
