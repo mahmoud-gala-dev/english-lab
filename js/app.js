@@ -1320,7 +1320,9 @@ function startQuestionTimer() {
 
 function renderQuizQuestion() {
   const el = $('playQuiz');
+  if (!quiz) { renderQuizCard(); return; }
   const q = quiz.questions[quiz.idx];
+  if (!q) { finishQuiz(); return; }
   const total = quiz.questions.length;
   const answered = quiz.answers[quiz.idx];
   const correctSoFar = quiz.answers.filter((x) => x && x.ok).length;
@@ -1402,14 +1404,18 @@ function nextQuestion() {
 }
 
 function finishQuiz() {
-  const total = quiz.questions.length;
-  const answers = quiz.answers;
+  // clear the running quiz first: awarding XP re-renders the home view, and that
+  // must not try to draw a question that no longer exists
+  const current = quiz;
+  quiz = null;
+  const total = current.questions.length;
+  const answers = current.answers;
   const correct = answers.filter((a) => a && a.ok).length;
   const score = Math.round((correct / total) * 100);
-  const wrong = quiz.questions.filter((q, i) => !(answers[i] && answers[i].ok));
-  const ms = Date.now() - quiz.startedAt;
-  const bestCombo = quiz.bestCombo;
-  const questions = quiz.questions;
+  const wrong = current.questions.filter((q, i) => !(answers[i] && answers[i].ok));
+  const ms = Date.now() - current.startedAt;
+  const bestCombo = current.bestCombo;
+  const questions = current.questions;
   const xp = grantDrillRewards(score, bestCombo, {
     kind: 'quiz', correct, total, weak: wrong.map((q) => q.en), label: 'اختبار كامل',
   });
@@ -1443,7 +1449,6 @@ function finishQuiz() {
   </div>`;
   $('quizAgain').addEventListener('click', () => { quiz = null; startQuiz(); });
   $('quizClose').addEventListener('click', () => { quiz = null; renderQuizCard(); renderResultsCard(); });
-  quiz = null;
   renderResultsCard();
 }
 
