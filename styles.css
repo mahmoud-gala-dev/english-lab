@@ -816,3 +816,13 @@ textarea.input{resize:vertical}
 .lg-choice.miss { background: rgba(255,99,99,.2); border-color: #ff6363; }
 .pc-line { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .pc-line b { opacity: .7; font-weight: 600; font-size: .85rem; }
+
+/* ---------- weekly challenge ---------- */
+.ch-bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.1); overflow: hidden; margin-top: 8px; }
+.ch-bar i { display: block; height: 100%; background: linear-gradient(90deg,#4fc3f7,#7bd88f); }
+.ch-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; }
+.ch-day { text-align: center; padding: 8px 2px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: .8rem; }
+.ch-day.on { background: rgba(76,217,123,.22); }
+.ch-day.today { outline: 1px solid #4fc3f7; }
+.ch-day b { display: block; font-size: 1rem; }
+.ch-summary { white-space: pre-wrap; font-size: .85rem; line-height: 1.7; background: rgba(255,255,255,.04); padding: 10px 12px; border-radius: 12px; margin: 0; }

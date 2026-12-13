@@ -21,6 +21,8 @@ import { initInstall, initPwaUI } from './appinstall.js';
 import { renderReport } from './report.js';
 import { initTrain } from './train.js';
 import { initListen } from './listen.js';
+import { renderChallenge } from './challenge.js';
+import { renderExport } from './exportlab.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -48,7 +50,7 @@ $('tabs').addEventListener('click', (e) => {
 function showView(name) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
-  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); }
+  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); }
   if (name === 'review') renderReview();
   if (name === 'notebook') renderNotebook();
   if (name === 'train') { initTrain(); initListen(); }
@@ -2009,6 +2011,7 @@ function renderHome() {
   renderPlan();
   renderWordGameCard();
   renderReport();
+  renderChallenge();
 }
 
 
