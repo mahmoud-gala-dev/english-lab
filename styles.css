@@ -612,3 +612,31 @@ textarea.input{resize:vertical}
 @media (min-width:761px){
   .hud{max-width:520px; margin-inline-start:auto}
 }
+
+/* ---------- full test + results ---------- */
+.quiz-card .quiz-prompt{font-size:1.3rem; font-weight:600; margin:14px 0; line-height:1.7; overflow-wrap:anywhere}
+.quiz-choices{display:grid; gap:8px}
+.quiz-choice{padding:12px 14px; border-radius:12px; border:1px solid var(--bd); background:var(--card2); color:var(--tx); font:inherit; font-size:1rem; cursor:pointer; text-align:start; transition:.15s}
+.quiz-choice:hover:not(:disabled){border-color:var(--ac)}
+.quiz-choice:disabled{cursor:default}
+.quiz-choice.right{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 14%,transparent); color:var(--ok)}
+.quiz-choice.wrong{border-color:var(--bad); background:color-mix(in srgb,var(--bad) 14%,transparent); color:var(--bad); text-decoration:line-through}
+.quiz-timer{height:6px; border-radius:99px; background:var(--card2); overflow:hidden; margin-top:10px; border:1px solid var(--bd)}
+.quiz-timer i{display:block; height:100%; background:var(--ac); transition:width .1s linear}
+.quiz-feedback{margin-top:12px; font-size:.95rem; line-height:1.9}
+.quiz-feedback.ok{color:var(--ok)}
+.quiz-feedback.bad{color:var(--bad)}
+.quiz-breakdown{margin-top:12px; display:grid; gap:6px; max-height:340px; overflow:auto}
+.qb-row{display:grid; grid-template-columns:auto 1fr; gap:8px; padding:8px 10px; border:1px solid var(--bd); border-radius:10px; background:var(--card2)}
+.qb-row.ok{border-color:color-mix(in srgb,var(--ok) 35%,var(--bd))}
+.qb-row.bad{border-color:color-mix(in srgb,var(--bad) 35%,var(--bd))}
+.qb-q{font-size:.9rem}
+.qb-a{font-size:.85rem; color:var(--ok)}
+.qb-got{font-size:.8rem; color:var(--bad)}
+.res-list{display:grid; gap:6px; margin-top:10px}
+.res-row{display:grid; grid-template-columns:1fr auto auto auto; gap:10px; align-items:center; padding:8px 10px; border:1px solid var(--bd); border-radius:10px; background:var(--card2); font-size:.88rem}
+.res-score{font-family:Inter,sans-serif}
+.res-score.ok{color:var(--ok)}
+.res-score.bad{color:var(--bad)}
+.res-when{font-family:Inter,sans-serif; font-size:.78rem}
+.bad-chip{color:var(--bad); border-color:color-mix(in srgb,var(--bad) 35%,var(--bd))}

@@ -57,6 +57,7 @@ const DEFAULT = {
     rate: 0.9,
   },
   bank: [],
+  results: [],
   daily: { date: '', done: 0 },
   game: clone(DEFAULT_GAME),
 };
@@ -79,6 +80,7 @@ export const store = {
         this.state.settings.models = { ...(parsed.settings?.models || {}) };
         this.state.settings.modelLists = { ...(parsed.settings?.modelLists || {}) };
         this.state.bank = Array.isArray(parsed.bank) ? parsed.bank : [];
+        this.state.results = Array.isArray(parsed.results) ? parsed.results : [];
         // v1 -> v2: every old save gets a fresh game layer, nothing is dropped
         const g = parsed.game || {};
         this.state.game = {
@@ -218,10 +220,25 @@ export function bankStats() {
   const b = store.state.bank;
   return {
     words: b.filter((e) => e.kind === 'word').length,
+    phrases: b.filter((e) => e.kind === 'phrase').length,
     sentences: b.filter((e) => e.kind === 'sentence').length,
     stories: b.filter((e) => e.kind === 'story').length,
     total: b.length,
   };
+}
+
+/** Keep one test/drill result. Newest first, capped so storage stays small. */
+export function recordResult(entry) {
+  const s = store.state;
+  s.results = Array.isArray(s.results) ? s.results : [];
+  s.results.unshift({
+    id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    at: nowISO(),
+    ...entry,
+  });
+  if (s.results.length > 60) s.results.length = 60;
+  store.save();
+  return s.results[0];
 }
 
 export function exportJSON() {

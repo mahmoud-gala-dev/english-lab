@@ -2,11 +2,12 @@
 import {
   store, addToBank, bankStats, normAr, normEn, tokenize, compareWords, esc, speak, toast,
   loadVoices, englishVoices, applyTheme, exportJSON, exportCSV, importJSON, detectLang, sameWord,
-  kindLabel, nowISO,
+  kindLabel, nowISO, recordResult,
 } from './core.js';
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
 import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refreshModels, aiErrorReport } from './ai.js';
 import { runBulk } from './bulk.js';
+import { buildQuestions, gradeAnswer, weakSpots, summarize, TYPE_LABEL } from './quiz.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
 import * as game from './game.js';
@@ -61,8 +62,10 @@ function renderStats() {
   const s = bankStats();
   const html = `
     <div class="st"><b>${s.words}</b><small>كلمات</small></div>
+    <div class="st"><b>${s.phrases}</b><small>عبارات</small></div>
     <div class="st"><b>${s.sentences}</b><small>جمل</small></div>
-    <div class="st"><b>${s.stories}</b><small>قصص</small></div>`;
+    <div class="st"><b>${s.stories}</b><small>قصص</small></div>
+    <div class="st"><b>${s.total}</b><small>الإجمالي</small></div>`;
   ['heroStats', 'bankStats'].forEach((id) => { const el = $(id); if (el) el.innerHTML = html; });
   renderWriteStats();
 }
@@ -969,7 +972,7 @@ function finishLetterDrill() {
   if (!L || !drill) return;
   const score = letterScore(L);
   const total = L.chars.length;
-  const xp = grantDrillRewards(score, L.bestRun);
+  const xp = grantDrillRewards(score, L.bestRun, { kind: 'letters', correct: total - L.mistakes, total, weak: [drill.en], label: drill.en });
   const stars = game.scoreStars(score);
   const verdict = score === 100 ? 'حرف بحرف من غير غلطة 👏' : score >= 80 ? 'قريب جدًا' : 'محتاجة مراجعة';
   const missed = L.chars.map((c, i) => ({ c, i })).filter((x) => L.status[x.i] === 'wrong');
@@ -1048,7 +1051,7 @@ $('letterHint').addEventListener('click', () => {
 });
 
 /** The XP, missions, hearts and HUD updates every drill shares. */
-function grantDrillRewards(score, combo) {
+function grantDrillRewards(score, combo, info = {}) {
   const g = store.state.game;
   const xp = score >= 100 ? 25 : score >= 80 ? 18 : score >= 60 ? 10 : 3;
   g.counters.drills = (g.counters.drills || 0) + 1;
@@ -1066,6 +1069,15 @@ function grantDrillRewards(score, combo) {
   game.renderHud();
   renderWriteBar();
   renderHome();
+  recordResult({
+    kind: info.kind || 'drill',
+    score,
+    correct: Number.isFinite(info.correct) ? info.correct : null,
+    total: Number.isFinite(info.total) ? info.total : null,
+    weak: Array.isArray(info.weak) ? info.weak : [],
+    label: info.label || '',
+  });
+  renderResultsCard();
   return xp;
 }
 
@@ -1098,7 +1110,7 @@ function checkDrill() {
     return `<span class="bad">+${esc(o.got)}</span>`;
   };
 
-  const xp = grantDrillRewards(score, combo);
+  const xp = grantDrillRewards(score, combo, { kind: 'words', correct: ok, total: drill.tokens.length, weak: wrong.map((o) => o.exp), label: drill.en });
 
   const stars = game.scoreStars(score);
   let unitLine = '';
@@ -1194,6 +1206,246 @@ $('drillCustomBtn').addEventListener('click', () => {
   startDrill({ en, ar });
   $('drillCustom').value = '';
 });
+
+/* ================= full test + results ================= */
+const quizCfg = { count: 10, timer: true };
+let quiz = null;
+
+const KIND_TEXT = { quiz: 'اختبار كامل', words: 'تمرين كلمات', letters: 'حرف بحرف', drill: 'تمرين' };
+
+function fmtWhen(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mi = String(d.getMinutes()).padStart(2, '0');
+  return `${dd}/${mm} ${hh}:${mi}`;
+}
+
+function renderResultsCard() {
+  const el = $('playResults');
+  if (!el) return;
+  const results = Array.isArray(store.state.results) ? store.state.results : [];
+  const s = summarize(results);
+  const weak = weakSpots(results, 6);
+  if (!results.length) {
+    el.innerHTML = `<div class="card">
+      <h2>نتائجي <em>Results</em></h2>
+      <p class="muted">لسه مفيش نتايج. اعمل اختبار كامل أو تمرين كتابة، وكل نتيجة بتتسجل هنا بتاريخها ودرجتها.</p>
+    </div>`;
+    return;
+  }
+  el.innerHTML = `<div class="card">
+    <div class="row between wrap">
+      <h2>نتائجي <em>Results</em></h2>
+      <div class="row wrap gap">
+        <span class="pill">${s.count} نتيجة</span>
+        <span class="pill ok">متوسط ${s.avg}%</span>
+        <span class="pill">أفضل ${s.best}%</span>
+        <span class="pill">آخر ${s.last ? s.last.score : 0}%</span>
+      </div>
+    </div>
+    <div class="res-list">
+      ${results.slice(0, 12).map((r) => `
+        <div class="res-row">
+          <span class="res-kind">${esc(KIND_TEXT[r.kind] || r.kind || '')}</span>
+          <b class="res-score ${r.score >= 80 ? 'ok' : r.score >= 60 ? '' : 'bad'}">${r.score}%</b>
+          <span class="muted">${Number.isFinite(r.correct) && Number.isFinite(r.total) ? `${r.correct}/${r.total}` : ''}</span>
+          <span class="muted res-when">${fmtWhen(r.at)}</span>
+        </div>`).join('')}
+    </div>
+    ${weak.length ? `<div class="mt"><b>أكتر حاجة بتغلط فيها:</b> ${weak.map((w) => `<span class="chip bad-chip">${esc(w.word)} ×${w.n}</span>`).join(' ')}</div>` : ''}
+  </div>`;
+}
+
+function renderQuizCard() {
+  const el = $('playQuiz');
+  if (!el) return;
+  if (quiz) { renderQuizQuestion(); return; }
+  const pool = store.state.bank.filter((e) => e.en && e.ar);
+  const enough = pool.length >= 3;
+  el.innerHTML = `<div class="card quiz-card">
+    <div class="row between wrap">
+      <h2>اختبار كامل <em>Full test</em></h2>
+      <span class="pill">${pool.length} عنصر جاهز للاختبار</span>
+    </div>
+    <p class="muted">اختبار من كلماتك وجملك: معنى، وعكس، وكتابة. سؤال ورا سؤال بتصحيح فوري، ومؤقت اختياري، وفي الآخر تفصيلة كل غلطة.</p>
+    <div class="row wrap gap">
+      <label class="field"><span>عدد الأسئلة</span>
+        <select class="input" id="quizCount">
+          ${[5, 10, 15, 20].map((n) => `<option value="${n}" ${n === quizCfg.count ? 'selected' : ''}>${n}</option>`).join('')}
+        </select>
+      </label>
+      <label class="switch"><input type="checkbox" id="quizTimer" ${quizCfg.timer ? 'checked' : ''}><span></span>مؤقت ٢٠ ثانية للسؤال</label>
+      <button class="btn primary" id="quizStart" ${enough ? '' : 'disabled'}>ابدأ الاختبار</button>
+      ${enough ? '' : '<span class="status warn">محتاج ٣ عناصر على الأقل في المحصلة فيها إنجليزي وعربي</span>'}
+    </div>
+  </div>`;
+  $('quizCount').addEventListener('change', (e) => { quizCfg.count = Number(e.target.value); });
+  $('quizTimer').addEventListener('change', (e) => { quizCfg.timer = e.target.checked; });
+  $('quizStart').addEventListener('click', startQuiz);
+}
+
+function stopQuizTimer() {
+  if (quiz && quiz.timerId) { clearInterval(quiz.timerId); quiz.timerId = null; }
+}
+
+function startQuiz() {
+  const questions = buildQuestions(store.state.bank, { count: quizCfg.count });
+  if (!questions.length) { toast('محتاج ٣ عناصر على الأقل في المحصلة', 'bad'); return; }
+  quiz = {
+    questions, idx: 0, answers: [], combo: 0, bestCombo: 0,
+    startedAt: Date.now(), timerId: null, left: 0, locked: false, timed: quizCfg.timer,
+  };
+  renderQuizQuestion();
+}
+
+function startQuestionTimer() {
+  stopQuizTimer();
+  if (!quiz || !quiz.timed) return;
+  quiz.left = 20000;
+  const startedAt = Date.now();
+  quiz.timerId = setInterval(() => {
+    if (!quiz) { clearInterval(quiz.timerId); return; }
+    quiz.left = 20000 - (Date.now() - startedAt);
+    const bar = $('quizTimerBar');
+    if (bar) bar.style.width = Math.max(0, Math.round((quiz.left / 20000) * 100)) + '%';
+    if (quiz.left <= 0) {
+      stopQuizTimer();
+      if (!quiz.locked) answerQuiz('', true);
+    }
+  }, 100);
+}
+
+function renderQuizQuestion() {
+  const el = $('playQuiz');
+  const q = quiz.questions[quiz.idx];
+  const total = quiz.questions.length;
+  const answered = quiz.answers[quiz.idx];
+  const correctSoFar = quiz.answers.filter((x) => x && x.ok).length;
+  const choiceHtml = q.choices && q.choices.length
+    ? `<div class="quiz-choices">${q.choices.map((c) => {
+        let cls = 'quiz-choice';
+        if (answered) {
+          if (c === q.answer) cls += ' right';
+          else if (c === answered.given) cls += ' wrong';
+        }
+        return `<button class="${cls}" data-choice="${esc(c)}" ${answered ? 'disabled' : ''} dir="${q.answerKind === 'ar' ? 'rtl' : 'ltr'}">${esc(c)}</button>`;
+      }).join('')}</div>`
+    : `<div class="row gap wrap">
+        <input class="input grow" id="quizSpell" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة أو الجملة بالإنجليزي…" ${answered ? 'disabled' : ''} value="${answered ? esc(answered.given) : ''}">
+        <button class="btn primary" id="quizSpellOk" ${answered ? 'disabled' : ''}>تحقق</button>
+      </div>`;
+
+  el.innerHTML = `<div class="card quiz-card">
+    <div class="row between wrap">
+      <div class="row gap wrap">
+        <span class="pill">سؤال <span class="num">${quiz.idx + 1}</span> / <span class="num">${total}</span></span>
+        <span class="pill">${esc(TYPE_LABEL[q.type] || '')}</span>
+        <span class="pill ok">صح <span class="num">${correctSoFar}</span></span>
+        ${quiz.combo >= 2 ? `<span class="pill hot">🔥 ${quiz.combo}</span>` : ''}
+      </div>
+      <button class="btn sm" id="quizQuit">اخرج</button>
+    </div>
+    ${quiz.timed && !answered ? '<div class="quiz-timer"><i id="quizTimerBar" style="width:100%"></i></div>' : ''}
+    <div class="quiz-prompt" dir="${q.promptDir}">${esc(q.prompt)}</div>
+    ${choiceHtml}
+    ${answered ? `<div class="quiz-feedback ${answered.ok ? 'ok' : 'bad'}">
+        ${answered.ok ? '✅ صح' : `❌ غلط — الصح: <b dir="${q.answerKind === 'ar' ? 'rtl' : 'ltr'}">${esc(q.answer)}</b>${answered.given ? ` · انت كتبت: <s>${esc(answered.given)}</s>` : ' · الوقت خلص'}`}
+      </div>
+      <div class="row wrap gap mt">
+        <button class="btn primary" id="quizNext">${quiz.idx + 1 >= total ? 'شوف النتيجة' : 'السؤال اللي بعده →'}</button>
+      </div>` : ''}
+  </div>`;
+
+  if (!answered) {
+    el.querySelectorAll('[data-choice]').forEach((b) => b.addEventListener('click', () => answerQuiz(b.dataset.choice)));
+    const spell = $('quizSpell');
+    if (spell) {
+      spell.focus();
+      spell.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); answerQuiz(spell.value); } });
+      $('quizSpellOk').addEventListener('click', () => answerQuiz(spell.value));
+    }
+    startQuestionTimer();
+  } else {
+    stopQuizTimer();
+    $('quizNext').addEventListener('click', nextQuestion);
+  }
+  $('quizQuit').addEventListener('click', () => { stopQuizTimer(); quiz = null; renderQuizCard(); });
+}
+
+function answerQuiz(value, timedOut = false) {
+  if (!quiz || quiz.locked) return;
+  const q = quiz.questions[quiz.idx];
+  if (!timedOut && q.type === 'spell' && !String(value || '').trim()) { toast('اكتب الإجابة الأول', 'bad'); return; }
+  quiz.locked = true;
+  stopQuizTimer();
+  const res = gradeAnswer(q, value);
+  quiz.answers[quiz.idx] = { ...res, timedOut: !!timedOut };
+  if (res.ok) {
+    quiz.combo += 1;
+    if (quiz.combo > quiz.bestCombo) quiz.bestCombo = quiz.combo;
+    game.sfx.correct();
+  } else {
+    quiz.combo = 0;
+  }
+  renderQuizQuestion();
+}
+
+function nextQuestion() {
+  if (!quiz) return;
+  quiz.idx += 1;
+  quiz.locked = false;
+  if (quiz.idx >= quiz.questions.length) { finishQuiz(); return; }
+  renderQuizQuestion();
+}
+
+function finishQuiz() {
+  const total = quiz.questions.length;
+  const answers = quiz.answers;
+  const correct = answers.filter((a) => a && a.ok).length;
+  const score = Math.round((correct / total) * 100);
+  const wrong = quiz.questions.filter((q, i) => !(answers[i] && answers[i].ok));
+  const ms = Date.now() - quiz.startedAt;
+  const bestCombo = quiz.bestCombo;
+  const questions = quiz.questions;
+  const xp = grantDrillRewards(score, bestCombo, {
+    kind: 'quiz', correct, total, weak: wrong.map((q) => q.en), label: 'اختبار كامل',
+  });
+
+  const el = $('playQuiz');
+  el.innerHTML = `<div class="card quiz-card quiz-done">
+    <div class="score"><b>${score}%</b><span>${correct} من ${total} صح · ${Math.round(ms / 1000)} ثانية · ${xp} نقطة</span></div>
+    <div class="reward-line">
+      <span class="pill ok"><span class="num">+${xp}</span> نقطة</span>
+      <span class="pill">${game.starsHTML(game.scoreStars(score))}</span>
+      ${bestCombo >= 3 ? `<span class="pill hot">🔥 أطول سلسلة ${bestCombo}</span>` : ''}
+      <span class="pill ${score >= 80 ? 'ok' : score >= 60 ? '' : 'bad'}">${score >= 80 ? 'ممتاز' : score >= 60 ? 'كويس' : 'محتاج مراجعة'}</span>
+    </div>
+    <div class="quiz-breakdown">
+      ${questions.map((q, i) => {
+        const a = answers[i] || { ok: false, given: '' };
+        return `<div class="qb-row ${a.ok ? 'ok' : 'bad'}">
+          <span class="qb-mark">${a.ok ? '✅' : '❌'}</span>
+          <div class="qb-body">
+            <div class="qb-q" dir="${q.promptDir}">${esc(q.prompt)}</div>
+            <div class="qb-a" dir="${q.answerKind === 'ar' ? 'rtl' : 'ltr'}">${esc(q.answer)}</div>
+            ${a.ok ? '' : `<div class="qb-got">${a.given ? 'انت: ' + esc(a.given) : 'مفيش إجابة'}</div>`}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="row wrap gap mt">
+      <button class="btn primary" id="quizAgain">اختبار تاني</button>
+      <button class="btn" id="quizClose">قفل</button>
+    </div>
+  </div>`;
+  $('quizAgain').addEventListener('click', () => { quiz = null; startQuiz(); });
+  $('quizClose').addEventListener('click', () => { quiz = null; renderQuizCard(); renderResultsCard(); });
+  quiz = null;
+  renderResultsCard();
+}
 
 /* ================= settings ================= */
 
@@ -1447,6 +1699,9 @@ function renderHome() {
         </div>
       </div>
     </div>`;
+
+  renderQuizCard();
+  renderResultsCard();
 
   const doneCount = m.list.filter((x) => x.done).length;
   $('playMissions').innerHTML = `
