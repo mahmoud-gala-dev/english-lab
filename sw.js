@@ -1,5 +1,5 @@
 /* English Lab service worker — offline shell, network-first for the app files */
-const CACHE = 'english-lab-v6';
+const CACHE = 'english-lab-v7';
 const SHELL = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const SHELL = [
   './js/game.js',
   './js/importer.js',
   './js/bulk.js',
+  './js/letters.js',
 ];
 
 self.addEventListener('install', (event) => {

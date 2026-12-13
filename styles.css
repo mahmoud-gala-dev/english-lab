@@ -249,6 +249,32 @@ textarea.input{resize:vertical}
 
 /* write */
 .drill-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
+.letters-card{margin-top:14px; padding-top:12px; border-top:1px dashed var(--bd)}
+.letters-title{font-size:.95rem}
+.letters-title em{font-style:normal; font-family:Inter,sans-serif; opacity:.7; font-size:.85rem}
+.letters{display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; direction:inherit}
+.lt{
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:30px; height:42px; padding:0 6px; border-radius:9px; cursor:pointer;
+  border:1px solid var(--bd); background:var(--card2); font-family:Inter,Tajawal,sans-serif;
+  font-size:1.05rem; line-height:1; transition:.15s; user-select:none;
+}
+.lt.space{min-width:22px; background:transparent; border-style:dashed}
+.lt.space i{opacity:.45; font-style:normal}
+.lt.todo{opacity:.55}
+.lt.cur{border-color:var(--ac); box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent); opacity:1; animation:pulse 1.6s infinite}
+.lt.cur::after{content:''; width:2px; height:16px; background:var(--ac); border-radius:2px; animation:blink 1s steps(1) infinite}
+.lt.ok{color:var(--ok); border-color:color-mix(in srgb,var(--ok) 45%,var(--bd)); background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.lt.wrong{color:var(--bad); border-color:color-mix(in srgb,var(--bad) 55%,var(--bd)); background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.lt.wrong s{font-size:.72rem; opacity:.85; text-decoration:line-through}
+.lt.wrong b{font-size:1rem}
+.lt.reveal{border-color:var(--warn); background:color-mix(in srgb,var(--warn) 16%,transparent); color:var(--warn)}
+.lt .lt-n{font-size:.6rem; opacity:.5; font-family:Inter,sans-serif}
+.letter-now{margin-top:10px; font-size:.9rem; color:var(--mu); line-height:1.8}
+.letter-now b{color:var(--ac); font-family:Inter,Tajawal,sans-serif}
+.letter-now .miss{color:var(--bad)}
+.letter-input{margin-top:8px; font-family:Inter,Tajawal,sans-serif; letter-spacing:.08em}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .drill-ar{
   font-size:1.35rem; font-family:Cairo,sans-serif; line-height:1.9; margin:4px 0 16px;
   padding:12px 16px; border-radius:14px; background:var(--card2); border:1px solid var(--bd);

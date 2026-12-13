@@ -7,6 +7,7 @@ import {
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
 import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refreshModels, aiErrorReport } from './ai.js';
 import { runBulk } from './bulk.js';
+import { createLetterDrill, typeChar as letterType, backspace as letterBack, jumpTo as letterJump, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
 import * as game from './game.js';
 import { parseJSONText, previewItems, applyItems, summaryText } from './importer.js';
@@ -836,6 +837,7 @@ function startDrill({ en, ar, unit }) {
   $('drillInput').value = '';
   $('drillInput').disabled = false;
   renderDrill();
+  startLetterDrill(drill.en);
   $('drillInput').focus();
 }
 
@@ -879,6 +881,7 @@ $('drillRestart').addEventListener('click', () => {
   $('drillInput').disabled = false;
   $('drillResult').hidden = true;
   renderDrill();
+  startLetterDrill(drill.en);
   $('drillInput').focus();
 });
 $('drillNext').addEventListener('click', () => {
@@ -887,6 +890,162 @@ $('drillNext').addEventListener('click', () => {
   const pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : randomSentence();
   startDrill({ en: pick.en, ar: pick.ar });
 });
+
+/* ---------- letter by letter ---------- */
+let letterDrill = null;
+let letterHintIdx = -1;
+
+function startLetterDrill(text) {
+  letterDrill = createLetterDrill(text);
+  letterHintIdx = -1;
+  const input = $('letterInput');
+  if (!input) return;
+  input.value = '';
+  input.disabled = false;
+  renderLetters();
+}
+
+function letterCellHtml(cell, i) {
+  const L = letterDrill;
+  const st = L.status[i];
+  const isCur = i === L.pos && !L.finished;
+  const cls = ['lt', cell.kind === 'space' ? 'space' : '', st, isCur ? 'cur' : '', i === letterHintIdx ? 'reveal' : '']
+    .filter(Boolean).join(' ');
+  const label = cell.kind === 'space' ? 'مسافة' : cell.ch;
+  if (st === 'wrong') {
+    return `<span class="${cls}" data-i="${i}" title="الحرف ${i + 1} — انت كتبت ${esc(L.typed[i] || '')} والمطلوب ${esc(label)}"><s>${esc(L.typed[i] || '')}</s><b>${esc(cell.ch)}</b></span>`;
+  }
+  const shown = cell.kind === 'space' ? '<i>␣</i>' : esc(cell.ch);
+  return `<span class="${cls}" data-i="${i}" title="الحرف ${i + 1}">${shown}</span>`;
+}
+
+function renderLetters() {
+  if (!letterDrill) return;
+  const L = letterDrill;
+  const strip = $('letterStrip');
+  if (!strip) return;
+  strip.innerHTML = L.chars.map((c, i) => letterCellHtml(c, i)).join('');
+  const p = letterProgress(L);
+  $('letterPos').textContent = `${p.done} / ${p.total}`;
+  $('letterMistakes').textContent = `أخطاء: ${L.mistakes}`;
+  $('letterBar').style.width = p.pct + '%';
+  const now = $('letterNow');
+  if (L.finished) {
+    now.innerHTML = 'خلصت الجملة كلها 👏';
+    return;
+  }
+  if (L.lastWrong >= 0) {
+    const exp = L.chars[L.lastWrong].ch;
+    now.innerHTML = `الغلط في الحرف <b>${L.lastWrong + 1}</b>: انت كتبت <span class="miss">${esc(L.typed[L.lastWrong] || '')}</span> والمطلوب <b>${exp === ' ' ? 'مسافة' : esc(exp)}</b> — صحّحه وكمّل.`;
+    return;
+  }
+  const next = nextExpected(L);
+  if (!next) return;
+  const label = next.kind === 'space' ? 'مسافة' : next.kind === 'punct' ? `علامة <b>${esc(next.ch)}</b>` : `<b>${esc(next.ch)}</b>`;
+  now.innerHTML = `الحرف الجاي (${L.pos + 1} من ${L.chars.length}): ${label}`;
+}
+
+function finishLetterDrill() {
+  const L = letterDrill;
+  if (!L || !drill) return;
+  const score = letterScore(L);
+  const total = L.chars.length;
+  const xp = grantDrillRewards(score, L.bestRun);
+  const stars = game.scoreStars(score);
+  const verdict = score === 100 ? 'حرف بحرف من غير غلطة 👏' : score >= 80 ? 'قريب جدًا' : 'محتاجة مراجعة';
+  const missed = L.chars.map((c, i) => ({ c, i })).filter((x) => L.status[x.i] === 'wrong');
+  $('drillResult').innerHTML = `
+    <div class="score"><b>${score}%</b><span>${verdict} — ${total} حرف · ${L.mistakes} غلطة · ${L.hints} تلميح</span></div>
+    <div class="reward-line">
+      <span class="pill ok"><span class="num">+${xp}</span> نقطة</span>
+      <span class="pill">${game.starsHTML(stars)}</span>
+      ${L.bestRun >= 5 ? `<span class="pill hot">🔥 أطول سلسلة ${L.bestRun}</span>` : ''}
+      ${score >= 100 ? '<span class="pill ok">مثالي</span>' : score < 70 ? '<span class="pill bad">-قلب</span>' : ''}
+    </div>
+    <div class="correct-line" dir="ltr">${esc(drill.en)}</div>
+    <div class="diff">${L.chars.map((c, i) => `<span class="${L.status[i] === 'ok' ? 'ok' : 'miss'}">${c.ch === ' ' ? '␣' : esc(c.ch)}</span>`).join('')}</div>
+    ${missed.length ? `<div class="status bad">الحروف اللي غلطت فيها: ${missed.map((x) => esc(x.c.ch) + ' (حرف ' + (x.i + 1) + ')').join(' · ')}</div>` : ''}
+    <div class="row wrap gap">
+      <button class="btn sm" id="letterAgain">جرّب حرف بحرف تاني</button>
+      <button class="btn sm" id="drillAgain">جرّب الكلمات تاني</button>
+    </div>`;
+  $('drillResult').hidden = false;
+  $('letterInput').disabled = true;
+  addToBank({
+    kind: 'sentence', en: drill.en, ar: drill.ar, category: 'كتابة',
+    source: 'writing', notes: `حرف بحرف: ${score}% (${L.mistakes} غلطة)`,
+  });
+  renderStats();
+  $('letterAgain')?.addEventListener('click', () => {
+    $('drillResult').hidden = true;
+    startLetterDrill(drill.en);
+    $('letterInput').focus();
+  });
+  $('drillAgain')?.addEventListener('click', () => {
+    $('drillInput').value = '';
+    $('drillInput').disabled = false;
+    $('drillResult').hidden = true;
+    renderDrill();
+    startLetterDrill(drill.en);
+    $('drillInput').focus();
+  });
+}
+
+$('letterInput').addEventListener('input', (e) => {
+  if (!letterDrill || letterDrill.finished) { e.target.value = ''; return; }
+  const val = e.target.value;
+  if (!val) return;
+  const ch = Array.from(val).pop();
+  e.target.value = '';
+  letterType(letterDrill, ch);
+  letterHintIdx = -1;
+  renderLetters();
+  if (letterDrill.finished) finishLetterDrill();
+});
+$('letterInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Backspace') {
+    e.preventDefault();
+    if (letterDrill && letterBack(letterDrill)) { letterHintIdx = -1; renderLetters(); }
+  }
+  if (e.key === 'Enter') e.preventDefault();
+});
+$('letterStrip').addEventListener('click', (e) => {
+  const cell = e.target.closest('[data-i]');
+  if (!cell || !letterDrill) return;
+  const i = Number(cell.dataset.i);
+  if (letterJump(letterDrill, i)) { letterHintIdx = -1; renderLetters(); $('letterInput').focus(); }
+  else toast('ترجع بس للحرف اللي وصلت له، أو ابدأ من الأول', 'bad');
+});
+$('letterHint').addEventListener('click', () => {
+  if (!letterDrill || letterDrill.finished) return;
+  const ch = letterHint(letterDrill, letterDrill.pos);
+  if (!ch) return;
+  letterHintIdx = letterDrill.pos;
+  renderLetters();
+  setTimeout(() => { letterHintIdx = -1; if (letterDrill) renderLetters(); }, 2200);
+});
+
+/** The XP, missions, hearts and HUD updates every drill shares. */
+function grantDrillRewards(score, combo) {
+  const g = store.state.game;
+  const xp = score >= 100 ? 25 : score >= 80 ? 18 : score >= 60 ? 10 : 3;
+  g.counters.drills = (g.counters.drills || 0) + 1;
+  if (score === 100) g.counters.perfect = (g.counters.perfect || 0) + 1;
+  if (score > (g.bestScore || 0)) g.bestScore = score;
+  if (combo > (g.comboBest || 0)) g.comboBest = combo;
+  store.save();
+  game.award(xp, 'drill');
+  game.progressMission('drill');
+  if (score >= 80) game.progressMission('drill80');
+  if (score === 100) game.progressMission('perfect');
+  if (score < 70) game.loseHeart(1); else if (combo >= 3) game.sfx.combo(combo); else game.sfx.correct();
+  game.xpFloat(xp);
+  game.checkBadges();
+  game.renderHud();
+  renderWriteBar();
+  renderHome();
+  return xp;
+}
 
 function checkDrill() {
   if (!drill) return;
@@ -917,13 +1076,7 @@ function checkDrill() {
     return `<span class="bad">+${esc(o.got)}</span>`;
   };
 
-  const g = store.state.game;
-  const xp = score >= 100 ? 25 : score >= 80 ? 18 : score >= 60 ? 10 : 3;
-  g.counters.drills = (g.counters.drills || 0) + 1;
-  if (score === 100) g.counters.perfect = (g.counters.perfect || 0) + 1;
-  if (score > (g.bestScore || 0)) g.bestScore = score;
-  if (combo > (g.comboBest || 0)) g.comboBest = combo;
-  store.save();
+  const xp = grantDrillRewards(score, combo);
 
   const stars = game.scoreStars(score);
   let unitLine = '';
@@ -961,16 +1114,6 @@ function checkDrill() {
   });
   renderStats();
 
-  game.award(xp, 'drill');
-  game.progressMission('drill');
-  if (score >= 80) game.progressMission('drill80');
-  if (score === 100) game.progressMission('perfect');
-  if (score < 70) game.loseHeart(1); else if (combo >= 3) game.sfx.combo(combo); else game.sfx.correct();
-  game.xpFloat(xp);
-  game.checkBadges();
-  game.renderHud();
-  renderWriteBar();
-  renderHome();
 
   const saveBtn = $('drillSaveWords');
   if (saveBtn) {

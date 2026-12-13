@@ -276,6 +276,21 @@
     <div class="strip" id="strip"></div>
 
     <div class="bar"><i id="drillBar"></i></div>
+
+    <div class="letters-card">
+      <div class="row between mt">
+        <b class="letters-title">حرف بحرف <em>Letter by letter</em></b>
+        <div class="row gap wrap">
+          <span class="pill" id="letterPos" dir="ltr">0 / 0</span>
+          <span class="pill" id="letterMistakes">أخطاء: 0</span>
+          <button class="btn sm" id="letterHint">تلميح الحرف</button>
+        </div>
+      </div>
+      <div class="letters" id="letterStrip" dir="auto"></div>
+      <div class="letter-now" id="letterNow"></div>
+      <input class="input letter-input" id="letterInput" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتب الحرف الجاي هنا…">
+      <div class="bar mt"><i id="letterBar"></i></div>
+    </div>
     <div class="combo-line" id="comboLine" hidden></div>
 
     <textarea id="drillInput" dir="ltr" rows="2" placeholder="Type the English sentence here…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
