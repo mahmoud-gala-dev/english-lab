@@ -1998,8 +1998,8 @@ function renderHome() {
       <button class="quick" data-go="write"><span>✍️</span><b>اكتب كلمة بكلمة</b><small>تمرين بالدرجة</small></button>
       <button class="quick" data-go="guide"><span>❓</span><b>الشرح</b><small>كل حاجة في ٥ دقايق</small></button>
     </div>`;
-}
   renderPlan();
+}
 
 
 function renderWriteBar() {
