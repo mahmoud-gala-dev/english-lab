@@ -15,6 +15,7 @@ import { renderPlan } from './plan.js';
 import { renderPacks, initPacks } from './packs.js';
 import { renderSpeech, initSpeech } from './speech.js';
 import { initSync, syncNow, saveSyncConfig, syncConfig, syncStatusLine } from './sync.js';
+import { renderWordGameCard } from './wordgame.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -2000,6 +2001,7 @@ function renderHome() {
       <button class="quick" data-go="guide"><span>❓</span><b>الشرح</b><small>كل حاجة في ٥ دقايق</small></button>
     </div>`;
   renderPlan();
+  renderWordGameCard();
 }
 
 
