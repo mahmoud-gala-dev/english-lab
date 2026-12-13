@@ -2,9 +2,10 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>English Lab | معمل الإنجليزي</title>
-<meta name="description" content="أداة شخصية لتعلم الإنجليزي: ترجمة، محصلة كلمات وجمل، جمل وقصص بالذكاء الاصطناعي، ووضع الكتابة كلمة بكلمة.">
+<meta name="description" content="لعبة تعلم إنجليزي: نقاط ومستويات وسلسلة أيام وقلوب ومهام يومية وشارات وخريطة وحدات، مع ترجمة ومحصلة وجمل بالذكاء الاصطناعي ووضع الكتابة كلمة بكلمة.">
+<meta name="theme-color" content="#0a0f1e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,29 +23,55 @@
     </div>
   </div>
 
-  <nav class="tabs" id="tabs">
-    <button class="tab on" data-view="translate">ترجمة <em>Translate</em></button>
-    <button class="tab" data-view="bank">المحصلة <em>Word bank</em></button>
-    <button class="tab" data-view="ai">ذكاء اصطناعي <em>AI</em></button>
-    <button class="tab" data-view="write">اكتب كلمة بكلمة <em>Write</em></button>
-    <button class="tab" data-view="settings">الإعدادات <em>Settings</em></button>
-    <button class="tab" data-view="guide">شرح <em>Guide</em></button>
-  </nav>
-
-  <div class="top-actions">
+  <div class="hud" id="hud">
+    <div class="hud-level" title="المستوى">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="ring-bg" cx="22" cy="22" r="19"></circle>
+        <circle class="ring-fg" id="hudRing" cx="22" cy="22" r="19"></circle>
+      </svg>
+      <b id="hudLvl">1</b>
+    </div>
+    <div class="hud-mid">
+      <div class="hud-title" id="hudTitle">🌱 مبتدئ</div>
+      <div class="hud-xpbar"><i id="hudXpFill"></i></div>
+      <div class="hud-xptext" id="hudXpText">0 / 60</div>
+    </div>
+    <div class="hud-chip" id="hudStreak" title="أيام متتالية">🔥 <b>0</b></div>
+    <div class="hud-hearts" id="hudHearts"></div>
     <button class="btn icon" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
     <button class="btn icon" id="fontBtn" title="حجم الخط">A±</button>
+    <button class="btn icon" id="soundBtn" title="الصوت">🔊</button>
   </div>
 </header>
 
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-view="play"><span class="ti">🏠</span><span class="tl">العب</span><em>Play</em></button>
+  <button class="tab" data-view="translate"><span class="ti">🌐</span><span class="tl">ترجمة</span><em>Translate</em></button>
+  <button class="tab" data-view="bank"><span class="ti">📚</span><span class="tl">المحصلة</span><em>Bank</em></button>
+  <button class="tab tab-more" data-view="ai"><span class="ti">🤖</span><span class="tl">ذكاء اصطناعي</span><em>AI</em></button>
+  <button class="tab" data-view="write"><span class="ti">✍️</span><span class="tl">اكتب</span><em>Write</em></button>
+  <button class="tab" data-view="settings"><span class="ti">⚙️</span><span class="tl">الإعدادات</span><em>Settings</em></button>
+  <button class="tab tab-more" data-view="guide"><span class="ti">❓</span><span class="tl">شرح</span><em>Guide</em></button>
+</nav>
+
 <main>
 
+<!-- ============ PLAY (home) ============ -->
+<section class="view on" id="view-play">
+  <div id="playHero"></div>
+  <div id="playMissions"></div>
+  <div id="playMap"></div>
+  <div id="playBadges"></div>
+  <div id="playStats"></div>
+  <div id="playQuick"></div>
+</section>
+
 <!-- ============ TRANSLATE ============ -->
-<section class="view on" id="view-translate">
+<section class="view" id="view-translate">
   <div class="hero">
     <div>
       <h1>ترجمة عربي ↔ إنجليزي</h1>
-      <p>اكتب في أي خانة، واضغط «ترجم». كل ترجمة بتتحفظ في المحصلة لوحدها، وكل كلمة تضغط عليها تتحفظ كلمة جديدة.</p>
+      <p>اكتب في أي خانة، واضغط «ترجم». كل ترجمة بتتحفظ في المحصلة لوحدها، وكل كلمة تضغط عليها تتحفظ كلمة جديدة، واللعبة بتحسبلك نقاط.</p>
     </div>
     <div class="hero-stats" id="heroStats"></div>
   </div>
@@ -108,9 +135,24 @@
   <div class="hero">
     <div>
       <h1>المحصلة <em>Word bank</em></h1>
-      <p>كل كلمة وجملة اتحفظت من الترجمة أو الذكاء الاصطناعي أو وضع الكتابة. فيها ترجمة ومثال وتصنيف، وبحث، وتصدير.</p>
+      <p>كل كلمة وجملة اتحفظت من الترجمة أو الذكاء الاصطناعي أو وضع الكتابة أو الاستيراد. فيها ترجمة ومثال وتصنيف، وبحث، وتصدير.</p>
     </div>
     <div class="hero-stats" id="bankStats"></div>
+  </div>
+
+  <div class="card import-card">
+    <h2>استيراد جمل وكلمات بلصق JSON <em>Paste JSON</em></h2>
+    <p class="muted">الصق النص هنا مباشرة — تصدير الأداة نفسه، أو مصفوفة <code dir="ltr">[{ "en": "apple", "ar": "تفاحة" }]</code>، أو <code dir="ltr">{ "apple": "تفاحة" }</code>، أو <code dir="ltr">word / translation</code>. هتشوف معاينة وعدد قبل ما يتضاف، والمكرر بيتخطى لوحده.</p>
+    <textarea id="pasteBox" dir="ltr" rows="6" spellcheck="false" placeholder='[{"en":"apple","ar":"تفاحة"},{"word":"book","translation":"كتاب"}]'></textarea>
+    <div class="row wrap gap mt">
+      <button class="btn primary" id="pastePreview">معاينة <em>Preview</em></button>
+      <button class="btn" id="pasteFormat">ترتيب النص</button>
+      <button class="btn" id="pasteSample">حط مثال</button>
+      <button class="btn" id="pasteClear">مسح</button>
+      <button class="btn" id="pasteFile">من ملف</button>
+      <input type="file" id="pasteFileInput" accept=".json,application/json,.txt,text/plain" hidden>
+    </div>
+    <div id="pasteOut" class="paste-out"></div>
   </div>
 
   <div class="card">
@@ -131,7 +173,7 @@
       <div class="row gap">
         <button class="btn sm" id="exportJson">تصدير JSON</button>
         <button class="btn sm" id="exportCsv">تصدير CSV</button>
-        <button class="btn sm" id="importBtn">استيراد</button>
+        <button class="btn sm" id="importBtn">استيراد ملف</button>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
     </div>
@@ -177,24 +219,31 @@
   <div class="hero">
     <div>
       <h1>اكتب الترجمة كلمة بكلمة <em>Word by word</em></h1>
-      <p>العربي قدامك، وانت بتكتب الإنجليزي. الأداة بتمشي معاك كلمة بكلمة، بتوريك مكانك بالظبط، وبتعلم الكلمة الصح باللون الأخضر والغلط بالأحمر، وفي الآخر تصحيح كامل.</p>
+      <p>العربي قدامك، وانت بتكتب الإنجليزي. الأداة بتمشي معاك كلمة بكلمة، بتوريك مكانك بالظبط، وبتعلم الكلمة الصح باللون الأخضر والغلط بالأحمر، وفي الآخر تصحيح كامل ودرجة ونقاط.</p>
     </div>
     <div class="hero-stats" id="writeStats"></div>
   </div>
 
-  <div class="card">
+  <div class="card write-bar">
     <div class="row wrap gap">
+      <span class="pill" id="writeHearts">❤️ 5 / 5</span>
+      <span class="pill" id="writeBest">أفضل نتيجة: 0%</span>
+      <span class="pill" id="writeCombo">كومبو: 0</span>
+    </div>
+    <div class="row wrap gap mt">
       <button class="btn" id="drillFromBank">من المحصلة</button>
       <button class="btn" id="drillFromReady">جملة جاهزة</button>
       <button class="btn" id="drillFromAi">من الذكاء الاصطناعي</button>
+      <button class="btn" id="drillFromUnit">من الخريطة</button>
       <input class="input grow" id="drillCustom" placeholder="أو اكتب جملة إنجليزية بنفسك، والترجمة بعد علامة | (إنجليزي | عربي)">
       <button class="btn" id="drillCustomBtn">ابدأ بيها</button>
     </div>
+    <div class="status mt" id="writeNote"></div>
   </div>
 
   <div class="card drill" id="drillBox" hidden>
     <div class="drill-head">
-      <span class="tag">اكتب بالإنجليزي</span>
+      <span class="tag" id="drillUnitTag">اكتب بالإنجليزي</span>
       <div class="row gap">
         <span class="pill" id="drillPos" dir="ltr">0 / 0</span>
         <button class="btn sm" id="drillSpeakSrc">🔊</button>
@@ -205,6 +254,7 @@
     <div class="strip" id="strip"></div>
 
     <div class="bar"><i id="drillBar"></i></div>
+    <div class="combo-line" id="comboLine" hidden></div>
 
     <textarea id="drillInput" dir="ltr" rows="2" placeholder="Type the English sentence here…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
 
@@ -228,6 +278,16 @@
       <h1>الإعدادات <em>Settings</em></h1>
       <p>المفتاح والموديل والبيانات كلها على جهازك، مفيش سيرفر ومفيش حساب.</p>
     </div>
+  </div>
+
+  <div class="card">
+    <h2>اللعبة <em>Game</em></h2>
+    <div class="row wrap gap">
+      <label class="switch"><input type="checkbox" id="soundToggle" checked><span></span>مؤثرات صوتية</label>
+      <button class="btn" id="refillBtn">رجّع القلوب كاملة</button>
+      <span class="pill" id="gameInfo">—</span>
+    </div>
+    <p class="muted mt">المؤثرات بتتولد من المتصفح نفسه (من غير ملفات صوت)، وبتشتغل أوفلاين.</p>
   </div>
 
   <div class="card">
@@ -302,10 +362,10 @@
     <div class="row wrap gap mt">
       <button class="btn" id="exportJson2">تصدير JSON</button>
       <button class="btn" id="exportCsv2">تصدير CSV</button>
-      <button class="btn" id="importBtn2">استيراد</button>
+      <button class="btn" id="importBtn2">استيراد ملف</button>
       <button class="btn danger" id="resetBtn">مسح كل حاجة</button>
     </div>
-    <p class="muted">كل حاجة محفوظة في المتصفح على الجهاز. لو مسحت بيانات المتصفح هتتمسح، فصدّر نسخة من وقت للتاني.</p>
+    <p class="muted">كل حاجة محفوظة في المتصفح على الجهاز (المحصلة والنقاط والمستوى والشارات). لو مسحت بيانات المتصفح هتتمسح، فصدّر نسخة من وقت للتاني.</p>
   </div>
 </section>
 
@@ -314,35 +374,38 @@
   <div class="hero">
     <div>
       <h1>شرح سريع <em>Guide</em></h1>
-      <p>خمس دقايق وتكون عارف كل حاجة في الأداة.</p>
+      <p>خمس دقايق وتكون عارف كل حاجة في اللعبة.</p>
     </div>
   </div>
 
   <div class="guide">
     <article class="card">
-      <h2>١) ترجمة <em>Translate</em></h2>
-      <p>اكتب العربي في الخانة اليمين واضغط «ترجم». تقدر تكتب إنجليزي والأداة تعرف الاتجاه لوحدها، أو تستخدم زرار ⇄ للتبديل.</p>
-      <p>تحت الترجمة، كل كلمة إنجليزية قابلة للضغط: بيظهر معناها العربي، وزرار «احفظ الكلمة» بيحطها في المحصلة مع الجملة كمثال.</p>
+      <h2>١) النقاط والمستوى <em>XP &amp; Level</em></h2>
+      <p>كل حركة بتعمّلها بتاخد عليها نقاط: ترجمة ٨، حفظ كلمة ٥، تمرين كتابة لحد ٢٥، مهمة يومية من ١٥ لـ٣٥، شارة ١٠، وحدة كاملة ٥٠.</p>
+      <p>لما النقاط توصل للحد المطلوب بترتقي مستوى، والقلوب بترجع كاملة، والشريط اللي فوق بيتحرك لوحده.</p>
     </article>
     <article class="card">
-      <h2>٢) المحصلة <em>Word bank</em></h2>
-      <p>كل ترجمة أو جملة أو قصة بتتسجل لوحدها (الحفظ التلقائي). كل عنصر فيه الترجمة والمثال والتصنيف.</p>
-      <p>فيها بحث بالعربي والإنجليزي، فلتر بالنوع والتصنيف، ونجمة للمفضلة، وتصدير JSON أو CSV، واستيراد يرجع كل حاجة.</p>
+      <h2>٢) السلسلة والقلوب <em>Streak &amp; Hearts</em></h2>
+      <p>أي نشاط في اليوم بيكمّل السلسلة 🔥. لو يوم عدى من غير نشاط، السلسلة بتبدأ من جديد.</p>
+      <p>عندك ٥ قلوب. التمرين اللي درجته أقل من ٧٠٪ بياخد قلب، وكل ١٠ دقايق بيرجع قلب لوحده. القلب اللي بيخلص مش بيقفل الترجمة ولا المحصلة، بس التمرين بيستنى.</p>
     </article>
     <article class="card">
-      <h2>٣) الذكاء الاصطناعي <em>AI</em></h2>
-      <p>روح للإعدادات، اختار المزوّد، الصق المفتاح، واضغط «اختبر المفتاح» — لازم يرد عليك بزمن الرد والموديل.</p>
-      <p>بعد كده من تبويب الذكاء الاصطناعي: اختار جمل أو قصة، المستوى، وموضوع لو عايز. كل نتيجة عربي + إنجليزي مع بعض وبتتحفظ في المحصلة.</p>
-      <p>من غير مفتاح: الأداة بتشتغل عادي بمكتبة جمل وقصص جاهزة، والترجمة المجانية شغالة.</p>
+      <h2>٣) المهام اليومية <em>Daily missions</em></h2>
+      <p>كل يوم ٣ مهام بتتولد لوحدها (زي: ترجم ٣ جمل، احفظ ٥ كلمات، جيب ٨٠٪ في تمرين). خلّصهم كلهم وخد ٣٠ نقطة بونص.</p>
     </article>
     <article class="card">
-      <h2>٤) اكتب كلمة بكلمة <em>Write</em></h2>
-      <p>اختار جملة (من المحصلة، أو جاهزة، أو من الذكاء الاصطناعي). العربي ظاهر قدامك وانت بتكتب الإنجليزي.</p>
-      <p>وانت بتكتب: الكلمة الصح بتخضر، الغلط بتحمر، ومكانك الحالي بينور. في الآخر «تحقق» بيوريك الدرجة، والتصحيح الكامل، والكلمات اللي غلطت فيها.</p>
+      <h2>٤) الخريطة والوحدات <em>Units</em></h2>
+      <p>٧ وحدات بتتفتح بالمستوى. كل وحدة ٥ جمل، وكل جملة بتاخد نجوم على حسب أفضل درجة: ٦٠٪ نجمة، ٨٠٪ نجمتين، ٩٥٪ تلات نجوم.</p>
+      <p>خلّص الخمس جمل بـ٦٠٪ على الأقل والوحدة تتقفل وتاخد ٥٠ نقطة.</p>
     </article>
     <article class="card">
-      <h2>٥) نصائح <em>Tips</em></h2>
-      <p>اسمع كل جملة بصوت المتصفح (زرار 🔊) قبل ما تكتبها. التمرين ١٠ دقايق كل يوم أحسن من ساعة مرة في الأسبوع.</p>
+      <h2>٥) استيراد JSON <em>Paste JSON</em></h2>
+      <p>من تبويب المحصلة: الصق JSON في الخانة، اضغط «معاينة»، تشوف كام جديد وكام مكرر وليه، وبعدين «أضف».</p>
+      <p>بيتقبل تصدير الأداة، مصفوفة فيها <code dir="ltr">en/ar</code> أو <code dir="ltr">word/translation</code>، خريطة <code dir="ltr">{"apple":"تفاحة"}</code>، ومصفوفة نصوص <code dir="ltr">"apple - تفاحة"</code>.</p>
+    </article>
+    <article class="card">
+      <h2>٦) نصائح <em>Tips</em></h2>
+      <p>اسمع كل جملة بصوت المتصفح (زرار 🔊) قبل ما تكتبها. ١٠ دقايق كل يوم أحسن من ساعة مرة في الأسبوع.</p>
       <p>صدّر المحصلة كل فترة كنسخة احتياطية على جهازك.</p>
     </article>
   </div>
@@ -351,6 +414,18 @@
 </main>
 
 <div class="toast" id="toast"></div>
+
+<div class="levelup" id="levelUp" hidden>
+  <div class="lu-card">
+    <div class="lu-badge">🏆</div>
+    <div class="lu-level">المستوى 2</div>
+    <div class="lu-title">🌱 مبتدئ</div>
+    <div class="lu-sub">القلوب رجعت كاملة</div>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
 <div class="modal" id="modal" hidden>
   <div class="modal-card">
     <h3 id="modalTitle">إضافة</h3>

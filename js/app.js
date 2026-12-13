@@ -6,6 +6,8 @@ import {
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
 import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refreshModels } from './ai.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
+import * as game from './game.js';
+import { parseJSONText, previewItems, applyItems, summaryText } from './importer.js';
 
 const $ = (id) => document.getElementById(id);
 const settings = () => store.state.settings;
@@ -29,7 +31,8 @@ function showView(name) {
   if (name === 'bank') renderBank();
   if (name === 'ai') renderAIBadge();
   if (name === 'settings') fillSettings();
-  if (name === 'write') renderWriteStats();
+  if (name === 'write') { renderWriteStats(); renderWriteBar(); }
+  if (name === 'play') renderHome();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -116,7 +119,17 @@ async function pickWord(word, span) {
   if (span) span.classList.add('saved');
 }
 
-$('wcSpeak').addEventListener('click', () => speak(tr.pickedWord || ''));
+function speakTracked(text) {
+  if (text) {
+    store.state.game.counters.listens = (store.state.game.counters.listens || 0) + 1;
+    store.save();
+    game.progressMission('listen');
+  }
+  speak(text);
+}
+function sfxOk() { game.sfx.correct(); }
+
+$('wcSpeak').addEventListener('click', () => speakTracked(tr.pickedWord || ''));
 $('wcSave').addEventListener('click', () => {
   const word = $('wcSave').dataset.word;
   const ar = $('wcSave').dataset.ar;
@@ -125,6 +138,12 @@ $('wcSave').addEventListener('click', () => {
   const exampleAr = tr.to === 'en' ? tr.src : tr.out;
   addToBank({ kind: 'word', en: word, ar, example_en: exampleEn, example_ar: exampleAr, category: 'كلمة من ترجمة', source: 'translate' });
   renderStats();
+  store.state.game.counters.words = (store.state.game.counters.words || 0) + 1;
+  store.save();
+  game.award(5, 'word');
+  game.progressMission('word');
+  game.renderHud();
+  game.xpFloat(5);
   toast('اتحفظت: ' + word);
 });
 
@@ -170,6 +189,13 @@ async function doTranslate() {
       addToBank({ kind: 'sentence', en, ar, category: 'ترجمة', source: 'translate' });
       renderStats();
     }
+    store.state.game.counters.translations = (store.state.game.counters.translations || 0) + 1;
+    store.save();
+    game.award(8, 'translate');
+    game.progressMission('translate');
+    game.renderHud();
+    game.xpFloat(8);
+    sfxOk();
   } catch (err) {
     $('trStatus').className = 'status bad';
     $('trStatus').textContent = err.message;
@@ -187,8 +213,8 @@ $('swapBtn').addEventListener('click', () => {
   renderOut();
   $('trStatus').textContent = '';
 });
-$('srcSpeak').addEventListener('click', () => speak($('srcText').value));
-$('dstSpeak').addEventListener('click', () => speak(tr.out));
+$('srcSpeak').addEventListener('click', () => speakTracked($('srcText').value));
+$('dstSpeak').addEventListener('click', () => speakTracked(tr.out));
 $('srcCopy').addEventListener('click', () => copy($('srcText').value));
 $('dstCopy').addEventListener('click', () => copy(tr.out));
 $('dstSave').addEventListener('click', () => {
@@ -197,6 +223,8 @@ $('dstSave').addEventListener('click', () => {
   const ar = tr.to === 'en' ? tr.src : tr.out;
   addToBank({ kind: 'sentence', en, ar, category: 'ترجمة', source: 'translate' });
   renderStats();
+  game.award(4, 'sentence');
+  game.renderHud();
   toast('الجملة اتحفظت في المحصلة');
 });
 $('sendToWrite').addEventListener('click', () => {
@@ -326,9 +354,9 @@ $('importFile').addEventListener('change', async (e) => {
   if (!file) return;
   try {
     const text = await file.text();
-    const added = importJSON(text);
-    renderBank(); renderStats();
-    toast('اتضاف ' + added + ' عنصر');
+    const items = parseJSONText(text);
+    const res = applyItems(items);
+    afterImport(res, items.length);
   } catch (err) {
     toast('الملف مش مفهوم: ' + err.message, 'bad');
   }
@@ -437,6 +465,16 @@ function renderAIResult(result, note) {
     });
   }
   renderStats();
+  const g = store.state.game;
+  const xp = result.fromReady ? 6 : 10;
+  g.counters.ai = (g.counters.ai || 0) + 1;
+  store.save();
+  game.award(xp, 'ai');
+  game.progressMission('ai');
+  game.xpFloat(xp);
+  game.checkBadges();
+  game.renderHud();
+  renderHome();
 }
 
 $('aiOut').addEventListener('click', (e) => {
@@ -519,9 +557,18 @@ function computeStates(expected, raw) {
   });
 }
 
-function startDrill({ en, ar }) {
+function startDrill({ en, ar, unit }) {
   if (!en) { toast('مفيش جملة', 'bad'); return; }
-  drill = { en: en.trim(), ar: (ar || '').trim(), tokens: tokenize(en), hintIdx: -1, checked: false };
+  const h = game.hearts();
+  if (h.n <= 0) {
+    $('writeNote').className = 'status bad';
+    $('writeNote').textContent = 'القلوب خلصت — كل ' + h.minutes + ' دقيقة يرجع قلب. تقدر تترجم أو تستورد لحد ما ترجع.';
+    toast('مفيش قلوب دلوقتي — استنى ' + h.minutes + ' دقيقة', 'bad');
+    return;
+  }
+  drill = { en: en.trim(), ar: (ar || '').trim(), tokens: tokenize(en), hintIdx: -1, checked: false, unit: unit || null };
+  $('drillUnitTag').textContent = unit ? (unit.label || 'وحدة') : 'اكتب بالإنجليزي';
+  $('writeNote').textContent = '';
   $('drillBox').hidden = false;
   $('drillEmpty').hidden = true;
   $('drillAr').textContent = drill.ar || '(مفيش ترجمة عربية)';
@@ -557,7 +604,7 @@ $('drillInput').addEventListener('input', () => {
 $('drillInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); checkDrill(); }
 });
-$('drillSpeakSrc').addEventListener('click', () => drill && speak(drill.en));
+$('drillSpeakSrc').addEventListener('click', () => drill && speakTracked(drill.en));
 $('drillHint').addEventListener('click', () => {
   if (!drill) return;
   const states = computeStates(drill.tokens, $('drillInput').value);
@@ -598,6 +645,12 @@ function checkDrill() {
       ? `انت كتبت ${typed.length} كلمة والمطلوب ${drill.tokens.length} — زيادة ${typed.length - drill.tokens.length}`
       : `${drill.tokens.length} كلمة زي المطلوب`;
 
+  let run = 0;
+  let combo = 0;
+  for (const o of ops) {
+    if (o.type === 'ok') { run += 1; combo = Math.max(combo, run); } else run = 0;
+  }
+
   const chip = (o) => {
     if (o.type === 'ok') return `<span class="ok">${esc(o.exp)}</span>`;
     if (o.type === 'sub') return `<span class="bad">${esc(o.got)}</span><span class="miss">${esc(o.exp)}</span>`;
@@ -605,26 +658,60 @@ function checkDrill() {
     return `<span class="bad">+${esc(o.got)}</span>`;
   };
 
+  const g = store.state.game;
+  const xp = score >= 100 ? 25 : score >= 80 ? 18 : score >= 60 ? 10 : 3;
+  g.counters.drills = (g.counters.drills || 0) + 1;
+  if (score === 100) g.counters.perfect = (g.counters.perfect || 0) + 1;
+  if (score > (g.bestScore || 0)) g.bestScore = score;
+  if (combo > (g.comboBest || 0)) g.comboBest = combo;
+  store.save();
+
+  const stars = game.scoreStars(score);
+  let unitLine = '';
+  if (drill.unit) {
+    const u = game.recordUnitScore(drill.unit.id, drill.unit.idx, score);
+    const row = u.scores.map((sc) => game.starsHTML(game.scoreStars(sc))).join(' ');
+    unitLine = `<div class="unit-stars-line">نجوم الوحدة: <span class="stars-row">${row}</span></div>`;
+  }
+
   const verdict = score === 100 ? 'تمام كده! 👏' : score >= 70 ? 'قريب جدًا' : 'محتاجة مراجعة';
   $('drillResult').innerHTML = `
     <div class="score"><b>${score}%</b><span>${verdict} — ${ok} من ${drill.tokens.length} كلمة صح · ${countNote}</span></div>
+    <div class="reward-line">
+      <span class="pill ok"><span class="num">+${xp}</span> نقطة</span>
+      <span class="pill">${game.starsHTML(stars)}</span>
+      ${combo >= 3 ? `<span class="pill hot">🔥 كومبو ${combo}</span>` : ''}
+      ${score >= 100 ? '<span class="pill ok">مثالي</span>' : score < 70 ? '<span class="pill bad">-قلب</span>' : ''}
+    </div>
     <div class="correct-line" dir="ltr">${esc(drill.en)}</div>
     <div class="diff">${ops.map(chip).join('')}</div>
+    ${unitLine}
     ${wrong.length ? `<div class="status bad">الكلمات اللي محتاجة تركيز: ${wrong.map((o) => esc(o.exp) + (o.got ? ' (كتبت: ' + esc(o.got) + ')' : ' (ناقصة)')).join(' · ')}</div>` : ''}
     ${extra.length ? `<div class="status warn">كلمات زيادة مش في الجملة: ${extra.map((o) => esc(o.got)).join(' · ')}</div>` : ''}
     <div class="row wrap gap">
       <button class="btn sm" id="drillSaveWords">أضف الكلمات الغلط للمحصلة</button>
       <button class="btn sm" id="drillAgain">جرّب تاني</button>
+      ${drill.unit ? '<button class="btn sm primary" id="drillNextInUnit">الجملة اللي بعدها ←</button>' : ''}
     </div>`;
   $('drillResult').hidden = false;
   $('drillInput').disabled = true;
 
-  // everything he writes lands in the bank
   addToBank({
     kind: 'sentence', en: drill.en, ar: drill.ar, category: 'كتابة',
     source: 'writing', notes: `آخر محاولة: ${score}%`,
   });
   renderStats();
+
+  game.award(xp, 'drill');
+  game.progressMission('drill');
+  if (score >= 80) game.progressMission('drill80');
+  if (score === 100) game.progressMission('perfect');
+  if (score < 70) game.loseHeart(1); else if (combo >= 3) game.sfx.combo(combo); else game.sfx.correct();
+  game.xpFloat(xp);
+  game.checkBadges();
+  game.renderHud();
+  renderWriteBar();
+  renderHome();
 
   const saveBtn = $('drillSaveWords');
   if (saveBtn) {
@@ -635,6 +722,7 @@ function checkDrill() {
         addToBank({ kind: 'word', en: o.exp, ar: m.ar, example_en: drill.en, example_ar: drill.ar, category: 'كلمات بغلط فيها', source: 'writing' });
         n++;
       }
+      if (n) { game.award(n * 2, 'words'); game.progressMission('word', n); }
       renderStats();
       toast('اتضاف ' + n + ' كلمة');
     });
@@ -645,6 +733,10 @@ function checkDrill() {
     $('drillResult').hidden = true;
     renderDrill();
     $('drillInput').focus();
+  });
+  $('drillNextInUnit')?.addEventListener('click', () => {
+    const nextIdx = (drill.unit.idx + 1) % 5;
+    startUnit(drill.unit.id, nextIdx);
   });
 }
 
@@ -692,6 +784,14 @@ function fillSettings() {
   $('rateVal').textContent = (s.rate || 0.9).toFixed(2);
   $('fontRange').value = Math.round((s.fontScale || 1) * 100);
   $('fontVal').textContent = Math.round((s.fontScale || 1) * 100) + '%';
+  const gi = $('gameInfo');
+  if (gi) {
+    const info = game.levelInfo();
+    const st = game.liveStreak();
+    gi.innerHTML = `المستوى <span class="num">${info.level}</span> · <span class="num">${info.total}</span> نقطة · سلسلة <span class="num">${st.n}</span> · أفضل نتيجة <span class="num">${store.state.game.bestScore || 0}%</span>`;
+  }
+  const stg = $('soundToggle');
+  if (stg) stg.checked = settings().sound !== false;
   const data = new Blob([localStorage.getItem('englishlab.v1') || '']).size;
   $('dataStatus').textContent = `${bankStats().total} عنصر محفوظ — حجم البيانات ${(data / 1024).toFixed(1)} كيلوبايت`;
   fillVoices();
@@ -850,3 +950,379 @@ if (window.speechSynthesis) {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !$('modal').hidden) { $('modal').hidden = true; modalOk = null; }
 });
+
+/* ================= GAME: home view ================= */
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 5) return 'سهران ليه يا زعيم؟';
+  if (h < 12) return 'صباح الخير يا زعيم';
+  if (h < 18) return 'مساء الخير يا زعيم';
+  return 'ليلتك سعيدة يا زعيم';
+}
+
+function renderHome() {
+  const host = $('view-play');
+  if (!host) return;
+  const info = game.levelInfo();
+  const st = game.liveStreak();
+  const h = game.hearts();
+  const g = store.state.game;
+  const m = game.missions();
+  const nu = game.nextUnit();
+  const todayXp = (g.log && g.log[game.todayKey()]) || 0;
+  const b = bankStats();
+
+  $('playHero').innerHTML = `
+    <div class="game-hero">
+      <div class="gh-main">
+        <div class="gh-greet">${greeting()} 👋</div>
+        <div class="gh-level">
+          <div class="gh-ring" style="--p:${info.pct}">
+            <b>${info.level}</b>
+            <small>مستوى</small>
+          </div>
+          <div class="gh-level-info">
+            <div class="gh-title">${info.title.icon} ${info.title.name}</div>
+            <div class="gh-xpbar"><i style="width:${info.pct}%"></i></div>
+            <div class="gh-xptext"><span class="num">${info.into} / ${info.need}</span> نقطة للمستوى <span class="num">${info.level + 1}</span> · إجمالي <span class="num">${info.total}</span></div>
+          </div>
+        </div>
+        <div class="gh-chips">
+          <span class="gh-chip hot">🔥 سلسلة <span class="num">${st.n}</span> ${st.active ? '· مكمل النهارده' : st.alive ? '· كمّلها النهارده' : ''}</span>
+          <span class="gh-chip">${game.heartsHTML()} <small>${h.n}/${h.max}</small></span>
+          <span class="gh-chip">⭐ أفضل نتيجة <span class="num">${g.bestScore || 0}%</span></span>
+          <span class="gh-chip"><span class="num">+${todayXp}</span> نقطة النهارده</span>
+        </div>
+      </div>
+      <div class="gh-cta">
+        ${nu
+          ? `<button class="btn primary big" data-unit="${nu.unit.id}" data-idx="0">▶️ كمّل: ${nu.unit.icon} ${nu.unit.title}</button>`
+          : `<button class="btn primary big" data-go="write">▶️ تمرين كتابة جديد</button>`}
+        <div class="gh-cta-row">
+          <button class="btn" data-go="translate">🌐 ترجم</button>
+          <button class="btn" data-go="ai">🤖 جمل AI</button>
+          <button class="btn" data-go="bank" data-scroll="paste">📥 استيراد JSON</button>
+        </div>
+      </div>
+    </div>`;
+
+  const doneCount = m.list.filter((x) => x.done).length;
+  $('playMissions').innerHTML = `
+    <div class="card missions-card">
+      <div class="row between">
+        <h2>مهام النهارده <em>Daily missions</em></h2>
+        <span class="pill ${doneCount === m.list.length ? 'ok' : ''}"><span class="num">${doneCount} / ${m.list.length}</span> ${m.bonus ? '· بونص ✅' : ''}</span>
+      </div>
+      <div class="missions">
+        ${m.list.map((x) => `
+          <div class="mission ${x.done ? 'done' : ''}">
+            <div class="m-icon">${x.icon}</div>
+            <div class="m-body">
+              <div class="m-text">${esc(x.text)}</div>
+              <div class="m-prog"><i style="width:${Math.round((x.progress / x.target) * 100)}%"></i></div>
+              <div class="m-meta"><span class="num">${x.progress} / ${x.target}</span> · <span class="num">+${x.xp}</span> نقطة</div>
+            </div>
+            <div class="m-state">${x.done ? '✅' : ''}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+  $('playMap').innerHTML = `
+    <div class="card map-card">
+      <div class="row between">
+        <h2>خريطة التقدم <em>Units</em></h2>
+        <span class="pill"><span class="num">${game.UNITS.filter((u) => game.unitState(u).done).length} / ${game.UNITS.length}</span> خلصوا</span>
+      </div>
+      <div class="map">
+        ${game.UNITS.map((u) => {
+          const s = game.unitState(u);
+          return `
+            <button class="map-node ${s.unlocked ? '' : 'locked'} ${s.done ? 'done' : ''}" data-unit="${u.id}" data-idx="0" ${s.unlocked ? '' : 'disabled'}>
+              <span class="mn-icon">${s.unlocked ? u.icon : '🔒'}</span>
+              <span class="mn-body">
+                <b>${u.n}. ${u.title}</b>
+                <small>${s.unlocked ? u.sub : 'بتتفتح في المستوى ' + u.lvl}</small>
+                <span class="stars-row">${s.stars.map((n) => game.starsHTML(n, 3)).join('')}</span>
+              </span>
+              <span class="mn-stars"><span class="num">${s.total}/15</span> ⭐</span>
+            </button>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+  const bs = game.badgeState();
+  const got = bs.filter((x) => x.on).length;
+  $('playBadges').innerHTML = `
+    <div class="card badges-card">
+      <div class="row between">
+        <h2>الشارات <em>Badges</em></h2>
+        <span class="pill"><span class="num">${got} / ${bs.length}</span></span>
+      </div>
+      <div class="badges-grid">
+        ${bs.map((x) => `
+          <div class="badge ${x.on ? 'on' : ''}" title="${esc(x.desc)}">
+            <span class="b-icon">${x.icon}</span>
+            <b>${esc(x.name)}</b>
+            <small>${esc(x.desc)}</small>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+  $('playStats').innerHTML = `
+    <div class="card">
+      <h2>أرقامك <em>Stats</em></h2>
+      <div class="stat-grid">
+        <div class="stat"><b>${g.bestScore || 0}%</b><small>أفضل نتيجة</small></div>
+        <div class="stat"><b>${g.counters.drills || 0}</b><small>تمارين كتابة</small></div>
+        <div class="stat"><b>${g.counters.perfect || 0}</b><small>تمارين كاملة</small></div>
+        <div class="stat"><b>${g.comboBest || 0}</b><small>أطول كومبو</small></div>
+        <div class="stat"><b>${b.total}</b><small>عنصر في المحصلة</small></div>
+        <div class="stat"><b>${g.counters.translations || 0}</b><small>ترجمات</small></div>
+        <div class="stat"><b>${st.n}</b><small>سلسلة حاليًا</small></div>
+        <div class="stat"><b>${g.bestStreak || 0}</b><small>أطول سلسلة</small></div>
+        <div class="stat"><b>${g.counters.imported || 0}</b><small>عناصر مستوردة</small></div>
+      </div>
+    </div>`;
+
+  $('playQuick').innerHTML = `
+    <div class="quick-grid">
+      <button class="quick" data-go="translate"><span>🌐</span><b>ترجمة</b><small>عربي ↔ إنجليزي</small></button>
+      <button class="quick" data-go="bank"><span>📚</span><b>المحصلة</b><small>${b.total} عنصر</small></button>
+      <button class="quick" data-go="bank" data-scroll="paste"><span>📥</span><b>استيراد JSON</b><small>الصق واضغط معاينة</small></button>
+      <button class="quick" data-go="ai"><span>🤖</span><b>ذكاء اصطناعي</b><small>جمل وقصص</small></button>
+      <button class="quick" data-go="write"><span>✍️</span><b>اكتب كلمة بكلمة</b><small>تمرين بالدرجة</small></button>
+      <button class="quick" data-go="guide"><span>❓</span><b>الشرح</b><small>كل حاجة في ٥ دقايق</small></button>
+    </div>`;
+}
+
+function renderWriteBar() {
+  const h = game.hearts();
+  const note = $('writeNote');
+  if (note && h.n <= 0 && !note.textContent) {
+    note.className = 'status bad';
+    note.textContent = 'القلوب خلصت — كل ' + h.minutes + ' دقيقة يرجع قلب. تقدر تترجم أو تستورد لحد ما ترجع.';
+  }
+  const g = store.state.game;
+  if ($('writeHearts')) $('writeHearts').innerHTML = `${'❤️'.repeat(h.n)}${'🤍'.repeat(h.max - h.n)} <span class="num">${h.n}/${h.max}</span>`;
+  if ($('writeBest')) $('writeBest').innerHTML = 'أفضل نتيجة: <span class="num">' + (g.bestScore || 0) + '%</span>';
+  if ($('writeCombo')) $('writeCombo').innerHTML = 'أطول كومبو: <span class="num">' + (g.comboBest || 0) + '</span>';
+}
+
+function startUnit(unitId, idx = 0) {
+  const unit = game.UNITS.find((u) => u.id === unitId);
+  if (!unit) return;
+  const st = game.unitState(unit);
+  if (!st.unlocked) { toast('الوحدة دي بتتفتح في المستوى ' + unit.lvl, 'bad'); return; }
+  const list = game.unitSentences(unit);
+  const i = Math.max(0, Math.min(4, idx));
+  const item = list[i];
+  showView('write');
+  startDrill({
+    en: item.en,
+    ar: item.ar,
+    unit: { id: unit.id, idx: i, label: unit.icon + ' ' + unit.title + ' · جملة ' + (i + 1) + ' من ٥' },
+  });
+}
+
+/* play view clicks */
+document.getElementById('view-play')?.addEventListener('click', (e) => {
+  const unitBtn = e.target.closest('[data-unit]');
+  if (unitBtn) {
+    game.sfx.click();
+    startUnit(unitBtn.dataset.unit, Number(unitBtn.dataset.idx || 0));
+    return;
+  }
+  const go = e.target.closest('[data-go]');
+  if (go) {
+    game.sfx.click();
+    showView(go.dataset.go);
+    if (go.dataset.scroll === 'paste') {
+      setTimeout(() => {
+        const box = document.getElementById('pasteBox');
+        if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.focus({ preventScroll: true }); }
+      }, 120);
+    }
+  }
+});
+
+/* ================= GAME: paste JSON import ================= */
+const SAMPLE_JSON = `[
+  { "en": "apple", "ar": "تفاحة" },
+  { "word": "book", "translation": "كتاب" },
+  { "sentence": "I drink tea every morning.", "meaning": "بشرب شاي كل صباح" },
+  { "apple": "تفاحة" }
+]`;
+
+let parsedCache = null;
+
+const STATUS_LABEL = {
+  new: 'جديد',
+  bank: 'موجود في المحصلة',
+  text: 'مكرر في نفس النص',
+};
+
+function pasteError(msg) {
+  $('pasteOut').innerHTML = `<div class="status bad">${esc(msg)}</div>`;
+}
+
+function renderPastePreview(items) {
+  parsedCache = items;
+  const pv = previewItems(items);
+  const shown = pv.rows.slice(0, 30);
+  const more = pv.rows.length - shown.length;
+  const reasons = [];
+  if (pv.dupBank) reasons.push(pv.dupBank + ' موجودين في المحصلة بالفعل');
+  if (pv.dupText) reasons.push(pv.dupText + ' مكررين جوه نفس النص');
+  if (pv.empty) reasons.push(pv.empty + ' من غير إنجليزي ولا عربي');
+  if (pv.noAr) reasons.push(pv.noAr + ' من غير ترجمة عربية (هيتضافوا زي ما هما)');
+
+  $('pasteOut').innerHTML = `
+    <div class="paste-summary">
+      <span class="pill ok"><span class="num">${pv.fresh}</span> هيتضاف</span>
+      <span class="pill ${pv.dupBank + pv.dupText ? 'warn' : ''}"><span class="num">${pv.dupBank + pv.dupText}</span> هيتخطى</span>
+      <span class="pill"><span class="num">${pv.total}</span> عنصر في النص</span>
+    </div>
+    ${reasons.length ? `<div class="status">ليه بيتخطى: ${reasons.join(' · ')}</div>` : ''}
+    <div class="paste-rows">
+      ${shown.map((r) => `
+        <div class="paste-row ${r.status}">
+          <span class="pr-kind">${r.kind === 'sentence' ? 'جملة' : r.kind === 'story' ? 'قصة' : 'كلمة'}</span>
+          <span class="pr-en" dir="ltr">${esc(r.en || '—')}</span>
+          <span class="pr-ar">${esc(r.ar || '—')}</span>
+          <span class="pr-st">${STATUS_LABEL[r.status] || r.status}</span>
+        </div>`).join('')}
+      ${more > 0 ? `<div class="status">+ ${more} عنصر كمان مش ظاهرين في المعاينة</div>` : ''}
+    </div>
+    ${pv.fresh ? `<button class="btn primary mt" data-add="1">أضف ${pv.fresh} عنصر للمحصلة</button>` : '<div class="status warn mt">مفيش جديد يتضاف — كله موجود بالفعل.</div>'}`;
+}
+
+function afterImport(res, total) {
+  const g = store.state.game;
+  g.counters.imports = (g.counters.imports || 0) + 1;
+  g.counters.imported = (g.counters.imported || 0) + res.added;
+  store.save();
+  const xp = Math.min(40, res.added * 2);
+  if (res.added) {
+    game.award(xp, 'import');
+    game.progressMission('import', res.added);
+    game.xpFloat(xp);
+  }
+  game.checkBadges();
+  game.renderHud();
+  renderBank();
+  renderStats();
+  renderHome();
+  const why = [];
+  if (res.reasons.inBank) why.push(res.reasons.inBank + ' موجودين قبل كده');
+  if (res.reasons.inText) why.push(res.reasons.inText + ' مكررين في نفس النص');
+  if (res.reasons.empty) why.push(res.reasons.empty + ' فاضيين');
+  if (res.reasons.noArabic) why.push(res.reasons.noArabic + ' من غير ترجمة');
+  $('pasteOut').innerHTML = `
+    <div class="paste-summary">
+      <span class="pill ok">اتضاف <span class="num">${res.added}</span> عنصر</span>
+      <span class="pill ${res.skipped ? 'warn' : ''}">اتخطى <span class="num">${res.skipped}</span></span>
+      <span class="pill"><span class="num">${total}</span> في النص</span>
+    </div>
+    ${why.length ? `<div class="status">اللي اتخطى: ${why.join(' · ')}</div>` : ''}
+    ${res.added ? `<div class="status ok"><span class="num">+${xp}</span> نقطة · المحصلة بقت <span class="num">${bankStats().total}</span> عنصر</div>` : ''}`;
+  toast(res.added ? 'اتضاف ' + res.added + ' عنصر' : 'مفيش جديد — كله موجود', res.added ? '' : 'bad');
+  parsedCache = null;
+}
+
+$('pastePreview')?.addEventListener('click', () => {
+  try {
+    const items = parseJSONText($('pasteBox').value);
+    renderPastePreview(items);
+    game.sfx.click();
+  } catch (err) {
+    pasteError(err.message);
+  }
+});
+
+$('pasteSample')?.addEventListener('click', () => {
+  $('pasteBox').value = SAMPLE_JSON;
+  $('pasteBox').focus();
+});
+
+$('pasteFormat')?.addEventListener('click', () => {
+  const box = $('pasteBox');
+  try {
+    const data = JSON.parse(box.value.trim());
+    box.value = JSON.stringify(data, null, 2);
+    toast('اتظبط — أسهل في القراية دلوقتي');
+  } catch (e) {
+    toast('مش قادر يترتب النص — اتأكد من الأقواس والفواصل والعلامات', 'bad');
+  }
+});
+
+$('pasteClear')?.addEventListener('click', () => {
+  $('pasteBox').value = '';
+  $('pasteOut').innerHTML = '';
+  parsedCache = null;
+});
+
+$('pasteFile')?.addEventListener('click', () => $('pasteFileInput')?.click());
+$('pasteFileInput')?.addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    $('pasteBox').value = await file.text();
+    const items = parseJSONText($('pasteBox').value);
+    renderPastePreview(items);
+  } catch (err) {
+    pasteError('الملف مش مفهوم: ' + err.message);
+  }
+  e.target.value = '';
+});
+
+$('pasteOut')?.addEventListener('click', (e) => {
+  const add = e.target.closest('[data-add]');
+  if (!add || !parsedCache) return;
+  try {
+    const res = applyItems(parsedCache);
+    afterImport(res, parsedCache.length);
+  } catch (err) {
+    pasteError('مش قادر يضيف: ' + err.message);
+  }
+});
+
+/* ================= GAME: settings + extra wiring ================= */
+$('soundBtn')?.addEventListener('click', () => {
+  settings().sound = settings().sound === false;
+  store.save();
+  game.renderHud();
+  if (settings().sound) game.sfx.correct();
+  toast(settings().sound ? 'الصوت شغال' : 'الصوت مقفول');
+});
+
+$('soundToggle')?.addEventListener('change', (e) => {
+  settings().sound = e.target.checked;
+  store.save();
+  game.renderHud();
+  if (e.target.checked) game.sfx.correct();
+});
+
+$('refillBtn')?.addEventListener('click', () => {
+  game.refillHearts();
+  game.renderHud();
+  renderWriteBar();
+  renderHome();
+  toast('القلوب رجعت كاملة ❤️');
+});
+
+$('drillFromUnit')?.addEventListener('click', () => {
+  const nu = game.nextUnit();
+  if (!nu) { toast('كل الوحدات المفتوحة خلصت — كمّل مستويات', 'bad'); return; }
+  startUnit(nu.unit.id, 0);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('levelUp') && !$('levelUp').hidden) $('levelUp').hidden = true;
+});
+$('levelUp')?.addEventListener('click', () => { $('levelUp').hidden = true; });
+
+/* ================= GAME boot ================= */
+game.initGame();
+renderHome();
+renderWriteBar();
+if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;

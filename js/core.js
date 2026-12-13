@@ -9,12 +9,33 @@ export const PROVIDER_KEY_URL = {
   custom: '',
 };
 
+const DEFAULT_GAME = {
+  xp: 0,
+  level: 1,
+  streak: 0,
+  bestStreak: 0,
+  lastDay: '',
+  hearts: 5,
+  heartAt: '',
+  bestScore: 0,
+  comboBest: 0,
+  missions: { day: '', list: [], bonus: false },
+  badges: {},
+  units: {},
+  counters: {
+    translations: 0, words: 0, sentences: 0, ai: 0, listens: 0,
+    drills: 0, perfect: 0, imports: 0, imported: 0, days: 0,
+  },
+  log: {},
+};
+
 const DEFAULT = {
-  version: 1,
+  version: 2,
   settings: {
     theme: 'dark',
     fontScale: 1,
     autoSave: true,
+    sound: true,
     provider: 'gemini',
     keys: {},
     models: {},
@@ -25,6 +46,7 @@ const DEFAULT = {
   },
   bank: [],
   daily: { date: '', done: 0 },
+  game: clone(DEFAULT_GAME),
 };
 
 function clone(v) { return JSON.parse(JSON.stringify(v)); }
@@ -45,6 +67,19 @@ export const store = {
         this.state.settings.models = { ...(parsed.settings?.models || {}) };
         this.state.settings.modelLists = { ...(parsed.settings?.modelLists || {}) };
         this.state.bank = Array.isArray(parsed.bank) ? parsed.bank : [];
+        // v1 -> v2: every old save gets a fresh game layer, nothing is dropped
+        const g = parsed.game || {};
+        this.state.game = {
+          ...clone(DEFAULT_GAME),
+          ...g,
+          counters: { ...clone(DEFAULT_GAME.counters), ...(g.counters || {}) },
+          missions: { ...clone(DEFAULT_GAME.missions), ...(g.missions || {}) },
+          badges: { ...(g.badges || {}) },
+          units: { ...(g.units || {}) },
+          log: { ...(g.log || {}) },
+        };
+        if (!Array.isArray(this.state.game.missions.list)) this.state.game.missions.list = [];
+        this.state.version = 2;
       }
     } catch (e) {
       console.warn('load failed', e);
