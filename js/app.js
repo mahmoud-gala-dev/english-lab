@@ -17,6 +17,8 @@ import { renderSpeech, initSpeech } from './speech.js';
 import { initSync, syncNow, saveSyncConfig, syncConfig, syncStatusLine } from './sync.js';
 import { renderWordGameCard } from './wordgame.js';
 import { renderTyping } from './typing.js';
+import { initInstall, initPwaUI } from './appinstall.js';
+import { renderReport } from './report.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -2003,6 +2005,7 @@ function renderHome() {
     </div>`;
   renderPlan();
   renderWordGameCard();
+  renderReport();
 }
 
 
@@ -2270,6 +2273,8 @@ initNotebook();
 initPacks();
 initSpeech();
 initSyncUI();
+initInstall();
+initPwaUI();
 renderHome();
 renderWriteBar();
 if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;

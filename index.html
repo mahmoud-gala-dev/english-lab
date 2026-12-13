@@ -64,6 +64,11 @@
   <div id="playHero"></div>
   <div class="card plan-card" id="planCard"></div>
   <div class="card" id="wgCard"></div>
+  <div class="card" id="reportCard">
+    <div class="plan-head"><span class="plan-title">تقرير الأسبوع <em>Weekly report</em></span></div>
+    <div id="reportOut"></div>
+  </div>
+  
   <div id="playQuiz"></div>
   <div id="playResults"></div>
   <div id="playMissions"></div>
@@ -478,6 +483,18 @@
     <p class="muted">كل حاجة محفوظة في المتصفح على الجهاز (المحصلة والنقاط والمستوى والشارات). لو مسحت بيانات المتصفح هتتمسح، فصدّر نسخة من وقت للتاني.</p>
   </div>
 
+  <div class="card" id="pwaCard">
+    <h2>ثبّت التطبيق + تذكير يومي <em>Install</em></h2>
+    <p class="muted">ثبّته على الشاشة الرئيسية فيبقى زي أي تطبيق. والتذكير اليومي بيجيبلك إشعار في الوقت اللي تختاره — بيوصل وانت فاتح التطبيق (أو أول ما تفتحه بعد الميعاد)، لأن المتصفحات مابتسمحش بإشعارات وانت مقفله.</p>
+    <div class="row gap wrap mt">
+      <button class="btn sm primary" id="pwaInstall" hidden>ثبّت التطبيق</button>
+      <span class="muted" id="pwaState"></span>
+    </div>
+    <div class="row gap wrap mt">
+      <label class="switch"><input type="checkbox" id="pwaOn"> <span>تذكير يومي</span></label>
+      <input class="input" id="pwaTime" type="time" value="20:00">
+    </div>
+  </div>
   <div class="card" id="syncCard">
     <h2>التزامن بين الأجهزة <em>Sync</em></h2>
     <p class="muted">اختياري. التطبيق شغال على الجهاز ده لوحده؛ لو فعّلت التزامن بيتحفظ نسخة على Cloudflare Workers KV بترجع على أي جهاز تاني. لو الـWorker مش متاح، كل حاجة بتفضل شغالة هنا ومفيش حاجة بتضيع.</p>
