@@ -797,3 +797,6 @@ textarea.input{resize:vertical}
 .wg-tile.gone { opacity: .25; }
 .wg-end { text-align: center; padding: 12px 0; }
 .wg-end h3 { margin: 0 0 10px; }
+
+/* ---------- typing speed ---------- */
+.ty-target { font-size: 1.15rem; line-height: 1.6; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }

@@ -16,6 +16,7 @@ import { renderPacks, initPacks } from './packs.js';
 import { renderSpeech, initSpeech } from './speech.js';
 import { initSync, syncNow, saveSyncConfig, syncConfig, syncStatusLine } from './sync.js';
 import { renderWordGameCard } from './wordgame.js';
+import { renderTyping } from './typing.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -48,7 +49,7 @@ function showView(name) {
   if (name === 'notebook') renderNotebook();
   if (name === 'ai') renderAIBadge();
   if (name === 'settings') fillSettings();
-  if (name === 'write') { renderWriteStats(); renderWriteBar(); }
+  if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }
   if (name === 'play') renderHome();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
