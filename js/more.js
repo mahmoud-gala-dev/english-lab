@@ -35,7 +35,10 @@ export function renderGitHub() {
       <input class="input grow" id="ghUser" dir="ltr" placeholder="GitHub username" value="${esc(last.user || '')}">
       <button class="btn primary" id="ghGo">اقرأ الشغل</button>
     </div>
-    <p class="muted mt">محتاج توكن؟ لأ للمستودعات العامة. التوكن (Personal access token) لازم بس لو عايز المستودعات الخاصة أو لو عدّيت حد النداءات.</p>
+    <div class="row gap wrap mt">
+      <input class="input grow" id="ghToken" type="password" dir="ltr" placeholder="GitHub token (اختياري)" autocomplete="off">
+    </div>
+    <p class="muted mt">من غير توكن بيقرا الشغل العام بس (commits و pull requests الظاهرة). التوكن بيفتح المستودعات الخاصة ويرفع حد النداءات، وبيتخزن في متصفحك بس.</p>
     <div id="ghOut" class="mt"></div>`;
   $('ghGo').onclick = readGitHub;
   if (last.terms && last.terms.length) showTerms(last.terms);
@@ -43,27 +46,46 @@ export function renderGitHub() {
 
 async function readGitHub() {
   const user = ($('ghUser').value || '').trim().replace(/^@/, '');
+  const token = ($('ghToken').value || '').trim();
   if (!user) { toast('اكتب اسم الحساب', 'bad'); return; }
   const out = $('ghOut');
   out.innerHTML = '<span class="muted">بقرأ…</span>';
+  const headers = token ? { Authorization: 'Bearer ' + token } : {};
   try {
-    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=100`);
-    if (!res.ok) throw new Error('GitHub رفض الطلب (HTTP ' + res.status + ')');
-    const events = await res.json();
     const texts = [];
-    for (const ev of events || []) {
-      if (ev.type === 'PushEvent') {
-        for (const c of (ev.payload && ev.payload.commits) || []) texts.push(c.message || '');
+    if (token) {
+      // with a token: his own repos, newest push first, then their commit messages
+      const rr = await fetch('https://api.github.com/user/repos?sort=pushed&per_page=8', { headers });
+      if (!rr.ok) throw new Error('GitHub رفض التوكن (HTTP ' + rr.status + ')');
+      const repos = await rr.json();
+      for (const repo of (repos || []).slice(0, 5)) {
+        const cr = await fetch(`https://api.github.com/repos/${repo.full_name}/commits?per_page=20`, { headers });
+        if (!cr.ok) continue;
+        const commits = await cr.json();
+        for (const c of commits || []) texts.push((c.commit && c.commit.message) || '');
       }
-      if (ev.type === 'PullRequestEvent' && ev.payload && ev.payload.pull_request) {
-        texts.push(ev.payload.pull_request.title || '');
-      }
-      if (ev.type === 'IssuesEvent' && ev.payload && ev.payload.issue) {
-        texts.push(ev.payload.issue.title || '');
+    } else {
+      const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=100`);
+      if (!res.ok) throw new Error('GitHub رفض الطلب (HTTP ' + res.status + ')');
+      const events = await res.json();
+      for (const ev of events || []) {
+        if (ev.type === 'PushEvent') {
+          for (const c of (ev.payload && ev.payload.commits) || []) texts.push(c.message || '');
+        }
+        if (ev.type === 'PullRequestEvent' && ev.payload && ev.payload.pull_request) {
+          texts.push(ev.payload.pull_request.title || '');
+        }
+        if (ev.type === 'IssuesEvent' && ev.payload && ev.payload.issue) {
+          texts.push(ev.payload.issue.title || '');
+        }
       }
     }
     const terms = topTerms(texts);
-    if (!terms.length) throw new Error('مفيش شغل ظاهر على الحساب ده');
+    if (!terms.length) {
+      throw new Error(token
+        ? 'مفيش commits ظاهرة على التوكن ده'
+        : 'الحساب ده مفيش عليه نشاط عام ظاهر (شغل الشركات بيفضل مخفي). حط توكن GitHub فوق عشان يقرا مستودعاتك الخاصة.');
+    }
     store.state.github = { user, at: new Date().toISOString(), terms };
     store.save();
     showTerms(terms);
