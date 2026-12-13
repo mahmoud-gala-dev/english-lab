@@ -88,7 +88,8 @@ export function startCloze() {
   if (!list.length) { toast('محتاج جملة في المحصلة', 'bad'); return; }
   const e = list[Math.floor(Math.random() * list.length)];
   const words = tokenize(String(e.en));
-  const idx = words.map((w, i) => ({ w, i })).filter((x) => x.w.length > 2);
+  const STOP = new Set(['the','and','for','with','that','this','have','been','will','was','are','you','your','our','not','but','from','they','them','his','her','its','has','had','can','could','would','should','about','into','over','than','then','when','what','which','who','how','all','any','one','two','out','get','got','did','does','been','being','just','also','very','more','most','some','such','only','own','same','too','now']);
+  const idx = words.map((w, i) => ({ w, i })).filter((x) => x.w.length > 3 && !STOP.has(x.w.toLowerCase().replace(/[^a-z']/g, '')));
   const target = idx[Math.floor(Math.random() * Math.max(1, idx.length))];
   if (!target) { toast('الجملة قصيرة', 'bad'); return; }
   const clean = target.w.replace(/[^A-Za-z']/g, '');
