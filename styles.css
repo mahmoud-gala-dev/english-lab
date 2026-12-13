@@ -200,7 +200,7 @@ textarea.input{resize:vertical}
 .bulk-row{display:grid; grid-template-columns:auto 1fr; gap:10px; padding:10px 12px; border:1px solid var(--bd); border-radius:12px; background:var(--card2)}
 .bulk-row.picked{border-color:color-mix(in srgb,var(--ac) 45%,var(--bd))}
 .bulk-body{display:grid; gap:4px; min-width:0}
-.b-en{font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:.95rem; overflow-wrap:anywhere}
+.b-en{font-family:Inter,sans-serif; direction:ltr; text-align:right; font-size:.95rem; overflow-wrap:anywhere}
 .b-ar{font-size:.92rem; overflow-wrap:anywhere}
 .b-old{color:var(--mu); text-decoration:line-through}
 .b-new{color:var(--ok); font-weight:600}
@@ -252,7 +252,7 @@ textarea.input{resize:vertical}
 .letters-card{margin-top:14px; padding-top:12px; border-top:1px dashed var(--bd)}
 .letters-title{font-size:.95rem}
 .letters-title em{font-style:normal; font-family:Inter,sans-serif; opacity:.7; font-size:.85rem}
-.letters{display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; direction:inherit}
+.letters{display:flex; flex-wrap:wrap; gap:5px; margin-top:10px}
 .lt{
   display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
   min-width:30px; height:42px; padding:0 6px; border-radius:9px; cursor:pointer;
