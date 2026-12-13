@@ -23,6 +23,7 @@ import { initTrain } from './train.js';
 import { initListen } from './listen.js';
 import { renderChallenge } from './challenge.js';
 import { renderExport } from './exportlab.js';
+import { initLevelTest } from './leveltest.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -53,7 +54,7 @@ function showView(name) {
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); }
   if (name === 'review') renderReview();
   if (name === 'notebook') renderNotebook();
-  if (name === 'train') { initTrain(); initListen(); }
+  if (name === 'train') { initTrain(); initListen(); initLevelTest(); }
   if (name === 'ai') renderAIBadge();
   if (name === 'settings') fillSettings();
   if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }
