@@ -25,9 +25,11 @@ const GOOGLE_PROBE = 'https://www.googleapis.com/discovery/v1/apis?preferred=tru
 export function currentConfig() {
   const s = store.state.settings;
   const provider = s.provider || 'gemini';
+  // a pasted key sometimes arrives with "Bearer " glued on; that is not part of it
+  const key = String((s.keys && s.keys[provider]) || '').replace(/^Bearer\s+/i, '').trim();
   return {
     provider,
-    key: (s.keys && s.keys[provider]) || '',
+    key,
     model: (s.models && s.models[provider]) || '',
     baseUrl: s.baseUrl || '',
   };
@@ -113,12 +115,14 @@ async function probeGoogle() {
 }
 
 const FIX_HINTS = {
-  API_KEY_INVALID: 'المفتاح مش صالح. انسخه من جديد من aistudio.google.com/apikey (من غير مسافات، والكامل بيبدأ بـ AIza).',
+  API_KEY_INVALID: 'المفتاح مش صالح. انسخه من جديد من aistudio.google.com/apikey (من غير مسافات، والكامل بيبدأ بـ AIza أو AQ.).',
+  ACCESS_TOKEN_TYPE_UNSUPPORTED: 'جوجل مش عارفة تقرا المفتاح (401 ACCESS_TOKEN_TYPE_UNSUPPORTED). ده مش طلب OAuth: معناه المفتاح ناقص أو متقطع وقت النسخ. انسخ المفتاح كامل تاني من aistudio.google.com/apikey (بيبدأ بـ AIza أو AQ.) والصقه من غير مسافات أو سطور جديدة.',
   API_KEY_MISSING: 'مفيش مفتاح وصل لجوجل — الصق المفتاح في الخانة واضغط «حفظ الإعدادات» تاني.',
   API_KEY_EXPIRED: 'المفتاح منتهي أو اتمسح. اعمل مفتاح جديد من aistudio.google.com/apikey.',
   API_KEY_HTTP_REFERRER_BLOCKED: 'المفتاح مقفول على مواقع معيّنة. Google Cloud Console → APIs & Services → Credentials → مفتاحك → Application restrictions: ضيف https://mahmoud-gala-dev.github.io/* أو اختار None، واحفظ وبعدها استنى دقيقة.',
   API_KEY_IP_ADDRESS_BLOCKED: 'المفتاح مقفول على IP ومش هينفع من المتصفح. من Credentials غيّر Application restrictions لـ None أو HTTP referrers.',
   API_KEY_SERVICE_BLOCKED: 'المفتاح مقفول على خدمات تانية. من Credentials → API restrictions اختار «Generative Language API» أو سيبها Don’t restrict key.',
+  MIXED_CREDENTIALS: 'الطلب وصل فيه المفتاح مع هيدر Authorization في نفس الوقت، وجوجل بترفض ده وبتقول كلام OAuth مضلل. لازم طريقة واحدة بس: المفتاح في ?key= أو في x-goog-api-key، ومن غير Authorization. التطبيق بيبعت طريقة واحدة، فلو ظهرت الرسالة دي يبقى في إضافة أو بروكسي بيضيف الهيدر.',
   API_KEY_ANDROID_APP_BLOCKED: 'المفتاح مقفول على تطبيق أندرويد ومش هينفع من المتصفح. من Credentials غيّر Application restrictions لـ None أو HTTP referrers.',
   API_KEY_IOS_APP_BLOCKED: 'المفتاح مقفول على تطبيق iOS ومش هينفع من المتصفح. من Credentials غيّر Application restrictions لـ None أو HTTP referrers.',
   SERVICE_DISABLED: 'الـ Generative Language API مقفول في المشروع. افتح console.cloud.google.com → APIs & Services → Library → «Generative Language API» → Enable، واستنى دقيقة وجرّب.',
@@ -135,6 +139,7 @@ function hintFor(err) {
   const reason = (err && err.reason) || '';
   const status = (err && err.status) || 0;
   const msg = String((err && (err.googleMessage || err.message)) || '');
+  if (/Multiple authentication credentials|Expected OAuth2 access token|not supported by this API/i.test(msg)) return FIX_HINTS.MIXED_CREDENTIALS;
   // the probe already told us whether the network or the key is the problem
   if (reason === 'BLOCKED') return 'جرّب صياغة أو موضوع تاني، أو قلّل عدد الجمل.';
   if (!status && !(err && err.networkProbe) && !(err && err.attempts)) return 'كمّل الخانات الناقصة فوق (المفتاح، أو الموديل، أو Base URL) واضغط «حفظ الإعدادات» تاني.';
@@ -170,6 +175,7 @@ export function aiErrorReport(err) {
   let title;
   if (reason === 'BLOCKED') title = 'جوجل رفضت المحتوى (safety)';
   else if (!status && !networkish) title = 'مشكلة في الإعدادات، مش من جوجل';
+  else if (reason === 'ACCESS_TOKEN_TYPE_UNSUPPORTED') title = `المفتاح ناقص أو متقطع (HTTP ${status} · ${reason})`;
   else if (/^API_KEY/.test(reason)) title = `المفتاح مش مقبول (HTTP ${status} · ${reason})`;
   else if (reason === 'EMPTY_LIST') title = 'جوجل ردت بس من غير موديلات';
   else if (!status) title = e.networkProbe === 'ok'
@@ -268,6 +274,8 @@ async function geminiListModels(key) {
         label, url: failed.url, status: failed.status, reason: failed.reason,
         googleStatus: failed.googleStatus, message: failed.message,
       });
+      // a truncated key body answers the same way on every path
+      if (failed.reason === 'ACCESS_TOKEN_TYPE_UNSUPPORTED') break;
       continue;
     }
     if (!collected.length) {
@@ -370,6 +378,8 @@ function geminiGenerateRequest(step, model, key, body) {
     model name or a quota error answers the same way on every path. */
 function worthAnotherPath(err) {
   if (!err) return false;
+  // a truncated key or a bad key body answers the same way on every path
+  if (err.reason === 'ACCESS_TOKEN_TYPE_UNSUPPORTED' || err.reason === 'API_KEY_INVALID') return false;
   if (!err.status) return true;
   if (err.status === 401 || err.status === 403) return true;
   return /^API_KEY/.test(err.reason || '');

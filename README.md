@@ -71,6 +71,8 @@
 | الرد | السبب | الحل |
 | --- | --- | --- |
 | `API key not valid` | المفتاح ناقص أو غلط | انسخه من جديد من aistudio.google.com/apikey |
+| `401 ACCESS_TOKEN_TYPE_UNSUPPORTED` | المفتاح متقطع أو ناقص وقت النسخ (مش مشكلة OAuth) | انسخ المفتاح كامل تاني (بيبدأ بـ `AIza` أو `AQ.`) |
+| رسالة بتقول Expected OAuth2 | المفتاح اتبعت مع هيدر `Authorization` في نفس الطلب | طريقة واحدة بس: `?key=` أو `x-goog-api-key`، ومن غير `Authorization` |
 | `API_KEY_HTTP_REFERRER_BLOCKED` | المفتاح متقفل على referrers | Credentials → المفتاح → Application restrictions: ضيف `https://mahmoud-gala-dev.github.io/*` أو None |
 | `API_KEY_SERVICE_BLOCKED` | المفتاح متقفل على خدمات تانية | API restrictions: اختار Generative Language API أو Don't restrict key |
 | `SERVICE_DISABLED` | الـ API نفسه مقفول في المشروع | APIs & Services → Library → Generative Language API → Enable |
