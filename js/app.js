@@ -13,6 +13,7 @@ import { renderReview, initReview } from './review.js';
 import { renderNotebook, initNotebook } from './notebook.js';
 import { renderPlan } from './plan.js';
 import { renderPacks, initPacks } from './packs.js';
+import { renderSpeech, initSpeech } from './speech.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
@@ -40,7 +41,7 @@ $('tabs').addEventListener('click', (e) => {
 function showView(name) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
-  if (name === 'bank') { renderBank(); renderPacks(); }
+  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); }
   if (name === 'review') renderReview();
   if (name === 'notebook') renderNotebook();
   if (name === 'ai') renderAIBadge();
@@ -2232,6 +2233,7 @@ game.initGame();
 initReview();
 initNotebook();
 initPacks();
+initSpeech();
 renderHome();
 renderWriteBar();
 if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;

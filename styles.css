@@ -767,3 +767,14 @@ textarea.input{resize:vertical}
 .pack-title { font-weight: 700; }
 .pack-title em { font-style: normal; opacity: .6; font-size: .85rem; font-weight: 400; }
 .pack-note { opacity: .7; font-size: .85rem; margin-top: 2px; }
+
+/* ---------- listen & speak ---------- */
+.sp-row { padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.sp-row:last-child { border-bottom: 0; }
+.sp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sp-en { font-weight: 700; font-size: 1.05rem; }
+.sp-actions { display: flex; gap: 8px; }
+.sp-ar { opacity: .75; font-size: .9rem; margin-top: 2px; }
+.sp-out { margin-top: 6px; }
+.sp-score b { font-size: 1.1rem; }
+.sp-off { margin-top: 4px; font-size: .85rem; }
