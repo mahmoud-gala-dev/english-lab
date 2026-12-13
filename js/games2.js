@@ -4,6 +4,23 @@ import { award } from './game.js';
 import { chat, hasKey } from './ai.js';
 
 const $ = (id) => document.getElementById(id);
+const Recognition = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
+
+/** One-shot speech capture; calls back with the transcript or an error line. */
+function hearOnce(onDone, lang = 'en-US') {
+  if (!Recognition) { onDone({ error: 'المتصفح ده مابيدعمش التعرف على الكلام' }); return; }
+  let rec;
+  try { rec = new Recognition(); } catch (e) { onDone({ error: 'مش عارف أشغّل المايك' }); return; }
+  rec.lang = lang;
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  let done = false;
+  const fin = (p) => { if (!done) { done = true; onDone(p); } };
+  rec.onresult = (ev) => fin({ text: String(ev.results?.[0]?.[0]?.transcript || '').trim() });
+  rec.onerror = (ev) => fin({ error: ev.error === 'not-allowed' ? 'المايك مقفول — افتح الإذن' : 'التعرف وقف (' + (ev.error || 'خطأ') + ')' });
+  rec.onend = () => fin({ text: '' });
+  try { rec.start(); } catch (e) { fin({ error: 'مش عارف أبدأ التسجيل' }); }
+}
 const pool = () => (store.state.bank || []).filter((e) => String(e.en || '').trim() && String(e.ar || '').trim());
 const dayKey = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 
@@ -42,11 +59,25 @@ export function startRoleplay(key) {
     <div class="rp-log" id="rpLog"></div>
     <div class="row gap wrap mt">
       <input class="input grow" id="rpInput" dir="ltr" placeholder="اكتب ردك بالإنجليزي…">
+      <button class="btn" id="rpMic" ${Recognition ? '' : 'disabled'}>🎤 اتكلم</button>
       <button class="btn primary" id="rpSend">ابعت</button>
     </div>
     <div id="rpFb" class="mt"></div>`;
   pushLine('ai', scene.opener);
   $('rpSend').onclick = sendRoleplay;
+  const mic = $('rpMic');
+  if (mic) mic.onclick = () => {
+    mic.disabled = true;
+    $('rpFb').innerHTML = '<span class="muted">بسمعك… اتكلم</span>';
+    hearOnce((res) => {
+      mic.disabled = false;
+      if (res.error) { $('rpFb').innerHTML = `<div class="status bad">${esc(res.error)}</div>`; return; }
+      if (!res.text) { $('rpFb').innerHTML = '<div class="status">ما سمعتش حاجة — جرّب تاني</div>'; return; }
+      $('rpInput').value = res.text;
+      $('rpFb').innerHTML = '<div class="status">سمعتك — ابعت الرد</div>';
+      sendRoleplay();
+    });
+  };
   $('rpInput').onkeydown = (e) => { if (e.key === 'Enter') sendRoleplay(); };
   $('rpInput').focus();
 }
@@ -85,7 +116,28 @@ async function sendRoleplay() {
     rp.turns.push({ me: text, ai: reply });
     rp.score += score;
     pushLine('ai', reply);
-    fb.innerHTML = `<div class="status">${'★'.repeat(Math.round(score / 2))}${'☆'.repeat(5 - Math.round(score / 2))} ${score}/10 — ${esc(note)}</div>`;
+    fb.innerHTML = `<div class="status">${'★'.repeat(Math.round(score / 2))}${'☆'.repeat(5 - Math.round(score / 2))} ${score}/10 — ${esc(note)}</div>
+      <div class="row gap wrap mt"><button class="btn sm" id="rpHear">🔊 اسمع رد الـAI</button><button class="btn sm" id="rpRepeat" ${Recognition ? '' : 'disabled'}>🎤 قول ردّه واقيس نطقي</button></div>
+      <div id="rpPron" class="mt"></div>`;
+    const hear = $('rpHear');
+    if (hear) hear.onclick = () => speak(reply);
+    const rep = $('rpRepeat');
+    if (rep) rep.onclick = () => {
+      const box = $('rpPron');
+      box.innerHTML = '<span class="muted">بسمعك… قول الجملة زي ما هي</span>';
+      hearOnce((res2) => {
+        if (res2.error) { box.innerHTML = `<div class="status bad">${esc(res2.error)}</div>`; return; }
+        if (!res2.text) { box.innerHTML = '<div class="status">ما سمعتش حاجة</div>'; return; }
+        const exp = reply.split(/\s+/).filter(Boolean);
+        const got = res2.text.split(/\s+/).filter(Boolean).map((w) => w.toLowerCase().replace(/[^a-z']/g, ''));
+        let ok = 0;
+        exp.forEach((w, i) => { if (got[i] && got[i] === w.toLowerCase().replace(/[^a-z']/g, '')) ok += 1; });
+        const pct = Math.round((ok / Math.max(1, exp.length)) * 100);
+        award(Math.round(pct / 20), 'pronounce');
+        recordResult({ type: 'pronounce', score: pct, total: exp.length, correct: ok, weak: [], label: 'النطق في التمثيل' });
+        box.innerHTML = `<div class="status ${pct >= 80 ? 'ok' : 'bad'}">${pct}% مطابقة — قلت: <span dir="ltr">${esc(res2.text)}</span></div>`;
+      });
+    };
     if (score <= 4) recordMistake({ correct: reply, given: text, prompt: rp.scene.title, source: 'roleplay' });
   } catch (e) {
     fb.innerHTML = `<div class="status bad">${esc(e.message || 'الـAI مش راد')}</div>`;
