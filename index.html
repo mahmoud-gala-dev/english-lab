@@ -560,15 +560,17 @@
   <div class="card" id="syncCard">
     <h2>التزامن بين الأجهزة <em>Sync</em></h2>
     <p class="muted">اختياري. التطبيق شغال على الجهاز ده لوحده؛ لو فعّلت التزامن بيتحفظ نسخة على Cloudflare Workers KV بترجع على أي جهاز تاني. لو الـWorker مش متاح، كل حاجة بتفضل شغالة هنا ومفيش حاجة بتضيع.</p>
+    <p class="muted">دوس «اعمل مفتاح جديد» هنا، وبعدها حط نفس الرابط ونفس المفتاح في الجهاز التاني — المفتاح ده هو كلمة السر بتاعتك، محدش بيشوفه غيرك.</p>
     <div class="row gap wrap mt">
       <label class="switch"><input type="checkbox" id="syncEnabled"> <span>فعّل التزامن</span></label>
     </div>
     <div class="row gap wrap mt">
       <input class="input grow" id="syncUrl" dir="ltr" placeholder="https://english-lab-sync.<account>.workers.dev">
-      <input class="input" id="syncSecret" type="password" dir="ltr" placeholder="السر (SYNC_SECRET)">
+      <input class="input" id="syncSecret" dir="ltr" placeholder="مفتاحك الخاص (١٢ حرف على الأقل)" autocomplete="off">
       <input class="input" id="syncName" dir="ltr" placeholder="اسم المجموعة (default)">
     </div>
     <div class="row gap wrap mt">
+      <button class="btn sm" id="syncGen">اعمل مفتاح جديد</button>
       <button class="btn sm primary" id="syncNow">زامن دلوقتي</button>
       <button class="btn sm" id="syncSave">احفظ الإعدادات</button>
       <span class="muted" id="syncStatus"></span>

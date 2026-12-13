@@ -2297,6 +2297,19 @@ function initSyncUI() {
       toast('إعدادات التزامن اتحفظت');
     };
   }
+  const gen = document.getElementById('syncGen');
+  if (gen) {
+    gen.onclick = () => {
+      const bytes = new Uint8Array(18);
+      crypto.getRandomValues(bytes);
+      const key = [...bytes].map((b) => b.toString(36).padStart(2, '0')).join('').slice(0, 26);
+      const field = document.getElementById('syncSecret');
+      if (field) field.value = key;
+      saveSyncConfig({ secret: key });
+      toast('المفتاح اتولد — انسخه للجهاز التاني');
+      paintSync();
+    };
+  }
   const now = document.getElementById('syncNow');
   if (now) now.onclick = async () => { await syncNow(); paintSync(); };
   paintSync();
