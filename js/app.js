@@ -9,6 +9,7 @@ import { PROVIDERS, currentConfig, hasKey, testKey, generate, translateAI, refre
 import { runBulk } from './bulk.js';
 import { buildQuestions, gradeAnswer, weakSpots, summarize, availability, TYPE_LABEL, KIND_LABEL as QKIND_LABEL } from './quiz.js';
 import { findGroups, resultsFor, whyKeep } from './dupes.js';
+import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
 import { READY_SENTENCES, READY_STORIES, randomSentence, randomStory } from './data.js';
 import * as game from './game.js';
@@ -20,6 +21,8 @@ const settings = () => store.state.settings;
 /* ================= boot ================= */
 store.load();
 applyTheme();
+if ($('bgArt')) $('bgArt').innerHTML = bgArtSvg();
+enablePointerParallax();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
@@ -284,6 +287,10 @@ function renderBank() {
   renderDupes();
   $('bankStatus').textContent = rows.length ? `${rows.length} عنصر` : '';
   $('bankEmpty').hidden = rows.length > 0;
+  if (!$('bankEmpty').dataset.filled) {
+    $('bankEmpty').innerHTML = emptyDoodle('bank') + '<div>المحصلة فاضية لسه. اترجم حاجة أو ولّد جملة، وهتلاقيها هنا.</div>';
+    $('bankEmpty').dataset.filled = '1';
+  }
   $('bankList').innerHTML = rows.map((e) => {
     const kindText = kindLabel(e.kind);
     const lines = Array.isArray(e.lines) && e.lines.length
@@ -1080,6 +1087,7 @@ function finishLetterDrill() {
   if (!L || !drill) return;
   const score = letterScore(L);
   const total = L.chars.length;
+  setMascotMood(moodFor(score));
   const xp = grantDrillRewards(score, L.bestRun, { kind: 'letters', correct: total - L.mistakes, total, weak: [drill.en], label: drill.en });
   const stars = game.scoreStars(score);
   const verdict = score === 100 ? 'حرف بحرف من غير غلطة 👏' : score >= 80 ? 'قريب جدًا' : 'محتاجة مراجعة';
@@ -1218,6 +1226,7 @@ function checkDrill() {
     return `<span class="bad">+${esc(o.got)}</span>`;
   };
 
+  setMascotMood(moodFor(score));
   const xp = grantDrillRewards(score, combo, { kind: 'words', correct: ok, total: drill.tokens.length, weak: wrong.map((o) => o.exp), label: drill.en });
 
   const stars = game.scoreStars(score);
@@ -1546,8 +1555,10 @@ function answerQuiz(value, timedOut = false) {
     quiz.combo += 1;
     if (quiz.combo > quiz.bestCombo) quiz.bestCombo = quiz.combo;
     game.sfx.correct();
+    setMascotMood('happy');
   } else {
     quiz.combo = 0;
+    setMascotMood('sad');
   }
   renderQuizQuestion();
 }
@@ -1576,6 +1587,7 @@ function finishQuiz() {
   const xp = grantDrillRewards(score, bestCombo, {
     kind: 'quiz', correct, total, weak: wrong.map((q) => q.en), label: 'اختبار كامل',
   });
+  setMascotMood(moodFor(score));
 
   const el = $('playQuiz');
   el.innerHTML = `<div class="card quiz-card quiz-done">
@@ -1831,7 +1843,7 @@ function renderHome() {
   $('playHero').innerHTML = `
     <div class="game-hero">
       <div class="gh-main">
-        <div class="gh-greet">${greeting()} 👋</div>
+        <div class="gh-greet"><span>${greeting()} 👋</span>${heroScene()}</div>
         <div class="gh-level">
           <div class="gh-ring" style="--p:${info.pct}">
             <b>${info.level}</b>
@@ -1899,6 +1911,7 @@ function renderHome() {
         <span class="pill"><span class="num">${game.UNITS.filter((u) => game.unitState(u).done).length} / ${game.UNITS.length}</span> خلصوا</span>
       </div>
       <div class="map">
+        ${mapPathSvg()}
         ${game.UNITS.map((u) => {
           const s = game.unitState(u);
           return `
