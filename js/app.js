@@ -1,6 +1,6 @@
 // app.js — views and wiring
 import {
-  store, addToBank, bankStats, normAr, normEn, tokenize, compareWords, esc, speak, toast,
+  store, addToBank, findDuplicate, bankStats, normAr, normEn, tokenize, compareWords, esc, speak, toast,
   loadVoices, englishVoices, applyTheme, exportJSON, exportCSV, importJSON, detectLang, sameWord,
   kindLabel, nowISO, recordResult,
 } from './core.js';
@@ -374,9 +374,14 @@ function renderDupes() {
     if (all) all.hidden = true;
     return;
   }
+  const undoHtml = dupeUndo && dupeUndo.length
+    ? '<div class="row gap mt"><button class="btn sm" id="dupesUndo">↩ تراجع عن المسح</button></div>'
+    : '';
+  const wireUndo = () => { const u = $('dupesUndo'); if (u) u.addEventListener('click', undoDupes); };
   if (!dupeGroups.length) {
-    out.innerHTML = '<div class="status ok">مفيش مكرر — المحصلة نضيفة 👌</div>';
+    out.innerHTML = '<div class="status ok">مفيش مكرر — المحصلة نضيفة 👌</div>' + undoHtml;
     if (all) all.hidden = true;
+    wireUndo();
     return;
   }
   const totalRemove = dupeGroups.reduce((n, g) => n + (g.entries.length - 1), 0);
@@ -404,7 +409,7 @@ function renderDupes() {
         </label>`;
       }).join('')}
     </div>`).join('')
-    + (dupeUndo ? '<div class="row gap mt"><button class="btn sm" id="dupesUndo">↩ تراجع عن المسح</button></div>' : '');
+    + undoHtml;
 
   out.querySelectorAll('[data-dupe-keep]').forEach((r) => r.addEventListener('change', () => {
     const gi = Number(r.dataset.dupeKeep);
@@ -413,20 +418,25 @@ function renderDupes() {
   out.querySelectorAll('[data-dupe-remove]').forEach((b) => b.addEventListener('click', () => {
     removeDupes(Number(b.dataset.dupeRemove));
   }));
-  const undo = $('dupesUndo');
-  if (undo) undo.addEventListener('click', undoDupes);
+  wireUndo();
 }
 
 function removeDupes(groupIndex) {
   const groups = groupIndex === 'all' ? dupeGroups : [dupeGroups[groupIndex]];
   const removed = [];
+  const keptForResults = [];
   for (const g of groups) {
     g.entries.forEach((e) => {
       if (e.id === g.keepId) return;
+      // never delete a copy a stored result points at: the result would lose its word
+      if (resultsFor(e, store.state.results) > 0) { keptForResults.push(e); return; }
       const at = store.state.bank.findIndex((x) => x.id === e.id);
       if (at < 0) return;
       removed.push({ entry: store.state.bank[at], at });
     });
+  }
+  if (keptForResults.length && !removed.length) {
+    toast(`مش همسح ${keptForResults.length} نسخة ليها نتائج مسجلة`, 'bad');
   }
   if (!removed.length) { toast('مفيش حاجة تتمسح', 'bad'); return; }
   removed.sort((a, b) => a.at - b.at);
@@ -437,7 +447,8 @@ function removeDupes(groupIndex) {
   renderBank();
   renderStats();
   renderDupes();
-  toast(`اتمسح ${removed.length} نسخة مكررة`);
+  toast(`اتمسح ${removed.length} نسخة مكررة`
+    + (keptForResults.length ? ` · سيبت ${keptForResults.length} ليها نتائج` : ''));
 }
 
 function undoDupes() {
@@ -786,6 +797,12 @@ function openEditEntry(entry) {
       entry.editedAt = nowISO();
       store.save();
     } else {
+      const dup = findDuplicate(v.en, v.ar);
+      if (dup) {
+        toast('الكلمة دي موجودة بالفعل في المحصلة — هفتحهالك تعدّلها', 'bad');
+        openEditEntry(dup);
+        return;
+      }
       addToBank({ ...v, source: 'manual' });
     }
     renderBank(); renderStats();

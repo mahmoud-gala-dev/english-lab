@@ -178,14 +178,23 @@ export function esc(s) {
 }
 
 /* ---------- bank ---------- */
+/** The entry that already holds this word, if any. English decides when there is
+    English (case, punctuation and spacing ignored); otherwise the Arabic does. */
+export function findDuplicate(en, ar) {
+  const keyEn = normEn(en || '');
+  const keyAr = normAr(ar || '');
+  return store.state.bank.find((e) => {
+    if (keyEn) return normEn(e.en || '') === keyEn;
+    return !normEn(e.en || '') && !!keyAr && normAr(e.ar || '') === keyAr;
+  }) || null;
+}
+
 export function addToBank(entry) {
   const s = store.state;
   const en = (entry.en || '').trim();
   const ar = (entry.ar || '').trim();
   if (!en && !ar) return null;
-  const hit = s.bank.find(
-    (e) => normEn(e.en) === normEn(en) && (!ar || !e.ar || normAr(e.ar) === normAr(ar))
-  );
+  const hit = findDuplicate(en, ar);
   if (hit) {
     hit.hits = (hit.hits || 1) + 1;
     hit.lastSeen = nowISO();
