@@ -336,7 +336,7 @@ function askShort() {
     <div class="row between wrap"><span class="pill">${sa.i + 1} / ${sa.qs.length}</span><span class="pill">اكتب الإنجليزي</span></div>
     <div class="srs-front" dir="rtl">${esc(q.prompt)}</div>
     <div class="row gap wrap mt">
-      <input class="input grow" id="saIn" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="English answer…">
+      <input class="input grow" id="saIn" data-kb="on" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="English answer…">
       <button class="btn primary" id="saOk">تحقق</button>
     </div>
     <div id="saFb" class="mt"></div>`;

@@ -157,7 +157,9 @@ export function initKeyboard() {
     const el = e.target;
     if (!isText(el) || el.dataset.kb === 'off') return;
     target = el;
-    if (auto) show();
+    // only the practice fields summon the keyboard on their own; elsewhere it
+    // would sit under the page as a slab the moment any box is focused
+    if (auto && el.dataset.kb === 'on') show();
   });
   document.addEventListener('focusout', () => {
     // keep the panel open while he taps it; only the pointerdown on a key matters

@@ -57,7 +57,7 @@ function startTyping() {
   area.hidden = false;
   area.innerHTML = `
     <div class="ty-target" dir="ltr">${esc(target)}</div>
-    <input class="input mt" id="tyInput" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا…">
+    <input class="input mt" id="tyInput" data-kb="on" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا…">
     <div class="row gap wrap mt">
       <span class="pill" id="tyWpm">0 كلمة/دقيقة</span>
       <span class="pill" id="tyAcc">100%</span>

@@ -62,7 +62,7 @@ function nextLevelQuestion() {
     <div class="srs-front" dir="${q.mode === 'choice' ? 'ltr' : 'rtl'}">${esc(q.prompt)}</div>
     ${q.mode === 'choice'
       ? `<div class="lg-choices">${q.choices.map((c) => `<button class="btn lg-choice" data-c="${esc(c)}" dir="rtl">${esc(c)}</button>`).join('')}</div>`
-      : `<div class="row gap wrap"><input class="input grow" id="ltInput" dir="ltr" autocomplete="off" placeholder="اكتب بالإنجليزي…"><button class="btn primary" id="ltOk">تحقق</button></div>`}
+      : `<div class="row gap wrap"><input class="input grow" id="ltInput" data-kb="on" dir="ltr" autocomplete="off" placeholder="اكتب بالإنجليزي…"><button class="btn primary" id="ltOk">تحقق</button></div>`}
     <div id="ltFb" class="mt"></div>`;
   if (q.mode === 'choice') {
     area.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => judgeChoice(b.dataset.c, q); });

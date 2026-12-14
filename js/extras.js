@@ -101,7 +101,7 @@ export function startCloze() {
     <div class="srs-front" dir="ltr">${esc(shown)}</div>
     <div class="muted" dir="rtl">${esc(e.ar || '')}</div>
     <div class="row gap wrap mt">
-      <input class="input grow" id="czInput" dir="ltr" placeholder="الكلمة الناقصة…">
+      <input class="input grow" id="czInput" data-kb="on" dir="ltr" placeholder="الكلمة الناقصة…">
       <button class="btn primary" id="czOk">تحقق</button>
     </div>
     <div id="czFb" class="mt"></div>`;
