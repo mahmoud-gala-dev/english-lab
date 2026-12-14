@@ -1199,3 +1199,8 @@ body.kb-open{padding-bottom:250px}
   border-radius: 10px;
 }
 .ww-what b{color: var(--tx)}
+
+/* the list itself reads full width on a bank list page */
+@media (min-width: 1024px){
+  #view-bank.on > #bankListCard{column-span:all; display:block}
+}

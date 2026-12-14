@@ -81,6 +81,15 @@ function applyGroup(view, group) {
     if (!listed.has(card.id)) { card.hidden = false; continue; }
     card.hidden = !keep.has(card.id);
   }
+  // on a list page the bulk tools and the duplicates panel are noise: they
+  // live with import/export instead
+  if (view === 'bank') {
+    const toolsPage = !!(group && group.id === 'import');
+    ['bulkCard', 'dupesCard'].forEach((id) => {
+      const el = $(id);
+      if (el) el.hidden = !toolsPage;
+    });
+  }
   // a bank page filters the list itself instead of showing a different card
   if (view === 'bank' && group && group.kind) {
     const sel = $('bankKind');
