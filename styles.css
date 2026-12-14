@@ -1143,3 +1143,31 @@ body.kb-open{padding-bottom:250px}
   .tile-name{font-size:.98rem; flex-direction:column; gap:0}
   .tile-desc{font-size:.82rem}
 }
+
+/* ================= pass 2: even rows, no dead space ================= */
+/* one item in a group should not leave the row half empty */
+.tile-grid{grid-template-columns:repeat(auto-fit, minmax(240px, 1fr))}
+.launcher-group .tile-grid > .tile:only-child{
+  flex-direction:row; align-items:center; gap:18px; min-height:120px;
+}
+.launcher-group .tile-grid > .tile:only-child .tile-name{font-size:1.2rem}
+.launcher-group .tile-grid > .tile:only-child .tile-desc{max-width:60ch}
+
+/* shelves flow like a newspaper column: cards keep their own height,
+   so a short card never stretches to match the tall one beside it */
+@media (min-width: 1024px){
+  #view-play.on, #view-train.on, #view-games.on, #view-ai.on,
+  #view-review.on, #view-notebook.on, #view-bank.on, #view-write.on{
+    display:block; column-count:2; column-gap:16px;
+  }
+  #view-play.on > .card, #view-train.on > .card, #view-games.on > .card,
+  #view-ai.on > .card, #view-review.on > .card, #view-notebook.on > .card,
+  #view-bank.on > .card, #view-write.on > .card{
+    break-inside:avoid; -webkit-column-break-inside:avoid; page-break-inside:avoid;
+    margin:0 0 16px; display:inline-block; width:100%;
+  }
+  #playHero, #playQuiz, #playResults, .span2{column-span:all; display:block}
+  /* the trainer needs the full width and its own grid */
+  #drillBox{display:grid}
+  #view-write.on > #drillBox{column-span:all; display:grid}
+}
