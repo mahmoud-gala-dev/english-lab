@@ -1,4 +1,5 @@
 // core.js — storage, text utils, speech, small UI helpers
+// (republished 2026-12-14: a CDN edge was serving this file as an empty 200)
 export const LS_KEY = 'englishlab.v1';
 
 export const KIND_LABELS = {

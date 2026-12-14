@@ -2434,6 +2434,7 @@ initSpeech();
 initSyncUI();
 initInstall();
 initPwaUI();
+if ($('tabs')) $('tabs').dataset.ready = '1';
 trackMinutes();
 const hashView = location.hash.slice(1);
 if (hashView && SEC_TITLES[hashView]) showView(hashView, { stack: false });

@@ -661,5 +661,16 @@
 </div>
 
 <script type="module" src="js/app.js"></script>
+<script id="bootGuard">
+  setTimeout(function () {
+    var tabs = document.getElementById('tabs');
+    if (tabs && tabs.dataset.ready === '1') return;
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset-inline:16px;top:16px;z-index:9999;background:#151d38;color:#e9edff;border:1px solid #ff6b81;border-radius:14px;padding:14px 18px;font-family:Tajawal,sans-serif;box-shadow:0 18px 40px #0008';
+    box.innerHTML = '<b>الصفحة ماحملتش كاملة</b> — ملف من التطبيق ماجاش من الشبكة. دوس تحديث وهتظبط.'
+      + ' <button onclick="location.reload()" style="margin-inline-start:8px;padding:8px 14px;border-radius:10px;border:0;background:#5b8cff;color:#fff;font:inherit;cursor:pointer">تحديث</button>';
+    document.body.appendChild(box);
+  }, 5000);
+</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* English Lab service worker — offline shell, network-first for the app files */
-const CACHE = 'english-lab-v45';
+const CACHE = 'english-lab-v46';
 const SHELL = [
   './',
   './index.html',
@@ -78,6 +78,17 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+      .catch(async () => {
+        const hit = await caches.match(req);
+        if (hit) return hit;
+        // only a page navigation may fall back to the shell. Handing index.html
+        // to a script or style request breaks the whole module graph.
+        const wantsHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+        if (wantsHtml) {
+          const shell = await caches.match('./index.html');
+          if (shell) return shell;
+        }
+        return new Response('', { status: 504, statusText: 'offline' });
+      })
   );
 });
