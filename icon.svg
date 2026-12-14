@@ -1,11 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="English Lab">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5b8cff"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16224a"/>
+      <stop offset="1" stop-color="#0a0f1e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#5b8cff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5b8cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="owl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fb0ff"/>
       <stop offset="1" stop-color="#22d3ee"/>
     </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf1ff"/>
+      <stop offset="1" stop-color="#c6d8ff"/>
+    </linearGradient>
   </defs>
-  <rect width="128" height="128" rx="28" fill="url(#g)"/>
-  <text x="64" y="82" font-family="Inter, Segoe UI, sans-serif" font-size="52" font-weight="700"
-        fill="#ffffff" text-anchor="middle">EL</text>
+
+  <!-- app tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+
+  <!-- owl body: one bold shape that still reads at 32px -->
+  <path d="M256 104c-74 0-134 58-134 130 0 84 60 150 134 150s134-66 134-150c0-72-60-130-134-130z" fill="url(#owl)"/>
+  <!-- ear tufts -->
+  <path d="M150 128l-6-52 54 26z" fill="#7fb0ff"/>
+  <path d="M362 128l6-52-54 26z" fill="#7fb0ff"/>
+  <!-- face plate -->
+  <path d="M256 150c-52 0-94 42-94 94s42 92 94 92 94-40 94-92-42-94-94-94z" fill="url(#belly)"/>
+  <!-- eyes -->
+  <circle cx="212" cy="236" r="34" fill="#0e1730"/>
+  <circle cx="300" cy="236" r="34" fill="#0e1730"/>
+  <circle cx="222" cy="224" r="12" fill="#ffffff"/>
+  <circle cx="310" cy="224" r="12" fill="#ffffff"/>
+  <!-- beak -->
+  <path d="M256 268l30 34-30 30-30-30z" fill="#ffb347"/>
+  <!-- feet -->
+  <path d="M214 372l-18 30h36z" fill="#ffb347"/>
+  <path d="M298 372l18 30h-36z" fill="#ffb347"/>
 </svg>

@@ -60,7 +60,33 @@ $('tabs').addEventListener('click', (e) => {
   if (!btn) return;
   showView(btn.dataset.view);
 });
-function showView(name) {
+const SEC_TITLES = {
+  play: 'الرئيسية', translate: 'ترجمة', bank: 'المحصلة', review: 'مراجعة',
+  notebook: 'أخطائي', train: 'تدريب', games: 'ألعاب', chat: 'محادثة',
+  ai: 'ذكاء اصطناعي', write: 'اكتب', settings: 'الإعدادات', guide: 'شرح',
+};
+let currentView = 'play';
+const viewStack = [];
+
+function paintSecbar(name) {
+  const bar = $('secbar');
+  const title = $('secTitle');
+  if (!bar) return;
+  bar.hidden = name === 'play';
+  if (title) title.textContent = SEC_TITLES[name] || name;
+}
+
+function showView(name, opts = {}) {
+  if (!name) return;
+  if (opts.stack !== false && name !== currentView) {
+    viewStack.push(currentView);
+    if (viewStack.length > 30) viewStack.shift();
+  }
+  currentView = name;
+  if (location.hash.slice(1) !== name) {
+    history.pushState({ view: name }, '', '#' + name);
+  }
+  paintSecbar(name);
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); }
@@ -75,6 +101,21 @@ function showView(name) {
   if (name === 'play') { renderHome(); initMore(); }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+const secBack = $('secBack');
+if (secBack) {
+  secBack.addEventListener('click', () => {
+    const prev = viewStack.pop() || 'play';
+    showView(prev, { stack: false });
+  });
+}
+const secHome = $('secHome');
+if (secHome) secHome.addEventListener('click', () => showView('play', { stack: false }));
+
+window.addEventListener('popstate', (e) => {
+  const name = (e.state && e.state.view) || location.hash.slice(1) || 'play';
+  showView(name, { stack: false });
+});
 
 /* ================= theme + font ================= */
 function toggleTheme() {
@@ -2327,6 +2368,8 @@ initSyncUI();
 initInstall();
 initPwaUI();
 trackMinutes();
+const hashView = location.hash.slice(1);
+if (hashView && SEC_TITLES[hashView]) showView(hashView, { stack: false });
 initKeyboard();
 const kbBtn = $('kbBtn');
 if (kbBtn) kbBtn.addEventListener('click', () => toggleKeyboard());
