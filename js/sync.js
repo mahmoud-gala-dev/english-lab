@@ -105,6 +105,45 @@ export function mergeStates(local, remote) {
   return out;
 }
 
+/**
+ * Exactly what leaves the device. His AI provider keys, the sync key itself and
+ * anything else credential-shaped never go in: they stay in this browser only.
+ * Keep this list explicit, never send store.state wholesale.
+ */
+export function syncPayload() {
+  const s = store.state;
+  const local = s.settings || {};
+  const sync = local.sync || {};
+  return {
+    version: s.version,
+    bank: s.bank || [],
+    results: s.results || [],
+    mistakes: s.mistakes || [],
+    srs: s.srs || {},
+    game: s.game || {},
+    plan7: s.plan7 || null,
+    grammar: s.grammar || {},
+    meetings: s.meetings || [],
+    github: s.github || null,
+    settings: {
+      theme: local.theme,
+      fontScale: local.fontScale,
+      autoSave: local.autoSave,
+      sound: local.sound,
+      provider: local.provider,
+      models: local.models || {},
+      baseUrl: '',
+      voiceURI: local.voiceURI,
+      accent: local.accent,
+      rate: local.rate,
+      weeklyMinutes: local.weeklyMinutes,
+      weeklySessions: local.weeklySessions,
+      kbAuto: local.kbAuto,
+      sync: { name: sync.name || 'default' },
+    },
+  };
+}
+
 /* ---------- the two directions ---------- */
 export async function pullOnly() {
   const remote = await call('GET');
@@ -127,10 +166,12 @@ export async function syncNow({ silent = false } = {}) {
       store.state.mistakes = merged.mistakes;
       store.state.srs = merged.srs;
       store.state.game = merged.game;
-      store.state.settings = { ...merged.settings, sync: store.state.settings.sync };
+      const localKeys = store.state.settings.keys || {};
+      const localSync = store.state.settings.sync;
+      store.state.settings = { ...merged.settings, keys: localKeys, sync: localSync };
     }
     const savedAt = Date.now();
-    await call('PUT', { data: store.state, savedAt });
+    await call('PUT', { data: syncPayload(), savedAt });
     settings().last = savedAt;
     settings().lastError = '';
     store.save();
