@@ -1101,3 +1101,6 @@ body.kb-open{padding-bottom:250px}
 .rail-rest{font-family:Inter,sans-serif; font-size:1.05rem; color:var(--mu); line-height:1.7}
 .rail-meta{font-size:.8rem; color:var(--mu)}
 @media (max-width: 1023px){ .drill-rail{display:none} }
+.rail-typed{font-family:Inter,sans-serif; font-size:1.05rem; letter-spacing:.06em; color:var(--mu); direction:ltr; text-align:right}
+.rail-typed b{color:var(--ac); font-weight:700}
+.rail-missing{color:var(--warn); font-size:.95rem}

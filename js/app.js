@@ -1159,9 +1159,28 @@ function paintDrillRail(L) {
     const typed = L.typed.slice(0, L.pos).join('');
     const rest = target.slice(typed.length);
     const ar = ($('drillAr') && $('drillAr').innerText.trim()) || '';
-    const wordNow = (rest.match(/^[A-Za-z']+/) || [''])[0];
+    // the word the caret is inside right now, not just what is left of the sentence
+    const pos = Math.max(0, Math.min(L.pos, target.length));
+    const isWordChar = (ch) => /[A-Za-z']/.test(ch || '');
+    let wStart = pos;
+    let wEnd = pos;
+    while (wStart > 0 && isWordChar(target[wStart - 1])) wStart -= 1;
+    while (wEnd < target.length && isWordChar(target[wEnd])) wEnd += 1;
+    let wordNow = target.slice(wStart, wEnd);
+    let onSpace = false;
+    if (!wordNow) {
+      onSpace = true;
+      // sitting on a space: show the word he is about to type next
+      let i = pos;
+      while (i < target.length && !isWordChar(target[i])) i += 1;
+      let j = i;
+      while (j < target.length && isWordChar(target[j])) j += 1;
+      wordNow = target.slice(i, j);
+    }
+    const typedInWord = Math.max(0, Math.min(pos - wStart, wordNow.length));
     const bank = store.state.bank || [];
-    const hit = wordNow ? bank.find((e) => String(e.en || '').toLowerCase() === wordNow.toLowerCase()) : null;
+    const norm = (x) => String(x || '').trim().toLowerCase();
+    const hit = wordNow ? bank.find((e) => norm(e.en) === norm(wordNow)) : null;
     rail.innerHTML = `
       <div class="rail-block">
         <div class="rail-label">الجملة بالإنجليزي</div>
@@ -1172,9 +1191,14 @@ function paintDrillRail(L) {
         <div class="rail-ar">${esc(ar || 'اختار جملة من المحصلة عشان يبان معناها هنا')}</div>
       </div>
       <div class="rail-block">
-        <div class="rail-label">الكلمة اللي بتكتبها دلوقتي</div>
-        <div class="rail-word" dir="ltr">${esc(wordNow || '—')}</div>
-        ${hit && hit.ar ? `<div class="rail-ar">${esc(hit.ar)}</div>` : ''}
+        <div class="rail-label">${onSpace ? 'الكلمة الجاية' : 'الكلمة اللي عليها الدور'}</div>
+        <div class="rail-word" dir="ltr">${esc(wordNow || 'خلصت الجملة')}</div>
+        <div class="rail-typed" dir="ltr">${esc(wordNow.slice(0, typedInWord))}<b>${esc(wordNow.slice(typedInWord))}</b></div>
+        ${wordNow
+          ? (hit && hit.ar
+            ? `<div class="rail-ar">${esc(hit.ar)}</div>`
+            : `<div class="rail-ar rail-missing">مش في محصلتك — ضيفها بعد التمرين عشان تفضل معاك</div>`)
+          : ''}
       </div>
       <div class="rail-block">
         <div class="rail-label">فاضل تكتب</div>
