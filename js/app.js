@@ -34,6 +34,7 @@ import { renderStarter } from './starter.js';
 import { initGrammar, renderGrammar } from './grammar.js';
 import { initMore, trackMinutes } from './more.js';
 import { initKeyboard, toggle as toggleKeyboard, highlight as highlightKey } from './keyboard.js';
+import { initNav, renderSubTabs, startTour, maybeTour } from './nav.js';
 import { initCsv } from './csvimport.js';
 import { initChatbot } from './chatbot.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
@@ -87,6 +88,7 @@ function showView(name, opts = {}) {
     history.pushState({ view: name }, '', '#' + name);
   }
   paintSecbar(name);
+  renderSubTabs(name);
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); }
@@ -100,6 +102,7 @@ function showView(name, opts = {}) {
   if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }
   if (name === 'play') { renderHome(); initMore(); }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  maybeTour(name);
 }
 
 const secBack = $('secBack');
@@ -109,6 +112,8 @@ if (secBack) {
     showView(prev, { stack: false });
   });
 }
+const secTour = $('secTour');
+if (secTour) secTour.addEventListener('click', () => startTour(currentView));
 const secHome = $('secHome');
 if (secHome) secHome.addEventListener('click', () => showView('play', { stack: false }));
 
@@ -2371,6 +2376,7 @@ trackMinutes();
 const hashView = location.hash.slice(1);
 if (hashView && SEC_TITLES[hashView]) showView(hashView, { stack: false });
 initKeyboard();
+initNav();
 const kbBtn = $('kbBtn');
 if (kbBtn) kbBtn.addEventListener('click', () => toggleKeyboard());
 renderHome();

@@ -1033,3 +1033,41 @@ body.kb-open{padding-bottom:250px}
   .kb-key.space{flex:4; min-width:0}
   .kb-key.wide{flex:1.6; min-width:0}
 }
+
+/* ================= sub-tabs inside a section ================= */
+.sub-tabs{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 8px}
+.sub-tab{
+  font:inherit; font-size:.98rem; cursor:pointer; color:var(--mu); background:var(--card);
+  border:1px solid var(--bd); border-radius:999px; padding:9px 16px; transition:.16s;
+}
+.sub-tab:hover{color:var(--tx); border-color:var(--ac)}
+.sub-tab.on{color:#fff; background:linear-gradient(135deg,var(--ac),var(--ac2)); border-color:transparent; font-weight:600}
+.sub-desc{color:var(--mu); font-size:.95rem; margin:0 0 16px; line-height:1.7}
+@media (min-width: 1024px){ .sub-tab{font-size:1.02rem; padding:10px 20px} .sub-desc{font-size:1rem} }
+
+/* ================= guided tour ================= */
+.tour-target{outline:3px solid var(--ac2); outline-offset:4px; border-radius:16px; transition:outline .2s}
+.tour-box{
+  position:fixed; inset-inline-start:50%; transform:translateX(-50%); z-index:70; width:min(520px, calc(100vw - 32px));
+  background:var(--card); border:1px solid var(--ac2); border-radius:16px; padding:16px 18px;
+  box-shadow:0 20px 50px #000a;
+}
+.tour-step{font-size:.8rem; color:var(--ac2); font-weight:700; margin-bottom:6px}
+.tour-box p{margin:0 0 12px; line-height:1.85}
+
+/* ================= context menu ================= */
+.ctx{
+  position:fixed; z-index:80; min-width:210px; padding:6px; border-radius:14px;
+  background:var(--card); border:1px solid var(--bd); box-shadow:0 22px 50px #000b;
+}
+.ctx-head{
+  padding:8px 10px 10px; font-size:.82rem; color:var(--mu); border-bottom:1px solid var(--bd); margin-bottom:6px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.ctx-item{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:start; cursor:pointer;
+  font:inherit; font-size:.95rem; color:var(--tx); background:transparent; border:0; border-radius:10px; padding:10px 12px;
+}
+.ctx-item:hover{background:var(--card2)}
+.ctx-item.danger{color:var(--bad)}
+.ctx-item span{width:18px; text-align:center; opacity:.85}
