@@ -1071,3 +1071,33 @@ body.kb-open{padding-bottom:250px}
 .ctx-item:hover{background:var(--card2)}
 .ctx-item.danger{color:var(--bad)}
 .ctx-item span{width:18px; text-align:center; opacity:.85}
+
+/* ================= Write: the trainer owns the screen, with a side rail ================= */
+@media (min-width: 1024px){
+  #view-write.on{grid-template-columns:minmax(0,1fr) !important}
+  #view-write.on > .card{grid-column:1 / -1}
+  #drillBox{
+    display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:24px; align-items:start;
+    padding:26px 28px;
+  }
+  #drillBox > *{grid-column:1}
+  #drillBox > .drill-rail{grid-column:2; grid-row:1 / span 30; position:sticky; top:96px}
+  .drill-rail{
+    display:flex; flex-direction:column; gap:16px; padding:18px 20px; border-radius:18px;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--card2) 92%, transparent), var(--card));
+    border:1px solid var(--bd); min-height:420px;
+  }
+  .letters{gap:12px; row-gap:14px}
+  .lt{min-width:46px; height:62px; font-size:1.55rem; border-radius:14px}
+  #drillInput{font-size:1.5rem; min-height:96px}
+  .drill-ar{font-size:1.25rem}
+  .strip .w{font-size:1.4rem; padding:10px 14px}
+}
+.rail-block{display:flex; flex-direction:column; gap:6px}
+.rail-label{font-size:.8rem; color:var(--mu); letter-spacing:.2px}
+.rail-en{font-family:Inter,Tajawal,sans-serif; font-size:1.15rem; line-height:1.8; font-weight:600; word-spacing:.2em}
+.rail-ar{font-size:1.05rem; line-height:1.9; color:var(--tx)}
+.rail-word{font-family:Inter,sans-serif; font-size:1.5rem; font-weight:700; color:var(--ac2)}
+.rail-rest{font-family:Inter,sans-serif; font-size:1.05rem; color:var(--mu); line-height:1.7}
+.rail-meta{font-size:.8rem; color:var(--mu)}
+@media (max-width: 1023px){ .drill-rail{display:none} }

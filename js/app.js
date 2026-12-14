@@ -1151,6 +1151,43 @@ function letterCellHtml(cell, i) {
   return `<span class="${cls}" data-i="${i}" title="الحرف ${i + 1}">${shown}</span>`;
 }
 
+function paintDrillRail(L) {
+  const rail = $('drillRail');
+  if (!rail) return;
+  try {
+    const target = L.chars.map((c) => c.ch).join('');
+    const typed = L.typed.slice(0, L.pos).join('');
+    const rest = target.slice(typed.length);
+    const ar = ($('drillAr') && $('drillAr').innerText.trim()) || '';
+    const wordNow = (rest.match(/^[A-Za-z']+/) || [''])[0];
+    const bank = store.state.bank || [];
+    const hit = wordNow ? bank.find((e) => String(e.en || '').toLowerCase() === wordNow.toLowerCase()) : null;
+    rail.innerHTML = `
+      <div class="rail-block">
+        <div class="rail-label">الجملة بالإنجليزي</div>
+        <div class="rail-en" dir="ltr">${esc(target)}</div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-label">معناها بالمصري</div>
+        <div class="rail-ar">${esc(ar || 'اختار جملة من المحصلة عشان يبان معناها هنا')}</div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-label">الكلمة اللي بتكتبها دلوقتي</div>
+        <div class="rail-word" dir="ltr">${esc(wordNow || '—')}</div>
+        ${hit && hit.ar ? `<div class="rail-ar">${esc(hit.ar)}</div>` : ''}
+      </div>
+      <div class="rail-block">
+        <div class="rail-label">فاضل تكتب</div>
+        <div class="rail-rest" dir="ltr">${esc(rest.slice(0, 60) || 'خلصت 👏')}</div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-label">التقدّم</div>
+        <div class="bar"><i style="width:${Math.round((L.pos / Math.max(1, L.chars.length)) * 100)}%"></i></div>
+        <div class="rail-meta">${L.pos} / ${L.chars.length} حرف · أخطاء ${L.mistakes}</div>
+      </div>`;
+  } catch (e) { /* the rail is an aid: never let it break the drill */ }
+}
+
 function renderLetters() {
   if (!letterDrill) return;
   const L = letterDrill;
@@ -1158,6 +1195,7 @@ function renderLetters() {
   if (!strip) return;
   strip.innerHTML = L.chars.map((c, i) => letterCellHtml(c, i)).join('');
   const p = letterProgress(L);
+  paintDrillRail(L);
   $('letterPos').textContent = `${p.done} / ${p.total}`;
   $('letterMistakes').textContent = `أخطاء: ${L.mistakes}`;
   $('letterBar').style.width = p.pct + '%';

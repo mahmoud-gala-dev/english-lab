@@ -1,5 +1,5 @@
 /* English Lab service worker — offline shell, network-first for the app files */
-const CACHE = 'english-lab-v43';
+const CACHE = 'english-lab-v44';
 const SHELL = [
   './',
   './index.html',
