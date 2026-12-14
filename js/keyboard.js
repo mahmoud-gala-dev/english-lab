@@ -120,6 +120,11 @@ function flash(key) {
 export function show() {
   build().classList.add('on');
   document.body.classList.add('kb-open');
+  // the panel takes the bottom of the screen: keep the field he is typing in sight
+  const el = field();
+  if (el) setTimeout(() => {
+    try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
+  }, 120);
 }
 
 export function hide() {
