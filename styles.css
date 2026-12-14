@@ -979,3 +979,47 @@ body.kb-open{padding-bottom:250px}
   .secbar{top:76px; padding:12px 18px}
   .secbar b{font-size:1.3rem}
 }
+
+/* ================= Write screen: bigger sentences, room between words ================= */
+.ty-target{
+  font-size:1.35rem; line-height:2.1; letter-spacing:.4px; padding:20px 22px; border-radius:16px;
+  background:color-mix(in srgb, var(--card2) 92%, transparent); border:1px solid var(--bd);
+  word-spacing:.35em; font-family:Inter,Tajawal,sans-serif; font-weight:600;
+}
+#tyInput, #drillInput{
+  font-size:1.3rem; line-height:1.9; padding:16px 18px; min-height:64px; border-radius:14px;
+  letter-spacing:.3px; word-spacing:.2em;
+}
+#drillInput{min-height:120px}
+#view-write .card .row.gap{gap:14px}
+#view-write .btn{min-height:48px}
+#view-write .pill{font-size:.95rem; padding:8px 14px}
+
+/* the letter chips: real breathing room, bigger glyphs */
+.letters{gap:10px; row-gap:12px}
+.lt{min-width:40px; height:54px; padding:0 10px; border-radius:12px; font-size:1.35rem; font-weight:600}
+.lt.space{min-width:34px; border-style:dotted}
+.lt.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 40%,transparent)}
+
+/* ---------- the keyboard, as the main input surface ---------- */
+.kb{padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.kb-row{gap:9px; margin-bottom:9px}
+.kb-key{
+  min-width:56px; height:54px; border-radius:13px; font-size:1.1rem;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--card) 88%, #fff 4%), var(--card2));
+  box-shadow:0 2px 0 color-mix(in srgb, var(--bd) 90%, #000 10%), 0 6px 14px #0004;
+}
+.kb-key b{font-size:1.15rem}
+.kb-key i{font-size:.68rem}
+.kb-key.space{min-width:340px}
+.kb-key.wide{min-width:92px}
+.kb-key:active, .kb-key.hit{
+  transform:translateY(2px) scale(.98);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--ac) 45%, transparent), 0 2px 8px #0006;
+}
+.kb-head b{font-size:1rem}
+@media (min-width: 1024px){
+  .kb-key{min-width:58px; height:56px}
+  .kb-key.space{min-width:360px}
+  body.kb-open{padding-bottom:330px}
+}
