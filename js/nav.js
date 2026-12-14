@@ -26,8 +26,10 @@ export const GROUPS = {
     { id: 'bests', name: 'نتايجك', desc: 'أحسن نتيجة في كل لعبة، عشان تنافس نفسك.', cards: ['bestCard'] },
   ],
   bank: [
-    { id: 'add', name: 'إضافة ومحتوى', desc: 'محتوى جاهز، استيراد CSV، وحزم شغل.', cards: ['starterCard', 'csvCard', 'packsCard'] },
-    { id: 'tools', name: 'تصدير ونطق', desc: 'نطق المحصلة، وتصديرها ملف أو ورقة.', cards: ['exportCard', 'speechCard'] },
+    { id: 'words', name: 'الكلمات', desc: 'كل الكلمات اللي حفظتها، ومعاها معناها وحالتها في المراجعة.', cards: ['bankListCard'], kind: 'word' },
+    { id: 'sentences', name: 'الجمل', desc: 'الجمل والعبارات الكاملة، بمعناها ومثالها.', cards: ['bankListCard'], kind: 'sentence' },
+    { id: 'stories', name: 'القصص', desc: 'القصص القصيرة اللي اتولدت أو حفظتها.', cards: ['bankListCard'], kind: 'story' },
+    { id: 'import', name: 'استيراد وتصدير', desc: 'محتوى جاهز، ملف CSV، حزم شغل، وتصدير المحصلة.', cards: ['starterCard', 'csvCard', 'packsCard', 'exportCard', 'speechCard'] },
   ],
 };
 
@@ -78,6 +80,16 @@ function applyGroup(view, group) {
   for (const card of cardsOf(view)) {
     if (!listed.has(card.id)) { card.hidden = false; continue; }
     card.hidden = !keep.has(card.id);
+  }
+  // a bank page filters the list itself instead of showing a different card
+  if (view === 'bank' && group && group.kind) {
+    const sel = $('bankKind');
+    if (sel) {
+      sel.value = group.kind;
+      const go = window.__renderBank;
+      if (typeof go === 'function') go();
+      else sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   }
 }
 

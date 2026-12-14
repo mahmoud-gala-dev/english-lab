@@ -126,6 +126,12 @@ export function renderWorkWords() {
     </div>
     <p class="muted">الصق كود أو إيميل أو رسالة، وهطلع منها الكلمات والعبارات الإنجليزية اللي مش عندك في المحصلة.</p>
     <textarea class="input mt" id="wwText" rows="5" dir="ltr" placeholder="Paste code, an email or a message…"></textarea>
+    <div class="ww-meta mt">
+      <span class="pill" id="wwCount">0 كلمة · 0 حرف</span>
+      <span class="pill" id="wwNew">لسه محددتش نص</span>
+      <button class="btn sm" id="wwSample">حط مثال</button>
+    </div>
+    <div class="ww-what mt"><b>هيطلع إيه:</b> كلمات وعبارات شغل إنجليزي، مع معناها بالمصري، واللي عندك في المحصلة بيتخطى.</div>
     <div class="row gap wrap mt">
       <button class="btn primary" id="wwGo" ${hasKey() ? '' : 'disabled'}>استخرج الكلمات</button>
       <span class="muted" id="wwStatus"></span>
@@ -133,6 +139,29 @@ export function renderWorkWords() {
     <div id="wwOut" class="mt"></div>`;
   const go = $('wwGo');
   if (go) go.onclick = extractWorkWords;
+  const area = $('wwText');
+  if (area) {
+    const upd = () => {
+      const t = area.value.trim();
+      const words = t ? t.split(/\s+/).filter(Boolean).length : 0;
+      const c = $('wwCount');
+      if (c) c.textContent = words + ' كلمة · ' + t.length + ' حرف';
+      const n = $('wwNew');
+      if (n) {
+        const known = new Set((store.state.bank || []).map((e) => String(e.en || '').toLowerCase()));
+        const found = t.toLowerCase().match(/[a-z][a-z'-]{3,}/g) || [];
+        const fresh = [...new Set(found)].filter((w) => !known.has(w));
+        n.textContent = t ? 'حوالي ' + fresh.length + ' كلمة جديدة' : 'لسه محددتش نص';
+      }
+    };
+    area.addEventListener('input', upd);
+    const sample = $('wwSample');
+    if (sample) sample.onclick = () => {
+      area.value = 'Thanks for the quick turnaround on the migration. I pushed a hotfix to the release branch and rolled the deploy back, so the error rate is back to normal. Could you review the pull request before the standup tomorrow?';
+      upd();
+    };
+    upd();
+  }
 }
 
 export async function extractWorkWords() {

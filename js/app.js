@@ -146,11 +146,11 @@ $('fontBtn').addEventListener('click', () => {
 function renderStats() {
   const s = bankStats();
   const html = `
-    <div class="st"><b>${s.words}</b><small>كلمات</small></div>
-    <div class="st"><b>${s.phrases}</b><small>عبارات</small></div>
-    <div class="st"><b>${s.sentences}</b><small>جمل</small></div>
-    <div class="st"><b>${s.stories}</b><small>قصص</small></div>
-    <div class="st"><b>${s.total}</b><small>الإجمالي</small></div>`;
+    <button class="st" data-bank-kind="word" title="اعرض الكلمات"><b>${s.words}</b><small>كلمات</small></button>
+    <button class="st" data-bank-kind="phrase" title="اعرض العبارات"><b>${s.phrases}</b><small>عبارات</small></button>
+    <button class="st" data-bank-kind="sentence" title="اعرض الجمل"><b>${s.sentences}</b><small>جمل</small></button>
+    <button class="st" data-bank-kind="story" title="اعرض القصص"><b>${s.stories}</b><small>قصص</small></button>
+    <button class="st" data-bank-kind="" title="اعرض الكل"><b>${s.total}</b><small>الإجمالي</small></button>`;
   ['heroStats', 'bankStats'].forEach((id) => { const el = $(id); if (el) el.innerHTML = html; });
   renderWriteStats();
 }
@@ -341,6 +341,48 @@ function bankCategories() {
   return [...new Set(store.state.bank.map((e) => e.category).filter(Boolean))].sort();
 }
 
+
+/* ---------- a drawn mark for every entry ---------- */
+const ART = {
+  travel: '<path d="M3 13l16-7-3 9-6 2-2-3z"/><path d="M9 17l-1 4"/>',
+  food: '<path d="M6 3v8a2 2 0 004 0V3"/><path d="M8 11v10"/><path d="M17 3c-2 2-2 6 0 8v10"/>',
+  dev: '<path d="M9 8l-4 4 4 4"/><path d="M15 8l4 4-4 4"/>',
+  email: '<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',
+  meetings: '<path d="M4 6h16v14H4z"/><path d="M4 10h16M9 4v4M15 4v4"/>',
+  home: '<path d="M4 11l8-6 8 6"/><path d="M6 11v9h12v-9"/>',
+  health: '<path d="M12 5v14M5 12h14"/>',
+  feelings: '<path d="M12 20s-7-4.5-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.5-7 9-7 9z"/>',
+  time: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+  money: '<path d="M4 8h16v9H4z"/><circle cx="12" cy="12.5" r="2.5"/>',
+  hotel: '<path d="M3 18V8M3 12h18v6"/><circle cx="8" cy="9" r="2"/>',
+  interview: '<path d="M4 8h16v11H4z"/><path d="M9 8V5h6v3"/>',
+  sentence: '<path d="M4 7h16M4 12h12M4 17h8"/>',
+  story: '<path d="M5 4h9a4 4 0 014 4v12H9a4 4 0 00-4 4z"/><path d="M5 4v16"/>',
+  word: '<path d="M6 18L12 6l6 12"/><path d="M8.5 14h7"/>',
+};
+function entryArt(e) {
+  const cat = String(e.category || '').toLowerCase();
+  let key = '';
+  for (const k of Object.keys(ART)) {
+    if (cat.includes(k)) { key = k; break; }
+  }
+  if (!key) key = e.kind === 'story' ? 'story' : e.kind === 'sentence' ? 'sentence' : 'word';
+  return `<svg viewBox="0 0 24 24">${ART[key] || ART.word}</svg>`;
+}
+
+/* the counters above the list are filter shortcuts, not decoration */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-bank-kind]');
+  if (!b) return;
+  const sel = $('bankKind');
+  if (!sel) return;
+  sel.value = b.dataset.bankKind || '';
+  renderBank();
+  const list = $('bankList');
+  if (list) list.scrollIntoView({ block: 'start', behavior: 'smooth' });
+});
+window.__renderBank = renderBank;
+
 function renderBank() {
   const q = $('bankSearch').value.trim();
   const kind = $('bankKind').value;
@@ -368,9 +410,22 @@ function renderBank() {
   renderDupes();
   $('bankStatus').textContent = rows.length ? `${rows.length} عنصر` : '';
   $('bankEmpty').hidden = rows.length > 0;
-  if (!$('bankEmpty').dataset.filled) {
-    $('bankEmpty').innerHTML = emptyDoodle('bank') + '<div>المحصلة فاضية لسه. اترجم حاجة أو ولّد جملة، وهتلاقيها هنا.</div>';
-    $('bankEmpty').dataset.filled = '1';
+  if (rows.length === 0) {
+    const what = kind ? kindLabel(kind) : '';
+    const filtered = q || cat || starOnly || kind;
+    const msg = filtered
+      ? `مفيش ${what ? what + ' ' : ''}مطابق للفلتر ده${q ? ' — «' + esc(q) + '»' : ''}. جرّب كلمة بحث تانية أو شيل الفلتر.`
+      : 'المحصلة فاضية لسه. اترجم حاجة أو حمّل المحتوى الجاهز، وهتلاقيها هنا.';
+    $('bankEmpty').innerHTML = emptyDoodle('bank') + `<div>${msg}</div>` + (filtered
+      ? '<div class="row gap wrap mt"><button class="btn sm" id="bankClearFilters">شيل الفلاتر</button></div>' : '');
+    const clear = $('bankClearFilters');
+    if (clear) clear.onclick = () => {
+      $('bankSearch').value = '';
+      $('bankKind').value = '';
+      $('bankCat').value = '';
+      $('bankStar').checked = false;
+      renderBank();
+    };
   }
   $('bankList').innerHTML = rows.map((e) => {
     const kindText = kindLabel(e.kind);
@@ -383,6 +438,7 @@ function renderBank() {
     return `
       <div class="entry ${bulkSel.has(e.id) ? 'picked' : ''}" data-id="${e.id}">
         <div class="entry-top">
+          <span class="entry-art" aria-hidden="true">${entryArt(e)}</span>
           <label class="pick" title="اختار العنصر"><input type="checkbox" data-act="pick" ${bulkSel.has(e.id) ? 'checked' : ''}></label>
           <div>
             <div class="entry-en" dir="ltr">${esc(e.en)}</div>
@@ -926,7 +982,20 @@ function renderAIResult(result, note) {
   const head = result.title_en
     ? `<div class="story-head"><b>${esc(result.title_en)}</b><span class="pill">${esc(result.title_ar || '')}</span></div>`
     : '';
-  out.innerHTML = head + result.items.map((it, i) => aiItemHTML(it, i)).join('');
+  const body = head + result.items.map((it, i) => aiItemHTML(it, i)).join('');
+  out.innerHTML = body;
+  // a visible result panel, so the output has somewhere to live on the page
+  const panel = $('aiResultCard');
+  if (panel) {
+    panel.hidden = false;
+    panel.innerHTML = `
+      <div class="plan-head">
+        <span class="plan-title">النتيجة <em>Result</em></span>
+        <span class="pill">${result.items.length} عنصر</span>
+      </div>
+      ${body}`;
+    panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
   $('aiStatus').className = 'status ok';
   $('aiStatus').textContent = note;
   // auto save into the bank

@@ -1177,3 +1177,25 @@ body.kb-open{padding-bottom:250px}
   .tile-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important}
   .launcher-group .tile-grid > .tile:only-child{flex-direction:column; align-items:flex-start; min-height:150px}
 }
+
+/* ================= bank rows, filter counters, result panel ================= */
+.entry-art{
+  flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 26%, transparent), color-mix(in srgb, var(--ac2) 22%, transparent));
+  border: 1px solid var(--bd);
+}
+.entry-art svg{width:22px; height:22px; fill:none; stroke:var(--ac2); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.hero-stats .st{
+  font: inherit; cursor: pointer; color: inherit; transition: border-color .15s, transform .15s;
+}
+.hero-stats .st:hover{border-color: var(--ac); transform: translateY(-1px)}
+#bankEmpty{line-height:1.9}
+.ai-out:empty{display:none}
+#aiResultCard .plan-head{margin-bottom:12px}
+.ww-meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.ww-what{
+  color: var(--mu); font-size:.9rem; line-height:1.8;
+  border-inline-start: 3px solid var(--ac2); padding: 6px 12px; background: color-mix(in srgb, var(--card2) 60%, transparent);
+  border-radius: 10px;
+}
+.ww-what b{color: var(--tx)}
