@@ -149,7 +149,9 @@ export function highlight(ch) {
 export function initKeyboard() {
   build();
   if (store.state.settings.kbAuto === undefined) store.state.settings.kbAuto = true;
-  auto = store.state.settings.kbAuto !== false;
+  // on a phone the system keyboard is the right one; the on-screen one is opt-in there
+  const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  auto = store.state.settings.kbAuto !== false && !touch;
 
   document.addEventListener('focusin', (e) => {
     const el = e.target;

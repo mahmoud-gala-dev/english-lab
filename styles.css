@@ -1023,3 +1023,13 @@ body.kb-open{padding-bottom:250px}
   .kb-key.space{min-width:360px}
   body.kb-open{padding-bottom:330px}
 }
+
+/* phones: the keys have to fit the width, and the panel is opt-in there */
+@media (max-width: 700px){
+  .kb-row{gap:5px; margin-bottom:6px}
+  .kb-key{min-width:0; flex:1; height:46px; font-size:1rem; padding:2px 4px}
+  .kb-key b{font-size:1rem}
+  .kb-key i{font-size:.6rem}
+  .kb-key.space{flex:4; min-width:0}
+  .kb-key.wide{flex:1.6; min-width:0}
+}
