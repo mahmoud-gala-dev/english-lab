@@ -953,3 +953,16 @@ body.kb-open{padding-bottom:250px}
   .kb-key.wide{flex:1.6}
   body.kb-open{padding-bottom:230px}
 }
+
+/* the keyboard reads left-to-right like a real one, even inside an RTL page */
+.kb, .kb-row{direction:ltr}
+.kb-head{direction:rtl}
+.kb-key{flex-direction:column; gap:0; line-height:1; padding:4px 8px}
+.kb-key b{font-weight:700; font-size:1rem}
+.kb-key i{font-style:normal; font-size:.62rem; color:var(--mu); opacity:.75; margin-top:2px}
+.kb-key.hit i, .kb-key:active i{color:#fff}
+@media (min-width: 1024px){
+  .kb-key{min-width:52px; height:44px}
+  .kb-key.space{min-width:320px}
+  body.kb-open{padding-bottom:300px}
+}

@@ -40,13 +40,13 @@ function build() {
         <button class="btn sm" data-kb="hide">إخفاء</button>
       </div>
     </div>
-    ${ROWS.map((row) => `<div class="kb-row">${row.map((k) => `<button class="kb-key" data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
+    ${ROWS.map((row) => `<div class="kb-row">${row.map((k) => `<button class="kb-key" data-key="${k}"><b>${k}</b><i>${HINT[k] || ''}</i></button>`).join('')}</div>`).join('')}
     <div class="kb-row">
-      <button class="kb-key wide" data-kb="shift">Shift</button>
-      <button class="kb-key" data-key=",">,</button>
-      <button class="kb-key space" data-key=" ">مسافة</button>
-      <button class="kb-key" data-key=".">.</button>
-      <button class="kb-key wide" data-kb="back">⌫</button>
+      <button class="kb-key wide" data-kb="shift"><b>Shift</b></button>
+      <button class="kb-key" data-key=","><b>,</b></button>
+      <button class="kb-key space" data-key=" "><b>مسافة</b></button>
+      <button class="kb-key" data-key="."><b>.</b></button>
+      <button class="kb-key wide" data-kb="back"><b>⌫</b></button>
     </div>`;
   document.body.appendChild(panel);
 
@@ -70,7 +70,9 @@ function paintShift() {
   b.classList.toggle('hit', shift);
   for (const key of panel.querySelectorAll('[data-key]')) {
     const c = key.dataset.key;
-    key.textContent = shift && /^[a-z]$/.test(c) ? c.toUpperCase() : c === ' ' ? 'مسافة' : c;
+    const b = key.querySelector('b');
+    if (b) b.textContent = shift && /^[a-z]$/.test(c) ? c.toUpperCase() : c === ' ' ? 'مسافة' : c;
+    else key.textContent = shift && /^[a-z]$/.test(c) ? c.toUpperCase() : c === ' ' ? 'مسافة' : c;
   }
 }
 
