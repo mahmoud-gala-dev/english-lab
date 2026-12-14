@@ -50,7 +50,7 @@
   </div>
 </header>
 
-<nav class="tabs" id="tabs">
+<nav class="tabs" id="tabs" hidden>
   <button class="tab on" data-view="play"><span class="ti">🏠</span><span class="tl">العب</span><em>Play</em></button>
   <button class="tab" data-view="translate"><span class="ti">🌐</span><span class="tl">ترجمة</span><em>Translate</em></button>
   <button class="tab" data-view="bank"><span class="ti">📚</span><span class="tl">المحصلة</span><em>Bank</em></button>
@@ -66,6 +66,9 @@
 </nav>
 
 <main>
+  <section class="view" id="view-launcher">
+    <div id="launcherGrid"></div>
+  </section>
   <div class="secbar" id="secbar" hidden>
     <button class="btn sm" id="secBack">→ رجوع</button>
     <b id="secTitle"></b>

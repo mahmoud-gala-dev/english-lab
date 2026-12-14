@@ -1,5 +1,5 @@
 /* English Lab service worker — offline shell, network-first for the app files */
-const CACHE = 'english-lab-v46';
+const CACHE = 'english-lab-v47';
 const SHELL = [
   './',
   './index.html',
@@ -46,6 +46,7 @@ const SHELL = [
   './js/more.js',
   './js/keyboard.js',
   './js/nav.js',
+  './js/launcher.js',
   './icon-192.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',

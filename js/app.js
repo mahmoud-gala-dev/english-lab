@@ -35,6 +35,7 @@ import { initGrammar, renderGrammar } from './grammar.js';
 import { initMore, trackMinutes } from './more.js';
 import { initKeyboard, toggle as toggleKeyboard, highlight as highlightKey } from './keyboard.js';
 import { initNav, renderSubTabs, startTour, maybeTour } from './nav.js';
+import { renderLauncher } from './launcher.js';
 import { initCsv } from './csvimport.js';
 import { initChatbot } from './chatbot.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
@@ -62,18 +63,19 @@ $('tabs').addEventListener('click', (e) => {
   showView(btn.dataset.view);
 });
 const SEC_TITLES = {
-  play: 'الرئيسية', translate: 'ترجمة', bank: 'المحصلة', review: 'مراجعة',
+  launcher: 'الأقسام',
+  play: 'لوحتي', translate: 'ترجمة', bank: 'المحصلة', review: 'مراجعة',
   notebook: 'أخطائي', train: 'تدريب', games: 'ألعاب', chat: 'محادثة',
   ai: 'ذكاء اصطناعي', write: 'اكتب', settings: 'الإعدادات', guide: 'شرح',
 };
-let currentView = 'play';
+let currentView = 'launcher';
 const viewStack = [];
 
 function paintSecbar(name) {
   const bar = $('secbar');
   const title = $('secTitle');
   if (!bar) return;
-  bar.hidden = name === 'play';
+  bar.hidden = name === 'launcher';
   if (title) title.textContent = SEC_TITLES[name] || name;
 }
 
@@ -101,6 +103,7 @@ function showView(name, opts = {}) {
   if (name === 'settings') fillSettings();
   if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }
   if (name === 'play') { renderHome(); initMore(); }
+  if (name === 'launcher') renderLauncher();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   maybeTour(name);
 }
@@ -108,17 +111,17 @@ function showView(name, opts = {}) {
 const secBack = $('secBack');
 if (secBack) {
   secBack.addEventListener('click', () => {
-    const prev = viewStack.pop() || 'play';
+    const prev = viewStack.pop() || 'launcher';
     showView(prev, { stack: false });
   });
 }
 const secTour = $('secTour');
 if (secTour) secTour.addEventListener('click', () => startTour(currentView));
 const secHome = $('secHome');
-if (secHome) secHome.addEventListener('click', () => showView('play', { stack: false }));
+if (secHome) secHome.addEventListener('click', () => showView('launcher', { stack: false }));
 
 window.addEventListener('popstate', (e) => {
-  const name = (e.state && e.state.view) || location.hash.slice(1) || 'play';
+  const name = (e.state && e.state.view) || location.hash.slice(1) || 'launcher';
   showView(name, { stack: false });
 });
 
@@ -2435,9 +2438,12 @@ initSyncUI();
 initInstall();
 initPwaUI();
 if ($('tabs')) $('tabs').dataset.ready = '1';
+document.body.dataset.ready = '1';
 trackMinutes();
+window.__showView = showView;
 const hashView = location.hash.slice(1);
 if (hashView && SEC_TITLES[hashView]) showView(hashView, { stack: false });
+else showView('launcher', { stack: false });
 initKeyboard();
 initNav();
 const kbBtn = $('kbBtn');
