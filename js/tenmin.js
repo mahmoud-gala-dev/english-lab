@@ -75,7 +75,11 @@ export function renderTenMin() {
 }
 
 function startSession() {
-  const cards = queue(bank(), srsMap()).slice(0, 8);
+  const map = srsMap();
+  const cards = queue(bank(), map)
+    .slice(0, 14)
+    .sort((a, b) => (Number((map[b.id] || {}).lapses) || 0) - (Number((map[a.id] || {}).lapses) || 0))
+    .slice(0, 8);
   if (!cards.length) {
     toast('مفيش كروت مستنية — احفظ كلمات أو حمّل محتوى جاهز', 'bad');
     return;

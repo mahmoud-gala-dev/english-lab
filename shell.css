@@ -628,3 +628,14 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
   font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:1.05rem; line-height:1.9;
   margin:6px 0 12px; padding:12px 14px; border-radius:var(--r-md); background:var(--panel); border:1px solid var(--bd);
 }
+.home-ten{
+  display:flex; align-items:center; gap:12px; width:100%; text-align:start; cursor:pointer;
+  padding:14px 16px; margin-bottom:10px; border-radius:var(--r-lg); color:#fff; font:inherit;
+  border:1px solid transparent; background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac2) 70%, var(--ac)));
+  box-shadow:0 10px 24px color-mix(in srgb,var(--ac) 28%, transparent);
+}
+.home-ten:hover{filter:brightness(1.06)}
+.home-ten .hc-ico{font-size:1.2rem}
+.home-ten .hc-txt b{display:block; font-family:Cairo,sans-serif; font-size:1rem}
+.home-ten .hc-txt small{display:block; font-size:.76rem; opacity:.9; margin-top:2px}
+.home-ten .hc-go{font-size:.8rem; white-space:nowrap}

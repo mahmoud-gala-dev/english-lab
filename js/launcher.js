@@ -86,6 +86,11 @@ export function renderLauncher() {
         ${statChip('في المحصلة', bank.length, 'عنصر')}
       </div>
     </div>
+    <button class="home-ten" id="homeTen">
+      <span class="hc-ico">⏱</span>
+      <span class="hc-txt"><b>١٠ دقايق</b><small>جلسة جاهزة: مراجعة بإجابة مكتوبة، مهمة إنتاج، واستماع</small></span>
+      <span class="hc-go">ابدأ ←</span>
+    </button>
     ${lastSec ? `<button class="home-cont" data-open="${esc(lastSec.id)}">
       <span class="hc-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[lastSec.glyph] || GLYPH.dashboard}</svg></span>
       <span class="hc-txt"><b>كمّل من حيث وقفت</b><small>${esc(lastSec.name)} — ${esc(lastSec.desc)}</small></span>
@@ -116,6 +121,14 @@ export function renderLauncher() {
       else location.hash = b.dataset.open;
     };
   });
+  const ten = host.querySelector('#homeTen');
+  if (ten) {
+    ten.onclick = () => {
+      const go = window.__showView;
+      if (go) go('review');
+      setTimeout(() => { const b = document.getElementById('tenStart'); if (b) b.click(); }, 120);
+    };
+  }
   host.querySelectorAll('[data-say]').forEach((b) => {
     b.onclick = () => {
       try {
