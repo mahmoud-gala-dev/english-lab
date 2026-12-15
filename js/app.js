@@ -25,6 +25,7 @@ import { initWorkWriter } from './workwriter.js';
 import { initShadow } from './shadow.js';
 import { initPlacement } from './placement.js';
 import { initListenReal } from './listenreal.js';
+import { initListenLib } from './listenlib.js';
 import { initWriteKeys } from './writekeys.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
@@ -106,7 +107,7 @@ function showView(name, opts = {}) {
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); }
   if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();
-  if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); initWorkWriter(); initShadow(); initPlacement(); initListenReal(); }
+  if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); initWorkWriter(); initShadow(); initPlacement(); initListenReal(); initListenLib(); }
   if (name === 'games') { initGames(); initGames2(); initMore(); initWordGame(); }
   if (name === 'chat') initChatbot();
   if (name === 'ai') { renderAIBadge(); renderMeeting(); }

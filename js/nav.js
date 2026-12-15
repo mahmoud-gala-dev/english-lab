@@ -17,7 +17,7 @@ export const GROUPS = {
     { id: 'gen', name: 'توليد', desc: 'توليد جمل وعبارات جديدة بالـAI من كلمة أو موضوع.', cards: ['mqCard', 'sbCard', 'wwCard', 'lgCard'] },
     { id: 'tests', name: 'اختبارات', desc: 'اختبار كامل، تحديد مستوى مستقل، وسؤال قصير.', cards: ['pcCard', 'placeCard', 'ltCard', 'curCard'] },
     { id: 'skills', name: 'مهارات', desc: 'قواعد، أرقام وتواريخ، إصلاح إيميلات، وتدريب على الكلمات.', cards: ['efCard', 'dictCard', 'numCard', 'gramCard'] },
-    { id: 'work', name: 'شغلك', desc: 'كلماتك من GitHub، كاتب الشغل، ظلّ الكلام، وتعلّم من صورة.', cards: ['cmCard', 'ghCard', 'ww2Card', 'shadowCard', 'lrealCard', 'photoCard', 'saCard', 'lsCard'] },
+    { id: 'work', name: 'شغلك', desc: 'كلماتك من GitHub، كاتب الشغل، ظلّ الكلام، وتعلّم من صورة.', cards: ['cmCard', 'ghCard', 'ww2Card', 'shadowCard', 'lrealCard', 'llibCard', 'llongCard', 'photoCard', 'saCard', 'lsCard'] },
   ],
   games: [
     { id: 'quick', name: 'ألعاب سريعة', desc: 'الذاكرة، التهجئة، وستين ثانية — جولات قصيرة.', cards: ['memCard', 'mlCard', 'rfCard'] },
