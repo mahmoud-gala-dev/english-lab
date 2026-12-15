@@ -28,7 +28,7 @@ import { initListenReal } from './listenreal.js';
 import { initListenLib } from './listenlib.js';
 import { initAzureSettings } from './azure.js';
 import { renderBankFixCard, brokenReason } from './bankfix.js';
-import { initWriteKeys } from './writekeys.js';
+import { initWriteKeys, setWordCursor } from './writekeys.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
 import { renderReport } from './report.js';
@@ -1198,7 +1198,9 @@ $('drillInput').addEventListener('input', () => {
   if (!drill) return;
   drill.hintIdx = -1;
   renderDrill();
-  syncLetters();
+  const len = String($('drillInput').value || '').length;
+  // only move on by itself when he is typing forward, never when he is deleting
+  syncLetters({ advance: len > lastTypedLen });
 });
 $('drillInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); checkDrill(); }
@@ -1232,6 +1234,7 @@ $('drillNext').addEventListener('click', () => {
 /* ---------- letter by letter ---------- */
 let letterDrill = null;
 let letterHintIdx = -1;
+let lastTypedLen = 0;
 
 function letterModeOn() { return store.state.settings.letterMode !== false; }
 
@@ -1249,16 +1252,68 @@ function applyDrillMode() {
 function startLetterDrill(text) {
   letterDrill = createLetterDrill(text);
   letterHintIdx = -1;
+  lastTypedLen = String($('drillInput').value || '').length;
   applyDrillMode();
   syncLetters();
 }
 
 /** The textarea is the only place he types: the strip is its live mirror. */
-function syncLetters() {
+function syncLetters(opts) {
   if (!letterDrill || !drill) return;
-  const res = syncFromText(letterDrill, $('drillInput').value);
+  // the gap between words is typed for him, so a space he presses himself would
+  // land on an already-filled gap: drop the extra before it can count as a mistake
+  const box0 = $('drillInput');
+  if (letterModeOn() && box0 && / {2,}/.test(box0.value) && !/ {2,}/.test(letterDrill.text)) {
+    box0.value = box0.value.replace(/ {2,}/g, ' ');
+  }
+  let res = syncFromText(letterDrill, box0 ? box0.value : $('drillInput').value);
+  // a finished word moves straight on to the next one: the gap between words is
+  // filled in for him, so the caret never parks on the word he just finished
+  if (letterModeOn() && !res.finished && (!opts || opts.advance !== false) && autoAdvanceWord(letterDrill)) {
+    res = syncFromText(letterDrill, $('drillInput').value);
+    renderDrill();
+  }
   renderLetters();
+  syncWordCursor();
+  keepLetterInView();
+  lastTypedLen = String($('drillInput').value || '').length;
   if (res && res.finished && letterModeOn() && $('drillResult').hidden) finishLetterDrill();
+}
+
+/** Type the space between words for him as soon as a word is complete and correct. */
+function autoAdvanceWord(L) {
+  const box = $('drillInput');
+  if (!box || box.disabled) return false;
+  let changed = false;
+  for (let guard = 0; guard < 3; guard += 1) {
+    const nx = nextExpected(L);
+    if (!nx || nx.kind !== 'space') break;
+    if (String(box.value).length !== L.pos) break;
+    if (!L.status.slice(0, L.pos).every((s) => s === 'ok')) break;
+    box.value = String(box.value) + nx.ch;
+    syncFromText(L, box.value);
+    changed = true;
+  }
+  return changed;
+}
+
+/** Keep the word bar under the exercise on the word he is writing right now. */
+function syncWordCursor() {
+  if (!letterDrill) return;
+  const idx = letterDrill.chars.slice(0, letterDrill.pos).filter((c) => c.kind === 'space').length;
+  try { setWordCursor(idx); } catch (e) { /* the bar is an aid, never a blocker */ }
+}
+
+function keepLetterInView() {
+  const strip = $('letterStrip');
+  if (!strip) return;
+  const cell = strip.querySelector('.lt.cur');
+  if (!cell) return;
+  const r = cell.getBoundingClientRect();
+  const s = strip.getBoundingClientRect();
+  if (r.left < s.left || r.right > s.right) {
+    strip.scrollLeft += (r.left - s.left) - s.width / 2 + r.width / 2;
+  }
 }
 
 function letterCellHtml(cell, i) {
@@ -1284,23 +1339,19 @@ function paintDrillRail(L) {
     const rest = target.slice(typed.length);
     const ar = ($('drillAr') && $('drillAr').innerText.trim()) || '';
     // the word the caret is inside right now, not just what is left of the sentence
-    const pos = Math.max(0, Math.min(L.pos, target.length));
+    let pos = Math.max(0, Math.min(L.pos, target.length));
     const isWordChar = (ch) => /[A-Za-z']/.test(ch || '');
+    let onSpace = false;
+    // when the caret sits on the gap after a word, the word coming next is the one on duty
+    if (pos < target.length && !isWordChar(target[pos])) {
+      onSpace = true;
+      while (pos < target.length && !isWordChar(target[pos])) pos += 1;
+    }
     let wStart = pos;
     let wEnd = pos;
     while (wStart > 0 && isWordChar(target[wStart - 1])) wStart -= 1;
     while (wEnd < target.length && isWordChar(target[wEnd])) wEnd += 1;
-    let wordNow = target.slice(wStart, wEnd);
-    let onSpace = false;
-    if (!wordNow) {
-      onSpace = true;
-      // sitting on a space: show the word he is about to type next
-      let i = pos;
-      while (i < target.length && !isWordChar(target[i])) i += 1;
-      let j = i;
-      while (j < target.length && isWordChar(target[j])) j += 1;
-      wordNow = target.slice(i, j);
-    }
+    const wordNow = target.slice(wStart, wEnd);
     const typedInWord = Math.max(0, Math.min(pos - wStart, wordNow.length));
     const bank = store.state.bank || [];
     const norm = (x) => String(x || '').trim().toLowerCase();

@@ -88,8 +88,8 @@ export function openWriteMenu() {
       const act = b.dataset.act;
       closeSheet();
       switch (act) {
-        case 'next': move(-1); break;
-        case 'prev': move(1); break;
+        case 'next': move(1); break;
+        case 'prev': move(-1); break;
         case 'insert': insertWord(); break;
         case 'sayWord': if (words[cursor]) speak(words[cursor]); break;
         case 'hint': click('drillHint'); break;
@@ -138,8 +138,8 @@ function paintBar() {
       <button class="btn sm" id="wkInsert">حط الكلمة</button>
       <button class="btn sm" id="wkMenu">☰ كل الأوامر</button>
     </div>`;
-  $('wkPrev').onclick = () => move(1);
-  $('wkNext').onclick = () => move(-1);
+  $('wkPrev').onclick = () => move(-1);
+  $('wkNext').onclick = () => move(1);
   $('wkInsert').onclick = insertWord;
   $('wkMenu').onclick = openWriteMenu;
 }
@@ -215,6 +215,13 @@ export function initWriteKeys() {
     bound = true;
   }
   readWords();
+  paint();
+}
+
+export function setWordCursor(i) {
+  readWords();
+  if (!words.length) return;
+  cursor = Math.max(0, Math.min(words.length - 1, Number(i) || 0));
   paint();
 }
 
