@@ -222,7 +222,7 @@ function setDir(from) {
 
 function renderOut() {
   const el = $('dstText');
-  if (!tr.out) { el.innerHTML = '<span class="ph">الترجمة هتظهر هنا…</span>'; return; }
+  if (!tr.out) { el.innerHTML = '<span class="ph">اكتب فوق في أي خانة واضغط «ترجم» — النتيجة هتظهر هنا</span>'; return; }
   if (tr.to !== 'en') { el.textContent = tr.out; return; }
   el.innerHTML = wordSpans(tr.out).map((s) => {
     if (s.type === 'word') return `<span class="wt" data-w="${esc(s.word)}">${esc(s.pre)}${esc(s.word)}${esc(s.post)}</span>`;

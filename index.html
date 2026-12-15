@@ -45,10 +45,10 @@
     </div>
     <div class="hud-chip" id="hudStreak" title="أيام متتالية">🔥 <b>0</b></div>
     <div class="hud-hearts" id="hudHearts"></div>
-    <button class="btn icon" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
-    <button class="btn icon" id="fontBtn" title="حجم الخط">A±</button>
-    <button class="btn icon" id="soundBtn" title="الصوت">🔊</button>
-    <button class="btn icon" id="kbBtn" title="كيبورد على الشاشة">⌨️</button>
+    <button class="btn icon" id="themeBtn" title="الوضع الليلي / النهاري" data-lbl="ليلي">🌙</button>
+    <button class="btn icon" id="fontBtn" title="حجم الخط" data-lbl="الخط">A±</button>
+    <button class="btn icon" id="soundBtn" title="الصوت" data-lbl="الصوت">🔊</button>
+    <button class="btn icon" id="kbBtn" title="كيبورد على الشاشة" data-lbl="كيبورد">⌨️</button>
   </div>
 </header>
 
@@ -143,7 +143,7 @@
           <button class="btn sm" id="dstSave" title="احفظ في المحصلة">💾</button>
         </div>
       </div>
-      <div class="out" id="dstText" dir="auto"><span class="ph">الترجمة هتظهر هنا…</span></div>
+      <div class="out" id="dstText" dir="auto"><span class="ph">اكتب فوق في أي خانة واضغط «ترجم» — النتيجة هتظهر هنا</span></div>
       <div class="hint-line" id="glossHint">اضغط على أي كلمة إنجليزية تحت عشان تشوف معناها وتتحفظ في المحصلة.</div>
     </div>
   </div>
@@ -179,6 +179,11 @@
 </section>
 
 <section class="view" id="view-games">
+  <div class="card" id="gamesIntro">
+    <div class="plan-head"><span class="plan-title">إزاي الألعاب بتحسب <em>How it scores</em></span></div>
+    <p>كل إجابة صح بتزوّد نقاطك، والغلط بيقطع السلسلة بس مش بينقص منك نقاط. أحسن نتيجة لكل لعبة بتتسجل لوحدها في كارت «أحسن نتيجة» تحت، عشان تنافس نفسك مش حد تاني.</p>
+    <p class="muted">الأنيميشن بتاع «كلمة في مشهد» بيتحمّل أول مرة بس لما تفتح اللعبة، بعد كده بيفتح على طول.</p>
+  </div>
   <div class="card span-2" id="vgCard"></div>
   <div class="card" id="bestCard"></div>
   <div class="card" id="memCard"></div>
@@ -478,6 +483,7 @@
     <div>
       <h1>تدريب قراءة <em>Reading practice</em></h1>
       <p>الصق أي نص إنجليزي بتقراه في شغلك. التطبيق بيعلّم الكلمات اللي مش عندك، وتدوس عليها تاخد معناها وتحفظها، وبعدها أسئلة فهم على نفس النص.</p>
+      <p class="muted">ابدأ من الخانة اللي تحت: الصق النص واضغط «حلّل النص».</p>
     </div>
   </div>
   <div class="card" id="readCard"></div>

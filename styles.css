@@ -1048,7 +1048,7 @@ body.kb-open{padding-bottom:250px}
 /* ================= guided tour ================= */
 .tour-target{outline:3px solid var(--ac2); outline-offset:4px; border-radius:16px; transition:outline .2s}
 .tour-box{
-  position:fixed; inset-inline-start:50%; transform:translateX(-50%); z-index:70; width:min(520px, calc(100vw - 32px));
+  position:fixed; left:50%; right:auto; transform:translateX(-50%); z-index:70; width:min(520px, calc(100vw - 32px)); max-width:calc(100vw - 24px);
   background:var(--card); border:1px solid var(--ac2); border-radius:16px; padding:16px 18px;
   box-shadow:0 20px 50px #000a;
 }
@@ -1251,4 +1251,10 @@ body.kb-open{padding-bottom:250px}
   .guide-shots{grid-template-columns:1fr}
   .shot-line{grid-template-columns:1fr;gap:4px}
   .shot-k{justify-self:flex-start}
+}
+
+/* phone: the icon-only toolbar explains itself with a one-word label */
+@media (max-width:600px){
+  .hud .btn.icon{height:auto; min-height:38px; padding:3px 7px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1}
+  .hud .btn.icon::after{content:attr(data-lbl); font-size:.56rem; font-weight:700; color:var(--mu); letter-spacing:0}
 }

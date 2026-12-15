@@ -91,8 +91,8 @@ export function renderPlan() {
       ${steps.map((s) => `<li><span class="plan-ico">${s.icon}</span><span class="plan-txt"><b>${esc(s.title)}</b><small>${esc(s.note)}</small></span><span class="pill">${s.mins}د</span></li>`).join('')}
     </ul>
     <div class="row gap wrap">
-      <button class="btn primary" id="planStart">ابدأ الخطة</button>
-      <span class="muted">خطوة ورا خطوة، وانت اللي بتقفل كل واحدة</span>
+      <button class="btn" id="planStart">خطة النهاردة خطوة بخطوة</button>
+      <span class="muted">تمشي معاك خطوة ورا خطوة — الزرار اللي فوق بيدخّلك في جلسة واحدة كاملة</span>
     </div>`;
   const btn = document.getElementById('planStart');
   if (btn) {
