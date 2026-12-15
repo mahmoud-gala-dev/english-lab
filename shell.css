@@ -535,3 +535,48 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
   #view-translate .tr-grid .pane .out{min-height:150px}
   .tr-stats{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ================= ten-minute session ================= */
+.ten-step{font-size:.74rem; color:var(--mu); font-family:Inter,sans-serif; letter-spacing:.04em; text-transform:uppercase; margin-bottom:8px}
+.ten-prompt{font-family:Cairo,sans-serif; font-size:1.5rem; line-height:1.6; margin-bottom:8px}
+.ten-hint{color:var(--mu); font-family:Inter,sans-serif; font-size:.82rem; margin-bottom:10px}
+.ten-diff{
+  font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:.92rem; line-height:1.9;
+  border:1px solid var(--bd); border-radius:var(--r-md); padding:10px 12px; background:var(--panel);
+  margin-top:6px; overflow-wrap:anywhere;
+}
+.ten-diff .df-ok{color:var(--ok)}
+.ten-diff .df-no{color:var(--bad); text-decoration:line-through; margin-inline-end:4px}
+.ten-diff .df-want{color:var(--ok); font-weight:600; margin-inline-end:4px}
+.ten-summary{border:1px solid var(--bd); border-radius:var(--r-lg); padding:16px; background:var(--card2)}
+#tenClock{font-family:Inter,sans-serif; font-variant-numeric:tabular-nums}
+
+/* ================= reading ================= */
+.rd-tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+.rd-text{
+  font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:.98rem; line-height:2.05;
+  border:1px solid var(--bd); border-radius:var(--r-lg); padding:14px 16px; background:var(--panel);
+  max-height:44vh; overflow:auto; overflow-wrap:anywhere;
+}
+.rd-w{
+  background:color-mix(in srgb,var(--ac) 14%, transparent); border:0; border-bottom:1px dashed var(--ac);
+  color:var(--tx); font:inherit; padding:0 2px; border-radius:3px; cursor:pointer;
+}
+.rd-w:hover{background:color-mix(in srgb,var(--ac) 26%, transparent)}
+.rd-w.rd-known{background:color-mix(in srgb,var(--ok) 18%, transparent); border-bottom-color:var(--ok); opacity:.75}
+.rd-gloss{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; border-radius:var(--r-md);
+  border:1px solid color-mix(in srgb,var(--ac) 34%, var(--bd)); background:color-mix(in srgb,var(--ac) 8%, var(--card2));
+}
+.rd-gloss b{font-family:Inter,sans-serif; font-size:1rem; direction:ltr}
+.rd-gloss .rd-ar{color:var(--ac2); font-family:Cairo,sans-serif}
+.rd-q{margin-bottom:14px}
+.rd-qtext{font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:.92rem; line-height:1.8; margin-bottom:6px}
+.rd-opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px}
+.rd-opt{
+  border:1px solid var(--bd); background:var(--card2); color:var(--tx); border-radius:10px; padding:8px 10px;
+  font:inherit; font-family:Inter,sans-serif; font-size:.84rem; cursor:pointer; text-align:start;
+}
+.rd-opt:hover:not([disabled]){border-color:var(--ac)}
+.rd-opt.ok{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 16%, var(--card2))}
+.rd-opt.no{border-color:var(--bad); background:color-mix(in srgb,var(--bad) 12%, var(--card2))}

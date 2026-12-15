@@ -1,5 +1,5 @@
 // review.js — the «مراجعة النهاردة» screen: a spaced-repetition queue he can grade
-import { store, esc, toast, speak, recordResult } from './core.js';
+import { store, esc, toast, speak, recordResult, recordMistake, normAr, normEn, tokenize, compareWords } from './core.js';
 import { award } from './game.js';
 import { overview, queue, grade, GRADES, scheduleOf } from './srs.js';
 
@@ -60,34 +60,109 @@ function refreshStats() {
     <span class="pill">مراجعة: <b>${o.review}</b></span>`;
 }
 
+/* what he must type: the Arabic prompt when there is one, so he produces English */
+function answerOf(e) {
+  const en = String(e.en || '').trim();
+  const ar = String(e.ar || '').trim();
+  if (en && ar) return { prompt: ar, pdir: 'rtl', target: en, tdir: 'ltr', lang: 'en' };
+  if (en) return { prompt: en, pdir: 'ltr', target: ar, tdir: 'rtl', lang: 'ar' };
+  return { prompt: ar, pdir: 'rtl', target: '', tdir: 'ltr', lang: 'en' };
+}
+
+/** Grade what he actually wrote, word by word, and show the difference. */
+function judgeTyped(target, typed, lang) {
+  if (lang === 'ar') {
+    const ok = normAr(target) !== '' && normAr(target) === normAr(typed);
+    return { ok, ratio: ok ? 1 : 0, html: '' };
+  }
+  const t = tokenize(normEn(target));
+  const g = tokenize(normEn(typed));
+  if (!t.length) return { ok: false, ratio: 0, html: '' };
+  const ops = compareWords(t, g);
+  const hits = ops.filter((o) => o.type === 'ok').length;
+  const ratio = hits / t.length;
+  const html = ops.map((o) => {
+    if (o.type === 'ok') return `<span class="df-ok">${esc(o.exp)}</span>`;
+    if (o.type === 'sub') return `<span class="df-no">${esc(o.got)}</span><span class="df-want">${esc(o.exp)}</span>`;
+    if (o.type === 'del') return `<span class="df-want">${esc(o.exp)}</span>`;
+    return `<span class="df-no">${esc(o.got)}</span>`;
+  }).join(' ');
+  return { ok: ratio === 1, ratio, html };
+}
+
+function suggest(ratio) {
+  if (ratio >= 1) return 'easy';
+  if (ratio >= 0.8) return 'good';
+  if (ratio >= 0.45) return 'hard';
+  return 'again';
+}
+
 function showCard() {
   const e = cards[at];
   if (!e) return finish();
-  const front = String(e.en || '').trim() || String(e.ar || '').trim();
-  const backIsArabic = !!String(e.en || '').trim();
+  const p = answerOf(e);
   $('srsProgress').textContent = `${at + 1} من ${cards.length}`;
   $('srsPrompt').innerHTML = `
-    <div class="srs-front" dir="${backIsArabic ? 'ltr' : 'rtl'}">${esc(front)}</div>
+    <div class="srs-front" dir="${p.pdir}">${esc(p.prompt)}</div>
     <div class="srs-hint">${esc(e.kind ? (e.kind === 'word' ? 'كلمة' : e.kind === 'phrase' ? 'عبارة' : e.kind === 'sentence' ? 'جملة' : 'قصة') : '')}
-      ${e.category ? ' · ' + esc(e.category) : ''}</div>`;
+      ${e.category ? ' · ' + esc(e.category) : ''}</div>
+    <div class="row gap wrap mt">
+      <input class="input grow" id="srsTyped" dir="${p.tdir}" autocomplete="off" spellcheck="false" placeholder="${p.lang === 'en' ? 'اكتب الإنجليزي…' : 'اكتب العربي…'}">
+      <button class="btn primary" id="srsCheck">تحقق</button>
+    </div>
+    <div id="srsTypedFb" class="mt"></div>`;
   $('srsAnswer').hidden = true;
   $('srsGrades').hidden = true;
   $('srsReveal').hidden = false;
+  $('srsReveal').textContent = 'شوف الإجابة';
   $('srsReveal').onclick = () => reveal(e);
+  const input = $('srsTyped');
+  if (input) {
+    input.focus();
+    input.onkeydown = (ev) => { if (ev.key === 'Enter') checkTyped(e, p); };
+  }
+  const check = $('srsCheck');
+  if (check) check.onclick = () => checkTyped(e, p);
 }
 
-function reveal(e) {
+function checkTyped(e, p) {
+  const typed = ($('srsTyped')?.value || '').trim();
+  if (!typed) return;
+  const r = judgeTyped(p.target, typed, p.lang);
+  const g = suggest(r.ratio);
+  const fb = $('srsTypedFb');
+  if (fb) {
+    fb.innerHTML = `
+      <div class="status ${r.ok ? 'ok' : 'bad'}">${r.ok ? 'صح ✅' : 'الصح:'}</div>
+      ${r.ok ? '' : `<div class="ten-diff" dir="${p.tdir}">${r.html || esc(p.target)}</div>`}`;
+  }
+  if (!r.ok) recordMistake({ correct: p.target, given: typed, prompt: p.prompt, source: 'review' });
+  reveal(e, g);
+}
+
+function reveal(e, suggested) {
   const ar = String(e.ar || '').trim();
+  const en = String(e.en || '').trim();
   const ex = String(e.example_en || '').trim();
   const exAr = String(e.example_ar || '').trim();
   $('srsAnswer').innerHTML = `
     <div class="srs-back" dir="rtl">${esc(ar || '(مفيش ترجمة محفوظة)')}</div>
+    ${en && ar ? `<div class="srs-ex" dir="ltr">${esc(en)}</div>` : ''}
     ${ex ? `<div class="srs-ex" dir="ltr">${esc(ex)}</div>` : ''}
     ${exAr ? `<div class="srs-ex" dir="rtl">${esc(exAr)}</div>` : ''}`;
   $('srsAnswer').hidden = false;
   $('srsReveal').hidden = true;
   $('srsGrades').hidden = false;
-  if (String(e.en || '').trim()) speak(String(e.en).trim());
+  const row = $('srsGrades');
+  if (row) {
+    const LABEL = { again: 'تاني · Again', hard: 'صعب · Hard', good: 'كويس · Good', easy: 'سهل · Easy' };
+    row.querySelectorAll('[data-grade]').forEach((b) => {
+      const isPick = suggested && b.dataset.grade === suggested;
+      b.classList.toggle('primary', !!isPick);
+      b.textContent = (LABEL[b.dataset.grade] || b.dataset.grade) + (isPick ? ' · مقترح' : '');
+    });
+  }
+  if (en) speak(en);
 }
 
 function gradeCard(g) {

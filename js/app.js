@@ -18,6 +18,9 @@ import { initSync, syncNow, saveSyncConfig, syncConfig, syncStatusLine, isUnlock
 import { renderWordGameCard } from './wordgame.js';
 import { initWordGame } from './wordgame3.js';
 import { initTranslateExtras } from './translatestats.js';
+import { initTenMin } from './tenmin.js';
+import { initReading } from './reading.js';
+import { initBackup } from './backup.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
 import { renderReport } from './report.js';
@@ -68,7 +71,7 @@ const SEC_TITLES = {
   launcher: 'الأقسام',
   play: 'لوحتي', translate: 'ترجمة', bank: 'المحصلة', review: 'مراجعة',
   notebook: 'أخطائي', train: 'تدريب', games: 'ألعاب', chat: 'محادثة',
-  ai: 'ذكاء اصطناعي', write: 'اكتب', settings: 'الإعدادات', guide: 'شرح',
+  ai: 'ذكاء اصطناعي', write: 'اكتب', settings: 'الإعدادات', guide: 'شرح', read: 'قراءة',
 };
 let currentView = 'launcher';
 const viewStack = [];
@@ -96,15 +99,16 @@ function showView(name, opts = {}) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); }
-  if (name === 'review') { renderReview(); renderCloze(); }
+  if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();
   if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); }
   if (name === 'games') { initGames(); initGames2(); initMore(); initWordGame(); }
   if (name === 'chat') initChatbot();
   if (name === 'ai') { renderAIBadge(); renderMeeting(); }
-  if (name === 'settings') fillSettings();
+  if (name === 'settings') { fillSettings(); initBackup(); }
   if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }
   if (name === 'translate') initTranslateExtras();
+  if (name === 'read') initReading();
   if (name === 'play') { renderHome(); initMore(); }
   if (name === 'launcher') renderLauncher();
   window.scrollTo({ top: 0, behavior: 'smooth' });

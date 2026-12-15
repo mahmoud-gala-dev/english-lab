@@ -25,6 +25,7 @@ export const SECTIONS = [
   { id: 'play', name: 'لوحتي', en: 'Dashboard', desc: 'خطة النهاردة، هدف الأسبوع، وتقدّمك في صورة واحدة.', group: 'today', glyph: 'dashboard' },
   { id: 'translate', name: 'ترجمة', en: 'Translate', desc: 'اكتب عربي أو إنجليزي، وترجم، وتمرّن كلمة بكلمة.', group: 'learn', glyph: 'translate' },
   { id: 'train', name: 'تدريب', en: 'Train', desc: 'توليد جمل، اختبارات، قواعد، وكلمات من شغلك.', group: 'learn', glyph: 'train' },
+  { id: 'read', name: 'قراءة', en: 'Read', desc: 'الصق أي نص بتقراه، علّم الكلمات الجديدة، وجاوب أسئلة فهم.', group: 'learn', glyph: 'review' },
   { id: 'write', name: 'اكتب', en: 'Write', desc: 'مدرّب حرف بحرف وسرعة الكتابة، بترجمة جانبية.', group: 'learn', glyph: 'write' },
   { id: 'chat', name: 'محادثة', en: 'Chat', desc: 'اتكلم مع شريك AI على مستوى مستواك، وتقييم في الآخر.', group: 'learn', glyph: 'chat' },
   { id: 'ai', name: 'ذكاء اصطناعي', en: 'AI', desc: 'ولّد جمل، لخّص اجتماع، واصلح إيميلاتك.', group: 'learn', glyph: 'ai' },

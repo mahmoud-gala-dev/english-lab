@@ -277,8 +277,43 @@ export function recordMistake(m) {
     source: String((m && m.source) || '').trim(),
   });
   if (s.mistakes.length > 300) s.mistakes.length = 300;
+  try { scheduleMistake(s, correct, m); } catch (e) { /* the notebook still keeps it */ }
   store.save();
   return s.mistakes[0];
+}
+
+/* A mistake is also a card: it goes into the review schedule today, with the sentence
+   he got wrong kept as its note. Arabic-only fragments stay in the notebook. */
+function scheduleMistake(s, correct, m) {
+  if (!/[A-Za-z]{3}/.test(correct)) return;
+  const src = String((m && m.source) || '');
+  if (src === 'chat' || src === 'chat-eval') return;
+  if (!s.srs || typeof s.srs !== 'object') s.srs = {};
+  let row = findDuplicate(correct, '');
+  if (!row) {
+    row = addToBank({
+      kind: correct.split(/\s+/).length > 2 ? 'sentence' : 'word',
+      en: correct,
+      ar: '',
+      source: 'mistake',
+      category: 'من الأخطاء',
+    });
+  }
+  if (!row || !row.id) return;
+  const note = String((m && m.prompt) || '').trim();
+  if (note && !row.notes) row.notes = 'غلطة: ' + note.slice(0, 140);
+  const prev = s.srs[row.id];
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  s.srs[row.id] = {
+    stage: 'learning',
+    due: today,
+    interval: 0,
+    ease: (prev && prev.ease) || 2.3,
+    reps: (prev && prev.reps) || 0,
+    lapses: ((prev && prev.lapses) || 0) + 1,
+    last: '',
+  };
 }
 
 export function exportJSON() {
