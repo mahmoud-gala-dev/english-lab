@@ -156,8 +156,11 @@ function paintQs(c) {
       if (oi === q.a) {
         b.classList.add('primary');
         if (fb) fb.innerHTML = '<b>صح ✓</b>';
-        const btn = host.querySelector(`[data-done="${c.id}"]`);
-        if (btn && !done[c.id]) { done[c.id] = Date.now(); saveMarks(done); paintProg(); }
+        if (!done[c.id]) {
+          done[c.id] = Date.now();
+          saveMarks(done);
+          paintList();
+        }
       } else {
         b.style.opacity = '0.55';
         if (fb) fb.innerHTML = `<b>لأ — الصح: </b><span dir="ltr">${esc(q.o[q.a].length > 90 ? q.o[q.a].slice(0, 88) + '…' : q.o[q.a])}</span>`;
