@@ -2696,3 +2696,12 @@ if (kbBtn) kbBtn.addEventListener('click', () => toggleKeyboard());
 renderHome();
 renderWriteBar();
 if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;
+
+/* guide: every card's "افتح الشاشة" jumps to that screen */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-guide-go]');
+  if (!b) return;
+  e.preventDefault();
+  showView(b.dataset.guideGo);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});

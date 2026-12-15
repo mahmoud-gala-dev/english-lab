@@ -1229,3 +1229,26 @@ body.kb-open{padding-bottom:250px}
   .tour-box.tour-sheet .btn.sm{padding:8px 16px}
   .tour-target{outline-offset:2px; border-radius:12px}
 }
+
+/* ================= guide: a card per screen ================= */
+.guide-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.guide-chips .chip{cursor:pointer;font-weight:600}
+.guide-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+.shot-card{display:flex;flex-direction:column;gap:10px}
+.shot-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shot-head h3{margin:0;font-size:1.05rem}
+.shot-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-size:.78rem;font-weight:700;color:var(--ac2);border:1px solid color-mix(in srgb,var(--ac2) 45%, var(--bd))}
+.shot-img{display:block;line-height:0;border-radius:12px;overflow:hidden;border:1px solid var(--bd);background:var(--bg2)}
+.shot-img img{width:100%;height:auto;display:block;transition:transform .25s}
+.shot-img:hover img{transform:scale(1.015)}
+.shot-line{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+.shot-k{font-size:.7rem;font-weight:700;color:var(--ac2);white-space:nowrap;padding:3px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--ac2) 14%, transparent);border:1px solid color-mix(in srgb,var(--ac2) 32%, var(--bd))}
+.shot-line p{margin:0;font-size:.9rem;line-height:1.85;color:var(--tx)}
+.shot-go{align-self:flex-start;margin-top:2px}
+@media (max-width:700px){
+  .guide-shots{grid-template-columns:1fr}
+  .shot-line{grid-template-columns:1fr;gap:4px}
+  .shot-k{justify-self:flex-start}
+}
