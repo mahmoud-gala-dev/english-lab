@@ -1,5 +1,5 @@
 /* English Lab service worker — offline shell, network-first for the app files */
-const CACHE = 'english-lab-v61';
+const CACHE = 'english-lab-v62';
 const SHELL = [
   './',
   './index.html',
@@ -68,6 +68,7 @@ const SHELL = [
   './js/placement.js',
   './js/listenreal.js',
   './js/listenlib.js',
+  './js/azure.js',
   './js/writekeys.js',
 ];
 

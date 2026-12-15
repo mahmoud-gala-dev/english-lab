@@ -2,6 +2,7 @@
 import { store, esc, toast, speak, recordResult, recordMistake, normAr, normEn, tokenize, compareWords } from './core.js';
 import { award } from './game.js';
 import { listenOnce, scoreSpeech } from './speech.js';
+import { azReady, startRecorder, assess, renderAssessment } from './azure.js';
 import { overview, queue, grade, GRADES, scheduleOf } from './srs.js';
 
 let cards = [];
@@ -124,7 +125,8 @@ function showCard() {
       <button class="btn primary" id="srsCheck">تحقق</button>
       ${p.lang === 'en' ? '<button class="btn" id="srsSay" title="قولها بصوتك">🎙️</button>' : ''}
     </div>
-    <div id="srsTypedFb" class="mt"></div>`;
+    <div id="srsTypedFb" class="mt"></div>
+    <div id="srsPron" class="mt"></div>`;
   $('srsAnswer').hidden = true;
   $('srsGrades').hidden = true;
   $('srsReveal').hidden = false;
@@ -141,20 +143,48 @@ function showCard() {
   if (say) say.onclick = () => sayCard(e, p);
 }
 
-/** Say the answer out loud: the browser's recogniser turns it into text, then the same
-    word-by-word check grades it. It measures whether his speech landed, not pronunciation. */
-function sayCard(e, p) {
+/** Say the answer out loud. With an Azure Speech key the recording is also scored for
+    pronunciation, word by word; without one it falls back to the browser recogniser, which
+    only tells him whether his speech landed. */
+async function sayCard(e, p) {
   const fb = $('srsTypedFb');
+  const pron = $('srsPron');
+  if (pron) pron.innerHTML = '';
+  let rec = null;
+  if (azReady()) {
+    try { rec = await startRecorder(); } catch (err) { rec = null; }
+  }
   if (fb) fb.innerHTML = '<span class="muted">بسمع… اتكلم دلوقتي</span>';
   try {
-    listenOnce((res) => {
+    listenOnce(async (res) => {
       const heard = String((res && res.text) || '').trim();
-      if (!heard) { if (fb) fb.innerHTML = '<div class="status bad">مسمعتش حاجة — جرّب تاني</div>'; return; }
+      if (rec) {
+        const blob = rec.stop();
+        rec = null;
+        if (pron) pron.innerHTML = '<span class="muted">بقيّم النطق…</span>';
+        const r = await assess(blob, p.target);
+        if (r.ok) renderAssessment(r, pron);
+        else if (pron) {
+          const why = r.reason === 'bad-key' ? 'المفتاح مرفوض — راجع مفتاح Azure في الإعدادات'
+            : (r.reason === 'no-speech' || r.reason === 'initialsilence') ? 'مسمعتش كلام واضح في التسجيل'
+            : r.reason === 'network' ? 'مش قادر أوصل لـ Azure'
+            : 'التقييم مش متاح دلوقتي (' + r.reason + ')';
+          pron.innerHTML = `<div class="status bad">${esc(why)}</div>`;
+        }
+      }
+      if (!heard) {
+        if (fb) fb.innerHTML = '<div class="status bad">مسمعتش حاجة — جرّب تاني</div>';
+        return;
+      }
       const input = $('srsTyped');
       if (input) input.value = heard;
       checkTyped(e, p, heard);
+      if (!azReady() && fb) {
+        fb.innerHTML += '<div class="muted mt" style="font-size:12px">عايز درجة نطق لكل كلمة؟ ضيف مفتاح Azure Speech في الإعدادات.</div>';
+      }
     });
   } catch (err) {
+    if (rec) { try { rec.stop(); } catch (e2) {} }
     if (fb) fb.innerHTML = `<div class="status bad">${esc(err.message || 'المتصفح مش بيدعم الميكروفون')}</div>`;
   }
 }

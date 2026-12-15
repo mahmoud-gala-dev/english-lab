@@ -26,6 +26,7 @@ import { initShadow } from './shadow.js';
 import { initPlacement } from './placement.js';
 import { initListenReal } from './listenreal.js';
 import { initListenLib } from './listenlib.js';
+import { initAzureSettings } from './azure.js';
 import { initWriteKeys } from './writekeys.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
@@ -111,7 +112,7 @@ function showView(name, opts = {}) {
   if (name === 'games') { initGames(); initGames2(); initMore(); initWordGame(); }
   if (name === 'chat') initChatbot();
   if (name === 'ai') { renderAIBadge(); renderMeeting(); }
-  if (name === 'settings') { fillSettings(); initBackup(); }
+  if (name === 'settings') { fillSettings(); initBackup(); initAzureSettings(); }
   if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); initWriteKeys(); }
   if (name === 'translate') initTranslateExtras();
   if (name === 'read') initReading();
