@@ -261,9 +261,7 @@ export async function unlockOrSetup(passphrase) {
   //    passphrase must never be allowed to make a new one and orphan the sealed
   //    copy on the server.
   if (c.salt) {
-    if (c.check) {
-      return { ok: false, reason: remote ? 'العبارة غلط — جرب تاني' : 'مفيش شبكة، والعبارة دي مش اللي على الجهاز ده' };
-    }
+    if (c.check) return { ok: false, reason: 'العبارة مش صح — جرب تاني' };
     await rememberKey(pass, c.salt, c.iter || ITERATIONS);
     return { ok: true, mode: 'unlocked' };
   }
