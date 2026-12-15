@@ -288,7 +288,10 @@ function boot() {
     b.title = 'أوامر سريعة (⌘K)';
     b.textContent = '⌕';
     const first = $('themeBtn');
-    if (first) top.insertBefore(b, first); else top.appendChild(b);
+    try {
+      if (first && first.parentElement === top) top.insertBefore(b, first);
+      else top.appendChild(b);
+    } catch (e) { top.appendChild(b); }
     b.onclick = () => openPalette();
   }
   wrapShowView();
