@@ -736,3 +736,4 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
 #strip .w{transition:background .15s, box-shadow .15s}
 #strip .w:hover{background:color-mix(in srgb, var(--ac) 22%, transparent); box-shadow:0 0 0 2px color-mix(in srgb, var(--ac) 35%, transparent); border-radius:6px}
 #strip .w.wnext{outline:2px dashed color-mix(in srgb, var(--ac2) 60%, transparent); outline-offset:2px; border-radius:6px}
+.pill.tiny{font-size:.68rem; padding:1px 7px; line-height:1.6}

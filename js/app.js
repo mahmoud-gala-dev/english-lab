@@ -486,6 +486,7 @@ function renderBank() {
           <div>
             <div class="entry-en" dir="ltr">${esc(e.en)}</div>
             <div class="entry-ar">${esc(e.ar)}</div>
+            ${(() => { const why = brokenReason(e); if (why) return `<span class="pill bad tiny">${esc(why)}</span>`; return e.arVerified ? '<span class="pill ok tiny">ترجمة صحيحة ✓</span>' : ''; })()}
           </div>
           <div class="entry-actions">
             <button class="icon-btn star ${e.starred ? 'on' : ''}" data-act="star" title="مفضلة">★</button>
