@@ -46,7 +46,7 @@ import { renderStarter } from './starter.js';
 import { initGrammar, renderGrammar } from './grammar.js';
 import { initMore, trackMinutes } from './more.js';
 import { initKeyboard, toggle as toggleKeyboard, highlight as highlightKey } from './keyboard.js';
-import { initNav, renderSubTabs, startTour, maybeTour } from './nav.js';
+import { initNav, renderSubTabs, startTour, maybeTour, setGroup } from './nav.js';
 import { renderLauncher } from './launcher.js';
 import { initCsv } from './csvimport.js';
 import { initChatbot } from './chatbot.js';
@@ -113,7 +113,7 @@ function showView(name, opts = {}) {
   if (name === 'chat') initChatbot();
   if (name === 'ai') { renderAIBadge(); renderMeeting(); }
   if (name === 'settings') { fillSettings(); initBackup(); initAzureSettings(); }
-  if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); initWriteKeys(); }
+  if (name === 'write') { renderWriteStats(); renderWriteStatsCard(); renderWriteBar(); renderTyping(); initWriteKeys(); }
   if (name === 'translate') initTranslateExtras();
   if (name === 'read') initReading();
   if (name === 'play') { renderHome(); initMore(); }
@@ -168,6 +168,34 @@ function renderStats() {
   ['heroStats', 'bankStats'].forEach((id) => { const el = $(id); if (el) el.innerHTML = html; });
   renderWriteStats();
 }
+function renderWriteStatsCard() {
+  const el = $('writeStatsCard');
+  if (!el) return;
+  const g = store.state.game || {};
+  const written = store.state.bank.filter((e) => e.source === 'writing').length;
+  const drills = (g.counters && g.counters.drills) || 0;
+  const best = g.bestScore || 0;
+  const combo = g.comboBest || 0;
+  el.innerHTML = `
+    <div class="plan-head">
+      <span class="plan-title">نتايجك في الكتابة <em>Your writing</em></span>
+      <span class="pill">${drills} جملة كاملة</span>
+    </div>
+    <div class="hero-stats">
+      <div class="st"><b>${best}%</b><small>أفضل نتيجة</small></div>
+      <div class="st"><b>${combo}</b><small>أطول كومبو</small></div>
+      <div class="st"><b>${drills}</b><small>جمل كاملة كتبتها</small></div>
+      <div class="st"><b>${written}</b><small>جملة اتحفظت من الكتابة</small></div>
+    </div>
+    <p class="muted mt">الأرقام دي من شغلك الفعلي على الشاشة دي — بتتحسب مع كل تحقق، مش من عدد الدخول.</p>
+    <div class="row gap wrap mt">
+      <button class="btn sm primary" id="wsStartType">اكتب كلمة بكلمة</button>
+      <button class="btn sm" id="wsStartDrill">جملة كاملة</button>
+    </div>`;
+  const t = $('wsStartType'); if (t) t.onclick = () => setGroup('write', 'type');
+  const d = $('wsStartDrill'); if (d) d.onclick = () => setGroup('write', 'drill');
+}
+
 function renderWriteStats() {
   const el = $('writeStats');
   if (!el) return;

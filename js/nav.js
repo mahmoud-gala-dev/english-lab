@@ -25,6 +25,11 @@ export const GROUPS = {
     { id: 'roleplay', name: 'تمثيل وبوت', desc: 'تمثيل موقف شغل، تحدي البوت، والتعبيرات.', cards: ['rpCard', 'botCard', 'idmCard', 'wodCard'] },
     { id: 'bests', name: 'نتايجك', desc: 'أحسن نتيجة في كل لعبة، عشان تنافس نفسك.', cards: ['bestCard'] },
   ],
+  write: [
+    { id: 'type', name: 'اكتب', desc: 'العربي قدامك وانت بتكتب الإنجليزي كلمة بكلمة، بالتصحيح والدرجة.', cards: ['typingCard', 'writeBarCard'] },
+    { id: 'drill', name: 'جمل كاملة', desc: 'جملة كاملة بحرف بحرف: من المحصلة، من الخريطة، أو جملة بتاعتك.', cards: ['drillBox', 'drillEmpty', 'writeBarCard'] },
+    { id: 'stats', name: 'نتايجك', desc: 'أفضل نتيجة، أطول كومبو، وعدد الجمل اللي كتبتها.', cards: ['writeStatsCard'] },
+  ],
   bank: [
     { id: 'words', name: 'الكلمات', desc: 'كل الكلمات اللي حفظتها، ومعاها معناها وحالتها في المراجعة.', cards: ['bankListCard'], kind: 'word' },
     { id: 'sentences', name: 'الجمل', desc: 'الجمل والعبارات الكاملة، بمعناها ومثالها.', cards: ['bankListCard'], kind: 'sentence' },
@@ -71,6 +76,13 @@ export function renderSubTabs(view) {
     };
   });
   applyGroup(view, cur);
+}
+
+/** Jump to one group of a section (used by the in-card shortcuts). */
+export function setGroup(view, id) {
+  state().groups[view] = id;
+  store.save();
+  renderSubTabs(view);
 }
 
 function applyGroup(view, group) {
@@ -121,6 +133,11 @@ const TOUR_STEPS = {
     { sel: '#starterCard', text: 'محتوى جاهز: ٥٥٠ كلمة و٣٠ جملة بضغطة واحدة، والمكرر بيتخطى.' },
     { sel: '#bankList', text: 'كليك يمين على أي عنصر يفتح قائمة فيها: تعديل، سماع، نسخ، مراجعة، ومسح.' },
   ],
+  write: [
+    { sel: '#subTabs', text: 'الكتابة متقسمة تلات حاجات: اكتب كلمة بكلمة، جمل كاملة حرف بحرف، ونتايجك.' },
+    { sel: '#typingCard', text: 'هنا بتكتب الإنجليزي والعربي قدامك، والتصحيح بيجي كلمة بكلمة.' },
+    { sel: '#writeBarCard', text: 'من هنا تختار تبدأ من إيه: المحصلة، جملة جاهزة، الذكاء الاصطناعي، أو جملة بتاعتك.' },
+  ],
   games: [
     { sel: '#subTabs', text: 'الألعاب متقسمة: سريعة، تحديات، وتمثيل.' },
     { sel: '#bestCard', text: 'أحسن نتيجة لكل لعبة محفوظة، عشان تنافس نفسك.' },
@@ -153,9 +170,17 @@ function showTourStep() {
       <button class="btn sm primary" id="tourNext">${tour.i + 1 === tour.steps.length ? 'خلص' : 'اللي بعده'}</button>
       <button class="btn sm" id="tourSkip">تخطي</button>
     </div>`;
-  // place the box under the target, but keep it on screen
-  const top = Math.min(window.innerHeight - 190, Math.max(70, r.bottom + 12));
-  box.style.top = top + 'px';
+  // On a phone the box is a bottom sheet: it sits above the tab bar and the target is
+  // scrolled into the space above it, so the card never covers the thing it describes.
+  const phone = window.matchMedia('(max-width: 520px)').matches;
+  box.classList.toggle('tour-sheet', phone);
+  if (phone) {
+    box.style.top = '';
+    window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 84), behavior: 'smooth' });
+  } else {
+    const top = Math.min(window.innerHeight - 190, Math.max(70, r.bottom + 12));
+    box.style.top = top + 'px';
+  }
   $('tourNext').onclick = () => { tour.i += 1; showTourStep(); };
   $('tourSkip').onclick = () => endTour(true);
 }
