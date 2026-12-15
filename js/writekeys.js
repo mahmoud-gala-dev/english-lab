@@ -160,6 +160,27 @@ export function initWriteKeys() {
     }
     paintBar();
   }
+  // hover marks the word he is on, and a click moves the cursor to that word,
+  // so he can drive the sentence with the mouse as well as the arrows
+  const stripEl = $('strip');
+  if (stripEl && !stripEl.dataset.hoverBound) {
+    stripEl.dataset.hoverBound = '1';
+    stripEl.addEventListener('click', (ev) => {
+      const w = ev.target.closest('.w');
+      if (!w) return;
+      readWords();
+      const i = stripWords().indexOf(w);
+      if (i < 0) return;
+      cursor = i;
+      paint();
+      if (words[cursor]) speak(words[cursor]);
+    });
+    stripEl.addEventListener('mousemove', (ev) => {
+      const w = ev.target.closest('.w');
+      stripWords().forEach((el) => el.classList.toggle('wnext', el === w));
+    });
+    stripEl.addEventListener('mouseleave', () => stripWords().forEach((el) => el.classList.remove('wnext')));
+  }
   // a right click (or long press) anywhere on the exercise opens the same menu
   if (drill && !drill.dataset.menuBound) {
     drill.dataset.menuBound = '1';
