@@ -654,3 +654,20 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
   width:26px; height:26px; flex:none; cursor:pointer; font-size:.8rem; line-height:1;
 }
 .lr-stamp:hover,.lr-loop:hover{border-color:var(--ac); color:var(--tx)}
+
+/* ================= write screen keyboard bar ================= */
+.wk-bar{margin:6px 0 10px}
+.wk-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.wk-row .btn.sm{padding:5px 11px; font-size:.9rem; line-height:1}
+.wk-word{
+  font-family:Inter,sans-serif; font-size:.86rem; color:var(--ac2); direction:ltr;
+  min-width:60px; max-width:40%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#strip .w.wcursor{
+  outline:2px solid var(--ac); outline-offset:2px; border-radius:6px;
+  background:color-mix(in srgb,var(--ac) 16%, transparent);
+}
+@media (max-width:520px){
+  .wk-row .btn.sm{padding:5px 9px}
+  .wk-word{max-width:30%}
+}

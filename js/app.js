@@ -25,6 +25,7 @@ import { initWorkWriter } from './workwriter.js';
 import { initShadow } from './shadow.js';
 import { initPlacement } from './placement.js';
 import { initListenReal } from './listenreal.js';
+import { initWriteKeys } from './writekeys.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
 import { renderReport } from './report.js';
@@ -110,7 +111,7 @@ function showView(name, opts = {}) {
   if (name === 'chat') initChatbot();
   if (name === 'ai') { renderAIBadge(); renderMeeting(); }
   if (name === 'settings') { fillSettings(); initBackup(); }
-  if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }
+  if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); initWriteKeys(); }
   if (name === 'translate') initTranslateExtras();
   if (name === 'read') initReading();
   if (name === 'play') { renderHome(); initMore(); }
