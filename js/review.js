@@ -61,12 +61,23 @@ function refreshStats() {
 }
 
 /* what he must type: the Arabic prompt when there is one, so he produces English */
+/** The word's own example with the word blanked, so he recalls it inside a sentence. */
+function clozeOf(e) {
+  const en = String(e.en || '').trim();
+  const ex = String(e.example_en || '').trim();
+  if (!en || !ex) return '';
+  const re = new RegExp('\\b' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+  if (!re.test(ex)) return '';
+  return ex.replace(re, '_____');
+}
+
 function answerOf(e) {
   const en = String(e.en || '').trim();
   const ar = String(e.ar || '').trim();
-  if (en && ar) return { prompt: ar, pdir: 'rtl', target: en, tdir: 'ltr', lang: 'en' };
-  if (en) return { prompt: en, pdir: 'ltr', target: ar, tdir: 'rtl', lang: 'ar' };
-  return { prompt: ar, pdir: 'rtl', target: '', tdir: 'ltr', lang: 'en' };
+  const cloze = clozeOf(e);
+  if (en && ar) return { prompt: ar, pdir: 'rtl', target: en, tdir: 'ltr', lang: 'en', cloze };
+  if (en) return { prompt: en, pdir: 'ltr', target: ar, tdir: 'rtl', lang: 'ar', cloze: '' };
+  return { prompt: ar, pdir: 'rtl', target: '', tdir: 'ltr', lang: 'en', cloze: '' };
 }
 
 /** Grade what he actually wrote, word by word, and show the difference. */
@@ -104,6 +115,7 @@ function showCard() {
   $('srsProgress').textContent = `${at + 1} من ${cards.length}`;
   $('srsPrompt').innerHTML = `
     <div class="srs-front" dir="${p.pdir}">${esc(p.prompt)}</div>
+    ${p.cloze ? `<div class="srs-cloze" dir="ltr">${esc(p.cloze)}</div>` : ''}
     <div class="srs-hint">${esc(e.kind ? (e.kind === 'word' ? 'كلمة' : e.kind === 'phrase' ? 'عبارة' : e.kind === 'sentence' ? 'جملة' : 'قصة') : '')}
       ${e.category ? ' · ' + esc(e.category) : ''}</div>
     <div class="row gap wrap mt">

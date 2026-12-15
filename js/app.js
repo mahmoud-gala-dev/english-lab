@@ -21,6 +21,9 @@ import { initTranslateExtras } from './translatestats.js';
 import { initTenMin } from './tenmin.js';
 import { initReading } from './reading.js';
 import { initBackup } from './backup.js';
+import { initWorkWriter } from './workwriter.js';
+import { initShadow } from './shadow.js';
+import { initPlacement } from './placement.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
 import { renderReport } from './report.js';
@@ -101,7 +104,7 @@ function showView(name, opts = {}) {
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); }
   if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();
-  if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); }
+  if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); initWorkWriter(); initShadow(); initPlacement(); }
   if (name === 'games') { initGames(); initGames2(); initMore(); initWordGame(); }
   if (name === 'chat') initChatbot();
   if (name === 'ai') { renderAIBadge(); renderMeeting(); }

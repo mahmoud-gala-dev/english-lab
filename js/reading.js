@@ -76,15 +76,35 @@ function analyze() {
   if (!unknown.length) toast('كل الكلمات دي عندك في المحصلة 👌', 'ok');
 }
 
+function sentenceWith(word) {
+  const text = (state && state.text) || '';
+  const parts = text.split(/(?<=[.!?])\s+/);
+  const hit = parts.find((x) => new RegExp('\\b' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(x));
+  return (hit || '').trim().slice(0, 220);
+}
+
 async function gloss(word, btn) {
   const box = $('rdWord');
   if (!box) return;
   box.innerHTML = `<div class="rd-gloss"><b dir="ltr">${esc(word)}</b><span class="muted">بجيب المعنى…</span></div>`;
   let ar = '';
-  try {
-    const r = await translateFree(word, 'en', 'ar');
-    ar = String(r.text || '').trim();
-  } catch (e) { /* offline: still saveable */ }
+  // with a key: the meaning of the word AS IT IS USED in this sentence, not the dictionary sense
+  if (hasKey()) {
+    const ctx = sentenceWith(word);
+    try {
+      const raw = await chatText(
+        `In this sentence, what does the word "${word}" mean? Reply with the Egyptian Arabic meaning only, 1-3 words, no explanation.\n\nSentence: ${ctx || word}`,
+        { maxOutputTokens: 40 },
+      );
+      ar = String(raw || '').replace(/^["'«»\s]+|["'«»\s]+$/g, '').split('\n')[0].slice(0, 40);
+    } catch (e) { ar = ''; }
+  }
+  if (!ar) {
+    try {
+      const r = await translateFree(word, 'en', 'ar');
+      ar = String(r.text || '').trim();
+    } catch (e) { /* offline: still saveable */ }
+  }
   box.innerHTML = `
     <div class="rd-gloss">
       <b dir="ltr">${esc(word)}</b>

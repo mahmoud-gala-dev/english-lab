@@ -106,7 +106,7 @@ export function renderSpeech() {
         if (res.error) { if (out) out.innerHTML = `<div class="status bad">${esc(res.error)}</div>`; return; }
         if (!res.text) { if (out) out.innerHTML = '<div class="status">ما سمعتش حاجة — جرّب تاني.</div>'; return; }
         const r = scoreSpeech(e.en, res.text);
-        const verdict = r.score === 100 ? 'زي الفل 👏' : r.score >= 80 ? 'قريب جدًا' : r.score >= 50 ? 'نصها صح' : 'محتاجة تمرين';
+        const verdict = r.score === 100 ? 'المتصفح سمعها كلها 👏' : r.score >= 80 ? 'سمع معظمها' : r.score >= 50 ? 'سمع نصها' : 'سمع أقل من نصها';
         const off = r.off.length
           ? `<div class="sp-off">اللي اتقال غلط: ${r.off.map((o) => `<span class="chip bad-chip">${esc(o.exp || '?')}${o.got ? ' ← ' + esc(o.got) : ''}</span>`).join(' ')}</div>`
           : '';

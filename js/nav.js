@@ -15,9 +15,9 @@ export const GROUPS = {
   ],
   train: [
     { id: 'gen', name: 'توليد', desc: 'توليد جمل وعبارات جديدة بالـAI من كلمة أو موضوع.', cards: ['mqCard', 'sbCard', 'wwCard', 'lgCard'] },
-    { id: 'tests', name: 'اختبارات', desc: 'اختبار كامل، اختبار مستوى، وسؤال قصير.', cards: ['pcCard', 'ltCard', 'curCard'] },
+    { id: 'tests', name: 'اختبارات', desc: 'اختبار كامل، تحديد مستوى مستقل، وسؤال قصير.', cards: ['pcCard', 'placeCard', 'ltCard', 'curCard'] },
     { id: 'skills', name: 'مهارات', desc: 'قواعد، أرقام وتواريخ، إصلاح إيميلات، وتدريب على الكلمات.', cards: ['efCard', 'dictCard', 'numCard', 'gramCard'] },
-    { id: 'work', name: 'شغلك', desc: 'كلمات من GitHub، تعلّم من صورة، إجابة قصيرة، وسماع بسرعات.', cards: ['cmCard', 'ghCard', 'photoCard', 'saCard', 'lsCard'] },
+    { id: 'work', name: 'شغلك', desc: 'كلماتك من GitHub، كاتب الشغل، ظلّ الكلام، وتعلّم من صورة.', cards: ['cmCard', 'ghCard', 'ww2Card', 'shadowCard', 'photoCard', 'saCard', 'lsCard'] },
   ],
   games: [
     { id: 'quick', name: 'ألعاب سريعة', desc: 'الذاكرة، التهجئة، وستين ثانية — جولات قصيرة.', cards: ['memCard', 'mlCard', 'rfCard'] },
