@@ -1,6 +1,7 @@
 // review.js — the «مراجعة النهاردة» screen: a spaced-repetition queue he can grade
 import { store, esc, toast, speak, recordResult, recordMistake, normAr, normEn, tokenize, compareWords } from './core.js';
 import { award } from './game.js';
+import { listenOnce, scoreSpeech } from './speech.js';
 import { overview, queue, grade, GRADES, scheduleOf } from './srs.js';
 
 let cards = [];
@@ -119,8 +120,9 @@ function showCard() {
     <div class="srs-hint">${esc(e.kind ? (e.kind === 'word' ? 'كلمة' : e.kind === 'phrase' ? 'عبارة' : e.kind === 'sentence' ? 'جملة' : 'قصة') : '')}
       ${e.category ? ' · ' + esc(e.category) : ''}</div>
     <div class="row gap wrap mt">
-      <input class="input grow" id="srsTyped" dir="${p.tdir}" autocomplete="off" spellcheck="false" placeholder="${p.lang === 'en' ? 'اكتب الإنجليزي…' : 'اكتب العربي…'}">
+      <input class="input grow" id="srsTyped" dir="${p.tdir}" autocomplete="off" spellcheck="false" placeholder="${p.lang === 'en' ? 'اكتب الإنجليزي… أو دوس 🎙️ وقولها' : 'اكتب العربي…'}">
       <button class="btn primary" id="srsCheck">تحقق</button>
+      ${p.lang === 'en' ? '<button class="btn" id="srsSay" title="قولها بصوتك">🎙️</button>' : ''}
     </div>
     <div id="srsTypedFb" class="mt"></div>`;
   $('srsAnswer').hidden = true;
@@ -135,10 +137,30 @@ function showCard() {
   }
   const check = $('srsCheck');
   if (check) check.onclick = () => checkTyped(e, p);
+  const say = $('srsSay');
+  if (say) say.onclick = () => sayCard(e, p);
 }
 
-function checkTyped(e, p) {
-  const typed = ($('srsTyped')?.value || '').trim();
+/** Say the answer out loud: the browser's recogniser turns it into text, then the same
+    word-by-word check grades it. It measures whether his speech landed, not pronunciation. */
+function sayCard(e, p) {
+  const fb = $('srsTypedFb');
+  if (fb) fb.innerHTML = '<span class="muted">بسمع… اتكلم دلوقتي</span>';
+  try {
+    listenOnce((res) => {
+      const heard = String((res && res.text) || '').trim();
+      if (!heard) { if (fb) fb.innerHTML = '<div class="status bad">مسمعتش حاجة — جرّب تاني</div>'; return; }
+      const input = $('srsTyped');
+      if (input) input.value = heard;
+      checkTyped(e, p, heard);
+    });
+  } catch (err) {
+    if (fb) fb.innerHTML = `<div class="status bad">${esc(err.message || 'المتصفح مش بيدعم الميكروفون')}</div>`;
+  }
+}
+
+function checkTyped(e, p, override) {
+  const typed = (override != null ? override : ($('srsTyped')?.value || '')).trim();
   if (!typed) return;
   const r = judgeTyped(p.target, typed, p.lang);
   const g = suggest(r.ratio);

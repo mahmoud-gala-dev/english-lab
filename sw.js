@@ -1,5 +1,5 @@
 /* English Lab service worker — offline shell, network-first for the app files */
-const CACHE = 'english-lab-v56';
+const CACHE = 'english-lab-v57';
 const SHELL = [
   './',
   './index.html',
@@ -66,6 +66,7 @@ const SHELL = [
   './js/workwriter.js',
   './js/shadow.js',
   './js/placement.js',
+  './js/listenreal.js',
 ];
 
 self.addEventListener('install', (event) => {

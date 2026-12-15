@@ -639,3 +639,18 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
 .home-ten .hc-txt b{display:block; font-family:Cairo,sans-serif; font-size:1rem}
 .home-ten .hc-txt small{display:block; font-size:.76rem; opacity:.9; margin-top:2px}
 .home-ten .hc-go{font-size:.8rem; white-space:nowrap}
+
+/* ================= real audio ================= */
+.lr-player{border:1px solid var(--bd); border-radius:var(--r-lg); padding:14px; background:var(--panel)}
+#lrAudio{height:40px; filter:saturate(.9)}
+.lr-line{
+  display:flex; align-items:flex-start; gap:8px; padding:7px 8px; border-radius:9px;
+  border:1px solid transparent; font-family:Inter,sans-serif; font-size:.88rem; line-height:1.75;
+}
+.lr-line:hover{background:var(--card2); border-color:var(--bd)}
+.lr-line span{flex:1; direction:ltr; text-align:start}
+.lr-stamp,.lr-loop{
+  border:1px solid var(--bd); background:var(--card2); color:var(--mu); border-radius:8px;
+  width:26px; height:26px; flex:none; cursor:pointer; font-size:.8rem; line-height:1;
+}
+.lr-stamp:hover,.lr-loop:hover{border-color:var(--ac); color:var(--tx)}
