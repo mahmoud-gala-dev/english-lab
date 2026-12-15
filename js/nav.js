@@ -101,8 +101,15 @@ function applyGroup(view, group) {
   document.querySelectorAll(`#view-${view} [data-only]`).forEach((el) => {
     const [v, gid] = String(el.dataset.only || '').split(':');
     if (v !== view) return;
-    if (gid === 'drill' && group && group.id === 'drill') return; // the drill flow owns it there
-    el.hidden = !(group && group.id === gid);
+    const active = !!(group && group.id === gid);
+    if (!active) { el.hidden = true; return; }
+    if (gid === 'drill') {
+      // inside the drill tab the hint belongs only to "nothing started yet"
+      const box = $('drillBox');
+      el.hidden = !!(box && !box.hidden);
+      return;
+    }
+    el.hidden = false;
   });
   // on a list page the bulk tools and the duplicates panel are noise: they
   // live with import/export instead
