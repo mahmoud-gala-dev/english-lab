@@ -493,3 +493,9 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
   .tile-desc{display:none}
   .home-recent{grid-template-columns:1fr}
 }
+
+/* the window offset must win over the base rules above (same specificity, later wins) */
+@media (min-width:1024px){
+  body .top, body .secbar, body #subTabs, body main{margin-inline-start:var(--rail); margin-inline-end:auto}
+  body main, body .secbar, body #subTabs{max-width:1240px}
+}
