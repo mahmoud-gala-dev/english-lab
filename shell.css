@@ -580,3 +580,9 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
 .rd-opt:hover:not([disabled]){border-color:var(--ac)}
 .rd-opt.ok{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 16%, var(--card2))}
 .rd-opt.no{border-color:var(--bad); background:color-mix(in srgb,var(--bad) 12%, var(--card2))}
+
+/* reading is a workspace, not a pair of columns */
+@media (min-width:1024px){
+  #view-read.on{display:block}
+}
+#readText{min-height:150px; font-family:Inter,sans-serif; font-size:.92rem; line-height:1.8}
