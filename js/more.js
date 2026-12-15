@@ -5,6 +5,7 @@ import { chatText, chatImage, hasKey } from './ai.js';
 import { buildQuestions, gradeAnswer } from './quiz.js';
 import { award } from './game.js';
 import { RULES, weakRules, openRule } from './grammar.js';
+import { buildMonthlyPdf } from './reportpdf.js';
 
 const $ = (id) => document.getElementById(id);
 const pool = () => (store.state.bank || []).filter((e) => String(e.en || '').trim());
@@ -452,11 +453,49 @@ export function renderPdfReport() {
   host.innerHTML = `
     <div class="plan-head">
       <span class="plan-title">تقرير الشهر <em>PDF</em></span>
-      <span class="pill">طباعة / حفظ PDF</span>
+      <span class="pill">ملف جاهز للتنزيل</span>
     </div>
-    <p class="muted">تقرير جاهز للطباعة فيه الشهر اللي فات: الجلسات، الدقايق، أحسن نتيجة، أضعف الكلمات والقواعد.</p>
-    <div class="row gap wrap mt"><button class="btn primary" id="pdfGo">افتح التقرير</button></div>`;
-  $('pdfGo').onclick = openMonthlyReport;
+    <p class="muted">ملف PDF بيتعمل جوه التطبيق من بياناتك على الجهاز ده: الشهر الحالي، الجلسات، الدقايق، أحسن نتيجة، أضعف الكلمات والقواعد. بيتنزل على جهازك على طول — مش محتاج تليجرام ولا إيميل.</p>
+    <div class="row gap wrap mt">
+      <button class="btn primary" id="pdfGo">نزّل PDF</button>
+      <button class="btn" id="pdfPrint">افتح للطباعة</button>
+      <span class="muted" id="pdfState"></span>
+    </div>`;
+  $('pdfGo').onclick = () => downloadMonthlyPdf();
+  $('pdfPrint').onclick = openMonthlyReport;
+}
+
+function monthSlug() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+/** Build the month's PDF here on the device and hand him the file. */
+export async function downloadMonthlyPdf() {
+  const btn = $('pdfGo');
+  const state = $('pdfState');
+  const label = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'بجهزه…'; }
+  if (state) state.textContent = '';
+  try {
+    const blob = await buildMonthlyPdf(monthStats(), GAME_NAMES);
+    const name = `english-lab-${monthSlug()}.pdf`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    if (state) state.textContent = `${name} · ${Math.max(1, Math.round(blob.size / 1024))} كيلوبايت`;
+    toast('الملف نزل — هتلاقيه في التنزيلات');
+  } catch (e) {
+    if (state) state.textContent = 'مش عارف أعمل الملف';
+    toast('مش عارف أعمل الملف: ' + String(e && e.message || e), 'bad');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = label || 'نزّل PDF'; }
+  }
 }
 
 function monthStats() {

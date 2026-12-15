@@ -11,7 +11,7 @@ export const GROUPS = {
     { id: 'today', name: 'النهاردة', desc: 'خطة اليوم واللي مستني منك دلوقتي وهدف الأسبوع.', cards: ['planCard', 'dueCard', 'goalCard'] },
     { id: 'progress', name: 'تقدّمك', desc: 'خريطة السنة، رسم المستوى، وتقرير الأسبوع.', cards: ['heatCard', 'lvlChartCard', 'reportCard'] },
     { id: 'train', name: 'خطة وتدريب', desc: 'خطة الأسبوع الجاهزة، مراجعة قبل النوم، ولعبة المطابقة.', cards: ['studentCard', 'bedCard', 'wgCard', 'challengeCard'] },
-    { id: 'reports', name: 'تقارير', desc: 'تقرير الشهر جاهز للطباعة أو حفظه PDF.', cards: ['pdfCard'] },
+    { id: 'reports', name: 'تقارير', desc: 'تقرير الشهر جاهز للتنزيل PDF أو الطباعة.', cards: ['pdfCard'] },
   ],
   train: [
     { id: 'gen', name: 'توليد', desc: 'توليد جمل وعبارات جديدة بالـAI من كلمة أو موضوع.', cards: ['mqCard', 'sbCard', 'wwCard', 'lgCard'] },

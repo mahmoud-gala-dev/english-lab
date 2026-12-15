@@ -1204,3 +1204,16 @@ body.kb-open{padding-bottom:250px}
 @media (min-width: 1024px){
   #view-bank.on > #bankListCard{column-span:all; display:block}
 }
+
+/* ---- sync: the encryption block inside the sync card ---- */
+.encBox{margin-top:16px; padding-top:14px; border-top:1px solid var(--bd)}
+.encBox b{font-family:Cairo,Tajawal,sans-serif; font-size:.96rem}
+.encBox b em{font-style:normal; font-family:Inter,sans-serif; font-size:.74em; opacity:.7; margin-inline-start:4px}
+.encBox .row{gap:10px}
+.encBox .row:first-child{margin-bottom:6px}
+.warnBox{
+  margin-top:10px; font-size:.85rem; line-height:1.9; color:var(--tx); text-align:start;
+  border:1px solid color-mix(in srgb,var(--warn) 45%, var(--bd));
+  background:color-mix(in srgb,var(--warn) 10%, transparent);
+  border-radius:12px; padding:10px 12px;
+}

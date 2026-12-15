@@ -14,7 +14,7 @@ import { renderNotebook, initNotebook } from './notebook.js';
 import { renderPlan } from './plan.js';
 import { renderPacks, initPacks } from './packs.js';
 import { renderSpeech, initSpeech } from './speech.js';
-import { initSync, syncNow, saveSyncConfig, syncConfig, syncStatusLine } from './sync.js';
+import { initSync, syncNow, saveSyncConfig, syncConfig, syncStatusLine, isUnlocked, isEncrypted, unlockOrSetup, lockNow, exportEncrypted, restoreEncrypted, encStatusLine } from './sync.js';
 import { renderWordGameCard } from './wordgame.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
@@ -2463,6 +2463,28 @@ function paintSync() {
   const sec = document.getElementById('syncSecret'); if (sec) sec.value = c.secret || '';
   const n = document.getElementById('syncName'); if (n) n.value = c.name || 'default';
   const st = document.getElementById('syncStatus'); if (st) st.textContent = syncStatusLine();
+  paintEnc();
+}
+
+function paintEnc() {
+  const line = encStatusLine();
+  const pill = document.getElementById('encState');
+  if (pill) {
+    pill.textContent = line.text;
+    pill.className = 'pill ' + (line.tone === 'ok' ? 'ok' : line.tone === 'warn' ? 'warn' : 'bad');
+  }
+  const unlocked = isUnlocked();
+  const pass = document.getElementById('encPass');
+  const go = document.getElementById('encGo');
+  const lock = document.getElementById('encLock');
+  if (pass) pass.hidden = unlocked;
+  if (go) go.hidden = unlocked;
+  if (lock) lock.hidden = !unlocked;
+}
+
+function encNote(text) {
+  const n = document.getElementById('encNote');
+  if (n) n.textContent = text || '';
 }
 
 function initSyncUI() {
@@ -2494,6 +2516,108 @@ function initSyncUI() {
   }
   const now = document.getElementById('syncNow');
   if (now) now.onclick = async () => { await syncNow(); paintSync(); };
+
+  /* ---- the passphrase ---- */
+  const go = document.getElementById('encGo');
+  if (go) {
+    go.onclick = async () => {
+      const field = document.getElementById('encPass');
+      const pass = (field?.value || '').trim();
+      if (pass.length < 8) { toast('العبارة قصيرة — ٨ حروف على الأقل', 'bad'); return; }
+      const firstTime = !isEncrypted();
+      if (firstTime) {
+        const okGo = confirm(`العبارة دي هي مفتاح النسخة المشفرة، ومش بتتحفظ في أي مكان.
+لو نسيتها: النسخة اللي على السيرفر مش هتتقدر تتفتح تاني، ومفيش استرجاع ولا كلمة سر بديلة.
+بياناتك على الجهاز ده مش بتتأثر.
+
+اكتبها في مكان آمن الأول، وبعدين كمل.`);
+        if (!okGo) return;
+      }
+      const label = go.textContent;
+      go.disabled = true;
+      go.textContent = 'بيفتح…';
+      encNote('');
+      try {
+        const r = await unlockOrSetup(pass);
+        if (!r.ok) { toast(r.reason || 'مش عارف أفتح', 'bad'); encNote(r.reason || ''); return; }
+        if (field) field.value = '';
+        const s = await syncNow({ silent: true });
+        paintSync();
+        if (s.ok) {
+          encNote(s.migrated ? 'اتقفلت النسخة القديمة اللي كانت مكشوفة ✓' : 'التشفير شغال والتزامن تمام ✓');
+          toast(s.migrated ? 'اتشفرت النسخة القديمة ✓' : 'التشفير شغال ✓');
+        } else if (s.reason === 'not-configured') {
+          encNote('التشفير اتظبط — ناقص رابط الـWorker ومفتاحه عشان التزامن يشتغل');
+          toast('التشفير اتظبط ✓ — كمّل رابط الـWorker');
+        } else {
+          encNote(s.reason || '');
+        }
+      } catch (e) {
+        toast('فشل: ' + String(e && e.message || e), 'bad');
+      } finally {
+        go.disabled = false;
+        go.textContent = label || 'فعّل / افتح';
+        paintSync();
+      }
+    };
+  }
+
+  const lock = document.getElementById('encLock');
+  if (lock) {
+    lock.onclick = () => {
+      lockNow();
+      paintSync();
+      encNote('الجهاز ده مقفول — التزامن واقف لحد ما تكتب العبارة تاني');
+      toast('اتقفل — التزامن واقف على الجهاز ده');
+    };
+  }
+
+  const exp = document.getElementById('encExport');
+  if (exp) {
+    exp.onclick = async () => {
+      const label = exp.textContent;
+      exp.disabled = true;
+      exp.textContent = 'بجهز…';
+      try {
+        const r = await exportEncrypted();
+        encNote(`${r.name} — ${r.from === 'remote' ? 'النسخة اللي على السيرفر' : 'نسخة من الجهاز ده'}`);
+        toast('نزلت نسخة مشفرة — احفظها مع العبارة');
+      } catch (e) {
+        toast(String(e && e.message || e), 'bad');
+      } finally {
+        exp.disabled = false;
+        exp.textContent = label || 'نزّل نسخة مشفرة';
+      }
+    };
+  }
+
+  const restore = document.getElementById('encRestore');
+  const file = document.getElementById('encFile');
+  if (restore && file) {
+    restore.onclick = () => file.click();
+    file.onchange = async () => {
+      const f = file.files && file.files[0];
+      file.value = '';
+      if (!f) return;
+      if (!confirm('الملف ده هيستبدل النسخة المشفرة اللي على السيرفر. كمل؟')) return;
+      try {
+        const text = await f.text();
+        const r = await restoreEncrypted(text);
+        paintSync();
+        if (r.locked) {
+          encNote('اترفعت — اكتب عبارة المرور اللي الملف ده اتشفر بيها');
+          toast('اترفعت — اكتب عبارة المرور بتاعته');
+        } else {
+          const s = await syncNow({ silent: true });
+          encNote(s.ok ? 'اتسترجع ✓' : (s.reason || ''));
+          toast(s.ok ? 'اتسترجع ✓' : 'اترفع بس التزامن فيه مشكلة');
+        }
+      } catch (e) {
+        toast(String(e && e.message || e), 'bad');
+      }
+    };
+  }
+
   paintSync();
 }
 

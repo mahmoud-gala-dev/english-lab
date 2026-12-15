@@ -578,20 +578,40 @@
   <div class="card" id="syncCard">
     <h2>التزامن بين الأجهزة <em>Sync</em></h2>
     <p class="muted">اختياري. التطبيق شغال على الجهاز ده لوحده؛ لو فعّلت التزامن بيتحفظ نسخة على Cloudflare Workers KV بترجع على أي جهاز تاني. لو الـWorker مش متاح، كل حاجة بتفضل شغالة هنا ومفيش حاجة بتضيع.</p>
-    <p class="muted">دوس «اعمل مفتاح جديد» هنا، وبعدها حط نفس الرابط ونفس المفتاح في الجهاز التاني — المفتاح ده هو كلمة السر بتاعتك، محدش بيشوفه غيرك.</p>
+    <p class="muted">دوس «اعمل مفتاح جديد» هنا، وبعدها حط نفس الرابط ونفس المفتاح في الجهاز التاني — المفتاح ده بيحمي باب الـWorker، مش بيشفر البيانات.</p>
     <div class="row gap wrap mt">
       <label class="switch"><input type="checkbox" id="syncEnabled"> <span>فعّل التزامن</span></label>
     </div>
     <div class="row gap wrap mt">
       <input class="input grow" id="syncUrl" dir="ltr" placeholder="https://english-lab-sync.<account>.workers.dev">
-      <input class="input" id="syncSecret" dir="ltr" placeholder="مفتاحك الخاص (١٢ حرف على الأقل)" autocomplete="off">
+      <input class="input" id="syncSecret" dir="ltr" placeholder="مفتاح الـWorker (١٢ حرف على الأقل)" autocomplete="off">
       <input class="input" id="syncName" dir="ltr" placeholder="اسم المجموعة (default)">
     </div>
     <div class="row gap wrap mt">
       <button class="btn sm" id="syncGen">اعمل مفتاح جديد</button>
-      <button class="btn sm primary" id="syncNow">زامن دلوقتي</button>
       <button class="btn sm" id="syncSave">احفظ الإعدادات</button>
+      <button class="btn sm primary" id="syncNow">زامن دلوقتي</button>
       <span class="muted" id="syncStatus"></span>
+    </div>
+
+    <div class="encBox">
+      <div class="row between wrap">
+        <b>تشفير النسخة <em>AES-GCM</em></b>
+        <span class="pill" id="encState">لسه مش مفعّل</span>
+      </div>
+      <p class="muted">كل حاجة بتتشفّر هنا على الجهاز قبل ما تطلع. الـWorker والتخزين بيشوفوا كتلة مشفرة بس: مفيش كلمة من محصلتك بتوصلهم. المفتاح بيتولد من عبارة مرور بتكتبها إنت، ومحدش بيشوفها — لا السيرفر ولا أنا.</p>
+      <div class="row gap wrap">
+        <input class="input grow" id="encPass" type="password" autocomplete="new-password" placeholder="عبارة المرور (٨ حروف على الأقل)">
+        <button class="btn sm primary" id="encGo">فعّل / افتح</button>
+      </div>
+      <p class="warnBox">لو نسيت العبارة دي: النسخة المشفرة اللي على السيرفر مش هتتقدر تتفتح تاني — مفيش استرجاع ولا كلمة سر بديلة، ولا أنا أقدر أفكها. بياناتك على الجهاز ده مش بتتأثر، عشان كده نزّل نسخة مشفرة واحفظها في مكان آمن مع العبارة.</p>
+      <div class="row gap wrap mt">
+        <button class="btn sm" id="encExport">نزّل نسخة مشفرة</button>
+        <button class="btn sm" id="encRestore">استرجع من ملف</button>
+        <button class="btn sm" id="encLock" hidden>اقفل الجهاز ده</button>
+        <input type="file" id="encFile" accept="application/json,.json" hidden>
+        <span class="muted" id="encNote"></span>
+      </div>
     </div>
   </div>
 </section>
