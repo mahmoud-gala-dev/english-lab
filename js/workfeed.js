@@ -38,23 +38,34 @@ async function readWork(user, token) {
       for (const c of commits || []) texts.push({ text: (c.commit && c.commit.message) || '', repo: repo.name, at: c.commit?.author?.date || '' });
     }
   } else {
-    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=100`, { headers });
-    if (!res.ok) throw new Error(res.status === 404 ? 'مفيش حساب GitHub بالاسم ده.' : 'GitHub رفض الطلب (HTTP ' + res.status + '). جرّب تاني بعد شوية.');
-    const events = await res.json();
-    for (const ev of events || []) {
-      const repo = ev.repo ? String(ev.repo.name || '').split('/').pop() : '';
-      if (repo) { repos.add(repo); repoCount += 1; }
-      if (ev.type === 'PushEvent') {
-        for (const c of (ev.payload && ev.payload.commits) || []) texts.push({ text: c.message || '', repo, at: ev.created_at });
+    // public events carry commit messages only sometimes, so read the repos themselves
+    const rr = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=pushed&per_page=10`, { headers });
+    if (rr.status === 404) throw new Error('مفيش حساب GitHub بالاسم ده.');
+    if (!rr.ok) throw new Error('GitHub رفض الطلب (HTTP ' + rr.status + '). جرّب تاني بعد شوية.');
+    const list = await rr.json();
+    const mine = (Array.isArray(list) ? list : []).filter((r) => !r.fork && !r.archived).slice(0, 6);
+    repoCount = (Array.isArray(list) ? list.length : 0);
+    for (const repo of mine) {
+      repos.add(repo.name);
+      const cr = await fetch(`https://api.github.com/repos/${repo.full_name}/commits?per_page=30`, { headers });
+      if (!cr.ok) continue;
+      const commits = await cr.json();
+      for (const c of commits || []) texts.push({ text: (c.commit && c.commit.message) || '', repo: repo.name, at: c.commit?.author?.date || '' });
+    }
+    // and the public activity feed when it does carry messages
+    if (!texts.length) {
+      const ev = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=100`, { headers });
+      if (ev.ok) {
+        for (const e of (await ev.json()) || []) {
+          for (const c of (e.payload && e.payload.commits) || []) texts.push({ text: c.message || '', repo: String(e.repo?.name || '').split('/').pop(), at: e.created_at });
+        }
       }
-      if (ev.type === 'PullRequestEvent' && ev.payload?.pull_request) texts.push({ text: ev.payload.pull_request.title || '', repo, at: ev.created_at });
-      if (ev.type === 'IssuesEvent' && ev.payload?.issue) texts.push({ text: ev.payload.issue.title || '', repo, at: ev.created_at });
     }
   }
   if (!texts.length) {
     throw new Error(token
       ? 'التوكن شغال بس مفيش commits ظاهرة في آخر ٦ مستودعات.'
-      : 'الحساب ده مفيش عليه نشاط عام ظاهر — شغل الشركات بيبقى مخفي. حط توكن من «خيارات» تحت.');
+      : 'الحساب ده مفيش عليه مستودعات عامة فيها commits. لو شغلك في مستودعات خاصة، حط توكن من «خيارات» تحت.');
   }
   return { terms: topTerms(texts), repoCount: repoCount || repos.size, repos: [...repos].slice(0, 6) };
 }
