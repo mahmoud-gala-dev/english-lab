@@ -494,3 +494,12 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
   /* width:auto, not 100%: with a start margin a 100%-wide box overflows off the screen */
   body main, body .secbar, body #subTabs{max-width:1240px; width:auto}
 }
+
+/* a group with one tile: give it the row, not a lonely box */
+.tile-grid > .tile{width:100%; align-items:stretch}
+.tile-grid > .tile .tile-name, .tile-grid > .tile .tile-desc{width:auto; max-width:none}
+.tile-grid:has(> .tile:only-child){grid-template-columns:1fr}
+.tile-grid:has(> .tile:only-child) > .tile{
+  flex-direction:row; align-items:center; gap:14px; flex-wrap:wrap; padding:16px 18px;
+}
+.tile-grid:has(> .tile:only-child) > .tile .tile-desc{flex:1 1 240px; min-width:0}
