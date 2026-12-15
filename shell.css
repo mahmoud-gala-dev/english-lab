@@ -87,6 +87,14 @@ body > .bg-art{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity
 .rail-user b{display:block; font-size:.82rem}
 .rail-user small{display:block; color:var(--mu); font-size:.7rem}
 
+/* the window is the sidebar plus everything else; there is no wrapper element,
+   so each top-level piece is offset instead */
+@media (min-width:1024px){
+  .top, .secbar, #subTabs, main{margin-inline-start:var(--rail); margin-inline-end:auto}
+  .top{width:auto}
+  main{max-width:1240px}
+  .secbar, #subTabs{max-width:1240px}
+}
 .app-main{margin-inline-start:var(--rail); min-height:100vh; display:flex; flex-direction:column}
 
 /* ================= top bar ================= */
@@ -196,6 +204,7 @@ h1 em, h2 em{opacity:.9}
   :root{--topbar:54px}
   .rail{display:none}
   .app-main{margin-inline-start:0}
+  .top, .secbar, #subTabs, main{margin-inline-start:0}
   .top{padding:0 12px; gap:8px; height:var(--topbar)}
   .hud{gap:6px}
   .hud-mid{display:none}
