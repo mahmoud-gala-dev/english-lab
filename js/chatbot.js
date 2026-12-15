@@ -30,46 +30,89 @@ let convo = null;
 export function renderChatbot() {
   const host = $('chatCard');
   if (!host) return;
+  convo = null;
   host.innerHTML = `
-    <div class="plan-head">
-      <span class="plan-title">محادثة مع AI <em>Conversation</em></span>
-      <span class="pill">مستواك: ${esc(hisLevel())}</span>
+    <div class="chat">
+      <div class="chat-top">
+        <span class="av">AI</span>
+        <div>
+          <b>شريك المحادثة</b>
+          <small>مستواك ${esc(hisLevel())} · بيرد عليك على مستواك ويصحح جنب الرسالة</small>
+        </div>
+        <div class="row gap" style="margin-inline-start:auto">
+          <button class="btn sm" id="cbEnd" disabled>قيّمني</button>
+        </div>
+      </div>
+      <div class="chat-chips" id="cbChips">
+        ${TOPICS.map((t) => `<button class="chat-chip" data-topic="${t.id}" ${hasKey() ? '' : 'disabled'}>${esc(t.label)}</button>`).join('')}
+        ${hasKey() ? '' : '<span class="muted">محتاج مفتاح AI من الإعدادات — الشرح في «ذكاء اصطناعي».</span>'}
+      </div>
+      <div class="chat-scroll" id="cbLog">
+        <div class="empty" style="border:0;padding:26px 10px;line-height:2">
+          اختار موقف من فوق وهنبدأ على طول.<br>
+          <span class="muted">المواقف: ستانداب مع التيم ليد، انترفيو شغل، سفر، كلام يومي، وإيميل لعميل.</span>
+        </div>
+      </div>
+      <div class="chat-compose">
+        <input id="cbInput" dir="ltr" placeholder="اكتب بالإنجليزي…" autocomplete="off" disabled>
+        <button class="btn primary" id="cbSend" disabled>ابعت</button>
+      </div>
     </div>
-    <p class="muted">اختار موقف، اتكلم إنجليزي، والـAI بيرد عليك على مستواك. الأخطاء بتتصحح جنب رسالتك من غير ما تقطع الكلام، وفي الآخر تقييم كامل.</p>
-    <div class="row gap wrap mt">
-      ${TOPICS.map((t) => `<button class="btn sm" data-topic="${t.id}" ${hasKey() ? '' : 'disabled'}>${esc(t.label)}</button>`).join('')}
-      ${hasKey() ? '' : '<span class="muted">محتاج مفتاح AI من الإعدادات</span>'}
-    </div>
-    <div id="chatArea" class="mt" hidden></div>`;
+    <div id="cbFb" class="mt"></div>`;
   host.querySelectorAll('[data-topic]').forEach((b) => { b.onclick = () => startConvo(b.dataset.topic); });
 }
 
 export function startConvo(topicId) {
   const topic = TOPICS.find((t) => t.id === topicId) || TOPICS[0];
   convo = { topic, level: hisLevel(), turns: [], startedAt: Date.now(), busy: false };
-  const area = $('chatArea');
-  area.hidden = false;
-  area.innerHTML = `
-    <div class="rp-log" id="cbLog"></div>
-    <div class="row gap wrap mt">
-      <input class="input grow" id="cbInput" dir="ltr" placeholder="اكتب بالإنجليزي…">
-      <button class="btn primary" id="cbSend">ابعت</button>
-      <button class="btn sm" id="cbEnd">خلاص، قيّمني</button>
-    </div>
-    <div id="cbFb" class="mt"></div>`;
+  const log = $('cbLog');
+  if (!log) return;
+  log.innerHTML = '';
+  document.querySelectorAll('#cbChips [data-topic]').forEach((b) => {
+    b.classList.toggle('chat-chip-on', b.dataset.topic === topic.id);
+    b.style.borderColor = b.dataset.topic === topic.id ? 'var(--ac)' : '';
+    b.style.background = b.dataset.topic === topic.id ? 'color-mix(in srgb, var(--ac) 16%, var(--card2))' : '';
+  });
   const opening = `Hi! Let's practise ${topic.en}. I'll start: tell me a little about your day, and what you are working on this week.`;
   pushBubble('ai', opening);
   convo.turns.push({ role: 'ai', text: opening });
-  $('cbSend').onclick = sendConvo;
-  $('cbInput').onkeydown = (e) => { if (e.key === 'Enter') sendConvo(); };
-  $('cbEnd').onclick = endConvo;
-  $('cbInput').focus();
+  const input = $('cbInput');
+  const send = $('cbSend');
+  const endBtn = $('cbEnd');
+  input.disabled = false;
+  send.disabled = false;
+  if (endBtn) endBtn.disabled = false;
+  send.onclick = sendConvo;
+  input.onkeydown = (e) => { if (e.key === 'Enter') sendConvo(); };
+  if (endBtn) endBtn.onclick = endConvo;
+  setTimeout(() => input.focus(), 60);
 }
 
 function pushBubble(who, text, extraHtml = '') {
   const log = $('cbLog');
   if (!log) return;
-  log.insertAdjacentHTML('beforeend', `<div class="rp-line ${who}"><span dir="ltr">${esc(text)}</span>${extraHtml}</div>`);
+  const el = document.createElement('div');
+  el.className = 'msg ' + who;
+  el.innerHTML = `
+    <div>
+      <div class="who">${who === 'me' ? 'انت' : 'PARTNER'}</div>
+      <div class="bub"><span dir="ltr">${esc(text)}</span>${extraHtml}</div>
+    </div>`;
+  log.appendChild(el);
+  log.scrollTop = log.scrollHeight;
+  return el;
+}
+
+function typingOn(on) {
+  const log = $('cbLog');
+  if (!log) return;
+  const old = log.querySelector('.msg.typing');
+  if (old) old.remove();
+  if (!on) return;
+  const el = document.createElement('div');
+  el.className = 'msg ai typing';
+  el.innerHTML = '<div class="bub" style="padding:6px 10px"><div class="chat-typing"><i></i><i></i><i></i></div></div>';
+  log.appendChild(el);
   log.scrollTop = log.scrollHeight;
 }
 
@@ -89,31 +132,34 @@ async function sendConvo() {
   convo.turns.push({ role: 'me', text });
   convo.busy = true;
   const fb = $('cbFb');
-  fb.innerHTML = '<span class="muted">بيفكر…</span>';
+  fb.innerHTML = '';
+  typingOn(true);
   try {
     const history = convo.turns.slice(-10).map((t) => `${t.role === 'me' ? 'LEARNER' : 'PARTNER'}: ${t.text}`).join('\n');
     const raw = await chatText(`${SYSTEM(convo.level, convo.topic.en)}\n\nConversation:\n${history}`, { maxOutputTokens: 400 });
     const parsed = parseJsonLoose(raw);
     const reply = (parsed && parsed.reply) || String(raw || '').slice(0, 300);
     const corr = parsed && parsed.correction;
-    pushBubble('ai', reply);
+    typingOn(false);
+    const fixHtml = (corr && corr.fixed)
+      ? `<div class="fix"><b>تصحيح:</b> <s dir="ltr">${esc(corr.original || '')}</s> → <b dir="ltr">${esc(corr.fixed)}</b>${corr.note ? `<small>${esc(corr.note)}</small>` : ''}</div>`
+      : '';
+    pushBubble('ai', reply, fixHtml);
     convo.turns.push({ role: 'ai', text: reply });
     if (corr && corr.fixed) {
-      const log = $('cbLog');
-      log.insertAdjacentHTML('beforeend', `<div class="cb-fix" dir="rtl"><b>تصحيح سريع:</b> <s dir="ltr">${esc(corr.original || '')}</s> → <b dir="ltr">${esc(corr.fixed)}</b>${corr.note ? ' — ' + esc(corr.note) : ''}</div>`);
-      log.scrollTop = log.scrollHeight;
       recordMistake({ correct: corr.fixed, given: corr.original || text, prompt: convo.topic.label, source: 'chat' });
     }
     if (Array.isArray(parsed && parsed.words) && parsed.words.length) {
       convo.words = (convo.words || []).concat(parsed.words.filter((w) => w && w.en));
     }
-    fb.innerHTML = '';
     award(1, 'chat');
   } catch (e) {
+    typingOn(false);
     fb.innerHTML = `<div class="status bad">${esc(e.message || 'الـAI مش راد')}</div>`;
   } finally {
     convo.busy = false;
-    $('cbInput').focus();
+    const inp = $('cbInput');
+    if (inp && !inp.disabled) inp.focus();
   }
 }
 

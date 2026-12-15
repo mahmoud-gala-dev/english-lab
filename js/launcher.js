@@ -53,38 +53,75 @@ function tile(s) {
     </button>`;
 }
 
+function statChip(label, value, hint) {
+  return `<div class="home-stat"><b>${esc(String(value))}</b><span>${esc(label)}</span><small>${esc(hint || '')}</small></div>`;
+}
+
 export function renderLauncher() {
   const host = $('launcherGrid');
   if (!host) return;
-  const bank = (store.state.bank || []).length;
-  const due = (() => {
-    try {
-      const srs = store.state.srs || {};
-      const today = new Date().toISOString().slice(0, 10);
-      return Object.values(srs).filter((x) => x && x.due && String(x.due) <= today).length;
-    } catch (e) { return 0; }
-  })();
+  const st = store.state;
+  const bank = st.bank || [];
+  const srs = st.srs || {};
+  const today = new Date().toISOString().slice(0, 10);
+  const due = Object.values(srs).filter((x) => x && x.due && String(x.due) <= today).length;
+  const g = st.game || {};
+  const streak = g.streak || 0;
+  const level = g.level || 1;
+  const recent = bank.slice(0, 6);
+  const last = (() => { try { return localStorage.getItem('el.lastView') || ''; } catch (e) { return ''; } })();
+  const lastSec = SECTIONS.find((x) => x.id === last && x.id !== 'launcher');
+
   host.innerHTML = `
-    <div class="launcher-hero">
-      <div>
-        <h1>عايز تعمل إيه النهاردة؟</h1>
-        <p>${bank ? `${bank} عنصر في محصلتك${due ? ` · ${due} مستني مراجعة` : ''}` : 'المحصلة فاضية — ابدأ بمحتوى جاهز من المحصلة، أو ترجم كلمة.'}</p>
+    <div class="home-hero">
+      <div class="home-hello">
+        <h1>أهلاً يا محمود</h1>
+        <p>${bank.length ? `${bank.length} عنصر في محصلتك${due ? ` · ${due} مستني مراجعة النهاردة` : ''}` : 'المحصلة فاضية — ابدأ بمحتوى جاهز أو ترجم كلمة.'}</p>
+      </div>
+      <div class="home-stats">
+        ${statChip('أيام متتالية', streak, 'سلسلة')}
+        ${statChip('مستواك', level, 'مستوى')}
+        ${statChip('مستني مراجعة', due, 'النهاردة')}
+        ${statChip('في المحصلة', bank.length, 'عنصر')}
       </div>
     </div>
-    ${GROUPS.map((g) => {
-      const items = SECTIONS.filter((s) => s.group === g.id);
+    ${lastSec ? `<button class="home-cont" data-open="${esc(lastSec.id)}">
+      <span class="hc-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[lastSec.glyph] || GLYPH.dashboard}</svg></span>
+      <span class="hc-txt"><b>كمّل من حيث وقفت</b><small>${esc(lastSec.name)} — ${esc(lastSec.desc)}</small></span>
+      <span class="hc-go">افتح ←</span>
+    </button>` : ''}
+    ${GROUPS.map((grp) => {
+      const items = SECTIONS.filter((x) => x.group === grp.id);
       if (!items.length) return '';
       return `
         <section class="launcher-group">
-          <div class="group-head"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></div>
+          <div class="group-head"><b>${esc(grp.name)}</b><span>${esc(grp.desc)}</span></div>
           <div class="tile-grid">${items.map(tile).join('')}</div>
         </section>`;
-    }).join('')}`;
+    }).join('')}
+    ${recent.length ? `<section class="launcher-group">
+      <div class="group-head"><b>آخر اللي حفظته</b><span>من محصلتك</span></div>
+      <div class="home-recent">
+        ${recent.map((e) => `<div class="home-word" data-say="${esc(e.en)}">
+          <b dir="ltr">${esc(e.en)}</b><span>${esc(e.ar || '')}</span><i>🔊</i>
+        </div>`).join('')}
+      </div>
+    </section>` : ''}`;
+
   host.querySelectorAll('[data-open]').forEach((b) => {
     b.onclick = () => {
       const go = window.__showView;
       if (typeof go === 'function') go(b.dataset.open);
       else location.hash = b.dataset.open;
+    };
+  });
+  host.querySelectorAll('[data-say]').forEach((b) => {
+    b.onclick = () => {
+      try {
+        const u = new SpeechSynthesisUtterance(b.dataset.say);
+        u.lang = 'en-US';
+        speechSynthesis.speak(u);
+      } catch (e) {}
     };
   });
 }

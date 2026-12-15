@@ -16,6 +16,7 @@ import { renderPacks, initPacks } from './packs.js';
 import { renderSpeech, initSpeech } from './speech.js';
 import { initSync, syncNow, saveSyncConfig, syncConfig, syncStatusLine, isUnlocked, isEncrypted, unlockOrSetup, lockNow, exportEncrypted, restoreEncrypted, encStatusLine } from './sync.js';
 import { renderWordGameCard } from './wordgame.js';
+import { initWordGame } from './wordgame3.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
 import { renderReport } from './report.js';
@@ -97,7 +98,7 @@ function showView(name, opts = {}) {
   if (name === 'review') { renderReview(); renderCloze(); }
   if (name === 'notebook') renderNotebook();
   if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); }
-  if (name === 'games') { initGames(); initGames2(); initMore(); }
+  if (name === 'games') { initGames(); initGames2(); initMore(); initWordGame(); }
   if (name === 'chat') initChatbot();
   if (name === 'ai') { renderAIBadge(); renderMeeting(); }
   if (name === 'settings') fillSettings();

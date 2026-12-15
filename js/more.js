@@ -6,6 +6,7 @@ import { buildQuestions, gradeAnswer } from './quiz.js';
 import { award } from './game.js';
 import { RULES, weakRules, openRule } from './grammar.js';
 import { buildMonthlyPdf } from './reportpdf.js';
+import { initWorkFeed } from './workfeed.js';
 
 const $ = (id) => document.getElementById(id);
 const pool = () => (store.state.bank || []).filter((e) => String(e.en || '').trim());
@@ -22,140 +23,10 @@ function game() {
 }
 
 /* ============ 1) GitHub: the words he actually uses ============ */
+/* the whole card lives in workfeed.js now: it reads his handle by default,
+   keeps a cache, shows the sentence he wrote and drills the word */
 export function renderGitHub() {
-  const host = $('ghCard');
-  if (!host) return;
-  const last = store.state.github || {};
-  host.innerHTML = `
-    <div class="plan-head">
-      <span class="plan-title">كلماتك من GitHub <em>Your commits</em></span>
-      <span class="pill">${last.user ? '@' + esc(last.user) : 'مش مربوط'}</span>
-    </div>
-    <p class="muted">بنجيب آخر الشغل على حسابك العام ونطلّع منه الكلمات التقنية اللي بتستخدمها فعلًا.</p>
-    <div class="row gap wrap mt">
-      <input class="input grow" id="ghUser" dir="ltr" placeholder="GitHub username" value="${esc(last.user || '')}">
-      <button class="btn primary" id="ghGo">اقرأ الشغل</button>
-    </div>
-    <div class="row gap wrap mt">
-      <input class="input grow" id="ghToken" type="password" dir="ltr" placeholder="GitHub token (اختياري)" autocomplete="off">
-    </div>
-    <p class="muted mt">من غير توكن بيقرا الشغل العام بس (commits و pull requests الظاهرة). التوكن بيفتح المستودعات الخاصة ويرفع حد النداءات، وبيتخزن في متصفحك بس.</p>
-    <div id="ghOut" class="mt"></div>`;
-  $('ghGo').onclick = readGitHub;
-  if (last.terms && last.terms.length) showTerms(last.terms);
-}
-
-async function readGitHub() {
-  const user = ($('ghUser').value || '').trim().replace(/^@/, '');
-  const token = ($('ghToken').value || '').trim();
-  if (!user) { toast('اكتب اسم الحساب', 'bad'); return; }
-  const out = $('ghOut');
-  out.innerHTML = '<span class="muted">بقرأ…</span>';
-  const headers = token ? { Authorization: 'Bearer ' + token } : {};
-  try {
-    const texts = [];
-    if (token) {
-      // with a token: his own repos, newest push first, then their commit messages
-      const rr = await fetch('https://api.github.com/user/repos?sort=pushed&per_page=8', { headers });
-      if (!rr.ok) throw new Error('GitHub رفض التوكن (HTTP ' + rr.status + ')');
-      const repos = await rr.json();
-      for (const repo of (repos || []).slice(0, 5)) {
-        const cr = await fetch(`https://api.github.com/repos/${repo.full_name}/commits?per_page=20`, { headers });
-        if (!cr.ok) continue;
-        const commits = await cr.json();
-        for (const c of commits || []) texts.push((c.commit && c.commit.message) || '');
-      }
-    } else {
-      const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=100`);
-      if (!res.ok) throw new Error('GitHub رفض الطلب (HTTP ' + res.status + ')');
-      const events = await res.json();
-      for (const ev of events || []) {
-        if (ev.type === 'PushEvent') {
-          for (const c of (ev.payload && ev.payload.commits) || []) texts.push(c.message || '');
-        }
-        if (ev.type === 'PullRequestEvent' && ev.payload && ev.payload.pull_request) {
-          texts.push(ev.payload.pull_request.title || '');
-        }
-        if (ev.type === 'IssuesEvent' && ev.payload && ev.payload.issue) {
-          texts.push(ev.payload.issue.title || '');
-        }
-      }
-    }
-    const terms = topTerms(texts);
-    if (!terms.length) {
-      throw new Error(token
-        ? 'مفيش commits ظاهرة على التوكن ده'
-        : 'الحساب ده مفيش عليه نشاط عام ظاهر (شغل الشركات بيفضل مخفي). حط توكن GitHub فوق عشان يقرا مستودعاتك الخاصة.');
-    }
-    store.state.github = { user, at: new Date().toISOString(), terms };
-    store.save();
-    showTerms(terms);
-  } catch (e) {
-    out.innerHTML = `<div class="status bad">${esc(e.message || e)}</div>`;
-  }
-}
-
-const STOP = new Set(('the and for with that this from into over than then when what which who how all any one two out get got did does been being just also very more most some such only own same too now add fix update change remove use used using make made new old test tests merge branch commit code file files line lines pull request issue bump chore docs feat refactor style perf ci build deps revert wip').split(' '));
-
-function topTerms(texts) {
-  const counts = new Map();
-  for (const t of texts) {
-    for (const raw of String(t).split(/[^A-Za-z][^A-Za-z-]*/)) {
-      const w = raw.replace(/^-+|-+$/g, '').toLowerCase();
-      if (w.length < 4 || STOP.has(w)) continue;
-      if (/^\d+$/.test(w)) continue;
-      counts.set(w, (counts.get(w) || 0) + 1);
-    }
-  }
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 24)
-    .map(([w, n]) => ({ en: w, n }));
-}
-
-function showTerms(terms) {
-  const out = $('ghOut');
-  if (!out) return;
-  out.innerHTML = `
-    <div class="muted">أكتر ${terms.length} كلمة بتتكرر في شغلك:</div>
-    <div class="row gap wrap mt">${terms.map((t) => `<span class="chip" dir="ltr">${esc(t.en)} <small>×${t.n}</small></span>`).join(' ')}</div>
-    <div class="row gap wrap mt">
-      <button class="btn primary" id="ghAdd">أضفهم للمحصلة${hasKey() ? ' (بمعاني عربي)' : ''}</button>
-      <span class="muted">${hasKey() ? '' : 'من غير مفتاح AI هيتضافوا من غير ترجمة، وتقدر تكملها بعدين.'}</span>
-    </div>`;
-  $('ghAdd').onclick = addTerms;
-}
-
-async function addTerms() {
-  const terms = (store.state.github || {}).terms || [];
-  if (!terms.length) return;
-  const btn = $('ghAdd');
-  btn.disabled = true;
-  let meanings = {};
-  if (hasKey()) {
-    btn.textContent = 'بجيب المعاني…';
-    try {
-      const raw = await chatText(
-        'For each English technical word, give a short Egyptian Arabic meaning (1-3 words). Reply with JSON only: {"items":[{"en":"...","ar":"..."}]}\n\n'
-        + terms.map((t) => t.en).join(', '),
-        { maxOutputTokens: 900 },
-      );
-      const s = String(raw || '').replace(/```json/gi, '').replace(/```/g, '');
-      const data = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1));
-      for (const it of data.items || []) if (it && it.en && it.ar) meanings[String(it.en).toLowerCase()] = it.ar;
-    } catch (e) { /* no meanings: the words still land */ }
-  }
-  let added = 0;
-  for (const t of terms) {
-    const before = store.state.bank.length;
-    addToBank({ kind: 'word', en: t.en, ar: meanings[t.en] || '', category: 'github', source: 'github' });
-    if (store.state.bank.length > before) added += 1;
-  }
-  game().counters.imports = (game().counters.imports || 0) + 1;
-  store.save();
-  btn.disabled = false;
-  btn.textContent = 'أضفهم للمحصلة';
-  toast(`اتضاف ${added} كلمة جديدة`, added ? 'ok' : 'bad');
+  initWorkFeed();
 }
 
 /* ============ 2) Learn from a photo ============ */
