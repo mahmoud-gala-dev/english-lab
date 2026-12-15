@@ -509,3 +509,29 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
 .wb-terms{max-height:340px}
 #view-train > .card:has(.wb){grid-column:1 / -1}
 .wb-detail .wb-word{word-break:break-word}
+
+/* ================= translate: fill the window ================= */
+#view-translate .tr-grid .pane textarea,
+#view-translate .tr-grid .pane .out{min-height:clamp(190px, 34vh, 420px)}
+#view-translate .tr-grid .pane{display:flex; flex-direction:column}
+#view-translate .tr-grid .pane textarea,
+#view-translate .tr-grid .pane .out{flex:1}
+.tr-lower{display:grid; gap:12px; margin-top:12px}
+@media (min-width:1100px){ .tr-lower{grid-template-columns:1.5fr 1fr; align-items:start} }
+.tr-lower .card{margin-bottom:0}
+.tr-recent{display:grid; gap:5px; max-height:320px; overflow:auto}
+.tr-recent-row{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:start; cursor:pointer;
+  background:transparent; border:1px solid transparent; border-radius:10px; padding:8px 10px; color:var(--tx); font:inherit;
+}
+.tr-recent-row:hover{background:var(--card2); border-color:var(--bd)}
+.tr-recent-row b{font-family:Inter,sans-serif; font-size:.86rem; direction:ltr; max-width:46%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.tr-recent-row span{color:var(--mu); font-size:.78rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.tr-recent-row .tr-say{margin-inline-start:auto; font-style:normal; font-size:.8rem; opacity:.55}
+.tr-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+.tr-stats .home-stat{min-width:0; padding:8px 10px}
+@media (max-width:1023px){
+  #view-translate .tr-grid .pane textarea,
+  #view-translate .tr-grid .pane .out{min-height:150px}
+  .tr-stats{grid-template-columns:repeat(2,1fr)}
+}

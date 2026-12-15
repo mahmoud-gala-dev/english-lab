@@ -17,6 +17,7 @@ import { renderSpeech, initSpeech } from './speech.js';
 import { initSync, syncNow, saveSyncConfig, syncConfig, syncStatusLine, isUnlocked, isEncrypted, unlockOrSetup, lockNow, exportEncrypted, restoreEncrypted, encStatusLine } from './sync.js';
 import { renderWordGameCard } from './wordgame.js';
 import { initWordGame } from './wordgame3.js';
+import { initTranslateExtras } from './translatestats.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
 import { renderReport } from './report.js';
@@ -103,6 +104,7 @@ function showView(name, opts = {}) {
   if (name === 'ai') { renderAIBadge(); renderMeeting(); }
   if (name === 'settings') fillSettings();
   if (name === 'write') { renderWriteStats(); renderWriteBar(); renderTyping(); }
+  if (name === 'translate') initTranslateExtras();
   if (name === 'play') { renderHome(); initMore(); }
   if (name === 'launcher') renderLauncher();
   window.scrollTo({ top: 0, behavior: 'smooth' });

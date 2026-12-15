@@ -1,9 +1,10 @@
 /* English Lab service worker — offline shell, network-first for the app files */
-const CACHE = 'english-lab-v53';
+const CACHE = 'english-lab-v54';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
+  './shell.css',
   './icon.svg',
   './manifest.webmanifest',
   './js/app.js',
@@ -55,6 +56,10 @@ const SHELL = [
   './apple-touch-icon.png',
   './icon-512.png',
   './js/art.js',
+  './js/shell.js',
+  './js/workfeed.js',
+  './js/wordgame3.js',
+  './js/translatestats.js',
 ];
 
 self.addEventListener('install', (event) => {
