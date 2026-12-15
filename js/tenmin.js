@@ -114,11 +114,18 @@ function cardPhase() {
   const e = run.cards[run.at];
   if (!e) { producePhase(); return; }
   const p = pairOf(e);
+  // a hint must not hand him the answer: blank the target word out of its own sentence
+  const ex = String(e.example_en || '').trim();
+  let hint = '';
+  if (ex) {
+    const re = new RegExp('\\b' + String(e.en || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+    hint = re.test(ex) ? ex.replace(re, '_____') : '';
+  }
   const body = $('tenBody');
   body.innerHTML = `
     <div class="ten-step">كارت ${run.at + 1} من ${run.cards.length}</div>
     <div class="ten-prompt" dir="${p.pdir}">${esc(p.prompt)}</div>
-    ${e.example_en ? `<div class="ten-hint" dir="ltr">${esc(e.example_en)}</div>` : ''}
+    ${hint ? `<div class="srs-cloze" dir="ltr">${esc(hint)}</div>` : ''}
     <div class="row gap wrap mt">
       <input class="input grow" id="tenInput" dir="${p.tdir}" autocomplete="off" spellcheck="false" placeholder="${p.lang === 'en' ? 'اكتب الإنجليزي…' : 'اكتب العربي…'}">
       <button class="btn primary" id="tenCheck">تحقق</button>
