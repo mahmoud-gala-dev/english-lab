@@ -702,3 +702,9 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
   .ll-row{padding:7px 8px; gap:7px}
   .ll-meta b{font-size:.9rem}
 }
+/* vocabulary rows: tight, aligned, with a one-tap add to the bank */
+.ll-vrow{display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:8px; align-items:center; padding:7px 9px}
+.ll-vbody{min-width:0; text-align:start}
+.ll-vbody b{font-size:.95rem}
+.ll-vadd{white-space:nowrap; font-size:.8rem; padding:4px 8px}
+.ll-q .btn.sm{text-align:start; justify-content:flex-start; width:100%}
