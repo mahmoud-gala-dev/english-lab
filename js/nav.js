@@ -34,7 +34,7 @@ export const GROUPS = {
     { id: 'words', name: 'الكلمات', desc: 'كل الكلمات اللي حفظتها، ومعاها معناها وحالتها في المراجعة.', cards: ['bankListCard'], kind: 'word' },
     { id: 'sentences', name: 'الجمل', desc: 'الجمل والعبارات الكاملة، بمعناها ومثالها.', cards: ['bankListCard'], kind: 'sentence' },
     { id: 'stories', name: 'القصص', desc: 'القصص القصيرة اللي اتولدت أو حفظتها.', cards: ['bankListCard'], kind: 'story' },
-    { id: 'import', name: 'استيراد وتصدير', desc: 'محتوى جاهز، ملف CSV، حزم شغل، وتصدير المحصلة.', cards: ['starterCard', 'csvCard', 'packsCard', 'exportCard', 'speechCard'] },
+    { id: 'import', name: 'استيراد وتصدير', desc: 'محتوى جاهز، ملف CSV، حزم شغل، وتصدير المحصلة.', cards: ['bankFixCard', 'starterCard', 'csvCard', 'packsCard', 'exportCard', 'speechCard'] },
   ],
 };
 

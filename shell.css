@@ -720,3 +720,19 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
 .az-bad{border-color:#c0392b; color:#ef8072; background:rgba(192,57,43,.12)}
 .az-miss{border-color:#c0392b; color:#ef8072; background:rgba(192,57,43,.06); text-decoration:line-through}
 .az-prov{border:1px solid var(--bd); border-radius:12px; padding:10px; background:var(--card2)}
+
+/* ================= translation health ================= */
+.bf-row{display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:8px; align-items:center;
+  padding:8px 10px; border:1px solid var(--bd); border-radius:10px; background:var(--card2); margin-bottom:6px}
+.bf-main{display:flex; flex-direction:column; gap:2px; min-width:0}
+.bf-main b{font-family:Inter,sans-serif; font-size:.92rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bf-main span{font-size:.82rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pill.bad{border-color:#c0392b; color:#ef8072}
+@media (max-width:520px){ .bf-row{grid-template-columns:minmax(0,1fr) auto; row-gap:6px} }
+
+/* write screen: wider typing area and a hover cue on the word to type next */
+#drillInput{width:100%; min-height:104px; font-size:1.05rem; line-height:1.7}
+@media (max-width:520px){ #drillInput{min-height:120px} }
+#strip .w{transition:background .15s, box-shadow .15s}
+#strip .w:hover{background:color-mix(in srgb, var(--ac) 22%, transparent); box-shadow:0 0 0 2px color-mix(in srgb, var(--ac) 35%, transparent); border-radius:6px}
+#strip .w.wnext{outline:2px dashed color-mix(in srgb, var(--ac2) 60%, transparent); outline-offset:2px; border-radius:6px}

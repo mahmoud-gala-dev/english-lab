@@ -27,6 +27,7 @@ import { initPlacement } from './placement.js';
 import { initListenReal } from './listenreal.js';
 import { initListenLib } from './listenlib.js';
 import { initAzureSettings } from './azure.js';
+import { renderBankFixCard, brokenReason } from './bankfix.js';
 import { initWriteKeys } from './writekeys.js';
 import { renderTyping } from './typing.js';
 import { initInstall, initPwaUI } from './appinstall.js';
@@ -105,7 +106,7 @@ function showView(name, opts = {}) {
   renderSubTabs(name);
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
-  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); }
+  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); }
   if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();
   if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); initWorkWriter(); initShadow(); initPlacement(); initListenReal(); initListenLib(); }
@@ -1146,6 +1147,14 @@ function computeStates(expected, raw) {
 
 function startDrill({ en, ar, unit }) {
   if (!en) { toast('مفيش جملة', 'bad'); return; }
+  const why = brokenReason({ en, ar });
+  if (why) {
+    // a placeholder like "translated_word" must never be the thing he is asked to type
+    $('writeNote').className = 'status bad';
+    $('writeNote').innerHTML = `الجملة دي مش صالحة (${why}) — افتح «سلامة الترجمة» في المحصلة وصلّحها، ودي جملة تانية بدالها.`;
+    const alt = randomSentence();
+    if (alt && alt.en) { en = alt.en; ar = alt.ar; } else return;
+  }
   const h = game.hearts();
   if (h.n <= 0) {
     $('writeNote').className = 'status bad';
@@ -1573,7 +1582,7 @@ $('drillFromReady').addEventListener('click', () => {
   startDrill({ en: s.en, ar: s.ar });
 });
 $('drillFromBank').addEventListener('click', () => {
-  const pool = store.state.bank.filter((e) => e.en && e.ar && e.kind !== 'story');
+  const pool = store.state.bank.filter((e) => e.en && e.ar && e.kind !== 'story' && !brokenReason(e));
   if (!pool.length) { toast('المحصلة فاضية — استخدم جملة جاهزة', 'bad'); return; }
   const pick = pool[Math.floor(Math.random() * pool.length)];
   startDrill({ en: pick.en, ar: pick.ar });
