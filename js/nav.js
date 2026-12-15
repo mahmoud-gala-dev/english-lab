@@ -91,8 +91,19 @@ function applyGroup(view, group) {
   const keep = new Set(group ? group.cards : []);
   for (const card of cardsOf(view)) {
     if (!listed.has(card.id)) { card.hidden = false; continue; }
-    card.hidden = !keep.has(card.id);
+    const keepIt = keep.has(card.id);
+    // the drill card shows itself only when a sentence is running, so a group
+    // switch must not force it open
+    if (card.id === 'drillBox' && keepIt) continue;
+    card.hidden = !keepIt;
   }
+  // elements outside the card grid that belong to one group only
+  document.querySelectorAll(`#view-${view} [data-only]`).forEach((el) => {
+    const [v, gid] = String(el.dataset.only || '').split(':');
+    if (v !== view) return;
+    if (gid === 'drill') return; // the drill flow owns this one
+    el.hidden = !(group && group.id === gid);
+  });
   // on a list page the bulk tools and the duplicates panel are noise: they
   // live with import/export instead
   if (view === 'bank') {
