@@ -150,7 +150,14 @@ export function initWriteKeys() {
     const bar = document.createElement('div');
     bar.id = 'wkBar';
     bar.className = 'wk-bar';
-    drill.insertBefore(bar, drill.querySelector('.strip'));
+    // sit right above the typing box, whatever the drill markup looks like
+    const anchor = [...drill.children].find((el) => el.id === 'drillInput') || null;
+    try {
+      if (anchor) drill.insertBefore(bar, anchor);
+      else drill.appendChild(bar);
+    } catch (e) {
+      drill.appendChild(bar);
+    }
     paintBar();
   }
   // a right click (or long press) anywhere on the exercise opens the same menu
