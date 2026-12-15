@@ -10,17 +10,33 @@ const $ = (id) => document.getElementById(id);
 const K = 'azure';
 
 export function azCfg() {
-  const v = (store.state.settings.keys || {})[K] || {};
-  return { key: String(v.key || '').trim(), region: String(v.region || '').trim().toLowerCase() };
+  const keys = store.state.settings.keys || {};
+  const tp = keys.toneperfect || {};
+  const az = keys.azure || {};
+  return {
+    tpKey: String(tp.key || '').trim(),
+    key: String(az.key || '').trim(),
+    region: String(az.region || '').trim().toLowerCase(),
+  };
 }
-export function azReady() {
+/** Which engine will score: TonePerfect first (free credits, no card), then Azure. */
+export function provider() {
   const c = azCfg();
-  return !!(c.key && c.region);
+  if (c.tpKey) return 'toneperfect';
+  if (c.key && c.region) return 'azure';
+  return '';
 }
+export function azReady() { return !!provider(); }
 export function azSave(key, region) {
   const s = store.state.settings;
   if (!s.keys) s.keys = {};
-  s.keys[K] = { key: String(key || '').trim(), region: String(region || '').trim().toLowerCase() };
+  s.keys.azure = { key: String(key || '').trim(), region: String(region || '').trim().toLowerCase() };
+  store.save();
+}
+export function tpSave(key) {
+  const s = store.state.settings;
+  if (!s.keys) s.keys = {};
+  s.keys.toneperfect = { key: String(key || '').trim() };
   store.save();
 }
 
@@ -69,11 +85,67 @@ export async function startRecorder() {
   };
 }
 
-/* ---------- the assessment call ---------- */
-export async function assess(blob, referenceText) {
-  const c = azCfg();
-  if (!c.key || !c.region) return { ok: false, reason: 'no-key' };
+/* ---------- TonePerfect (free credits, browser CORS open) ---------- */
+export async function tpAssess(blob, referenceText, keyOverride) {
+  const key = keyOverride || azCfg().tpKey;
+  if (!key) return { ok: false, reason: 'no-key' };
   if (!referenceText) return { ok: false, reason: 'no-text' };
+  const form = new FormData();
+  form.append('audio', blob, 'answer.wav');
+  form.append('text', referenceText);
+  form.append('language', 'en-US');
+  const idem = (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
+  let res;
+  try {
+    res = await fetch('https://api.toneperfect.app/v1/assess', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + key, 'Idempotency-Key': idem },
+      body: form,
+    });
+  } catch (e) {
+    return { ok: false, reason: 'network', detail: String((e && e.message) || e) };
+  }
+  const credits = res.headers.get('x-toneperfect-free-credits');
+  if (res.status === 401 || res.status === 403) return { ok: false, reason: 'bad-key' };
+  if (res.status === 402) return { ok: false, reason: 'out-of-credits' };
+  if (!res.ok) {
+    let code = 'http-' + res.status;
+    try { const j = await res.json(); if (j && j.error && j.error.code) code = j.error.code; } catch (e) {}
+    return { ok: false, reason: code };
+  }
+  let j;
+  try { j = await res.json(); } catch (e) { return { ok: false, reason: 'bad-json' }; }
+  if (j.assessable === false) return { ok: false, reason: j.reason || 'unassessable' };
+  const sc = j.scores || {};
+  const num = (x) => Math.round(Number(x) || 0);
+  const words = (j.words || []).map((w) => ({
+    w: w.word,
+    acc: w.score == null ? 0 : num(w.score),
+    err: w.score == null ? 'Omission' : (String(w.decision || '') === 'review' ? 'Mispronunciation' : 'None'),
+  }));
+  return {
+    ok: true,
+    engine: 'toneperfect',
+    score: num(sc.overall != null ? sc.overall : sc.pronunciation),
+    accuracy: num(sc.accuracy != null ? sc.accuracy : sc.pronunciation),
+    fluency: num(sc.fluency),
+    completeness: num(sc.completeness),
+    words,
+    credits: credits == null ? null : Number(credits),
+  };
+}
+
+/* ---------- the assessment call: pick the engine that is configured ---------- */
+export async function assess(blob, referenceText) {
+  const p = provider();
+  if (p === 'toneperfect') return tpAssess(blob, referenceText);
+  if (p === 'azure') return azureAssess(blob, referenceText);
+  return { ok: false, reason: 'no-key' };
+}
+
+/** Azure Speech only — also used by the Azure test button. */
+export async function azureAssess(blob, referenceText) {
+  const c = azCfg();
   const url = `https://${c.region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed`;
   const pa = btoa(JSON.stringify({
     ReferenceText: referenceText,
@@ -111,6 +183,7 @@ export async function assess(blob, referenceText) {
   });
   return {
     ok: true,
+    engine: 'azure',
     score: round(pa0.PronScore),
     accuracy: round(pa0.AccuracyScore),
     fluency: round(pa0.FluencyScore),
@@ -140,9 +213,10 @@ export function renderAssessment(r, host) {
         <span class="pill">دقة <b>${r.accuracy}</b></span>
         <span class="pill">طلاقة <b>${r.fluency}</b></span>
         <span class="pill">كمال <b>${r.completeness}</b></span>
+        ${r.credits != null ? `<span class="pill">رصيد مجاني: <b>${r.credits}</b></span>` : ''}
       </div>
       <div class="az-words" dir="ltr">${chips}</div>
-      <p class="muted" style="font-size:12px">تقييم Azure للنطق — كل كلمة بلونها: أخضر واضح، أصفر مقبول، أحمر غلط أو مش واضح. ده مقياس للنطق مش للقواعد.</p>
+      <p class="muted" style="font-size:12px">تقييم ${r.engine === 'toneperfect' ? 'TonePerfect' : 'Azure'} للنطق — كل كلمة بلونها: أخضر واضح، أصفر مقبول، أحمر غلط أو مش واضح. ده مقياس للنطق مش للقواعد.</p>
     </div>`;
 }
 
@@ -151,38 +225,98 @@ export function initAzureSettings() {
   const host = $('azCard');
   if (!host) return;
   const c = azCfg();
+  const active = provider();
   host.innerHTML = `
-    <h2>تقييم النطق <em>Azure Speech</em></h2>
-    <p class="muted">ده اللي بيقيس نطقك فعلًا: لكل كلمة تقولها بيرجّع درجة دقة، ودرجة للنطق كله. مجاني على خطة Azure Speech المجانية (F0) — محتاج تعمل المورد في Azure وتاخد المفتاح والمنطقة.</p>
-    <div class="row wrap gap">
-      <label class="field grow">
-        <span>المنطقة <em>region</em></span>
-        <input class="input" id="azRegion" dir="ltr" placeholder="eastus" value="${esc(c.region)}">
-      </label>
-      <label class="field grow">
-        <span>المفتاح <em>key</em></span>
-        <input class="input" id="azKey" type="password" dir="ltr" placeholder="${c.key ? 'محفوظ — اكتب مفتاح جديد لو عايز تغيّره' : 'الصق مفتاح Speech هنا'}">
-      </label>
+    <h2>تقييم النطق <em>Pronunciation</em></h2>
+    <p class="muted">ده اللي بيقيس نطقك فعلًا: لكل كلمة تقولها بيرجّع درجة دقة، ودرجة للنطق كله. اختار واحد من الاتنين — التنين من غير كارت.</p>
+
+    <div class="az-prov">
+      <div class="row wrap" style="justify-content:space-between;align-items:center">
+        <b>TonePerfect <span class="muted">— ٥٠ تقييم مجاني عند التسجيل، من غير كارت</span></b>
+        <span class="pill ${active === 'toneperfect' ? 'ok' : ''}">${active === 'toneperfect' ? 'شغال' : 'مش متظبط'}</span>
+      </div>
+      <p class="muted" style="font-size:12px">الكريدت الواحد بيغطي تسجيل لحد ١٥ ثانية، وبعد الخمسين فيه خطة بـ ١٠ دولار شهريًا. المفتاح بيبدأ بـ tp_live_.</p>
+      <div class="row wrap gap">
+        <label class="field grow">
+          <span>المفتاح <em>key</em></span>
+          <input class="input" id="tpKey" type="password" dir="ltr" placeholder="${c.tpKey ? 'محفوظ — اكتب مفتاح جديد لو عايز تغيّره' : 'tp_live_…'}">
+        </label>
+        <button class="btn primary" id="tpSave">حفظ</button>
+        <button class="btn" id="tpTest">اختبر المفتاح</button>
+        <a class="btn link" target="_blank" rel="noopener" href="https://api.toneperfect.app/signup">سجّل واخد ٥٠ مجانًا ↗</a>
+      </div>
+      <div class="status mt" id="tpStatus"></div>
     </div>
-    <div class="row wrap gap mt">
-      <button class="btn primary" id="azSave">حفظ</button>
-      <button class="btn" id="azTest">اختبر المفتاح</button>
-      <a class="btn link" id="azLink" target="_blank" rel="noopener" href="https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices">اعمل مورد Speech ↗</a>
+
+    <div class="az-prov mt">
+      <div class="row wrap" style="justify-content:space-between;align-items:center">
+        <b>Azure Speech <span class="muted">— مجاني على F0 لكن محتاج كارت عند التسجيل</span></b>
+        <span class="pill ${active === 'azure' ? 'ok' : ''}">${active === 'azure' ? 'شغال' : 'مش متظبط'}</span>
+      </div>
+      <div class="row wrap gap">
+        <label class="field grow">
+          <span>المنطقة <em>region</em></span>
+          <input class="input" id="azRegion" dir="ltr" placeholder="eastus" value="${esc(c.region)}">
+        </label>
+        <label class="field grow">
+          <span>المفتاح <em>key</em></span>
+          <input class="input" id="azKey" type="password" dir="ltr" placeholder="${c.key ? 'محفوظ — اكتب مفتاح جديد لو عايز تغيّره' : 'مفتاح Speech'}">
+        </label>
+        <button class="btn" id="azSave">حفظ</button>
+        <button class="btn" id="azTest">اختبر</button>
+      </div>
+      <div class="status mt" id="azStatus"></div>
     </div>
-    <div class="status mt" id="azStatus">${azReady() ? 'المفتاح محفوظ على الجهاز ده — التقييم شغال.' : 'مفيش مفتاح — التقييم بالسماع بس (من غير درجات نطق).'}</div>
-    <p class="muted">المفتاح بيتخزن في المتصفح ده بس، ومش بيتزامن ومش بيتبعت لأي مكان غير Azure نفسه.</p>`;
+
+    <p class="muted mt" style="font-size:12px">${active ? 'المحرّك الشغال دلوقتي: <b>' + (active === 'toneperfect' ? 'TonePerfect' : 'Azure') + '</b> — لو التنين متظبطين، TonePerfect هو اللي بيقيّم.' : 'مفيش مفتاح — التقييم بالسماع بس (من غير درجات نطق).'} المفاتيح بتتخزن في المتصفح ده بس، ومش بتتزامن ومش بتتبعت لأي مكان غير المزوّد نفسه.</p>`;
+
+  $('tpSave').onclick = () => {
+    const k = ($('tpKey').value || '').trim();
+    const st = $('tpStatus');
+    if (!k) { st.className = 'status bad'; st.textContent = 'اكتب المفتاح.'; return; }
+    if (!/^tp_/.test(k)) { st.className = 'status bad'; st.textContent = 'المفتاح بيبدأ بـ tp_live_ — اتأكد إنك نسخته كامل.'; return; }
+    tpSave(k);
+    $('tpKey').value = '';
+    $('tpKey').placeholder = 'محفوظ — اكتب مفتاح جديد لو عايز تغيّره';
+    st.className = 'status ok';
+    st.textContent = 'اتحفظ. دوس «اختبر المفتاح».';
+  };
+
+  $('tpTest').onclick = async () => {
+    const st = $('tpStatus');
+    const key = ($('tpKey').value || '').trim() || azCfg().tpKey;
+    if (!key) { st.className = 'status bad'; st.textContent = 'محتاج المفتاح.'; return; }
+    tpSave(key);
+    $('tpKey').value = '';
+    st.className = 'status';
+    st.textContent = 'بجرّب…';
+    const silence = encodeWav([new Float32Array(4800)], 16000);
+    const r = await tpAssess(silence, 'hello there');
+    if (r.ok) {
+      st.className = 'status ok';
+      st.textContent = `المفتاح شغال — رجّع درجة ${r.score}${r.credits != null ? ` · باقي ${r.credits} كريدت مجاني` : ''}.`;
+      return;
+    }
+    const why = r.reason === 'bad-key' ? 'المفتاح مرفوض (401) — انسخه تاني من الداشبورد.'
+      : r.reason === 'out-of-credits' ? 'الرصيد المجاني خلص — الخطة بتبدأ من ١٠ دولار شهريًا.'
+      : r.reason === 'unassessable' ? 'الخدمة سمعت الصوت بس مش قادرة تقيّمه — جرّب مقطع فيه كلام.'
+      : 'مش شغال: ' + r.reason;
+    st.className = 'status bad';
+    st.textContent = why;
+  };
 
   $('azSave').onclick = () => {
     const key = ($('azKey').value || '').trim();
     const region = ($('azRegion').value || '').trim();
-    if (!region) { $('azStatus').className = 'status bad'; $('azStatus').textContent = 'اكتب المنطقة الأول (زي eastus).'; return; }
+    const st = $('azStatus');
+    if (!region) { st.className = 'status bad'; st.textContent = 'اكتب المنطقة الأول (زي eastus).'; return; }
     const nextKey = key || azCfg().key;
-    if (!nextKey) { $('azStatus').className = 'status bad'; $('azStatus').textContent = 'اكتب المفتاح.'; return; }
+    if (!nextKey) { st.className = 'status bad'; st.textContent = 'اكتب المفتاح.'; return; }
     azSave(nextKey, region);
     $('azKey').value = '';
     $('azKey').placeholder = 'محفوظ — اكتب مفتاح جديد لو عايز تغيّره';
-    $('azStatus').className = 'status ok';
-    $('azStatus').textContent = 'اتحفظ على الجهاز ده. دوس «اختبر المفتاح» عشان نتأكد إنه شغال.';
+    st.className = 'status ok';
+    st.textContent = 'اتحفظ على الجهاز ده. دوس «اختبر».';
   };
 
   $('azTest').onclick = async () => {
@@ -194,19 +328,16 @@ export function initAzureSettings() {
     $('azKey').value = '';
     st.className = 'status';
     st.textContent = 'بجرّب…';
-    // A silent 0.4s clip: enough for the service to answer, and it tells us if the
-    // key, the region and the network path are all right.
     const silence = encodeWav([new Float32Array(6400)], 16000);
-    const r = await assess(silence, 'hello');
-    if (r.ok) { st.className = 'status ok'; st.textContent = `المفتاح شغال — رجّع درجة ${r.score}. جاهز للتقييم.`; return; }
-    if (r.reason === 'bad-key') { st.className = 'status bad'; st.textContent = 'المفتاح أو المنطقة غلط — Azure رفض الاتنين (401). راجعهم من بوابة Azure.'; return; }
+    const r = await azureAssess(silence, 'hello');
+    if (r.ok) { st.className = 'status ok'; st.textContent = `المفتاح شغال — رجّع درجة ${r.score}.`; return; }
+    if (r.reason === 'bad-key') { st.className = 'status bad'; st.textContent = 'المفتاح أو المنطقة غلط — Azure رفض الاتنين (401).'; return; }
     if (r.reason === 'no-speech' || r.reason === 'initialsilence') {
       st.className = 'status ok';
-      st.textContent = 'المفتاح والمنطقة شغالين — الخدمة سمعت الصوت وردّت (مفيش كلام في المقطع التجريبي، وده متوقع).';
+      st.textContent = 'المفتاح والمنطقة شغالين — الخدمة ردّت (مفيش كلام في المقطع التجريبي، وده متوقع).';
       return;
     }
     st.className = 'status bad';
     st.textContent = `مش شغال: ${r.reason}${r.detail ? ' — ' + r.detail : ''}`;
-    toast('اختبار Azure فشل', 'bad');
   };
 }
