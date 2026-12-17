@@ -3,8 +3,68 @@
  "accent": "en-US",
  "engine": "",
  "generated": "",
- "count": 248,
+ "count": 258,
  "items": {
+  "w-0e1ddfe7": {
+   "t": "den",
+   "f": "words/w-0e1ddfe7.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-d080de1c": {
+   "t": "beguile",
+   "f": "words/w-d080de1c.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-f85d0bbc": {
+   "t": "stag",
+   "f": "words/w-f85d0bbc.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-cd4d7c5d": {
+   "t": "successor",
+   "f": "words/w-cd4d7c5d.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-2500790a": {
+   "t": "flattered",
+   "f": "words/w-2500790a.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-47b757ba": {
+   "t": "mortified",
+   "f": "words/w-47b757ba.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-905fd11f": {
+   "t": "coax",
+   "f": "words/w-905fd11f.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-4983510b": {
+   "t": "lure",
+   "f": "words/w-4983510b.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-df720276": {
+   "t": "shameless",
+   "f": "words/w-df720276.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-a253ac32": {
+   "t": "filch",
+   "f": "words/w-a253ac32.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
   "w-6b5465bf": {
    "t": "airport",
    "f": "words/w-6b5465bf.mp3",
