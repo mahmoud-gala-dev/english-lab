@@ -921,13 +921,16 @@ html[data-theme="dark"] body{
 /* an opened module reads as a window: rounded, lifted, animated in */
 @media (min-width:1024px){
   .dock{display:flex}
+  html{scrollbar-gutter:stable}
+  html[data-view="launcher"] .bg-art{display:none}
+  .rail-scroll{padding-inline-end:10px}
   .dock-scrim{
     display:block; position:fixed; inset-inline:0; bottom:0; height:130px; z-index:44;
     pointer-events:none;
     background:linear-gradient(to top, var(--bg) 42%, color-mix(in srgb, var(--bg) 55%, transparent) 72%, transparent);
   }
   body{ --dock-space:96px; }
-  main{padding-bottom:calc(40px + var(--dock-space))}
+  main{padding-bottom:calc(96px + var(--dock-space))}
   #view-launcher.on{background:transparent; border:0; box-shadow:none; padding:0}
   .view.on{
     background:linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, transparent) 0, var(--bg) 240px);
@@ -944,6 +947,7 @@ html[data-theme="dark"] body{
 
 /* a phone gets the icons, not the metaphor */
 @media (max-width:1023px){
+  .desk{min-height:0}
   .desk-body{grid-template-columns:1fr}
   .desk-icons{grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:14px 4px}
   .dico-art{width:62px; height:62px; border-radius:18px}
