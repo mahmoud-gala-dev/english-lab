@@ -1027,13 +1027,11 @@ function aiItemHTML(item, idx, extra = '') {
 
 function renderAIResult(result, note) {
   lastAI = result;
-  const out = $('aiOut');
   const head = result.title_en
     ? `<div class="story-head"><b>${esc(result.title_en)}</b><span class="pill">${esc(result.title_ar || '')}</span></div>`
     : '';
   const body = head + result.items.map((it, i) => aiItemHTML(it, i)).join('');
-  out.innerHTML = body;
-  // a visible result panel, so the output has somewhere to live on the page
+  // one result panel inside the card, so the output has somewhere to live
   const panel = $('aiResultCard');
   if (panel) {
     panel.hidden = false;
@@ -1072,7 +1070,7 @@ function renderAIResult(result, note) {
   renderHome();
 }
 
-$('aiOut').addEventListener('click', (e) => {
+$('aiResultCard').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-ai]');
   if (!btn || !lastAI) return;
   const item = lastAI.items[Number(btn.dataset.idx)];

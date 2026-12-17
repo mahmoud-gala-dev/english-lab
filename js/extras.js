@@ -17,15 +17,25 @@ export function renderMeeting() {
       <span class="pill">${saved.length} ملخص محفوظ</span>
     </div>
     <p class="muted">الصق نص الاجتماع (نص مكتوب أو تفريغ)، وهترجع ملخص إنجليزي ونقاط تنفيذ بمسؤول كل واحدة.</p>
-    <textarea class="input mt" id="mtgText" rows="5" dir="auto" placeholder="Paste the meeting transcript or notes…"></textarea>
+    <div class="mtg-input">
+      <div class="mtg-bar"><span>نص الاجتماع <em>Meeting text</em></span><span class="mtg-count" id="mtgCount">0 كلمة</span></div>
+      <textarea class="mtg-text" id="mtgText" dir="auto" spellcheck="false" placeholder="Paste the meeting transcript or notes…"></textarea>
+    </div>
     <div class="row gap wrap mt">
-      <button class="btn primary" id="mtgGo" ${hasKey() ? '' : 'disabled'}>لخّص الاجتماع</button>
+      <button class="btn primary mtg-go" id="mtgGo" ${hasKey() ? '' : 'disabled'}>لخّص الاجتماع</button>
       <span class="muted" id="mtgStatus">${hasKey() ? '' : 'محتاج مفتاح AI'}</span>
     </div>
-    <div id="mtgOut" class="mt"></div>
+    <div id="mtgOut" class="mtg-out"></div>
     ${saved.length ? `<div class="mt"><b>آخر الملخصات:</b>${saved.slice(0, 3).map((m) => `<div class="nb-row"><div class="nb-head"><span class="nb-word">${esc(m.title)}</span><span class="pill">${esc(String(m.at || '').slice(0, 10))}</span></div></div>`).join('')}</div>` : ''}`;
   const b = $('mtgGo');
   if (b) b.onclick = summarizeMeeting;
+  const box = $('mtgText');
+  const count = () => {
+    const t = (box && box.value.trim()) || '';
+    const el = $('mtgCount');
+    if (el) el.textContent = `${t ? t.split(/\s+/).length : 0} كلمة`;
+  };
+  if (box) { box.addEventListener('input', count); count(); }
 }
 
 async function summarizeMeeting() {

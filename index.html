@@ -411,35 +411,46 @@
 
 <!-- ============ AI ============ -->
 <section class="view" id="view-ai">
-  <div class="card" id="mtgCard"></div>
   <div class="hero">
     <div>
-      <h1>جمل وقصص بالذكاء الاصطناعي <em>AI sentences</em></h1>
-      <p>الذكاء الاصطناعي يكتب جملة أو قصة قصيرة بمستوى مبتدئ، والعربي والإنجليزي ظاهرين مع بعض. من غير مفتاح، الأداة بتشتغل بمكتبة جمل جاهزة.</p>
+      <h1>ذكاء اصطناعي <em>AI lab</em></h1>
+      <p>جمل وقصص بمستواك، وملخص أي اجتماع بلصق نصه. الاتنين بيشتغلوا بمفتاحك، وكل حاجة بتتحفظ في المحصلة على طول.</p>
     </div>
-    <div class="key-badge" id="aiBadge">مفيش مفتاح — جمل جاهزة</div>
   </div>
 
-  <div class="card">
-    <div class="row wrap gap">
-      <select class="input" id="aiKind">
-        <option value="sentence">جمل مفردة</option>
-        <option value="story">قصة قصيرة</option>
-      </select>
-      <select class="input" id="aiLevel">
-        <option value="مبتدئ خالص">مبتدئ خالص</option>
-        <option value="مبتدئ">مبتدئ</option>
-        <option value="مبتدئ متقدم">مبتدئ متقدم</option>
-      </select>
-      <input class="input grow" id="aiTopic" placeholder="موضوع اختياري: مطعم، سفر، شغل، أسرة…">
-      <button class="btn primary" id="aiGen">ولّد <em>Generate</em></button>
+  <div class="card span2 ai-card" id="aiGenCard">
+    <div class="plan-head">
+      <span class="plan-title">جمل وقصص <em>Sentences &amp; stories</em></span>
+      <span class="key-badge" id="aiBadge">مفيش مفتاح — جمل جاهزة</span>
+    </div>
+    <p class="muted">الذكاء الاصطناعي يكتب جمل أو قصة قصيرة بمستوى مبتدئ، والعربي والإنجليزي ظاهرين مع بعض. من غير مفتاح، الأداة بتشتغل بمكتبة جمل جاهزة.</p>
+    <div class="ai-controls">
+      <label class="field"><span>النوع <em>Kind</em></span>
+        <select class="input" id="aiKind">
+          <option value="sentence">جمل مفردة</option>
+          <option value="story">قصة قصيرة</option>
+        </select>
+      </label>
+      <label class="field"><span>المستوى <em>Level</em></span>
+        <select class="input" id="aiLevel">
+          <option value="مبتدئ خالص">مبتدئ خالص</option>
+          <option value="مبتدئ">مبتدئ</option>
+          <option value="مبتدئ متقدم">مبتدئ متقدم</option>
+        </select>
+      </label>
+      <label class="field ai-topic-field"><span>الموضوع (اختياري) <em>Topic</em></span>
+        <input class="input" id="aiTopic" placeholder="مطعم، سفر، شغل، أسرة…">
+      </label>
+    </div>
+    <div class="row gap wrap mt">
+      <button class="btn primary ai-go" id="aiGen">ولّد <em>Generate</em></button>
       <button class="btn" id="aiReady">جمل جاهزة</button>
     </div>
     <div class="status mt" id="aiStatus"></div>
+    <div class="ai-result" id="aiResultCard" hidden></div>
   </div>
 
-  <div id="aiOut" class="ai-out"></div>
-  <div class="card" id="aiResultCard" hidden></div>
+  <div class="card span2" id="mtgCard"></div>
 </section>
 
 <!-- ============ WRITE ============ -->
@@ -874,6 +885,7 @@
     var grid = document.getElementById('launcherGrid');
     if (tabs && tabs.dataset.ready === '1') return;
     if (grid && grid.children.length) return;
+    if (document.querySelector('.view.on')) return;
     var box = document.createElement('div');
     box.style.cssText = 'position:fixed;inset-inline:16px;top:16px;z-index:9999;background:#151d38;color:#e9edff;border:1px solid #ff6b81;border-radius:14px;padding:14px 18px;font-family:Tajawal,sans-serif;box-shadow:0 18px 40px #0008';
     box.innerHTML = '<b>الصفحة ماحملتش كاملة</b> — ملف من التطبيق ماجاش من الشبكة. دوس تحديث وهتظبط.'

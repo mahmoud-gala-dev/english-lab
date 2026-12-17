@@ -1319,3 +1319,38 @@ body.kb-open{padding-bottom:250px}
 .kw .kw-plus{font-style:normal; width:16px; height:16px; border-radius:50%; display:grid; place-items:center; background:var(--card2); border:1px solid var(--bd); font-size:.7rem; color:var(--mu)}
 .kw.saved{border-color:color-mix(in srgb,var(--ok) 50%, var(--bd)); background:color-mix(in srgb,var(--ok) 12%, var(--card2))}
 .kw.saved .kw-plus{color:var(--ok); border-color:color-mix(in srgb,var(--ok) 50%, var(--bd))}
+
+/* ---- AI lab: full-width cards that use the screen ---- */
+@media (min-width:1024px){
+  #view-ai.on > .card{column-span:all; display:block; width:100%}
+  #view-bank.on > #genCard{column-span:all; display:block; width:100%}
+}
+.ai-controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; align-items:end}
+@media (min-width:760px){ .ai-topic-field{grid-column:span 2} }
+.ai-go{padding:11px 26px; font-size:.95rem}
+.ai-result{
+  margin-top:14px; padding:14px 16px; display:grid; gap:10px;
+  border:1px solid var(--bd); border-radius:var(--r-lg); background:var(--panel);
+}
+.ai-result[hidden]{display:none}
+.ai-result .ai-item{background:var(--card2)}
+.ai-result .ai-item .en{font-size:1.06rem}
+
+/* meeting summary: a real input and a readable result */
+.mtg-input{border:1px solid var(--bd); border-radius:var(--r-lg); background:var(--panel); overflow:hidden}
+.mtg-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 14px;
+  border-bottom:1px solid var(--bd); background:var(--card2); font-size:.82rem; color:var(--mu);
+}
+.mtg-bar em{font-family:Inter,sans-serif; font-style:normal; opacity:.72; font-size:.92em}
+.mtg-count{font-variant-numeric:tabular-nums; font-size:.78rem}
+.mtg-text{
+  display:block; width:100%; min-height:min(38vh, 320px); resize:vertical;
+  background:transparent; border:0; outline:none; color:var(--tx);
+  font-family:Inter,sans-serif; font-size:1rem; line-height:1.9; padding:16px 18px;
+}
+.mtg-input:focus-within{border-color:var(--ac); box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%, transparent)}
+.mtg-go{padding:11px 24px; font-size:.95rem}
+.mtg-out{display:grid; gap:10px}
+.mtg-out:empty{display:none}
+.mtg-out .mt{font-size:.98rem; line-height:1.9}
