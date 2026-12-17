@@ -1,0 +1,397 @@
+id	text	kind	group
+w-0e1ddfe7	den	word	listenlib
+w-d080de1c	beguile	word	listenlib
+w-f85d0bbc	stag	word	listenlib
+w-cd4d7c5d	successor	word	listenlib
+w-2500790a	flattered	word	listenlib
+w-47b757ba	mortified	word	listenlib
+w-905fd11f	coax	word	listenlib
+w-4983510b	lure	word	listenlib
+w-df720276	shameless	word	listenlib
+w-a253ac32	filch	word	listenlib
+w-2b8f007c	hot water	word	saved
+w-5646c290	seat belt	word	travel
+w-152ff4c4	layover	word	travel
+w-1f401922	round trip	word	travel
+w-0cf1bc84	destination	word	travel
+w-fc166eb8	route	word	travel
+w-43505540	fuel	word	travel
+w-14e83355	hotel	word	hotel
+w-44057e3f	reception	word	hotel
+w-5cd55651	suite	word	hotel
+w-451af4d1	housekeeping	word	hotel
+w-30e72458	air conditioning	word	hotel
+w-252a2566	menu	word	food
+w-bda55eb0	waiter	word	food
+w-2d053d3f	table for two	word	food
+w-f5194be9	dessert	word	food
+w-6939278d	rice	word	food
+w-4fa6024f	egg	word	food
+w-64356bcf	pepper	word	food
+w-000b4b94	sour	word	food
+w-c405fd11	frozen	word	food
+w-1fbc4e00	boiled	word	food
+w-7b813d63	portion	word	food
+w-35a14b14	vegetarian	word	food
+w-31a02cf9	thirsty	word	food
+w-270fdbaa	taste	word	food
+w-2f56c0ac	kitchen	word	food
+w-3a82c7a5	fridge	word	food
+w-3f673f2a	fork	word	food
+w-6e32618e	knife	word	food
+w-a2b41bba	resume	word	interview
+w-266ec841	candidate	word	interview
+w-0c1a64f3	negotiate	word	interview
+w-27d373f6	probation period	word	interview
+w-6bff61cb	notice period	word	interview
+w-57a4e7ca	strength	word	interview
+w-301ce395	weakness	word	interview
+w-0cbd2645	responsibility	word	interview
+w-410c25c9	promotion	word	interview
+w-1a8565a9	manager	word	interview
+w-6091029a	stakeholder	word	interview
+w-10ed59ba	full time	word	interview
+w-558b1a45	part time	word	interview
+w-2e048910	freelance	word	interview
+w-57da3dfb	bonus	word	interview
+w-39025d2a	sick leave	word	interview
+w-3015d5bd	performance review	word	interview
+w-ef15f48c	feedback	word	interview
+w-0e8a3ad9	target	word	interview
+w-158f340e	KPI	word	interview
+w-0a2b9827	training	word	interview
+w-735ad571	certificate	word	interview
+w-c498ae69	hire	word	interview
+w-1da84024	fire	word	interview
+w-cc2fab6a	shortlist	word	interview
+w-02ab610f	reference	word	interview
+w-4015b57a	commit	word	dev
+w-10d735e5	branch	word	dev
+w-14091a9f	merge	word	dev
+w-51ae8d2d	pull request	word	dev
+w-118a9989	comment	word	dev
+w-00819c0e	issue	word	dev
+w-4b7615dc	feature	word	dev
+w-90b816bb	refactor	word	dev
+w-01f561ac	release	word	dev
+w-6dafbcf6	coverage	word	dev
+w-ea585073	regression	word	dev
+w-32faaeca	debug	word	dev
+w-11f9578d	error	word	dev
+w-383fd7bf	warning	word	dev
+w-5d42ad17	exception	word	dev
+w-2fc7f145	crash	word	dev
+w-476ee0f6	performance	word	dev
+w-6d613a1e	database	word	dev
+w-7cd9148e	query	word	dev
+w-fe7042cb	schema	word	dev
+w-088e29b0	request	word	dev
+w-0ec6d150	response	word	dev
+w-17693963	authentication	word	dev
+w-2abb6437	authorization	word	dev
+w-b46d0172	variable	word	dev
+w-1df823e4	loop	word	dev
+w-19edc121	array	word	dev
+w-1615307c	object	word	dev
+w-48647474	boolean	word	dev
+w-2be88ca4	null	word	dev
+w-de58e2b1	dependency	word	dev
+w-582681c2	package	word	dev
+w-93831291	duplicate code	word	dev
+w-08a5564a	inbox	word	email
+w-1625e5ed	attachment	word	email
+w-ace0c5e9	forward	word	email
+w-bdb480de	cc	word	email
+w-e87b4595	bcc	word	email
+w-fc8cac73	subject line	word	email
+w-fab5f628	signature	word	email
+w-0e7766b4	draft	word	email
+w-af153c29	follow up	word	email
+w-348be0ed	reminder	word	email
+w-8d0cdea0	urgent	word	email
+w-f485867c	as soon as possible	word	email
+w-e372bf26	regarding	word	email
+w-bb8ca310	please find attached	word	email
+w-15bbd9dd	looking forward	word	email
+w-dd0456ed	kind regards	word	email
+w-64980b70	apologies for the delay	word	email
+w-68a23075	thank you in advance	word	email
+w-d0c4047c	confirm	word	email
+w-4fd0653c	cancel	word	email
+w-0a25ba59	update	word	email
+w-05535ecf	summary	word	email
+w-a27297bd	report	word	email
+w-46934276	spreadsheet	word	email
+w-e4c8d951	presentation	word	email
+w-4f8278c8	document	word	email
+w-afffdd08	folder	word	email
+w-971c419d	file	word	email
+w-5baa61e4	password	word	email
+w-3d3221b2	printer	word	email
+w-1605dc2a	scanner	word	email
+w-b56d0bee	photocopy	word	email
+w-526f6f27	meeting room	word	email
+w-d70ea575	whiteboard	word	email
+w-dafd5013	agenda	word	email
+w-be2e2bb6	minutes	word	email
+w-0ff96f90	attendee	word	email
+w-e01278ee	action item	word	email
+w-8501a34f	decision	word	email
+w-59494695	approval	word	email
+w-81e4a552	budget	word	email
+w-baeba7e7	invoice	word	email
+w-c8c986c6	purchase order	word	email
+w-3a85e310	expense	word	email
+w-19b7d3af	reimbursement	word	email
+w-b85635b2	timesheet	word	email
+w-3082878b	on behalf of	word	email
+w-6f488c26	per my last email	word	email
+w-bdc30de3	loop in	word	email
+w-2d4ffe3d	touch base	word	email
+w-3af3e7ac	circle back	word	email
+w-7396636f	at your earliest convenience	word	email
+w-e3753eec	please advise	word	email
+w-7b78454a	noted	word	email
+w-a1df3771	standup	word	meetings
+w-5fdfe4ad	kickoff	word	meetings
+w-6b387ced	sync	word	meetings
+w-8e645d21	one-on-one	word	meetings
+w-098f189a	retrospective	word	meetings
+w-4e95058a	brainstorm	word	meetings
+w-aacd3103	scope	word	meetings
+w-b245723d	blocker	word	meetings
+w-3345867e	priority	word	meetings
+w-16c00449	timeline	word	meetings
+w-8fbbd07f	milestone	word	meetings
+w-4042128c	deliverable	word	meetings
+w-579233b2	owner	word	meetings
+w-b056362d	deadline extension	word	meetings
+w-4f170d6a	consensus	word	meetings
+w-fd63f1ed	vote	word	meetings
+w-cdbd03bc	postpone	word	meetings
+w-bea79731	wrap up	word	meetings
+w-3b2484e6	take notes	word	meetings
+w-ef8fe782	clarify	word	meetings
+w-66c495a2	summarise	word	meetings
+w-691911bb	interrupt	word	meetings
+w-c9600527	agree	word	meetings
+w-f584439d	disagree	word	meetings
+w-fd0a4950	suggest	word	meetings
+w-426144f4	proposal	word	meetings
+w-c5c3bf59	concern	word	meetings
+w-5d67934c	next steps	word	meetings
+w-4fd84394	parking lot	word	meetings
+w-ab71f031	timeboxed	word	meetings
+w-e83249bd	home	word	home
+w-2cdbffdc	apartment	word	home
+w-b8a81885	neighbour	word	home
+w-3a3c2036	landlord	word	home
+w-511bd3eb	rent	word	home
+w-3894e207	electricity	word	home
+w-25cede02	water bill	word	home
+w-facafa74	gas	word	home
+w-4d0fb475	internet	word	home
+w-7b6e7a25	furniture	word	home
+w-68e0dce5	sofa	word	home
+w-fefe2393	bed	word	home
+w-c3ee137d	table	word	home
+w-851e13a6	chair	word	home
+w-2680b674	door	word	home
+w-320ad267	window	word	home
+w-dfccc06f	light	word	home
+w-01ba7992	switch	word	home
+w-68560150	plug	word	home
+w-e2faa921	charger	word	home
+w-3f3c58ae	battery	word	home
+w-946b6d2c	washing machine	word	home
+w-35f1e81b	dishwasher	word	home
+w-0fdef884	vacuum cleaner	word	home
+w-b6a8f895	iron	word	home
+w-6a1cec45	clean	word	home
+w-a78fb138	tidy	word	home
+w-fd278a35	messy	word	home
+w-e8a7d6f2	repair	word	home
+w-0b8a1cae	broken	word	home
+w-065c5c29	leak	word	home
+w-6b719d2b	neighbourhood	word	home
+w-d3a9fb07	street	word	home
+w-b8114546	building	word	home
+w-084d902b	floor number	word	home
+w-7862ca67	elevator broken	word	home
+w-78c67c12	garbage	word	home
+w-7f848c72	recycling	word	home
+w-a62f2225	key	word	home
+w-e1177974	lock	word	home
+w-73468898	alarm	word	home
+w-012da8a9	routine	word	home
+w-d34c12c7	laundry	word	home
+w-3c835957	dishes	word	home
+w-ef4d07e4	sweep	word	home
+w-b6294947	water the plants	word	home
+w-5fc860e2	feed the cat	word	home
+w-96aae64c	walk the dog	word	home
+w-af945255	wake up early	word	home
+w-834b34f1	health	word	health
+w-1f016007	doctor	word	health
+w-cdaaa129	clinic	word	health
+w-2b2d005e	hospital	word	health
+w-d93e8eec	appointment	word	health
+w-3e15bf38	symptom	word	health
+w-4582cd02	pain	word	health
+w-9023bc9b	headache	word	health
+w-e2f347fb	fever	word	health
+w-1b9bcbed	cough	word	health
+w-424fa439	cold	word	health
+w-852cec1c	sore throat	word	health
+w-22113ca2	stomach ache	word	health
+w-aa462de2	allergy	word	health
+w-ea5eb8e2	medicine	word	health
+w-9fd01ae4	prescription	word	health
+w-fddd2dca	dose	word	health
+w-816b2d5b	side effect	word	health
+w-adfa59cc	pharmacy	word	health
+w-3cc6cc51	injection	word	health
+w-8d341cf4	blood test	word	health
+w-4b4de01d	x-ray	word	health
+w-532735d1	treatment	word	health
+w-8b60e9d7	recovery	word	health
+w-27ad1672	rest	word	health
+w-c3ca5f78	sleep	word	health
+w-eb70d1fc	exercise	word	health
+w-0a96963b	diet	word	health
+w-afe04441	weight	word	health
+w-165bd364	stress	word	health
+w-c5b0c16a	injury	word	health
+w-a4b7517f	emergency	word	health
+w-d036c133	ambulance	word	health
+w-7a972d07	insurance	word	health
+w-24f8ef8c	checkup	word	health
+w-de18ccfa	healthy	word	health
+w-511e9911	tired	word	health
+w-16199d86	dizzy	word	health
+w-01845c60	nausea	word	health
+w-55bc5de4	recover	word	health
+w-3978d009	happy	word	feelings
+w-b4914600	sad	word	feelings
+w-246d1dc7	angry	word	feelings
+w-2c4bbb20	annoyed	word	feelings
+w-2ec3d0c7	calm	word	feelings
+w-e159bc52	nervous	word	feelings
+w-7c3dc388	worried	word	feelings
+w-f529c0de	excited	word	feelings
+w-aa6897a9	bored	word	feelings
+w-39a449bf	confident	word	feelings
+w-df399330	shy	word	feelings
+w-0f4d4213	proud	word	feelings
+w-ecc16fe2	embarrassed	word	feelings
+w-54bb9bd5	grateful	word	feelings
+w-b12fb7ef	jealous	word	feelings
+w-2689a5aa	lonely	word	feelings
+w-05a2a1ad	hopeful	word	feelings
+w-74699616	disappointed	word	feelings
+w-bc622619	confused	word	feelings
+w-34c5beaa	relieved	word	feelings
+w-cfb2a5fc	overwhelmed	word	feelings
+w-58b3e45f	motivated	word	feelings
+w-9bcaa08f	frustrated	word	feelings
+w-293028aa	curious	word	feelings
+w-b1b0b8de	patient	word	feelings
+w-53861851	honest	word	feelings
+w-0ef25ae0	kind	word	feelings
+w-06458dcb	rude	word	feelings
+w-16f57568	polite	word	feelings
+w-bf48095d	funny	word	feelings
+w-2b334818	serious	word	feelings
+w-06d9b468	stubborn	word	feelings
+w-feb97d0e	generous	word	feelings
+w-c5e8cfa7	reliable	word	feelings
+w-1078cf41	lazy	word	feelings
+w-9fc1aa64	brave	word	feelings
+w-7a9b93cf	sensitive	word	feelings
+w-478d190a	easy-going	word	feelings
+w-89b9fb53	mood	word	feelings
+w-ccfcd366	feel	word	feelings
+w-2dd2bed7	today	word	time
+w-2dac81d6	tomorrow	word	time
+w-1aa96b8f	yesterday	word	time
+w-45a21e4b	morning	word	time
+w-c1e8ec03	noon	word	time
+w-7a10f399	afternoon	word	time
+w-d57fd916	evening	word	time
+w-1be2a44c	night	word	time
+w-62b487bc	midnight	word	time
+w-c0ee32d8	week	word	time
+w-021710fa	month	word	time
+w-4ff0b153	year	word	time
+w-52ab86a8	hour	word	time
+w-04987fca	minute	word	time
+w-352f7829	second	word	time
+w-818743b9	early	word	time
+w-5d6200f8	late	word	time
+w-3f934e4f	soon	word	time
+w-3f14ecc8	later	word	time
+w-e9bc90ed	already	word	time
+w-677c1bfa	still	word	time
+w-1002ea7f	yet	word	time
+w-6656018a	always	word	time
+w-66c2fa4e	usually	word	time
+w-297f31f0	sometimes	word	time
+w-bc87c943	rarely	word	time
+w-85777c03	never	word	time
+w-6b77993c	often	word	time
+w-18638356	once	word	time
+w-f99abcfa	twice	word	time
+w-2fe14b9b	daily	word	time
+w-c803e426	weekly	word	time
+w-745d1918	monthly	word	time
+w-80ff69d5	annual	word	time
+w-7fa1f943	quarter	word	time
+w-75a03fc2	century	word	time
+w-964ec44c	decade	word	time
+w-df8caaed	deadline day	word	time
+w-dd027479	in advance	word	time
+w-11e9ba26	schedule	word	time
+w-e4ffacba	calendar	word	time
+w-e927d067	date	word	time
+w-c6f5454d	appointment time	word	time
+w-6dbdd59a	half	word	time
+w-34fb3300	third	word	time
+w-bdb36bb2	double	word	time
+w-56b24954	percent	word	time
+w-93a8018f	average	word	time
+w-c95259de	money	word	money
+w-2097c337	price	word	money
+w-885dc4a9	cost	word	money
+w-fb8df41a	cheap	word	money
+w-e0d587ce	expensive	word	money
+w-c467ca0f	discount	word	money
+w-5b8a763b	sale	word	money
+w-a34c860a	cash	word	money
+w-2ab0591d	card	word	money
+w-9cf5e7cd	credit	word	money
+w-e16d3ca1	debit	word	money
+w-7550b672	change	word	money
+w-b51118f5	refund	word	money
+w-0cf5f9cd	warranty	word	money
+w-2cf177c3	return policy	word	money
+w-a3497f3e	exchange	word	money
+w-9c24114b	shopping list	word	money
+w-8bfb4e1a	cart	word	money
+w-d5491e7e	checkout	word	money
+w-a58030b4	order number	word	money
+w-20ba3182	shipping	word	money
+w-a958f9e5	delivery date	word	money
+w-7525badf	tracking number	word	money
+w-8f3d7592	packaging	word	money
+w-e459e5a0	damaged item	word	money
+w-89368e1d	size	word	money
+w-63acf68c	brand	word	money
+w-4ff18f00	quality	word	money
+w-13a4a113	save	word	money
+w-91c38fc7	spend	word	money
+w-72cd0a82	borrow	word	money
+w-5e4fc9a5	lend	word	money
+w-e52ec7a1	debt	word	money
+w-5826e374	loan	word	money
+w-8faf7430	salary day	word	money
+w-86ac911c	savings	word	money

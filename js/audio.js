@@ -96,15 +96,17 @@ export function stop() {
  *   'pending' — the manifest is still loading; it plays (or misses) when it lands
  *   null      — the library has no clip, the caller may fall back to the browser voice
  * onEnded, when given, runs once when the clip finishes (playlists use it to pace).
+ * onFail, when given, runs if the browser refuses to start the clip (no gesture yet,
+ * or a file that will not load), so the caller can use the browser voice instead.
  */
-export function playClip(text, rate, onEnded) {
+export function playClip(text, rate, onEnded, onFail) {
   const wanted = String(text || '');
   if (!wanted.trim()) return null;
   const clip = findClip(wanted);
   if (!clip) {
     if (!lib && loading) {
       loading.then(() => {
-        if (findClip(wanted)) playClip(wanted, rate, onEnded);
+        if (findClip(wanted)) playClip(wanted, rate, onEnded, onFail);
         else if (onMiss) onMiss(wanted, rate);
       });
       return 'pending';
@@ -121,9 +123,11 @@ export function playClip(text, rate, onEnded) {
   const p = a.play();
   if (p && p.catch) {
     p.catch(() => {
-      // the browser refused to start it (no gesture yet) or the file is missing:
-      // fall back to the browser voice rather than leaving him with silence
-      if (mine === stamp && onMiss) onMiss(wanted, rate);
+      // refused or missing: hand it back to the caller (or to the plain fallback),
+      // and always let whoever is waiting for the end know this clip produced no sound
+      if (mine !== stamp) return;
+      if (onFail) onFail();
+      else if (onMiss) onMiss(wanted, rate);
     });
   }
   return 'file';

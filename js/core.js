@@ -389,8 +389,9 @@ export function speak(text, rateOverride) {
   if (!text) return;
   const s0 = store.state.settings;
   const rate = rateOverride || s0.rate || 0.9;
-  if (audio.playClip(String(text), rate)) return;
-  speakBrowser(String(text), rate);
+  const t = String(text);
+  if (audio.playClip(t, rate, null, () => speakBrowser(t, rate))) return;
+  speakBrowser(t, rate);
 }
 
 /** The device's own voice. Used when the text is not in the audio library. */
@@ -424,14 +425,29 @@ export function stopSpeaking() {
 export function speakWait(text, rateOverride) {
   if (!text) return Promise.resolve();
   const rate = rateOverride || store.state.settings.rate || 0.9;
+  const t = String(text);
   return new Promise((resolve) => {
     let done = false;
-    const finish = () => { if (!done) { done = true; resolve(); } };
-    if (audio.playClip(String(text), rate, finish)) return;
-    const u = speakBrowser(String(text), rate);
-    if (u) { u.onend = finish; u.onerror = finish; }
-    // no utterance to listen to: wait out a length estimate so the list still moves
-    else setTimeout(finish, Math.min(9000, 900 + String(text).length * 90));
+    let guard = null;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      if (guard) clearTimeout(guard);
+      resolve();
+    };
+    const byVoice = () => {
+      const u = speakBrowser(t, rate);
+      if (u) { u.onend = finish; u.onerror = finish; }
+      else setTimeout(finish, 900 + t.length * 90);
+    };
+    // a player that never reports an end must not stall a list: cap the wait at the
+    // clip's own length (at this speed) plus slack
+    const clip = audio.findClip(t);
+    const speed = Math.min(1.5, Math.max(0.5, rate));
+    const len = clip ? clip.dur * 1000 : 1200 + t.length * 90;
+    guard = setTimeout(finish, Math.min(20000, len / speed + 4000));
+    if (audio.playClip(t, rate, finish, byVoice)) return;
+    byVoice();
   });
 }
 

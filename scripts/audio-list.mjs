@@ -69,6 +69,16 @@ export function collect() {
     items.push({ id: makeId(kind, t), kind, text: t, group: group || '' });
   };
 
+  // first: words he actually taps that are not in the shipped content — the
+  // vocabulary list inside مكتبة الاستماع and his own saved words
+  const extra = path.join(ROOT, 'audio', 'extra-texts.tsv');
+  if (fs.existsSync(extra)) {
+    for (const line of fs.readFileSync(extra, 'utf8').trim().split('\n').slice(1)) {
+      const [text, kind, group] = line.split('\t');
+      push(kind === 'sentence' ? 'sentence' : 'word', text, group || 'extra');
+    }
+  }
+
   for (const g of readArray('js/starter.js', 'GROUPS')) {
     for (const line of g.words.split('\n')) push('word', line.split('|')[0], g.id);
   }
@@ -114,7 +124,16 @@ export function build() {
   }
 
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 1) + '\n');
-  return { items: items.length, files: manifest.count, manifest: manifestPath, list: path.join(outDir, 'narration-batch1.tsv') };
+
+  // the live work list: what still has no clip, in the same order and columns
+  const have = new Set(Object.keys(manifest.items));
+  const remaining = items.filter((i) => !have.has(i.id));
+  fs.writeFileSync(
+    path.join(outDir, 'narration-remaining.tsv'),
+    ['id\ttext\tkind\tgroup', ...remaining.map((i) => [i.id, i.text, i.kind, i.group].join('\t'))].join('\n') + '\n',
+  );
+
+  return { items: items.length, files: manifest.count, remaining: remaining.length, manifest: manifestPath, list: path.join(outDir, 'narration-batch1.tsv') };
 }
 
 if (process.argv[1] && process.argv[1].endsWith('audio-list.mjs')) {

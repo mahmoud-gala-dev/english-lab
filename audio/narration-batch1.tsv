@@ -1,4 +1,15 @@
 id	text	kind	group
+w-0e1ddfe7	den	word	listenlib
+w-d080de1c	beguile	word	listenlib
+w-f85d0bbc	stag	word	listenlib
+w-cd4d7c5d	successor	word	listenlib
+w-2500790a	flattered	word	listenlib
+w-47b757ba	mortified	word	listenlib
+w-905fd11f	coax	word	listenlib
+w-4983510b	lure	word	listenlib
+w-df720276	shameless	word	listenlib
+w-a253ac32	filch	word	listenlib
+w-2b8f007c	hot water	word	saved
 w-6b5465bf	airport	word	travel
 w-cca50207	flight	word	travel
 w-2e869b90	plane	word	travel
@@ -67,7 +78,6 @@ w-d617b78e	towel	word	hotel
 w-81cebb9e	pillow	word	hotel
 w-60791989	blanket	word	hotel
 w-30e72458	air conditioning	word	hotel
-w-2b8f007c	hot water	word	hotel
 w-9424ac79	noise	word	hotel
 w-8f3a0754	view	word	hotel
 w-6d55c097	balcony	word	hotel
