@@ -289,6 +289,43 @@
     <div class="hero-stats" id="bankStats"></div>
   </div>
 
+  <div class="card span2" id="genCard">
+    <div class="plan-head">
+      <span class="plan-title">توليد بضغطة <em>One-tap generate</em></span>
+      <span class="pill" id="genBadge">بيتأكد من المفتاح…</span>
+    </div>
+    <p class="muted">اختار النوع واضغط «ولّد»: الذكاء الاصطناعي بيكتب كلمات أو جمل أو عبارات أو قصة قصيرة بمفتاحك انت، بالعربي والإنجليزي مع بعض. اللي يعجبك علّم عليه واحفظه في المحصلة من نفس الشاشة.</p>
+    <div class="row wrap gap" id="genKinds">
+      <button class="btn on primary" data-gen-kind="word">كلمات <em>Words</em></button>
+      <button class="btn" data-gen-kind="sentence">جمل <em>Sentences</em></button>
+      <button class="btn" data-gen-kind="phrase">عبارات <em>Phrases</em></button>
+      <button class="btn" data-gen-kind="story">قصة <em>Story</em></button>
+    </div>
+    <div class="row wrap gap mt">
+      <select class="input" id="genLevel">
+        <option value="مبتدئ خالص">مبتدئ خالص</option>
+        <option value="مبتدئ">مبتدئ</option>
+        <option value="مبتدئ متقدم">مبتدئ متقدم</option>
+      </select>
+      <span id="genCountWrap">
+        <select class="input" id="genCount">
+          <option value="5">٥ عناصر</option>
+          <option value="8">٨ عناصر</option>
+          <option value="10">١٠ عناصر</option>
+        </select>
+      </span>
+      <input class="input grow" id="genTopic" placeholder="موضوع اختياري: شغل، سفر، مطعم، أسرة…">
+      <button class="btn primary" id="genRun">ولّد <em>Generate</em></button>
+    </div>
+    <div class="status mt" id="genStatus"></div>
+    <div id="genOut" class="gen-list"></div>
+    <div class="row wrap gap mt" id="genActions" hidden>
+      <button class="btn primary" id="genSaveAll">احفظ المعلّم في المحصلة</button>
+      <button class="btn" id="genToggleAll">تحديد الكل</button>
+      <span class="pill" id="genPicked"></span>
+    </div>
+  </div>
+
   <div class="card import-card">
     <h2>استيراد جمل وكلمات بلصق JSON <em>Paste JSON</em></h2>
     <p class="muted">الصق النص هنا مباشرة — تصدير الأداة نفسه، أو مصفوفة <code dir="ltr">[{ "en": "apple", "ar": "تفاحة" }]</code>، أو <code dir="ltr">{ "apple": "تفاحة" }</code>، أو <code dir="ltr">word / translation</code>. هتشوف معاينة وعدد قبل ما يتضاف، والمكرر بيتخطى لوحده.</p>
@@ -483,10 +520,9 @@
     <div>
       <h1>تدريب قراءة <em>Reading practice</em></h1>
       <p>الصق أي نص إنجليزي بتقراه في شغلك. التطبيق بيعلّم الكلمات اللي مش عندك، وتدوس عليها تاخد معناها وتحفظها، وبعدها أسئلة فهم على نفس النص.</p>
-      <p class="muted">ابدأ من الخانة اللي تحت: الصق النص واضغط «حلّل النص».</p>
     </div>
   </div>
-  <div class="card" id="readCard"></div>
+  <div class="card rd-card" id="readCard"></div>
 </section>
 
 <!-- ============ SETTINGS ============ -->

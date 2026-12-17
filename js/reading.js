@@ -25,22 +25,62 @@ export function renderReading() {
   if (!host) return;
   state = null;
   host.innerHTML = `
-    <div class="plan-head">
-      <span class="plan-title">تدريب قراءة <em>Reading</em></span>
-      <span class="pill">${hasKey() ? 'AI جاهز للأسئلة' : 'من غير مفتاح'}</span>
+    <div class="rd-top">
+      <div class="rd-title">تدريب قراءة <em>Reading</em></div>
+      <span class="pill">${hasKey() ? 'AI جاهز للأسئلة' : 'من غير مفتاح — الأسئلة من النص'}</span>
     </div>
-    <p class="muted">الصق أي نص إنجليزي بتقراه في شغلك — README، وصف PR، أو مقال. التطبيق هيعلّم الكلمات اللي مش عندك، تدوس عليها تاخد معناها وتحفظها، وبعدها يجيلك ٣ أسئلة فهم على نفس النص.</p>
-    <textarea class="input mt" id="readText" rows="7" dir="ltr" spellcheck="false" placeholder="Paste the English text here…"></textarea>
-    <div class="row gap wrap mt">
+    <p class="rd-lead">الصق أي نص إنجليزي بتقراه في شغلك — README، وصف PR، أو مقال. الكلمات اللي مش عندك بتتعلّم، تدوس عليها تاخد معناها وتحفظها، وبعدها ٣ أسئلة فهم على نفس النص.</p>
+
+    <div class="rd-inputwrap">
+      <div class="rd-inputbar">
+        <span class="rd-label">النص الإنجليزي <em>English text</em></span>
+        <span class="rd-count" id="readCount">0 كلمة · 0 حرف</span>
+      </div>
+      <textarea class="rd-input" id="readText" dir="ltr" spellcheck="false" placeholder="Paste the English text here…"></textarea>
+    </div>
+
+    <div class="rd-actions">
       <button class="btn primary" id="readGo">حلّل النص</button>
       <button class="btn" id="readSample">حط مثال</button>
+      <button class="btn" id="readPaste">الصق من الحافظة</button>
+      <button class="btn" id="readClear">مسح</button>
       <span class="status" id="readStatus"></span>
     </div>
-    <div id="readOut" class="mt"></div>`;
+    <div id="readOut" class="rd-result"></div>`;
+
+  const text = $('readText');
+  const count = () => {
+    const t = text.value.trim();
+    const words = t ? t.split(/\s+/).length : 0;
+    $('readCount').textContent = `${words} كلمة · ${t.length} حرف`;
+  };
+  text.addEventListener('input', count);
+  text.addEventListener('paste', () => setTimeout(count, 0));
   $('readGo').onclick = analyze;
   $('readSample').onclick = () => {
-    $('readText').value = 'A pull request is a way to propose changes to a codebase. Before you open one, make sure the tests pass and the branch is up to date. Reviewers leave comments on the lines they want changed, and the author replies to each comment. Once the review is approved, the branch is merged into the main branch and the change is deployed.';
+    text.value = 'A pull request is a way to propose changes to a codebase. Before you open one, make sure the tests pass and the branch is up to date. Reviewers leave comments on the lines they want changed, and the author replies to each comment. Once the review is approved, the branch is merged into the main branch and the change is deployed.';
+    count();
     analyze();
+  };
+  $('readPaste').onclick = async () => {
+    try {
+      const t = await navigator.clipboard.readText();
+      if (!t) { toast('الحافظة فاضية', 'bad'); return; }
+      text.value = t;
+      count();
+      toast('اتلصق — اضغط «حلّل النص»', 'ok');
+    } catch (e) {
+      toast('المتصفح مش سامح باللصق — الصق بـ Ctrl+V', 'bad');
+      text.focus();
+    }
+  };
+  $('readClear').onclick = () => {
+    text.value = '';
+    count();
+    state = null;
+    $('readOut').innerHTML = '';
+    $('readStatus').textContent = '';
+    text.focus();
   };
 }
 
@@ -62,14 +102,26 @@ function analyze() {
   }).join('');
   state = { text, unknown, answered: 0, right: 0 };
   out.innerHTML = `
-    <div class="rd-tools">
+    <div class="rd-bar">
       <span class="pill">${unknown.length} كلمة جديدة عليك</span>
+      <span class="pill">${text.split(/\s+/).length} كلمة في النص</span>
       <button class="btn sm" id="rdQuestions" ${unknown.length || text ? '' : 'disabled'}>أسئلة الفهم</button>
       <button class="btn sm" id="rdSpeak">🔊 اسمع النص</button>
     </div>
-    <div class="rd-text" dir="ltr">${html}</div>
-    <div id="rdWord" class="mt"></div>
-    <div id="rdQuiz" class="mt"></div>`;
+    <div class="rd-grid">
+      <div class="rd-text" dir="ltr">${html}</div>
+      <aside class="rd-side">
+        <div class="rd-side-head">المعنى <em>Meaning</em></div>
+        <div id="rdWord" class="rd-wordbox">
+          <div class="rd-empty">دوس على أي كلمة معلّمة في النص، وهتلاقي معناها هنا وتقدر تحفظها في المحصلة.</div>
+        </div>
+        <div class="rd-side-head">كلمات جديدة <em>New words</em> <span class="pill">${unknown.length}</span></div>
+        <div id="rdNew" class="rd-newlist">${unknown.length
+          ? unknown.map((w) => `<button class="rd-chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')
+          : '<div class="rd-empty">مفيش كلمة جديدة — كل كلمات النص دي عندك.</div>'}</div>
+      </aside>
+    </div>
+    <div id="rdQuiz" class="rd-quiz"></div>`;
   out.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => gloss(b.dataset.w, b); });
   $('rdQuestions').onclick = buildQuestions;
   $('rdSpeak').onclick = () => speak(text.slice(0, 600), 0.9);

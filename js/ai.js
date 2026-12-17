@@ -842,8 +842,10 @@ const LEVEL_HINT = {
   'مبتدئ متقدم': 'high beginner (A2). Sentences of 8 to 12 words with basic connectors (and, but, because).',
 };
 
-/** Generate sentences or a short story. */
+/** Generate words, sentences, phrases or a short story. Every kind has its own
+    prompt, so "words" never comes back as phrases and a story keeps its title. */
 export async function generate({ kind = 'sentence', level = 'مبتدئ خالص', topic = '', count = 5 }) {
+  const n = Math.max(1, Math.min(20, Number(count) || 5));
   const topicLine = topic.trim() ? `Topic: ${topic.trim()}.` : 'Topic: everyday life (home, work, food, family, travel).';
   const levelLine = LEVEL_HINT[level] || LEVEL_HINT['مبتدئ خالص'];
   const system = [
@@ -853,33 +855,61 @@ export async function generate({ kind = 'sentence', level = 'مبتدئ خالص
     'Return ONLY valid JSON, no markdown fences, no comments.',
   ].join(' ');
 
-  const prompt = kind === 'story'
-    ? [
-        'Write ONE very short story.',
-        `Level: ${levelLine}`,
-        topicLine,
-        'The story must have 5 to 6 very short lines that connect in order.',
-        'JSON shape: {"title_en":"...","title_ar":"...","items":[{"en":"...","ar":"..."}]}',
-        'Exactly 5 or 6 items. No extra keys.',
-      ].join('\n')
-    : [
-        `Write ${count} separate everyday sentences.`,
-        `Level: ${levelLine}`,
-        topicLine,
-        'Each sentence must stand alone (not a story).',
-        'JSON shape: {"items":[{"en":"...","ar":"..."}]}',
-        `Exactly ${count} items. No extra keys.`,
-      ].join('\n');
+  const prompts = {
+    word: [
+      `Write ${n} single English words a beginner can use the same day.`,
+      'One word per item: no phrases, no idioms, no proper nouns.',
+      `Level: ${levelLine}`,
+      topicLine,
+      'For every word give its Arabic meaning and ONE very short example sentence in English with its Arabic translation.',
+      'JSON shape: {"items":[{"en":"word","ar":"المعنى بالعربي","example_en":"...","example_ar":"..."}]}',
+      `Exactly ${n} items. No extra keys.`,
+    ],
+    phrase: [
+      `Write ${n} short everyday English phrases that people really say.`,
+      'Each item is a phrase of 2 to 5 words — not a single word and not a full sentence.',
+      `Level: ${levelLine}`,
+      topicLine,
+      'For every phrase give its Arabic meaning and one short situation sentence showing it in use, in English with its Arabic translation.',
+      'JSON shape: {"items":[{"en":"...","ar":"...","example_en":"...","example_ar":"..."}]}',
+      `Exactly ${n} items. No extra keys.`,
+    ],
+    sentence: [
+      `Write ${n} separate everyday sentences.`,
+      `Level: ${levelLine}`,
+      topicLine,
+      'Each sentence must stand alone (not a story).',
+      'JSON shape: {"items":[{"en":"...","ar":"..."}]}',
+      `Exactly ${n} items. No extra keys.`,
+    ],
+    story: [
+      'Write ONE very short story.',
+      `Level: ${levelLine}`,
+      topicLine,
+      'The story must have 5 to 6 very short lines that connect in order.',
+      'JSON shape: {"title_en":"...","title_ar":"...","items":[{"en":"...","ar":"..."}]}',
+      'Exactly 5 or 6 items. No extra keys.',
+    ],
+  };
 
-  const out = await chat(prompt, { system, maxTokens: kind === 'story' ? 3072 : 2048, temperature: 0.8, json: true });
+  const prompt = (prompts[kind] || prompts.sentence).join('\n');
+  const maxTokens = kind === 'story' ? 3072 : (kind === 'word' || kind === 'phrase') ? 3072 : 2048;
+  const out = await chat(prompt, { system, maxTokens, temperature: 0.8, json: true });
   let data;
   try {
     data = extractJSON(out.text);
   } catch (e) {
     throw localError('الرد مش JSON مفهوم: ' + out.text.slice(0, 120));
   }
-  const items = (data.items || []).filter((x) => x && x.en && x.ar).map((x) => ({ en: String(x.en).trim(), ar: String(x.ar).trim() }));
-  if (!items.length) throw localError('مفيش جمل في الرد');
+  const items = (data.items || [])
+    .filter((x) => x && x.en && x.ar)
+    .map((x) => ({
+      en: String(x.en).trim(),
+      ar: String(x.ar).trim(),
+      example_en: x.example_en ? String(x.example_en).trim() : '',
+      example_ar: x.example_ar ? String(x.example_ar).trim() : '',
+    }));
+  if (!items.length) throw localError(kind === 'story' ? 'مفيش سطور في الرد' : 'مفيش عناصر في الرد');
   return {
     kind,
     title_en: data.title_en || '',

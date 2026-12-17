@@ -1258,3 +1258,35 @@ body.kb-open{padding-bottom:250px}
   .hud .btn.icon{height:auto; min-height:38px; padding:3px 7px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1}
   .hud .btn.icon::after{content:attr(data-lbl); font-size:.56rem; font-weight:700; color:var(--mu); letter-spacing:0}
 }
+
+/* one-tap generation (bank page) */
+#genCard{border-color:color-mix(in srgb,var(--ac) 30%, var(--bd))}
+#genKinds .btn{font-size:.86rem}
+#genKinds .btn.on{background:linear-gradient(135deg,var(--ac),var(--ac2)); border-color:transparent; color:#fff; font-weight:600}
+#genCountWrap.dim{opacity:.45}
+.gen-list{display:grid; gap:10px; margin-top:12px}
+.gen-list:empty{display:none}
+.gen-item{
+  display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:start;
+  background:var(--card2); border:1px solid var(--bd); border-radius:14px; padding:12px 14px;
+}
+.gen-item.saved{border-color:color-mix(in srgb,var(--ok) 45%, var(--bd))}
+.gen-item .gen-pick{padding-top:4px; display:flex}
+.gen-body{display:grid; gap:4px; min-width:0}
+.gen-body .en{font-family:Inter,sans-serif; font-size:1rem; line-height:1.65; direction:ltr; text-align:right; overflow-wrap:anywhere}
+.gen-body .ar{font-size:.95rem; color:var(--ac); line-height:1.75}
+.gen-ex{font-size:.82rem; color:var(--mu); border-inline-start:3px solid var(--ac2); padding-inline-start:9px; line-height:1.7}
+.gen-ex b{font-weight:500; color:var(--tx); opacity:.85; direction:ltr; display:inline-block}
+.gen-tools{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+@media (max-width:600px){
+  .gen-item{grid-template-columns:auto 1fr}
+  .gen-tools{grid-column:1 / -1; justify-content:flex-start}
+}
+
+/* a word shown on its own never gets cut by the card edge: it wraps or
+   shrinks instead, in every game that shows one word or one phrase */
+.srs-front{
+  overflow-wrap:anywhere; word-break:break-word; hyphens:auto; max-width:100%;
+}
+.mem-card{overflow-wrap:anywhere}
+.mem-card .mem-face{overflow-wrap:anywhere; word-break:break-word}

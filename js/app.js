@@ -45,6 +45,7 @@ import { initWork } from './work.js';
 import { initProgress } from './progress.js';
 import { renderMeeting, renderCloze, renderListenSpeeds } from './extras.js';
 import { renderStarter } from './starter.js';
+import { renderGen } from './gen.js';
 import { initGrammar, renderGrammar } from './grammar.js';
 import { initMore, trackMinutes } from './more.js';
 import { initKeyboard, toggle as toggleKeyboard, highlight as highlightKey } from './keyboard.js';
@@ -107,7 +108,7 @@ function showView(name, opts = {}) {
   renderSubTabs(name);
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
-  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); }
+  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); renderGen(); }
   if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();
   if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); initWorkWriter(); initShadow(); initPlacement(); initListenReal(); initListenLib(); }
@@ -159,6 +160,9 @@ $('fontBtn').addEventListener('click', () => {
 });
 
 /* ================= stats ================= */
+/* the one-tap generator (gen.js) saves into the bank, so it asks for a repaint */
+window.__refreshBank = () => { renderBank(); renderStats(); };
+
 function renderStats() {
   const s = bankStats();
   const html = `

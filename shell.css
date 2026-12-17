@@ -383,7 +383,8 @@ h1 em, h2 em{opacity:.9}
   position:relative; width:100%; max-width:520px; margin:0 auto; aspect-ratio:4/5;
   border-radius:var(--r-lg); overflow:hidden; background:#0a0d14; border:1px solid var(--line);
 }
-.vg-stage > div{width:100% !important; height:100% !important}
+.vg-stage > div{max-width:100%}
+.vg-stage{direction:ltr}
 .vg-options{display:grid; gap:8px; margin-top:12px}
 .vg-opt{
   display:flex; align-items:center; gap:10px; width:100%; text-align:start; font:inherit; cursor:pointer;
@@ -552,11 +553,40 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
 #tenClock{font-family:Inter,sans-serif; font-variant-numeric:tabular-nums}
 
 /* ================= reading ================= */
-.rd-tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+/* a workspace, not a pair of columns: the pasted text is the biggest thing
+   on screen, and the result below it reads at a comfortable size */
+.rd-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+.rd-title{font-family:Cairo,sans-serif; font-weight:700; font-size:1.14rem}
+.rd-title em{font-family:Inter,sans-serif; font-style:normal; font-size:.7em; color:var(--mu); margin-inline-start:6px}
+.rd-lead{margin:0 0 14px; color:var(--mu); font-size:.92rem; line-height:1.9; max-width:92ch}
+.rd-inputwrap{border:1px solid var(--bd); border-radius:var(--r-lg); background:var(--panel); overflow:hidden}
+.rd-inputbar{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:9px 14px; border-bottom:1px solid var(--bd); background:var(--card2);
+  font-size:.82rem; color:var(--mu);
+}
+.rd-label em{font-family:Inter,sans-serif; font-style:normal; opacity:.72; font-size:.92em}
+.rd-count{font-variant-numeric:tabular-nums; font-size:.78rem}
+.rd-input{
+  display:block; width:100%; min-height:min(46vh, 420px); resize:vertical;
+  background:transparent; border:0; outline:none; color:var(--tx);
+  font-family:Inter,sans-serif; font-size:1.06rem; line-height:1.95; padding:18px 20px;
+  direction:ltr; text-align:start;
+}
+.rd-input::placeholder{color:color-mix(in srgb,var(--mu) 75%, transparent)}
+.rd-inputwrap:focus-within{border-color:var(--ac); box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%, transparent)}
+.rd-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px}
+.rd-actions .btn.primary{padding:11px 22px; font-size:.95rem}
+
+.rd-result{display:grid; gap:12px; margin-top:18px}
+.rd-bar{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.rd-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,340px); gap:14px; align-items:start}
+@media (max-width:1000px){ .rd-grid{grid-template-columns:1fr} }
+
 .rd-text{
-  font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:.98rem; line-height:2.05;
-  border:1px solid var(--bd); border-radius:var(--r-lg); padding:14px 16px; background:var(--panel);
-  max-height:44vh; overflow:auto; overflow-wrap:anywhere;
+  font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:1.1rem; line-height:2.15;
+  border:1px solid var(--bd); border-radius:var(--r-lg); padding:22px 24px; background:var(--panel);
+  max-height:72vh; overflow:auto; overflow-wrap:anywhere;
 }
 .rd-w{
   background:color-mix(in srgb,var(--ac) 14%, transparent); border:0; border-bottom:1px dashed var(--ac);
@@ -564,28 +594,53 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
 }
 .rd-w:hover{background:color-mix(in srgb,var(--ac) 26%, transparent)}
 .rd-w.rd-known{background:color-mix(in srgb,var(--ok) 18%, transparent); border-bottom-color:var(--ok); opacity:.75}
+
+.rd-side{display:grid; gap:8px; align-content:start; position:sticky; top:74px}
+@media (max-width:1000px){ .rd-side{position:static} }
+.rd-side-head{
+  display:flex; align-items:center; gap:8px; margin-top:2px;
+  font-family:Cairo,sans-serif; font-size:.86rem; color:var(--mu);
+}
+.rd-side-head em{font-family:Inter,sans-serif; font-style:normal; font-size:.72em; opacity:.7}
+.rd-wordbox{
+  border:1px solid var(--bd); border-radius:var(--r-lg); background:var(--panel);
+  padding:12px; min-height:88px; display:grid; align-content:start; gap:8px;
+}
+.rd-empty{font-size:.86rem; color:var(--mu); line-height:1.9}
+.rd-newlist{
+  display:flex; flex-wrap:wrap; gap:6px; padding:12px; max-height:36vh; overflow:auto;
+  border:1px solid var(--bd); border-radius:var(--r-lg); background:var(--panel);
+}
+.rd-chip{
+  font-family:Inter,sans-serif; font-size:.82rem; direction:ltr; cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--ac) 40%, var(--bd));
+  background:color-mix(in srgb,var(--ac) 10%, transparent); color:var(--tx);
+  border-radius:999px; padding:4px 10px;
+}
+.rd-chip:hover{background:color-mix(in srgb,var(--ac) 22%, transparent)}
+
 .rd-gloss{
-  display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; border-radius:var(--r-md);
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 14px; border-radius:var(--r-md);
   border:1px solid color-mix(in srgb,var(--ac) 34%, var(--bd)); background:color-mix(in srgb,var(--ac) 8%, var(--card2));
 }
-.rd-gloss b{font-family:Inter,sans-serif; font-size:1rem; direction:ltr}
-.rd-gloss .rd-ar{color:var(--ac2); font-family:Cairo,sans-serif}
-.rd-q{margin-bottom:14px}
-.rd-qtext{font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:.92rem; line-height:1.8; margin-bottom:6px}
-.rd-opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px}
+.rd-gloss b{font-family:Inter,sans-serif; font-size:1.05rem; direction:ltr}
+.rd-gloss .rd-ar{color:var(--ac2); font-family:Cairo,sans-serif; font-size:1rem}
+
+.rd-quiz{
+  display:grid; gap:10px; padding:16px 18px;
+  border:1px solid var(--bd); border-radius:var(--r-lg); background:var(--panel);
+}
+.rd-quiz:empty{display:none}
+.rd-q{margin:0; padding:12px 14px; border:1px solid var(--bd); border-radius:var(--r-md); background:var(--card2)}
+.rd-qtext{font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:1rem; line-height:1.85; margin-bottom:10px}
+.rd-opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px}
 .rd-opt{
-  border:1px solid var(--bd); background:var(--card2); color:var(--tx); border-radius:10px; padding:8px 10px;
-  font:inherit; font-family:Inter,sans-serif; font-size:.84rem; cursor:pointer; text-align:start;
+  border:1px solid var(--bd); background:var(--panel); color:var(--tx); border-radius:10px; padding:10px 12px;
+  font:inherit; font-family:Inter,sans-serif; font-size:.9rem; cursor:pointer; text-align:start;
 }
 .rd-opt:hover:not([disabled]){border-color:var(--ac)}
 .rd-opt.ok{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 16%, var(--card2))}
 .rd-opt.no{border-color:var(--bad); background:color-mix(in srgb,var(--bad) 12%, var(--card2))}
-
-/* reading is a workspace, not a pair of columns */
-@media (min-width:1024px){
-  #view-read.on{display:block}
-}
-#readText{min-height:150px; font-family:Inter,sans-serif; font-size:.92rem; line-height:1.8}
 
 /* ================= review cloze ================= */
 .srs-cloze{
