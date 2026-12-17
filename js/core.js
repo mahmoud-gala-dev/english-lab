@@ -395,8 +395,8 @@ export function speak(text, rateOverride) {
 
 /** The device's own voice. Used when the text is not in the audio library. */
 export function speakBrowser(text, rateOverride) {
-  if (!text) return;
-  if (!('speechSynthesis' in window)) { toast('المتصفح ده مش بيدعم النطق', 'bad'); return; }
+  if (!text) return null;
+  if (!('speechSynthesis' in window)) { toast('المتصفح ده مش بيدعم النطق', 'bad'); return null; }
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   const s = store.state.settings;
@@ -411,6 +411,28 @@ export function speakBrowser(text, rateOverride) {
   const v = picked || byAccent;
   if (v) u.voice = v;
   window.speechSynthesis.speak(u);
+  return u;
+}
+
+/** Stop both voices: the app's own player and the browser's speech. */
+export function stopSpeaking() {
+  audio.stop();
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { /* nothing playing */ }
+}
+
+/** Like speak(), but resolves when the sound has finished — for playlists. */
+export function speakWait(text, rateOverride) {
+  if (!text) return Promise.resolve();
+  const rate = rateOverride || store.state.settings.rate || 0.9;
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    if (audio.playClip(String(text), rate, finish)) return;
+    const u = speakBrowser(String(text), rate);
+    if (u) { u.onend = finish; u.onerror = finish; }
+    // no utterance to listen to: wait out a length estimate so the list still moves
+    else setTimeout(finish, Math.min(9000, 900 + String(text).length * 90));
+  });
 }
 
 /* ---------- toast ---------- */

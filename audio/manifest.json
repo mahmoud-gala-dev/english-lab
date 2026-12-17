@@ -3,7 +3,7 @@
  "accent": "en-US",
  "engine": "",
  "generated": "",
- "count": 180,
+ "count": 248,
  "items": {
   "w-6b5465bf": {
    "t": "airport",
@@ -119,11 +119,23 @@
    "d": 1.24,
    "b": 8013
   },
+  "w-7233965c": {
+   "t": "takeoff",
+   "f": "words/w-7233965c.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
   "w-b9561877": {
    "t": "landing",
    "f": "words/w-b9561877.mp3",
    "d": 1.28,
    "b": 8301
+  },
+  "w-adee3537": {
+   "t": "customs",
+   "f": "words/w-adee3537.mp3",
+   "d": 1.24,
+   "b": 8013
   },
   "w-4444b47e": {
    "t": "security check",
@@ -179,6 +191,12 @@
    "d": 1.68,
    "b": 10605
   },
+  "w-a4b64e3c": {
+   "t": "lost luggage",
+   "f": "words/w-a4b64e3c.mp3",
+   "d": 1.72,
+   "b": 10893
+  },
   "w-7814ee42": {
    "t": "flight number",
    "f": "words/w-7814ee42.mp3",
@@ -191,11 +209,23 @@
    "d": 1.2,
    "b": 7725
   },
+  "w-a447a8fe": {
+   "t": "crew",
+   "f": "words/w-a447a8fe.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
   "w-eec7121e": {
    "t": "pilot",
    "f": "words/w-eec7121e.mp3",
    "d": 1.12,
    "b": 7293
+  },
+  "w-f8a71fb9": {
+   "t": "stewardess",
+   "f": "words/w-f8a71fb9.mp3",
+   "d": 1.44,
+   "b": 9165
   },
   "w-4d82205a": {
    "t": "taxi",
@@ -227,6 +257,12 @@
    "d": 1.36,
    "b": 8733
   },
+  "w-fdda0c46": {
+   "t": "driver",
+   "f": "words/w-fdda0c46.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
   "w-daec3699": {
    "t": "traffic jam",
    "f": "words/w-daec3699.mp3",
@@ -256,6 +292,12 @@
    "f": "words/w-bae87de1.mp3",
    "d": 1.28,
    "b": 8301
+  },
+  "w-f7c7d5fd": {
+   "t": "single room",
+   "f": "words/w-f7c7d5fd.mp3",
+   "d": 1.64,
+   "b": 10461
   },
   "w-aad06904": {
    "t": "double room",
@@ -287,6 +329,12 @@
    "d": 1.68,
    "b": 10605
   },
+  "w-d617b78e": {
+   "t": "towel",
+   "f": "words/w-d617b78e.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
   "w-81cebb9e": {
    "t": "pillow",
    "f": "words/w-81cebb9e.mp3",
@@ -317,11 +365,23 @@
    "d": 1.24,
    "b": 8013
   },
+  "w-f25c82d1": {
+   "t": "wifi password",
+   "f": "words/w-f25c82d1.mp3",
+   "d": 1.88,
+   "b": 11901
+  },
   "w-59a40b06": {
    "t": "extra bed",
    "f": "words/w-59a40b06.mp3",
    "d": 2.28,
    "b": 14205
+  },
+  "w-d522b880": {
+   "t": "late check out",
+   "f": "words/w-d522b880.mp3",
+   "d": 1.48,
+   "b": 9453
   },
   "w-54198309": {
    "t": "damage",
@@ -371,6 +431,12 @@
    "d": 1.04,
    "b": 6861
   },
+  "w-f16ecba5": {
+   "t": "starter",
+   "f": "words/w-f16ecba5.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
   "w-e23cfbf9": {
    "t": "main course",
    "f": "words/w-e23cfbf9.mp3",
@@ -388,6 +454,12 @@
    "f": "words/w-6d5a4592.mp3",
    "d": 1.12,
    "b": 7293
+  },
+  "w-6ff291d8": {
+   "t": "bread",
+   "f": "words/w-6ff291d8.mp3",
+   "d": 0.96,
+   "b": 6285
   },
   "w-cef7e592": {
    "t": "chicken",
@@ -412,6 +484,12 @@
    "f": "words/w-9cc860a0.mp3",
    "d": 1.36,
    "b": 8733
+  },
+  "w-f41c041b": {
+   "t": "salad",
+   "f": "words/w-f41c041b.mp3",
+   "d": 1.44,
+   "b": 9165
   },
   "w-93ad1eda": {
    "t": "soup",
@@ -443,6 +521,12 @@
    "d": 1.28,
    "b": 8301
   },
+  "w-680c1e02": {
+   "t": "spicy",
+   "f": "words/w-680c1e02.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
   "w-457774c6": {
    "t": "sweet",
    "f": "words/w-457774c6.mp3",
@@ -454,6 +538,18 @@
    "f": "words/w-67a4c84c.mp3",
    "d": 1.08,
    "b": 7005
+  },
+  "w-9a7f516a": {
+   "t": "grilled",
+   "f": "words/w-9a7f516a.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-982d88e0": {
+   "t": "fried",
+   "f": "words/w-982d88e0.mp3",
+   "d": 1.2,
+   "b": 7725
   },
   "w-31ebb511": {
    "t": "baked",
@@ -491,11 +587,29 @@
    "d": 1.36,
    "b": 8733
   },
+  "w-e2a2270c": {
+   "t": "recipe",
+   "f": "words/w-e2a2270c.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
   "w-9012c45d": {
    "t": "plate",
    "f": "words/w-9012c45d.mp3",
    "d": 1.08,
    "b": 7005
+  },
+  "w-ad00c690": {
+   "t": "cup",
+   "f": "words/w-ad00c690.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
+  "w-af537eeb": {
+   "t": "interview",
+   "f": "words/w-af537eeb.mp3",
+   "d": 1.16,
+   "b": 7581
   },
   "w-e3f6b172": {
    "t": "cover letter",
@@ -503,11 +617,29 @@
    "d": 1.44,
    "b": 9165
   },
+  "w-90be1658": {
+   "t": "position",
+   "f": "words/w-90be1658.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-93d225ea": {
+   "t": "recruiter",
+   "f": "words/w-93d225ea.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
   "w-47dfeb55": {
    "t": "salary",
    "f": "words/w-47dfeb55.mp3",
    "d": 1.24,
    "b": 8013
+  },
+  "w-98362e3f": {
+   "t": "offer",
+   "f": "words/w-98362e3f.mp3",
+   "d": 1.04,
+   "b": 6861
   },
   "w-d61ceadb": {
    "t": "contract",
@@ -521,15 +653,45 @@
    "d": 1.52,
    "b": 9741
   },
+  "w-816f2b87": {
+   "t": "skills",
+   "f": "words/w-816f2b87.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-93753c21": {
+   "t": "team player",
+   "f": "words/w-93753c21.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
   "w-e23839cd": {
    "t": "deadline",
    "f": "words/w-e23839cd.mp3",
    "d": 1.16,
    "b": 7581
   },
+  "w-c979f9ed": {
+   "t": "achievement",
+   "f": "words/w-c979f9ed.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
   "w-8d4ae7a0": {
    "t": "resign",
    "f": "words/w-8d4ae7a0.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-ace6752b": {
+   "t": "colleague",
+   "f": "words/w-ace6752b.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-d2a04d71": {
+   "t": "client",
+   "f": "words/w-d2a04d71.mp3",
    "d": 1.28,
    "b": 8301
   },
@@ -538,6 +700,252 @@
    "f": "words/w-1f21316c.mp3",
    "d": 1.36,
    "b": 8733
+  },
+  "w-e2209c55": {
+   "t": "remote work",
+   "f": "words/w-e2209c55.mp3",
+   "d": 1.56,
+   "b": 9885
+  },
+  "w-adf3f461": {
+   "t": "overtime",
+   "f": "words/w-adf3f461.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-d43ba224": {
+   "t": "benefits",
+   "f": "words/w-d43ba224.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-6ca09cc8": {
+   "t": "annual leave",
+   "f": "words/w-6ca09cc8.mp3",
+   "d": 1.8,
+   "b": 11325
+  },
+  "w-db9a022b": {
+   "t": "goal",
+   "f": "words/w-db9a022b.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-7955b936": {
+   "t": "degree",
+   "f": "words/w-7955b936.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-a77d03dd": {
+   "t": "career path",
+   "f": "words/w-a77d03dd.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-69f45da1": {
+   "t": "apply",
+   "f": "words/w-69f45da1.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-7d98ad90": {
+   "t": "repository",
+   "f": "words/w-7d98ad90.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
+  "w-ae214513": {
+   "t": "conflict",
+   "f": "words/w-ae214513.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-e4788b8a": {
+   "t": "approve",
+   "f": "words/w-e4788b8a.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-68858584": {
+   "t": "bug",
+   "f": "words/w-68858584.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-99f707ef": {
+   "t": "fix",
+   "f": "words/w-99f707ef.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-bd9c0e56": {
+   "t": "hotfix",
+   "f": "words/w-bd9c0e56.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-b0d51b9f": {
+   "t": "deploy",
+   "f": "words/w-b0d51b9f.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-ff3a6f3b": {
+   "t": "rollback",
+   "f": "words/w-ff3a6f3b.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-80754af9": {
+   "t": "build",
+   "f": "words/w-80754af9.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-992b5d66": {
+   "t": "pipeline",
+   "f": "words/w-992b5d66.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-a94a8fe5": {
+   "t": "test",
+   "f": "words/w-a94a8fe5.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-dfbe9b8f": {
+   "t": "unit test",
+   "f": "words/w-dfbe9b8f.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-7babc233": {
+   "t": "log",
+   "f": "words/w-7babc233.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-f63fed47": {
+   "t": "stack trace",
+   "f": "words/w-f63fed47.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-8ec38ce8": {
+   "t": "memory leak",
+   "f": "words/w-8ec38ce8.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-b0359280": {
+   "t": "cache",
+   "f": "words/w-b0359280.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-e540cdd1": {
+   "t": "index",
+   "f": "words/w-e540cdd1.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-c5590b16": {
+   "t": "migration",
+   "f": "words/w-c5590b16.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-a033a528": {
+   "t": "API",
+   "f": "words/w-a033a528.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-e13fe41b": {
+   "t": "endpoint",
+   "f": "words/w-e13fe41b.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-f07e5a81": {
+   "t": "payload",
+   "f": "words/w-f07e5a81.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-ee977806": {
+   "t": "token",
+   "f": "words/w-ee977806.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-c6e454d9": {
+   "t": "environment",
+   "f": "words/w-c6e454d9.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-c218e39e": {
+   "t": "function",
+   "f": "words/w-c218e39e.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-ecb25204": {
+   "t": "string",
+   "f": "words/w-ecb25204.mp3",
+   "d": 1,
+   "b": 6573
+  },
+  "w-c692273d": {
+   "t": "version",
+   "f": "words/w-c692273d.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-ba2a1650": {
+   "t": "documentation",
+   "f": "words/w-ba2a1650.mp3",
+   "d": 1.76,
+   "b": 11181
+  },
+  "w-b504838c": {
+   "t": "lint",
+   "f": "words/w-b504838c.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-91e4fb54": {
+   "t": "deadline pressure",
+   "f": "words/w-91e4fb54.mp3",
+   "d": 1.76,
+   "b": 11181
+  },
+  "w-a88b7dcd": {
+   "t": "email",
+   "f": "words/w-a88b7dcd.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-a5dfd1e2": {
+   "t": "reply",
+   "f": "words/w-a5dfd1e2.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-b021df71": {
+   "t": "reschedule",
+   "f": "words/w-b021df71.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-89121dc9": {
+   "t": "backup",
+   "f": "words/w-89121dc9.mp3",
+   "d": 1.24,
+   "b": 8013
   },
   "s-a2716578": {
    "t": "My flight to Cairo has been delayed by two hours.",

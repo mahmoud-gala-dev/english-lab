@@ -1,5 +1,5 @@
 // exportlab.js — take the bank with him: a printable sheet (save as PDF) and an offline listening playlist
-import { store, esc, speak, toast } from './core.js';
+import { store, esc, speakWait, stopSpeaking, toast } from './core.js';
 
 const entries = () => (store.state.bank || []).filter((e) => String(e.en || '').trim());
 
@@ -84,19 +84,21 @@ function step() {
   const e = pl.list[pl.at];
   const now = document.getElementById('exNow');
   if (now) now.textContent = `${pl.at + 1} / ${pl.list.length} — ${e.en}`;
-  speak(String(e.en));
-  const wait = Math.min(9000, 1800 + String(e.en).length * 90);
-  pl.timer = setTimeout(() => {
+  // wait for the clip itself to end, then leave a short breath before the next one
+  speakWait(String(e.en)).then(() => {
     if (!pl || pl.stopped) return;
-    pl.at += 1;
-    step();
-  }, wait);
+    pl.timer = setTimeout(() => {
+      if (!pl || pl.stopped) return;
+      pl.at += 1;
+      step();
+    }, 350);
+  });
 }
 
 export function stopPlaylist() {
   if (pl && pl.timer) clearTimeout(pl.timer);
   pl = null;
-  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+  stopSpeaking();
   const play = document.getElementById('exPlay');
   const stop = document.getElementById('exStop');
   const now = document.getElementById('exNow');

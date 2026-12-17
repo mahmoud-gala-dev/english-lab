@@ -1,6 +1,6 @@
 // launcher.js — the home screen: a grid of drawn section icons, grouped by job.
 // Every section is its own page; this is the way in and the way back.
-import { store, esc } from './core.js';
+import { store, esc, speak } from './core.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -129,13 +129,9 @@ export function renderLauncher() {
       setTimeout(() => { const b = document.getElementById('tenStart'); if (b) b.click(); }, 120);
     };
   }
+  // the same speak() the rest of the app uses: the app's own clip wins, the
+  // browser voice is only the fallback for text that has no clip
   host.querySelectorAll('[data-say]').forEach((b) => {
-    b.onclick = () => {
-      try {
-        const u = new SpeechSynthesisUtterance(b.dataset.say);
-        u.lang = 'en-US';
-        speechSynthesis.speak(u);
-      } catch (e) {}
-    };
+    b.onclick = () => speak(b.dataset.say);
   });
 }

@@ -95,15 +95,16 @@ export function stop() {
  *   'file'    — the clip is playing (or about to)
  *   'pending' — the manifest is still loading; it plays (or misses) when it lands
  *   null      — the library has no clip, the caller may fall back to the browser voice
+ * onEnded, when given, runs once when the clip finishes (playlists use it to pace).
  */
-export function playClip(text, rate) {
+export function playClip(text, rate, onEnded) {
   const wanted = String(text || '');
   if (!wanted.trim()) return null;
   const clip = findClip(wanted);
   if (!clip) {
     if (!lib && loading) {
       loading.then(() => {
-        if (findClip(wanted)) playClip(wanted, rate);
+        if (findClip(wanted)) playClip(wanted, rate, onEnded);
         else if (onMiss) onMiss(wanted, rate);
       });
       return 'pending';
@@ -116,6 +117,7 @@ export function playClip(text, rate) {
   try { a.pause(); } catch (e) { /* not playing */ }
   a.src = new URL(clip.file, new URL(MANIFEST, location.href)).href;
   a.playbackRate = speed;
+  a.onended = onEnded ? () => { if (mine === stamp) onEnded(); } : null;
   const p = a.play();
   if (p && p.catch) {
     p.catch(() => {

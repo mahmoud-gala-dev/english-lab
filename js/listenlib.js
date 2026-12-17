@@ -1,7 +1,7 @@
 // listenlib.js — «مكتبة الاستماع»: 25 مقطع صوت بشري (LibriVox, ملكية عامة) + نص كل قصة + سؤالين لكل مقطع،
 // وقطعة طويلة (٤ دقايق) بسؤال تلخيص ومفردات مستخرجة منها.
 // كل المقاطع من نفس المجموعة اللي اتأكد إنها بتشتغل من الصفحة الحية (archive.org, CORS مفتوح).
-import { esc, toast, addToBank } from './core.js';
+import { esc, toast, addToBank, speak } from './core.js';
 
 const $ = (id) => document.getElementById(id);
 const BASE = 'https://archive.org/download/aesop_fables_volume_eleven_librivox/fables_11_';
@@ -221,13 +221,8 @@ export function renderListenLong() {
     };
   });
   host.querySelectorAll('[data-say]').forEach((b) => {
-    b.onclick = () => {
-      try {
-        const u = new SpeechSynthesisUtterance(b.dataset.say);
-        u.lang = 'en-US'; u.rate = 0.95;
-        speechSynthesis.cancel(); speechSynthesis.speak(u);
-      } catch (e) { toast('الصوت مش متاح في المتصفح ده', 'bad'); }
-    };
+    // through speak(), so a word the app has a clip for plays the clip
+    b.onclick = () => speak(b.dataset.say, 0.95);
   });
   const chk = $('llongCheck');
   if (chk) chk.onclick = checkSummary;
