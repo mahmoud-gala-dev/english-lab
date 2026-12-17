@@ -874,6 +874,7 @@ html[data-theme="dark"] body{
 .dw-head span{color:var(--mu); font-size:.78rem}
 
 /* the dock: frosted glass, the way into everything */
+.dock-scrim{display:none}
 .dock{
   display:none; position:fixed; inset-inline:0; bottom:14px; z-index:45;
   width:max-content; max-width:calc(100vw - 40px); margin-inline:auto; padding:9px 12px;
@@ -920,6 +921,11 @@ html[data-theme="dark"] body{
 /* an opened module reads as a window: rounded, lifted, animated in */
 @media (min-width:1024px){
   .dock{display:flex}
+  .dock-scrim{
+    display:block; position:fixed; inset-inline:0; bottom:0; height:130px; z-index:44;
+    pointer-events:none;
+    background:linear-gradient(to top, var(--bg) 42%, color-mix(in srgb, var(--bg) 55%, transparent) 72%, transparent);
+  }
   body{ --dock-space:96px; }
   main{padding-bottom:calc(40px + var(--dock-space))}
   #view-launcher.on{background:transparent; border:0; box-shadow:none; padding:0}
@@ -949,6 +955,7 @@ html[data-theme="dark"] body{
 /* the section bar becomes the window's title bar */
 @media (min-width:1024px){
   .secbar{
+    position:relative; top:0;
     background:color-mix(in srgb, var(--card) 97%, transparent);
     border:1px solid #ffffff14; border-bottom:0;
     border-radius:20px 20px 0 0; padding:11px 18px; margin-bottom:0;
