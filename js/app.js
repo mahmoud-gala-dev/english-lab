@@ -50,7 +50,7 @@ import { initGrammar, renderGrammar } from './grammar.js';
 import { initMore, trackMinutes } from './more.js';
 import { initKeyboard, toggle as toggleKeyboard, highlight as highlightKey } from './keyboard.js';
 import { initNav, renderSubTabs, startTour, maybeTour, setGroup } from './nav.js';
-import { renderLauncher } from './launcher.js';
+import { renderLauncher, SECTIONS, GLYPH } from './launcher.js';
 import { initCsv } from './csvimport.js';
 import { initChatbot } from './chatbot.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
@@ -109,6 +109,9 @@ function showView(name, opts = {}) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
   document.documentElement.dataset.view = name;
+  document.querySelectorAll('[data-dock]').forEach((b) => b.classList.toggle('on', b.dataset.dock === name));
+  const opened = document.getElementById('view-' + name);
+  if (opened) { opened.style.animation = 'none'; void opened.offsetWidth; opened.style.animation = ''; }
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); renderGen(); }
   if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();
@@ -2759,6 +2762,35 @@ if ($('tabs')) $('tabs').dataset.ready = '1';
 document.body.dataset.ready = '1';
 trackMinutes();
 window.__showView = showView;
+
+/* ================= the dock: the OS taskbar under every screen ================= */
+const DOCK_ITEMS = ['play', 'translate', 'bank', 'train', 'read', 'write', 'chat', 'games', 'ai', 'settings'];
+function renderDock() {
+  const host = $('dock');
+  if (!host || host.dataset.wired) return;
+  host.innerHTML = `
+    <button class="dock-app home" data-dock="launcher" title="سطح المكتب">
+      <span class="dock-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg></span>
+      <span class="dock-tip">سطح المكتب</span>
+    </button>
+    <span class="dock-sep"></span>
+    ${DOCK_ITEMS.map((id) => {
+      const s = SECTIONS.find((x) => x.id === id);
+      if (!s) return '';
+      return `<button class="dock-app" data-dock="${esc(s.id)}" data-g="${esc(s.glyph)}" title="${esc(s.name)}">
+        <span class="dock-art"><svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[s.glyph] || GLYPH.dashboard}</svg></span>
+        <span class="dock-tip">${esc(s.name)}</span>
+      </button>`;
+    }).join('')}`;
+  host.dataset.wired = '1';
+  host.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-dock]');
+    if (!b) return;
+    showView(b.dataset.dock);
+  });
+}
+renderDock();
+
 const hashView = location.hash.slice(1);
 if (hashView && SEC_TITLES[hashView]) showView(hashView, { stack: false });
 else showView('launcher', { stack: false });

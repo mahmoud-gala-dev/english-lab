@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 
 /* one drawn glyph per section, in the same visual world as the app icon:
    a rounded tile with a gradient wash and a simple line mark */
-const GLYPH = {
+export const GLYPH = {
   dashboard: '<path d="M4 9h7v7H4zM13 9h7v4h-7zM13 15h7v4h-7zM4 18h7v1H4z"/>',
   translate: '<path d="M5 7h8M9 5v2c0 4-2 6-5 7M6 12c1 2 3 3 5 3"/><path d="M13 19l3-7 3 7M14 17h4"/>',
   train: '<path d="M5 18V9M12 18V5M19 18v-6"/>',
@@ -72,47 +72,66 @@ export function renderLauncher() {
   const recent = bank.slice(0, 6);
   const last = (() => { try { return localStorage.getItem('el.lastView') || ''; } catch (e) { return ''; } })();
   const lastSec = SECTIONS.find((x) => x.id === last && x.id !== 'launcher');
+  const clock = (() => {
+    try {
+      const d = new Date();
+      const t = d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      const day = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+      return { t, day };
+    } catch (e) { return { t: '', day: '' }; }
+  })();
 
   host.innerHTML = `
-    <div class="home-hero">
-      <div class="home-hello">
-        <h1>أهلاً يا محمود</h1>
-        <p>${bank.length ? `${bank.length} عنصر في محصلتك${due ? ` · ${due} مستني مراجعة النهاردة` : ''}` : 'المحصلة فاضية — ابدأ بمحتوى جاهز أو ترجم كلمة.'}</p>
+    <div class="desk">
+      <div class="desk-bar">
+        <span class="desk-brand"><i>EL</i> English Lab</span>
+        <span class="desk-clock">${esc(clock.day)}${clock.day && clock.t ? ' · ' : ''}${esc(clock.t)}</span>
       </div>
-      <div class="home-stats">
-        ${statChip('أيام متتالية', streak, 'سلسلة')}
-        ${statChip('مستواك', level, 'مستوى')}
-        ${statChip('مستني مراجعة', due, 'النهاردة')}
-        ${statChip('في المحصلة', bank.length, 'عنصر')}
+
+      <div class="desk-body">
+        <div class="desk-icons">
+          ${SECTIONS.map((s) => `
+            <button class="dico" data-open="${esc(s.id)}" data-g="${esc(s.glyph)}" title="${esc(s.desc)}">
+              <span class="dico-art"><svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[s.glyph] || GLYPH.dashboard}</svg></span>
+              <span class="dico-name">${esc(s.name)}</span>
+            </button>`).join('')}
+        </div>
+
+        <aside class="desk-widgets">
+          <div class="dw dw-hello">
+            <b>أهلاً يا محمود</b>
+            <p>${bank.length ? `${bank.length} عنصر في محصلتك${due ? ` · ${due} مستني مراجعة النهاردة` : ''}` : 'المحصلة فاضية — ابدأ بمحتوى جاهز أو ترجم كلمة.'}</p>
+            <div class="home-stats">
+              ${statChip('أيام متتالية', streak, 'سلسلة')}
+              ${statChip('مستواك', level, 'مستوى')}
+              ${statChip('مستني مراجعة', due, 'النهاردة')}
+              ${statChip('في المحصلة', bank.length, 'عنصر')}
+            </div>
+          </div>
+
+          <button class="home-ten" id="homeTen">
+            <span class="hc-ico">⏱</span>
+            <span class="hc-txt"><b>١٠ دقايق</b><small>جلسة جاهزة: مراجعة بإجابة مكتوبة، مهمة إنتاج، واستماع</small></span>
+            <span class="hc-go">ابدأ ←</span>
+          </button>
+
+          ${lastSec ? `<button class="home-cont" data-open="${esc(lastSec.id)}">
+            <span class="hc-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[lastSec.glyph] || GLYPH.dashboard}</svg></span>
+            <span class="hc-txt"><b>كمّل من حيث وقفت</b><small>${esc(lastSec.name)} — ${esc(lastSec.desc)}</small></span>
+            <span class="hc-go">افتح ←</span>
+          </button>` : ''}
+
+          ${recent.length ? `<div class="dw dw-recent">
+            <div class="dw-head"><b>آخر اللي حفظته</b><span>من محصلتك</span></div>
+            <div class="home-recent">
+              ${recent.map((e) => `<div class="home-word" data-say="${esc(e.en)}">
+                <b dir="ltr">${esc(e.en)}</b><span>${esc(e.ar || '')}</span><i>🔊</i>
+              </div>`).join('')}
+            </div>
+          </div>` : ''}
+        </aside>
       </div>
-    </div>
-    <button class="home-ten" id="homeTen">
-      <span class="hc-ico">⏱</span>
-      <span class="hc-txt"><b>١٠ دقايق</b><small>جلسة جاهزة: مراجعة بإجابة مكتوبة، مهمة إنتاج، واستماع</small></span>
-      <span class="hc-go">ابدأ ←</span>
-    </button>
-    ${lastSec ? `<button class="home-cont" data-open="${esc(lastSec.id)}">
-      <span class="hc-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[lastSec.glyph] || GLYPH.dashboard}</svg></span>
-      <span class="hc-txt"><b>كمّل من حيث وقفت</b><small>${esc(lastSec.name)} — ${esc(lastSec.desc)}</small></span>
-      <span class="hc-go">افتح ←</span>
-    </button>` : ''}
-    ${GROUPS.map((grp) => {
-      const items = SECTIONS.filter((x) => x.group === grp.id);
-      if (!items.length) return '';
-      return `
-        <section class="launcher-group">
-          <div class="group-head"><b>${esc(grp.name)}</b><span>${esc(grp.desc)}</span></div>
-          <div class="tile-grid">${items.map(tile).join('')}</div>
-        </section>`;
-    }).join('')}
-    ${recent.length ? `<section class="launcher-group">
-      <div class="group-head"><b>آخر اللي حفظته</b><span>من محصلتك</span></div>
-      <div class="home-recent">
-        ${recent.map((e) => `<div class="home-word" data-say="${esc(e.en)}">
-          <b dir="ltr">${esc(e.en)}</b><span>${esc(e.ar || '')}</span><i>🔊</i>
-        </div>`).join('')}
-      </div>
-    </section>` : ''}`;
+    </div>`;
 
   host.querySelectorAll('[data-open]').forEach((b) => {
     b.onclick = () => {

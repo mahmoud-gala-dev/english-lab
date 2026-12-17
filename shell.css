@@ -807,3 +807,159 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
     max-width:min(1880px, calc(100vw - var(--rail) - 40px)); width:auto;
   }
 }
+
+/* ===================== the desktop: English Lab as an OS ===================== */
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(1100px 620px at 88% -12%, #1d2f5e 0%, transparent 62%),
+    radial-gradient(900px 540px at 4% 108%, #3a1f4d 0%, transparent 60%),
+    radial-gradient(700px 500px at 50% 40%, #10203a 0%, transparent 70%),
+    linear-gradient(165deg, #070a12 0%, #0a0f1b 45%, #06080f 100%) fixed;
+}
+
+/* the desktop surface itself */
+#view-launcher.on{padding:0}
+.desk{display:flex; flex-direction:column; gap:16px; min-height:calc(100vh - var(--topbar) - 70px)}
+.desk-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:8px 4px 10px; border-bottom:1px solid #ffffff14;
+}
+.desk-brand{display:flex; align-items:center; gap:10px; font-family:Cairo,sans-serif; font-weight:700; letter-spacing:-.2px}
+.desk-brand i{
+  font-style:normal; display:grid; place-items:center; width:30px; height:30px; border-radius:9px;
+  background:linear-gradient(145deg,#5b8cff,#2a3f9e); color:#fff; font-size:.78rem; font-weight:800;
+  box-shadow:0 6px 16px #0007, inset 0 1px 0 #ffffff4d;
+}
+.desk-clock{color:var(--mu); font-size:.86rem}
+.desk-body{display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:22px; align-items:start}
+.desk-icons{display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:22px 6px; align-content:start}
+
+/* a desktop icon: a big rounded gradient tile with the module's glyph */
+.dico{
+  display:flex; flex-direction:column; align-items:center; gap:9px; padding:10px 4px 8px;
+  background:transparent; border:0; cursor:pointer; border-radius:16px; color:var(--tx);
+  transition:transform .16s ease, background .16s ease;
+}
+.dico:hover, .dico:focus-visible{background:#ffffff10; transform:translateY(-3px); outline:none}
+.dico:active{transform:translateY(0) scale(.97)}
+.dico-art{
+  width:76px; height:76px; border-radius:21px; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(150deg,#4b6cf7,#22306b);
+  box-shadow:0 14px 30px #0009, inset 0 1px 0 #ffffff40, inset 0 -1px 0 #00000033;
+}
+.dico-art svg{width:36px; height:36px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.dico-name{font-size:.86rem; line-height:1.2; text-align:center; text-shadow:0 1px 6px #000}
+.dico[data-g="dashboard"] .dico-art{background:linear-gradient(150deg,#6aa6ff,#2646a8)}
+.dico[data-g="translate"] .dico-art{background:linear-gradient(150deg,#4fd1c5,#166f7a)}
+.dico[data-g="train"] .dico-art{background:linear-gradient(150deg,#ffb15c,#b2561b)}
+.dico[data-g="review"] .dico-art{background:linear-gradient(150deg,#9b8cff,#4b3ba8)}
+.dico[data-g="write"] .dico-art{background:linear-gradient(150deg,#ff9ec4,#a3315f)}
+.dico[data-g="chat"] .dico-art{background:linear-gradient(150deg,#69d98b,#1d6b3c)}
+.dico[data-g="ai"] .dico-art{background:linear-gradient(150deg,#c58bff,#5b2fa8)}
+.dico[data-g="notebook"] .dico-art{background:linear-gradient(150deg,#ff8b8b,#9d2b2b)}
+.dico[data-g="bank"] .dico-art{background:linear-gradient(150deg,#ffd166,#a97b12)}
+.dico[data-g="games"] .dico-art{background:linear-gradient(150deg,#ff9f6e,#a03d12)}
+.dico[data-g="settings"] .dico-art{background:linear-gradient(150deg,#9aa7bd,#3d4759)}
+.dico[data-g="guide"] .dico-art{background:linear-gradient(150deg,#7fd3ff,#1d5e88)}
+
+/* the widget column on the right of the desktop */
+.desk-widgets{display:flex; flex-direction:column; gap:12px}
+.dw{
+  background:color-mix(in srgb, var(--card) 80%, transparent); border:1px solid var(--bd);
+  border-radius:20px; padding:14px 16px; backdrop-filter:blur(14px);
+}
+.dw-hello b{font-family:Cairo,sans-serif; font-size:1.02rem}
+.dw-hello p{margin:6px 0 12px; color:var(--mu); font-size:.88rem; line-height:1.7}
+.dw-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px}
+.dw-head span{color:var(--mu); font-size:.78rem}
+
+/* the dock: frosted glass, the way into everything */
+.dock{
+  display:none; position:fixed; inset-inline:0; bottom:14px; z-index:45;
+  width:max-content; max-width:calc(100vw - 40px); margin-inline:auto; padding:9px 12px;
+  gap:8px; align-items:center; border-radius:22px;
+  background:color-mix(in srgb, var(--card) 74%, transparent);
+  border:1px solid #ffffff1f; box-shadow:0 24px 60px #000a, inset 0 1px 0 #ffffff2e;
+  backdrop-filter:blur(20px) saturate(1.2);
+}
+.dock-sep{width:1px; height:34px; background:#ffffff1f; margin-inline:4px}
+.dock-app{
+  position:relative; display:grid; place-items:center; width:46px; height:46px; border:0; cursor:pointer;
+  background:transparent; border-radius:14px; transition:transform .15s ease, background .15s ease;
+}
+.dock-app:hover{transform:translateY(-6px) scale(1.06); background:#ffffff12}
+.dock-art{
+  width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(150deg,#4b6cf7,#22306b);
+  box-shadow:0 8px 18px #0008, inset 0 1px 0 #ffffff40;
+}
+.dock-art svg{width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.dock-app[data-g="dashboard"] .dock-art{background:linear-gradient(150deg,#6aa6ff,#2646a8)}
+.dock-app[data-g="translate"] .dock-art{background:linear-gradient(150deg,#4fd1c5,#166f7a)}
+.dock-app[data-g="train"] .dock-art{background:linear-gradient(150deg,#ffb15c,#b2561b)}
+.dock-app[data-g="review"] .dock-art{background:linear-gradient(150deg,#9b8cff,#4b3ba8)}
+.dock-app[data-g="write"] .dock-art{background:linear-gradient(150deg,#ff9ec4,#a3315f)}
+.dock-app[data-g="chat"] .dock-art{background:linear-gradient(150deg,#69d98b,#1d6b3c)}
+.dock-app[data-g="ai"] .dock-art{background:linear-gradient(150deg,#c58bff,#5b2fa8)}
+.dock-app[data-g="bank"] .dock-art{background:linear-gradient(150deg,#ffd166,#a97b12)}
+.dock-app[data-g="games"] .dock-art{background:linear-gradient(150deg,#ff9f6e,#a03d12)}
+.dock-app[data-g="settings"] .dock-art{background:linear-gradient(150deg,#9aa7bd,#3d4759)}
+.dock-app.home .dock-art{background:linear-gradient(150deg,#8ea3c6,#2b3648)}
+.dock-tip{
+  position:absolute; bottom:calc(100% + 8px); inset-inline:50%; transform:translateX(50%);
+  white-space:nowrap; font-size:.74rem; padding:4px 9px; border-radius:8px;
+  background:var(--card2); border:1px solid var(--bd); color:var(--tx);
+  opacity:0; pointer-events:none; transition:opacity .14s;
+}
+.dock-app:hover .dock-tip{opacity:1}
+.dock-app.on::after{
+  content:""; position:absolute; bottom:-4px; inset-inline:50%; transform:translateX(50%);
+  width:5px; height:5px; border-radius:50%; background:var(--ac);
+}
+
+/* an opened module reads as a window: rounded, lifted, animated in */
+@media (min-width:1024px){
+  .dock{display:flex}
+  body{ --dock-space:96px; }
+  main{padding-bottom:calc(40px + var(--dock-space))}
+  #view-launcher.on{background:transparent; border:0; box-shadow:none; padding:0}
+  .view.on{
+    background:linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, transparent) 0, var(--bg) 240px);
+    border:1px solid #ffffff14; border-radius:24px; padding:18px 20px 26px;
+    box-shadow:0 36px 90px #000a, inset 0 1px 0 #ffffff0f;
+  }
+}
+.view.on{animation:winOpen .26s cubic-bezier(.2,.85,.3,1) both}
+@keyframes winOpen{
+  from{opacity:0; transform:scale(.986) translateY(10px)}
+  to{opacity:1; transform:none}
+}
+@media (prefers-reduced-motion: reduce){ .view.on{animation:none} }
+
+/* a phone gets the icons, not the metaphor */
+@media (max-width:1023px){
+  .desk-body{grid-template-columns:1fr}
+  .desk-icons{grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:14px 4px}
+  .dico-art{width:62px; height:62px; border-radius:18px}
+  .dico-art svg{width:30px; height:30px}
+  .dico-name{font-size:.78rem}
+  .desk-clock{display:none}
+}
+
+/* the section bar becomes the window's title bar */
+@media (min-width:1024px){
+  .secbar{
+    background:color-mix(in srgb, var(--card) 92%, transparent);
+    border:1px solid #ffffff14; border-bottom:0;
+    border-radius:20px 20px 0 0; padding:11px 18px; margin-bottom:0;
+    box-shadow:0 -1px 0 #ffffff12 inset, 0 14px 30px #0005;
+    position:relative;
+  }
+  .secbar::before{
+    content:""; width:11px; height:11px; border-radius:50%; background:#ff5f57;
+    box-shadow:19px 0 0 #febc2e, 38px 0 0 #28c840; margin-inline-start:14px; flex:none; order:99;
+  }
+  .secbar b{flex:1; text-align:start; font-size:1.05rem}
+  main > .view.on{border-top-left-radius:0; border-top-right-radius:0}
+  #subTabs{background:color-mix(in srgb, var(--card) 88%, transparent); border-inline:1px solid #ffffff14}
+}
