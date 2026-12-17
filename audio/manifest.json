@@ -3,7 +3,7 @@
  "accent": "en-US",
  "engine": "",
  "generated": "",
- "count": 614,
+ "count": 636,
  "items": {
   "w-0e1ddfe7": {
    "t": "den",
@@ -506,8 +506,8 @@
   "w-59a40b06": {
    "t": "extra bed",
    "f": "words/w-59a40b06.mp3",
-   "d": 2.28,
-   "b": 14205
+   "d": 1.28,
+   "b": 8301
   },
   "w-d522b880": {
    "t": "late check out",
@@ -1508,8 +1508,8 @@
   "w-93831291": {
    "t": "duplicate code",
    "f": "words/w-93831291.mp3",
-   "d": 2.92,
-   "b": 18093
+   "d": 1.4,
+   "b": 9021
   },
   "w-91e4fb54": {
    "t": "deadline pressure",
@@ -1907,6 +1907,12 @@
    "d": 1.12,
    "b": 7293
   },
+  "w-3345867e": {
+   "t": "priority",
+   "f": "words/w-3345867e.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
   "w-16c00449": {
    "t": "timeline",
    "f": "words/w-16c00449.mp3",
@@ -2078,6 +2084,12 @@
   "w-facafa74": {
    "t": "gas",
    "f": "words/w-facafa74.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-4d0fb475": {
+   "t": "internet",
+   "f": "words/w-4d0fb475.mp3",
    "d": 1.04,
    "b": 6861
   },
@@ -2303,6 +2315,12 @@
    "d": 1.76,
    "b": 11181
   },
+  "w-96aae64c": {
+   "t": "walk the dog",
+   "f": "words/w-96aae64c.mp3",
+   "d": 1.56,
+   "b": 9885
+  },
   "w-af945255": {
    "t": "wake up early",
    "f": "words/w-af945255.mp3",
@@ -2477,6 +2495,12 @@
    "d": 1.12,
    "b": 7293
   },
+  "w-165bd364": {
+   "t": "stress",
+   "f": "words/w-165bd364.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
   "w-c5b0c16a": {
    "t": "injury",
    "f": "words/w-c5b0c16a.mp3",
@@ -2518,6 +2542,12 @@
    "f": "words/w-511e9911.mp3",
    "d": 1.12,
    "b": 7293
+  },
+  "w-16199d86": {
+   "t": "dizzy",
+   "f": "words/w-16199d86.mp3",
+   "d": 1.16,
+   "b": 7581
   },
   "w-01845c60": {
    "t": "nausea",
@@ -2573,6 +2603,12 @@
    "d": 1.08,
    "b": 7005
   },
+  "w-f529c0de": {
+   "t": "excited",
+   "f": "words/w-f529c0de.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
   "w-aa6897a9": {
    "t": "bored",
    "f": "words/w-aa6897a9.mp3",
@@ -2614,6 +2650,12 @@
    "f": "words/w-b12fb7ef.mp3",
    "d": 1.28,
    "b": 8301
+  },
+  "w-2689a5aa": {
+   "t": "lonely",
+   "f": "words/w-2689a5aa.mp3",
+   "d": 1.16,
+   "b": 7581
   },
   "w-05a2a1ad": {
    "t": "hopeful",
@@ -2729,6 +2771,12 @@
    "d": 1.16,
    "b": 7581
   },
+  "w-9fc1aa64": {
+   "t": "brave",
+   "f": "words/w-9fc1aa64.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
   "w-7a9b93cf": {
    "t": "sensitive",
    "f": "words/w-7a9b93cf.mp3",
@@ -2753,6 +2801,12 @@
    "d": 1.16,
    "b": 7581
   },
+  "w-2dd2bed7": {
+   "t": "today",
+   "f": "words/w-2dd2bed7.mp3",
+   "d": 0.92,
+   "b": 6141
+  },
   "w-2dac81d6": {
    "t": "tomorrow",
    "f": "words/w-2dac81d6.mp3",
@@ -2774,6 +2828,18 @@
   "w-c1e8ec03": {
    "t": "noon",
    "f": "words/w-c1e8ec03.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-7a10f399": {
+   "t": "afternoon",
+   "f": "words/w-7a10f399.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-d57fd916": {
+   "t": "evening",
+   "f": "words/w-d57fd916.mp3",
    "d": 1.28,
    "b": 8301
   },
@@ -2806,6 +2872,12 @@
    "f": "words/w-4ff0b153.mp3",
    "d": 1.08,
    "b": 7005
+  },
+  "w-52ab86a8": {
+   "t": "hour",
+   "f": "words/w-52ab86a8.mp3",
+   "d": 0.96,
+   "b": 6285
   },
   "w-04987fca": {
    "t": "minute",
@@ -2854,6 +2926,12 @@
    "f": "words/w-1002ea7f.mp3",
    "d": 1.08,
    "b": 7005
+  },
+  "w-6656018a": {
+   "t": "always",
+   "f": "words/w-6656018a.mp3",
+   "d": 1.24,
+   "b": 8013
   },
   "w-66c2fa4e": {
    "t": "usually",
@@ -2942,8 +3020,14 @@
   "w-df8caaed": {
    "t": "deadline day",
    "f": "words/w-df8caaed.mp3",
-   "d": 3.04,
-   "b": 18813
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-dd027479": {
+   "t": "in advance",
+   "f": "words/w-dd027479.mp3",
+   "d": 1.4,
+   "b": 9021
   },
   "w-11e9ba26": {
    "t": "schedule",
@@ -2951,11 +3035,23 @@
    "d": 1.28,
    "b": 8301
   },
+  "w-e4ffacba": {
+   "t": "calendar",
+   "f": "words/w-e4ffacba.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
   "w-e927d067": {
    "t": "date",
    "f": "words/w-e927d067.mp3",
    "d": 1.12,
    "b": 7293
+  },
+  "w-c6f5454d": {
+   "t": "appointment time",
+   "f": "words/w-c6f5454d.mp3",
+   "d": 1.64,
+   "b": 10461
   },
   "w-6dbdd59a": {
    "t": "half",
@@ -2980,6 +3076,18 @@
    "f": "words/w-56b24954.mp3",
    "d": 1.04,
    "b": 6861
+  },
+  "w-93a8018f": {
+   "t": "average",
+   "f": "words/w-93a8018f.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-c95259de": {
+   "t": "money",
+   "f": "words/w-c95259de.mp3",
+   "d": 1.08,
+   "b": 7005
   },
   "w-2097c337": {
    "t": "price",
@@ -3053,6 +3161,18 @@
    "d": 1.36,
    "b": 8733
   },
+  "w-2cf177c3": {
+   "t": "return policy",
+   "f": "words/w-2cf177c3.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-a3497f3e": {
+   "t": "exchange",
+   "f": "words/w-a3497f3e.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
   "w-9c24114b": {
    "t": "shopping list",
    "f": "words/w-9c24114b.mp3",
@@ -3070,6 +3190,12 @@
    "f": "words/w-20ba3182.mp3",
    "d": 1.16,
    "b": 7581
+  },
+  "w-a958f9e5": {
+   "t": "delivery date",
+   "f": "words/w-a958f9e5.mp3",
+   "d": 1.4,
+   "b": 9021
   },
   "w-7525badf": {
    "t": "tracking number",
@@ -3130,6 +3256,12 @@
    "f": "words/w-e52ec7a1.mp3",
    "d": 1.08,
    "b": 7005
+  },
+  "w-5826e374": {
+   "t": "loan",
+   "f": "words/w-5826e374.mp3",
+   "d": 1.4,
+   "b": 9021
   },
   "w-8faf7430": {
    "t": "salary day",

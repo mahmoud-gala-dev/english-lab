@@ -1,31 +1,9 @@
 id	text	kind	group
 w-59494695	approval	word	email
-w-3345867e	priority	word	meetings
-w-4d0fb475	internet	word	home
 w-6a1cec45	clean	word	home
-w-96aae64c	walk the dog	word	home
 w-c3ca5f78	sleep	word	health
-w-165bd364	stress	word	health
-w-16199d86	dizzy	word	health
-w-f529c0de	excited	word	feelings
-w-2689a5aa	lonely	word	feelings
-w-9fc1aa64	brave	word	feelings
-w-2dd2bed7	today	word	time
-w-7a10f399	afternoon	word	time
-w-d57fd916	evening	word	time
-w-52ab86a8	hour	word	time
 w-3f14ecc8	later	word	time
-w-6656018a	always	word	time
-w-dd027479	in advance	word	time
-w-e4ffacba	calendar	word	time
-w-c6f5454d	appointment time	word	time
-w-93a8018f	average	word	time
-w-c95259de	money	word	money
 w-9cf5e7cd	credit	word	money
-w-2cf177c3	return policy	word	money
-w-a3497f3e	exchange	word	money
 w-d5491e7e	checkout	word	money
 w-a58030b4	order number	word	money
-w-a958f9e5	delivery date	word	money
 w-91c38fc7	spend	word	money
-w-5826e374	loan	word	money
