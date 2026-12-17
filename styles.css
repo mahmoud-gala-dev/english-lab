@@ -1290,3 +1290,32 @@ body.kb-open{padding-bottom:250px}
 }
 .mem-card{overflow-wrap:anywhere}
 .mem-card .mem-face{overflow-wrap:anywhere; word-break:break-word}
+
+/* ---- technical chat: both languages on every turn ---- */
+.chat-note{
+  margin:10px 14px 0; padding:10px 12px; border-radius:var(--r-md);
+  border:1px solid color-mix(in srgb,var(--warn) 40%, var(--bd));
+  background:color-mix(in srgb,var(--warn) 10%, var(--card2));
+  font-size:.86rem; line-height:1.9; color:var(--tx);
+}
+.chat-note.bad-note{margin:16px; border-color:color-mix(in srgb,var(--bad) 45%, var(--bd)); background:color-mix(in srgb,var(--bad) 10%, var(--card2))}
+.chat-top b em{font-family:Inter,sans-serif; font-style:normal; font-size:.72em; color:var(--mu); margin-inline-start:5px}
+.sysline{
+  align-self:center; font-size:.76rem; color:var(--mu);
+  background:var(--card2); border:1px solid var(--bd); border-radius:999px; padding:4px 12px;
+}
+.msg .bub-en{font-family:Inter,sans-serif; font-size:.98rem; line-height:1.75; direction:ltr; text-align:start}
+.msg .bub-ar{font-size:.92rem; line-height:1.9; color:var(--ac2); margin-top:6px; padding-top:6px; border-top:1px dashed color-mix(in srgb,var(--ac2) 30%, transparent)}
+.msg.me .bub-ar{color:var(--mu); border-top-color:color-mix(in srgb,var(--mu) 30%, transparent)}
+.kw-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.kw{
+  display:inline-flex; align-items:center; gap:6px; cursor:pointer; font:inherit;
+  background:color-mix(in srgb,var(--ac) 9%, var(--card2)); border:1px solid color-mix(in srgb,var(--ac) 32%, var(--bd));
+  color:var(--tx); border-radius:999px; padding:4px 8px 4px 10px; font-size:.8rem;
+}
+.kw:hover{border-color:var(--ac)}
+.kw b{font-family:Inter,sans-serif; direction:ltr; font-weight:600}
+.kw span{color:var(--ac2); font-size:.92em}
+.kw .kw-plus{font-style:normal; width:16px; height:16px; border-radius:50%; display:grid; place-items:center; background:var(--card2); border:1px solid var(--bd); font-size:.7rem; color:var(--mu)}
+.kw.saved{border-color:color-mix(in srgb,var(--ok) 50%, var(--bd)); background:color-mix(in srgb,var(--ok) 12%, var(--card2))}
+.kw.saved .kw-plus{color:var(--ok); border-color:color-mix(in srgb,var(--ok) 50%, var(--bd))}

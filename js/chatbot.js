@@ -1,25 +1,33 @@
-// chatbot.js — the conversation partner: pick a topic, talk in English, corrections without stopping,
-// and a scored summary at the end that feeds the error notebook.
-import { store, esc, toast, speak, recordResult, recordMistake } from './core.js';
-import { chat, chatText, hasKey } from './ai.js';
+// chatbot.js — محادثة تقنية: the AI holds a technical conversation in English.
+// Every AI turn shows the English sentence, its Arabic meaning under it, and the
+// important words with their meanings; his own sentence comes back with the Arabic
+// meaning of what he wrote. The thread stays, the topic can change, and the level
+// can go up or down without starting over.
+import { store, addToBank, esc, toast, speak, recordResult, recordMistake } from './core.js';
+import { chatText, hasKey, currentConfig, providerLabel, aiErrorReport } from './ai.js';
 import { award } from './game.js';
 
 const $ = (id) => document.getElementById(id);
 
 const TOPICS = [
-  { id: 'standup', label: 'ستانداب', en: 'a daily standup with your team lead' },
-  { id: 'interview', label: 'انترفيو', en: 'a job interview for a software role' },
-  { id: 'travel', label: 'سفر', en: 'checking in at an airport and asking for directions' },
-  { id: 'small', label: 'كلام يومي', en: 'small talk with a colleague over coffee' },
-  { id: 'email', label: 'إيميل', en: 'explaining a delay to a client politely' },
+  { id: 'code', label: 'كود وبرمجة', en: 'writing and reviewing code: functions, clear names, and small refactors' },
+  { id: 'debug', label: 'إصلاح الأخطاء', en: 'debugging a bug step by step: reading the error, the logs, and narrowing the cause' },
+  { id: 'api', label: 'APIs وقواعد بيانات', en: 'REST APIs, endpoints, status codes, and reading and writing rows in a database' },
+  { id: 'git', label: 'Git وتعاون', en: 'branches, commits, pull requests, and review comments with a teammate' },
+  { id: 'system', label: 'تصميم الأنظمة', en: 'how a small system fits together: client, server, database, cache, and queues' },
+  { id: 'interview', label: 'انترفيو تقني', en: 'a technical job interview: explaining a project you built and how it works' },
+  { id: 'standup', label: 'ستانداب', en: 'a daily standup: what you did yesterday, what you do today, and what is blocking you' },
+  { id: 'tests', label: 'اختبارات', en: 'unit tests: what to test first, and why a test fails' },
 ];
+const LEVELS = ['A1', 'A2', 'B1', 'B2'];
+const LEVEL_AR = { A1: 'مبتدئ خالص', A2: 'مبتدئ', B1: 'متوسط', B2: 'متقدم' };
 
 /** A rough level from what the app already knows about him. */
 export function hisLevel() {
   const tests = (store.state.results || []).filter((r) => r.type === 'leveltest');
   const last = tests[0];
   const bank = (store.state.bank || []).length;
-  if (last && last.level) return last.level;
+  if (last && last.level && LEVELS.includes(last.level)) return last.level;
   if (bank > 300) return 'B1';
   if (bank > 80) return 'A2';
   return 'A1';
@@ -27,80 +35,302 @@ export function hisLevel() {
 
 let convo = null;
 
+/* ---------------- the screen ---------------- */
 export function renderChatbot() {
   const host = $('chatCard');
   if (!host) return;
   convo = null;
+  const cfg = currentConfig();
   host.innerHTML = `
     <div class="chat">
       <div class="chat-top">
         <span class="av">AI</span>
         <div>
-          <b>شريك المحادثة</b>
-          <small>مستواك ${esc(hisLevel())} · بيرد عليك على مستواك ويصحح جنب الرسالة</small>
+          <b>محادثة تقنية <em>Technical chat</em></b>
+          <small id="cbWho">${hasKey() ? esc(providerLabel(cfg.provider)) + (cfg.model ? ' · ' + esc(cfg.model) : '') : 'مفيش مفتاح — المحادثة محتاجة مفتاح'}</small>
         </div>
-        <div class="row gap" style="margin-inline-start:auto">
+        <div class="row gap wrap" style="margin-inline-start:auto">
+          <span class="pill" id="cbLevel">${esc(LEVEL_AR[hisLevel()])} · ${esc(hisLevel())}</span>
+          <button class="btn sm" id="cbEasier" ${hasKey() ? '' : 'disabled'}>أسهل</button>
+          <button class="btn sm" id="cbHarder" ${hasKey() ? '' : 'disabled'}>أصعب</button>
           <button class="btn sm" id="cbEnd" disabled>قيّمني</button>
         </div>
       </div>
       <div class="chat-chips" id="cbChips">
         ${TOPICS.map((t) => `<button class="chat-chip" data-topic="${t.id}" ${hasKey() ? '' : 'disabled'}>${esc(t.label)}</button>`).join('')}
-        ${hasKey() ? '' : '<span class="muted">محتاج مفتاح AI من الإعدادات — الشرح في «ذكاء اصطناعي».</span>'}
       </div>
+      ${hasKey() ? '' : '<div class="chat-note">المحادثة بتشتغل بمفتاح Gemini بتاعك. حطه من «الإعدادات» → «اختبر المفتاح»، وبعدها اختار موضوع وهنبدأ.</div>'}
       <div class="chat-scroll" id="cbLog">
         <div class="empty" style="border:0;padding:26px 10px;line-height:2">
-          اختار موقف من فوق وهنبدأ على طول.<br>
-          <span class="muted">المواقف: ستانداب مع التيم ليد، انترفيو شغل، سفر، كلام يومي، وإيميل لعميل.</span>
+          اختار موضوع تقني من فوق، والـAI هيبدأ المحادثة بالإنجليزي.<br>
+          <span class="muted">كل رد بيجيلك بالإنجليزي وتحته معناه بالعربي، ومعاه أهم الكلمات ومعانيها. وانت بترد بالإنجليزي، وبنجيب معنى اللي كتبته كمان.</span>
         </div>
       </div>
       <div class="chat-compose">
-        <input id="cbInput" dir="ltr" placeholder="اكتب بالإنجليزي…" autocomplete="off" disabled>
+        <input id="cbInput" dir="ltr" placeholder="اكتب ردك بالإنجليزي…" autocomplete="off" disabled>
         <button class="btn primary" id="cbSend" disabled>ابعت</button>
       </div>
     </div>
     <div id="cbFb" class="mt"></div>`;
   host.querySelectorAll('[data-topic]').forEach((b) => { b.onclick = () => startConvo(b.dataset.topic); });
+  const easier = $('cbEasier');
+  const harder = $('cbHarder');
+  if (easier) easier.onclick = () => shiftLevel(-1);
+  if (harder) harder.onclick = () => shiftLevel(1);
+  // the card is rebuilt on «محادثة جديدة», so the composer is wired here
+  const send = $('cbSend');
+  const input = $('cbInput');
+  const end = $('cbEnd');
+  if (send) send.onclick = sendConvo;
+  if (input) input.onkeydown = (e) => { if (e.key === 'Enter') sendConvo(); };
+  if (end) end.onclick = endConvo;
 }
 
-export function startConvo(topicId) {
+/* ---------------- the conversation ---------------- */
+export async function startConvo(topicId) {
+  if (!hasKey()) {
+    noKey();
+    return;
+  }
   const topic = TOPICS.find((t) => t.id === topicId) || TOPICS[0];
-  convo = { topic, level: hisLevel(), turns: [], startedAt: Date.now(), busy: false };
+  const log = $('cbLog');
+  // a topic switch in the middle of a thread keeps the thread: the AI is told
+  // the new subject and carries on from what he already said
+  if (convo && convo.turns.length && !convo.busy) {
+    convo.topic = topic;
+    paintChips();
+    sysLine(`موضوع جديد: ${topic.label} — نكمل من نفس المحادثة.`);
+    if (log) log.scrollTop = log.scrollHeight;
+    return;
+  }
+  const keepLevel = convo ? convo.level : hisLevel();
+  convo = { topic, level: keepLevel, turns: [], busy: false, words: [] };
+  log.innerHTML = '';
+  paintChips();
+  paintLevel();
+  const endBtn = $('cbEnd');
+  if (endBtn) endBtn.disabled = false;
+  $('cbInput').disabled = false;
+  $('cbSend').disabled = false;
+  $('cbFb').innerHTML = '';
+  sysLine(`موضوع: ${topic.label}`);
+  typingOn(true);
+  try {
+    const parsed = await callAI({ opening: true });
+    typingOn(false);
+    addAITurn(parsed);
+  } catch (e) {
+    typingOn(false);
+    showError(e);
+  }
+}
+
+function paintChips() {
+  document.querySelectorAll('#cbChips [data-topic]').forEach((b) => {
+    const on = !!convo && b.dataset.topic === convo.topic.id;
+    b.classList.toggle('chat-chip-on', on);
+    b.style.borderColor = on ? 'var(--ac)' : '';
+    b.style.background = on ? 'color-mix(in srgb, var(--ac) 16%, var(--card2))' : '';
+  });
+}
+
+function paintLevel() {
+  const el = $('cbLevel');
+  if (!el || !convo) return;
+  el.textContent = `${LEVEL_AR[convo.level] || ''} · ${convo.level}`;
+}
+
+function shiftLevel(step) {
+  if (!convo) return;
+  const i = LEVELS.indexOf(convo.level);
+  const next = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, (i < 0 ? 1 : i) + step))];
+  if (next === convo.level) {
+    toast(step > 0 ? 'ده أعلى مستوى' : 'ده أقل مستوى', 'bad');
+    return;
+  }
+  convo.level = next;
+  paintLevel();
+  sysLine(`المستوى بقى ${LEVEL_AR[next]} (${next}) — الردود الجاية على المستوى ده.`);
+}
+
+function noKey() {
   const log = $('cbLog');
   if (!log) return;
-  log.innerHTML = '';
-  document.querySelectorAll('#cbChips [data-topic]').forEach((b) => {
-    b.classList.toggle('chat-chip-on', b.dataset.topic === topic.id);
-    b.style.borderColor = b.dataset.topic === topic.id ? 'var(--ac)' : '';
-    b.style.background = b.dataset.topic === topic.id ? 'color-mix(in srgb, var(--ac) 16%, var(--card2))' : '';
-  });
-  const opening = `Hi! Let's practise ${topic.en}. I'll start: tell me a little about your day, and what you are working on this week.`;
-  pushBubble('ai', opening);
-  convo.turns.push({ role: 'ai', text: opening });
-  const input = $('cbInput');
-  const send = $('cbSend');
-  const endBtn = $('cbEnd');
-  input.disabled = false;
-  send.disabled = false;
-  if (endBtn) endBtn.disabled = false;
-  send.onclick = sendConvo;
-  input.onkeydown = (e) => { if (e.key === 'Enter') sendConvo(); };
-  if (endBtn) endBtn.onclick = endConvo;
-  setTimeout(() => input.focus(), 60);
+  log.innerHTML = '<div class="chat-note bad-note"><b>المحادثة محتاجة مفتاح Gemini.</b><br>'
+    + 'مفيش مفتاح محفوظ دلوقتي، ومش هخترع رد من دماغي. حط المفتاح من «الإعدادات» واضغط «اختبر المفتاح»، وبعدها ارجع هنا واختار موضوع.</div>';
 }
 
-function pushBubble(who, text, extraHtml = '') {
+function showError(err) {
+  const r = aiErrorReport(err);
+  const fb = $('cbFb');
+  if (!fb) return;
+  fb.innerHTML = '<div class="status bad"><div class="errLead">مش قادر أكمل المحادثة — ده رد المزوّد:</div>'
+    + `<div class="errBox"><div class="errHead">${esc(r.title)}</div>`
+    + (r.message ? `<div class="errMsg" dir="ltr">${esc(r.message)}</div>` : '')
+    + (r.hint ? `<div class="errHint">💡 ${esc(r.hint)}</div>` : '')
+    + '</div></div>';
+}
+
+const SYSTEM = () => {
+  const level = convo.level;
+  const topic = convo.topic.en;
+  return [
+    'You are an English conversation partner for an Egyptian Arabic speaker who works in software.',
+    `Level: ${level} (${LEVEL_AR[level]}). Keep your English at that level: short sentences, common words.`,
+    `Topic: ${topic}. Stay on this topic. Build on what he just said, and end with one short question so the conversation keeps going.`,
+    'Never restart the conversation, never greet him again after the first turn, and never change the subject yourself.',
+    'Reply with JSON only, no markdown fences:',
+    '{"reply":"<your English reply, 1-3 short sentences>","reply_ar":"<natural Egyptian Arabic meaning of your reply>",'
+      + '"your_ar":"<Egyptian Arabic meaning of his last message; empty string on the first turn>",'
+      + '"words":[{"en":"<a word or short phrase you used>","ar":"<its Egyptian Arabic meaning>"}],'
+      + '"correction":{"original":"<his exact wrong fragment>","fixed":"<corrected fragment>","note":"<one short line in Egyptian Arabic>"}}',
+    'Give 3 to 5 items in "words", taken from your own reply only, the ones a learner should know.',
+    'If his message needs no correction, set "correction": null. One correction at most, never a lecture.',
+  ].join('\n');
+};
+
+async function callAI({ opening = false } = {}) {
+  const history = convo.turns.slice(-12)
+    .map((t) => `${t.role === 'me' ? 'LEARNER' : 'PARTNER'}: ${t.text}`)
+    .join('\n');
+  const prompt = opening
+    ? `${SYSTEM()}\n\nThere is no conversation yet. Open it: one short greeting and your first question about the topic. Set "your_ar" to "".`
+    : `${SYSTEM()}\n\nConversation so far:\n${history}\n\nReply to his last message.`;
+  const raw = await chatText(prompt, { maxOutputTokens: 700, temperature: 0.7 });
+  const parsed = parseJsonLoose(raw);
+  if (!parsed || !parsed.reply) {
+    throw new Error('الرد مش JSON مفهوم: ' + String(raw || '').slice(0, 140));
+  }
+  return parsed;
+}
+
+async function sendConvo() {
+  if (!convo || convo.busy) return;
+  if (!hasKey()) { noKey(); return; }
+  const inp = $('cbInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  $('cbFb').innerHTML = '';
+  const meTurn = { role: 'me', text, ar: '' };
+  convo.turns.push(meTurn);
+  const meEl = pushMe(meTurn);
+  convo.busy = true;
+  typingOn(true);
+  try {
+    const parsed = await callAI();
+    typingOn(false);
+    meTurn.ar = String(parsed.your_ar || '').trim();
+    paintMeArabic(meEl, meTurn.ar);
+    addAITurn(parsed, meTurn);
+    award(1, 'chat');
+  } catch (e) {
+    typingOn(false);
+    showError(e);
+  } finally {
+    convo.busy = false;
+    if ($('cbInput') && !$('cbInput').disabled) $('cbInput').focus();
+  }
+}
+
+function addAITurn(parsed, meTurn) {
+  const turn = {
+    role: 'ai',
+    text: String(parsed.reply || '').trim(),
+    ar: String(parsed.reply_ar || '').trim(),
+    words: Array.isArray(parsed.words) ? parsed.words.filter((w) => w && w.en).slice(0, 6) : [],
+  };
+  convo.turns.push(turn);
+  convo.words = (convo.words || []).concat(turn.words);
+  const corr = parsed.correction;
+  const fixHtml = (corr && corr.fixed)
+    ? `<div class="fix"><b>تصحيح:</b> <s dir="ltr">${esc(corr.original || '')}</s> → <b dir="ltr">${esc(corr.fixed)}</b>${corr.note ? `<small>${esc(corr.note)}</small>` : ''}</div>`
+    : '';
+  if (corr && corr.fixed && meTurn) {
+    recordMistake({ correct: corr.fixed, given: corr.original || meTurn.text, prompt: convo.topic.label, source: 'chat' });
+  }
+  pushAI(turn, fixHtml);
+}
+
+/* ---------------- the bubbles ---------------- */
+function sysLine(text) {
   const log = $('cbLog');
   if (!log) return;
   const el = document.createElement('div');
-  el.className = 'msg ' + who;
+  el.className = 'sysline';
+  el.textContent = text;
+  log.appendChild(el);
+  log.scrollTop = log.scrollHeight;
+}
+
+function pushAI(turn, extraHtml = '') {
+  const log = $('cbLog');
+  if (!log) return;
+  const el = document.createElement('div');
+  el.className = 'msg ai';
   el.innerHTML = `
     <div>
-      <div class="who">${who === 'me' ? 'انت' : 'PARTNER'}</div>
-      <div class="bub"><span dir="ltr">${esc(text)}</span>${extraHtml}</div>
+      <div class="who">PARTNER</div>
+      <div class="bub">
+        <div class="bub-en" dir="ltr">${esc(turn.text)}</div>
+        ${turn.ar ? `<div class="bub-ar">${esc(turn.ar)}</div>` : ''}
+        ${turn.words.length ? `<div class="kw-list">${turn.words.map((w) => kwHtml(w)).join('')}</div>` : ''}
+        <div class="row gap wrap mt">
+          <button class="btn sm" data-say="${esc(turn.text)}">🔊 اسمع</button>
+        </div>
+        ${extraHtml}
+      </div>
+    </div>`;
+  el.querySelector('[data-say]').onclick = () => speak(turn.text);
+  el.querySelectorAll('[data-kw]').forEach((b) => {
+    b.onclick = () => {
+      const before = store.state.bank.length;
+      addToBank({ kind: 'word', en: b.dataset.kw, ar: b.dataset.ar, category: 'من المحادثة', source: 'chat' });
+      if (store.state.bank.length > before) {
+        b.classList.add('saved');
+        b.querySelector('.kw-plus').textContent = '✓';
+        toast('اتحفظت في المحصلة', 'ok');
+        if (window.__refreshBank) window.__refreshBank();
+      } else {
+        b.classList.add('saved');
+        b.querySelector('.kw-plus').textContent = '✓';
+        toast('كانت موجودة في المحصلة', 'bad');
+      }
+    };
+  });
+  log.appendChild(el);
+  log.scrollTop = log.scrollHeight;
+}
+
+function kwHtml(w) {
+  return `<button class="kw" data-kw="${esc(w.en)}" data-ar="${esc(w.ar || '')}" title="احفظها في المحصلة">`
+    + `<b dir="ltr">${esc(w.en)}</b><span>${esc(w.ar || '')}</span><i class="kw-plus">+</i></button>`;
+}
+
+function pushMe(turn) {
+  const log = $('cbLog');
+  if (!log) return null;
+  const el = document.createElement('div');
+  el.className = 'msg me';
+  el.innerHTML = `
+    <div>
+      <div class="who">انت</div>
+      <div class="bub">
+        <div class="bub-en" dir="ltr">${esc(turn.text)}</div>
+        <div class="bub-ar muted">بجيب المعنى…</div>
+      </div>
     </div>`;
   log.appendChild(el);
   log.scrollTop = log.scrollHeight;
   return el;
+}
+
+function paintMeArabic(el, ar) {
+  if (!el) return;
+  const box = el.querySelector('.bub-ar');
+  if (!box) return;
+  box.textContent = ar || 'مفيش معنى رجع من الموديل';
+  box.classList.toggle('muted', !ar);
 }
 
 function typingOn(on) {
@@ -116,53 +346,6 @@ function typingOn(on) {
   log.scrollTop = log.scrollHeight;
 }
 
-const SYSTEM = (level, topic) => `You are an English conversation partner for an Egyptian Arabic speaker at level ${level}. `
-  + `Scenario: ${topic}. Keep your replies short (1-3 sentences), natural, and at that level. Always answer in character, then silently evaluate his last message.\n`
-  + 'Reply with JSON only, no markdown:\n'
-  + '{"reply":"<your English reply>","correction":{"original":"<his exact wrong fragment>","fixed":"<corrected fragment>","note":"<one short line in Egyptian Arabic>"},"words":[{"en":"<a useful word you used>","ar":"<its Egyptian Arabic meaning>"}]}\n'
-  + 'If his message needs no correction, set "correction": null. Never lecture; one correction at most.';
-
-async function sendConvo() {
-  if (!convo || convo.busy) return;
-  const inp = $('cbInput');
-  const text = inp.value.trim();
-  if (!text) return;
-  inp.value = '';
-  pushBubble('me', text);
-  convo.turns.push({ role: 'me', text });
-  convo.busy = true;
-  const fb = $('cbFb');
-  fb.innerHTML = '';
-  typingOn(true);
-  try {
-    const history = convo.turns.slice(-10).map((t) => `${t.role === 'me' ? 'LEARNER' : 'PARTNER'}: ${t.text}`).join('\n');
-    const raw = await chatText(`${SYSTEM(convo.level, convo.topic.en)}\n\nConversation:\n${history}`, { maxOutputTokens: 400 });
-    const parsed = parseJsonLoose(raw);
-    const reply = (parsed && parsed.reply) || String(raw || '').slice(0, 300);
-    const corr = parsed && parsed.correction;
-    typingOn(false);
-    const fixHtml = (corr && corr.fixed)
-      ? `<div class="fix"><b>تصحيح:</b> <s dir="ltr">${esc(corr.original || '')}</s> → <b dir="ltr">${esc(corr.fixed)}</b>${corr.note ? `<small>${esc(corr.note)}</small>` : ''}</div>`
-      : '';
-    pushBubble('ai', reply, fixHtml);
-    convo.turns.push({ role: 'ai', text: reply });
-    if (corr && corr.fixed) {
-      recordMistake({ correct: corr.fixed, given: corr.original || text, prompt: convo.topic.label, source: 'chat' });
-    }
-    if (Array.isArray(parsed && parsed.words) && parsed.words.length) {
-      convo.words = (convo.words || []).concat(parsed.words.filter((w) => w && w.en));
-    }
-    award(1, 'chat');
-  } catch (e) {
-    typingOn(false);
-    fb.innerHTML = `<div class="status bad">${esc(e.message || 'الـAI مش راد')}</div>`;
-  } finally {
-    convo.busy = false;
-    const inp = $('cbInput');
-    if (inp && !inp.disabled) inp.focus();
-  }
-}
-
 function parseJsonLoose(raw) {
   const s = String(raw || '').replace(/```json/gi, '').replace(/```/g, '');
   const a = s.indexOf('{');
@@ -171,6 +354,7 @@ function parseJsonLoose(raw) {
   try { return JSON.parse(s.slice(a, b + 1)); } catch (e) { return null; }
 }
 
+/* ---------------- scoring, when he asks for it ---------------- */
 async function endConvo() {
   if (!convo) return;
   const mine = convo.turns.filter((t) => t.role === 'me');
@@ -206,17 +390,15 @@ async function endConvo() {
       let n = 0;
       for (const w of words.slice(0, 20)) {
         const before = store.state.bank.length;
-        import('./core.js').then(({ addToBank }) => {
-          addToBank({ kind: 'word', en: w.en, ar: w.ar, category: 'من المحادثة', source: 'chat' });
-          if (store.state.bank.length > before) n += 1;
-        });
+        addToBank({ kind: 'word', en: w.en, ar: w.ar, category: 'من المحادثة', source: 'chat' });
+        if (store.state.bank.length > before) n += 1;
       }
       store.save();
-      toast('الكلمات اتضافت');
+      if (window.__refreshBank) window.__refreshBank();
+      toast(`اتضاف ${n} كلمة`);
       addBtn.disabled = true;
     };
     $('cbNew').onclick = renderChatbot;
-    convo = null;
   } catch (e) {
     fb.innerHTML = `<div class="status bad">${esc(e.message || 'التقييم فشل')}</div>`;
   }
