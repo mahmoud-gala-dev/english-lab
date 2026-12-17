@@ -1402,3 +1402,43 @@ body.kb-open{padding-bottom:250px}
   #genCard .gen-controls #genRun{justify-self:end; min-width:150px; padding-block:12px}
 }
 #genCard .gen-list:not(:empty){margin-top:14px}
+
+/* ---- أخطائي: a wide notebook, every mistake its own card ---- */
+.nb-grid{display:grid; gap:14px}
+.nbc{
+  background:var(--card); border:1px solid var(--bd); border-radius:18px; padding:16px 18px;
+  display:flex; flex-direction:column; gap:10px; box-shadow:var(--shadow);
+}
+.nbc-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+.nbc-correct{
+  font-family:Inter,sans-serif; direction:ltr; text-align:start; font-size:1.12rem;
+  font-weight:600; line-height:1.65; overflow-wrap:anywhere; min-width:0;
+}
+.nbc-given{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:.92rem; color:var(--mu)}
+.nbc-lab{font-size:.76rem; color:var(--mu); border:1px solid var(--bd); border-radius:999px; padding:2px 10px}
+.nbc-meta{font-size:.8rem; color:var(--mu); line-height:1.9}
+.nbc-actions{
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:auto;
+  padding-top:10px; border-top:1px dashed var(--bd);
+}
+@media (min-width:1024px){
+  .nb-grid{grid-template-columns:repeat(auto-fill,minmax(390px,1fr)); gap:16px}
+}
+
+/* ---- ترجمة: two generous panels that scroll inside, a page that scrolls as a whole ---- */
+@media (min-width:1024px){
+  .tr-grid{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:16px}
+  .pane{height:clamp(360px, 58vh, 640px); padding:14px 16px}
+  .pane textarea, .pane .out{flex:1; min-height:0; overflow:auto; padding-inline-end:4px}
+  .tr-lower{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:16px; align-items:start; margin-top:16px}
+  .tr-recent{max-height:min(46vh, 420px); overflow:auto}
+}
+
+/* أخطائي gets its own full-width grid, not the newspaper columns */
+@media (min-width:1024px){
+  #view-notebook.on{display:block; column-count:auto}
+  #view-notebook.on > .card, #view-notebook.on > .hero{
+    display:block; width:auto; margin:0 0 16px; break-inside:auto; column-span:none;
+  }
+}
+.nbc-top .pill{flex:none; white-space:nowrap; align-self:flex-start}

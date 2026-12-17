@@ -231,13 +231,27 @@
 </section>
 
 <section class="view" id="view-notebook">
-  <div class="card">
-    <h2>دفتر الأخطاء <em>Mistakes</em></h2>
-    <p class="muted">كل غلطة بتتسجل هنا لوحدها: اللي كتبته، الصح، وإمتى. مرتبة بالأكتر تكرارًا عشان تعرف تركّز على إيه.</p>
-    <div id="nbStats" class="row gap wrap mt"></div>
-    <div class="row gap mt"><button class="btn sm" id="nbClear">فضّي الدفتر</button></div>
+  <div class="hero" id="nbHero">
+    <div>
+      <h1>أخطائي <em>Mistakes</em></h1>
+      <p>كل غلطة بتتسجل هنا لوحدها: اللي كتبته، الصح، وإمتى. مرتبة بالأكتر تكرارًا عشان تعرف تركّز على إيه.</p>
+    </div>
+    <div class="hero-stats" id="nbStats"></div>
   </div>
-  <div class="card"><div id="nbOut"></div></div>
+
+  <div class="card nb-tools" id="nbTools">
+    <div class="row wrap gap">
+      <input class="input grow" id="nbSearch" placeholder="دوّر على كلمة أو جملة غلطت فيها…">
+      <select class="input" id="nbSort">
+        <option value="count">الأكتر تكرارًا</option>
+        <option value="last">الأحدث</option>
+        <option value="alpha">أبجديًا</option>
+      </select>
+      <button class="btn sm" id="nbClear">فضّي الدفتر</button>
+    </div>
+  </div>
+
+  <div id="nbOut" class="nb-grid"></div>
 </section>
 
 <section class="view" id="view-review">

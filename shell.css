@@ -797,7 +797,13 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
 @media (min-width:1024px){
   html[data-view="bank"] main,
   html[data-view="bank"] #subTabs,
-  html[data-view="bank"] .secbar{
+  html[data-view="bank"] .secbar,
+  html[data-view="notebook"] main,
+  html[data-view="notebook"] #subTabs,
+  html[data-view="notebook"] .secbar,
+  html[data-view="translate"] main,
+  html[data-view="translate"] #subTabs,
+  html[data-view="translate"] .secbar{
     max-width:min(1880px, calc(100vw - var(--rail) - 40px)); width:auto;
   }
 }
