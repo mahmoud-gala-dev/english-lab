@@ -108,6 +108,7 @@ function showView(name, opts = {}) {
   renderSubTabs(name);
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
+  document.documentElement.dataset.view = name;
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); renderGen(); }
   if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();

@@ -272,141 +272,147 @@
 </section>
 
 <section class="view" id="view-bank">
-  <div class="card" id="bankFixCard"></div>
-  <div class="card" id="speechCard">
-    <h2>اسمع واتكلم <em>Listen & speak</em></h2>
-    <p class="muted">دوس اسمع تسمع النطق، وبعدين اتكلم وانت شايف إيه اللي طلع غلط بالكلمة. التقييم بيستخدم التعرف على الكلام بتاع المتصفح.</p>
-    <div id="spOutList" class="mt"></div>
-  </div>
-  <div class="card" id="exportCard"></div>
-  <div class="card" id="csvCard"></div>
-  <div class="card" id="starterCard"></div>
-  <div class="card" id="packsCard">
-    <h2>باقات إنجليزي الشغل <em>Work packs</em></h2>
-    <p class="muted">مجموعات جاهزة للستانداب، مراجعة الكود، الإيميلات، الانترفيو وكومنتات الكود. كل باقة بتنزل المحصلة بتصنيفها، والمكرر بيتخطى لوحده.</p>
-    <div id="packsOut" class="mt"></div>
-  </div>
-
   <div class="hero" id="bankListCard">
-    <div>
-      <h1>المحصلة <em>Word bank</em></h1>
-      <p>كل كلمة وجملة اتحفظت من الترجمة أو الذكاء الاصطناعي أو وضع الكتابة أو الاستيراد. فيها ترجمة ومثال وتصنيف، وبحث، وتصدير.</p>
+      <div>
+        <h1>المحصلة <em>Word bank</em></h1>
+        <p>كل كلمة وجملة اتحفظت من الترجمة أو الذكاء الاصطناعي أو وضع الكتابة أو الاستيراد. فيها ترجمة ومثال وتصنيف، وبحث، وتصدير.</p>
+      </div>
+      <div class="hero-stats" id="bankStats"></div>
     </div>
-    <div class="hero-stats" id="bankStats"></div>
-  </div>
+
+  <div class="card bank-tools" id="bankTools">
+      <div class="row wrap gap">
+        <input class="input grow" id="bankSearch" type="search" placeholder="ابحث في العربي أو الإنجليزي…">
+        <select class="input" id="bankKind">
+          <option value="">كل الأنواع</option>
+          <option value="word">كلمة / Word</option>
+          <option value="phrase">عبارة / Phrase</option>
+          <option value="sentence">جملة / Sentence</option>
+          <option value="story">قصة / Story</option>
+        </select>
+        <select class="input" id="bankCat"><option value="">كل التصنيفات</option></select>
+        <label class="switch"><input type="checkbox" id="bankStar"><span></span>المفضلة بس</label>
+        <button class="btn" id="bankAdd">+ إضافة يدوية</button>
+      </div>
+      <div class="row between mt">
+        <div class="status" id="bankStatus"></div>
+        <div class="row gap">
+          <button class="btn sm" id="exportJson">تصدير JSON</button>
+          <button class="btn sm" id="exportCsv">تصدير CSV</button>
+          <button class="btn sm" id="importBtn">استيراد ملف</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </div>
 
   <div class="card span2" id="genCard">
-    <div class="plan-head">
-      <span class="plan-title">توليد بضغطة <em>One-tap generate</em></span>
-      <span class="pill" id="genBadge">بيتأكد من المفتاح…</span>
-    </div>
-    <p class="muted">اختار النوع واضغط «ولّد»: الذكاء الاصطناعي بيكتب كلمات أو جمل أو عبارات أو قصة قصيرة بمفتاحك انت، بالعربي والإنجليزي مع بعض. اللي يعجبك علّم عليه واحفظه في المحصلة من نفس الشاشة.</p>
-    <div class="row wrap gap" id="genKinds">
-      <button class="btn on primary" data-gen-kind="word">كلمات <em>Words</em></button>
-      <button class="btn" data-gen-kind="sentence">جمل <em>Sentences</em></button>
-      <button class="btn" data-gen-kind="phrase">عبارات <em>Phrases</em></button>
-      <button class="btn" data-gen-kind="story">قصة <em>Story</em></button>
-    </div>
-    <div class="row wrap gap mt">
-      <select class="input" id="genLevel">
-        <option value="مبتدئ خالص">مبتدئ خالص</option>
-        <option value="مبتدئ">مبتدئ</option>
-        <option value="مبتدئ متقدم">مبتدئ متقدم</option>
-      </select>
-      <span id="genCountWrap">
-        <select class="input" id="genCount">
-          <option value="5">٥ عناصر</option>
-          <option value="8">٨ عناصر</option>
-          <option value="10">١٠ عناصر</option>
+      <div class="plan-head">
+        <span class="plan-title">توليد بضغطة <em>One-tap generate</em></span>
+        <span class="pill" id="genBadge">بيتأكد من المفتاح…</span>
+      </div>
+      <p class="muted">اختار النوع واضغط «ولّد»: الذكاء الاصطناعي بيكتب كلمات أو جمل أو عبارات أو قصة قصيرة بمفتاحك انت، بالعربي والإنجليزي مع بعض. اللي يعجبك علّم عليه واحفظه في المحصلة من نفس الشاشة.</p>
+      <div class="row wrap gap" id="genKinds">
+        <button class="btn on primary" data-gen-kind="word">كلمات <em>Words</em></button>
+        <button class="btn" data-gen-kind="sentence">جمل <em>Sentences</em></button>
+        <button class="btn" data-gen-kind="phrase">عبارات <em>Phrases</em></button>
+        <button class="btn" data-gen-kind="story">قصة <em>Story</em></button>
+      </div>
+      <div class="row wrap gap mt gen-controls">
+        <select class="input" id="genLevel">
+          <option value="مبتدئ خالص">مبتدئ خالص</option>
+          <option value="مبتدئ">مبتدئ</option>
+          <option value="مبتدئ متقدم">مبتدئ متقدم</option>
         </select>
-      </span>
-      <input class="input grow" id="genTopic" placeholder="موضوع اختياري: شغل، سفر، مطعم، أسرة…">
-      <button class="btn primary" id="genRun">ولّد <em>Generate</em></button>
-    </div>
-    <div class="status mt" id="genStatus"></div>
-    <div id="genOut" class="gen-list"></div>
-    <div class="row wrap gap mt" id="genActions" hidden>
-      <button class="btn primary" id="genSaveAll">احفظ المعلّم في المحصلة</button>
-      <button class="btn" id="genToggleAll">تحديد الكل</button>
-      <span class="pill" id="genPicked"></span>
-    </div>
-  </div>
-
-  <div class="card import-card">
-    <h2>استيراد جمل وكلمات بلصق JSON <em>Paste JSON</em></h2>
-    <p class="muted">الصق النص هنا مباشرة — تصدير الأداة نفسه، أو مصفوفة <code dir="ltr">[{ "en": "apple", "ar": "تفاحة" }]</code>، أو <code dir="ltr">{ "apple": "تفاحة" }</code>، أو <code dir="ltr">word / translation</code>. هتشوف معاينة وعدد قبل ما يتضاف، والمكرر بيتخطى لوحده.</p>
-    <textarea id="pasteBox" dir="ltr" rows="6" spellcheck="false" placeholder='[{"en":"apple","ar":"تفاحة"},{"word":"book","translation":"كتاب"}]'></textarea>
-    <div class="row wrap gap mt">
-      <button class="btn primary" id="pastePreview">معاينة <em>Preview</em></button>
-      <button class="btn" id="pasteFormat">ترتيب النص</button>
-      <button class="btn" id="pasteSample">حط مثال</button>
-      <button class="btn" id="pasteClear">مسح</button>
-      <button class="btn" id="pasteFile">من ملف</button>
-      <input type="file" id="pasteFileInput" accept=".json,application/json,.txt,text/plain" hidden>
-    </div>
-    <div id="pasteOut" class="paste-out"></div>
-  </div>
-
-  <div class="card">
-    <div class="row wrap gap">
-      <input class="input grow" id="bankSearch" type="search" placeholder="ابحث في العربي أو الإنجليزي…">
-      <select class="input" id="bankKind">
-        <option value="">كل الأنواع</option>
-        <option value="word">كلمة / Word</option>
-        <option value="phrase">عبارة / Phrase</option>
-        <option value="sentence">جملة / Sentence</option>
-        <option value="story">قصة / Story</option>
-      </select>
-      <select class="input" id="bankCat"><option value="">كل التصنيفات</option></select>
-      <label class="switch"><input type="checkbox" id="bankStar"><span></span>المفضلة بس</label>
-      <button class="btn" id="bankAdd">+ إضافة يدوية</button>
-    </div>
-    <div class="row between mt">
-      <div class="status" id="bankStatus"></div>
-      <div class="row gap">
-        <button class="btn sm" id="exportJson">تصدير JSON</button>
-        <button class="btn sm" id="exportCsv">تصدير CSV</button>
-        <button class="btn sm" id="importBtn">استيراد ملف</button>
-        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <span id="genCountWrap">
+          <select class="input" id="genCount">
+            <option value="5">٥ عناصر</option>
+            <option value="8">٨ عناصر</option>
+            <option value="10">١٠ عناصر</option>
+          </select>
+        </span>
+        <input class="input grow" id="genTopic" placeholder="موضوع اختياري: شغل، سفر، مطعم، أسرة…">
+        <button class="btn primary" id="genRun">ولّد <em>Generate</em></button>
+      </div>
+      <div class="status mt" id="genStatus"></div>
+      <div id="genOut" class="gen-list"></div>
+      <div class="row wrap gap mt" id="genActions" hidden>
+        <button class="btn primary" id="genSaveAll">احفظ المعلّم في المحصلة</button>
+        <button class="btn" id="genToggleAll">تحديد الكل</button>
+        <span class="pill" id="genPicked"></span>
       </div>
     </div>
-  </div>
-
-  <div class="card bulk-card" id="bulkCard">
-    <h2>تعديل دفعي <em>Bulk</em></h2>
-    <p class="muted">اختار كلمات من القايمة تحت (العلامة جنب كل كلمة)، وبعدها «ترجمة دفعية» تملأ العربي، أو «تصحيح دفعي» تصلّح الإنجليزي والعربي. مفيش حاجة بتتحفظ قبل ما تشوف المعاينة وتوافق، والكلمة اللي عدّلتها بإيدك مش بتتغيّر غير لو علّمت عليها بنفسك.</p>
-    <div class="row wrap gap">
-      <label class="switch"><input type="checkbox" id="bulkAll"><span></span>تحديد المعروض</label>
-      <button class="btn sm" id="bulkAllEvery">تحديد المحصلة كلها</button>
-      <button class="btn sm" id="bulkNone">مسح التحديد</button>
-      <span class="pill" id="bulkCount">مفيش تحديد</span>
-      <button class="btn primary" id="bulkTranslate">ترجمة دفعية</button>
-      <button class="btn" id="bulkCorrect">تصحيح دفعي</button>
-    </div>
-    <div class="bulk-progress" id="bulkProgress" hidden>
-      <div class="bulk-bar"><i id="bulkBar"></i></div>
-      <div class="row between mt">
-        <span class="status" id="bulkProgressText"></span>
-        <button class="btn sm" id="bulkStop">وقّف</button>
-      </div>
-    </div>
-    <div id="bulkPreview" class="bulk-preview" hidden></div>
-  </div>
-
-  <div class="card" id="dupesCard">
-    <div class="row between wrap">
-      <h2>كلمات مكررة <em>Duplicates</em></h2>
-      <div class="row gap wrap">
-        <button class="btn sm" id="dupesFind">دوّر على المكرر</button>
-        <button class="btn sm primary" id="dupesRemoveAll" hidden>امسح كل المكرر</button>
-      </div>
-    </div>
-    <p class="muted">بيجمّع العناصر اللي إنجليزيها واحد بعد تجاهل الحروف الكبيرة والمسافات والعلامات، والعربي بعد توحيد الهمزات والتاء المربوطة والألف المقصورة. بتختار النسخة اللي تفضل وتمسح الباقي، وفيه تراجع.</p>
-    <div id="dupesOut" class="dupes-out"></div>
-  </div>
 
   <div id="bankList" class="bank-list"></div>
+
   <div class="empty" id="bankEmpty" hidden>المحصلة فاضية لسه. اترجم حاجة أو ولّد جملة، وهتلاقيها هنا.</div>
+
+  <div class="card bulk-card" id="bulkCard">
+      <h2>تعديل دفعي <em>Bulk</em></h2>
+      <p class="muted">اختار كلمات من القايمة تحت (العلامة جنب كل كلمة)، وبعدها «ترجمة دفعية» تملأ العربي، أو «تصحيح دفعي» تصلّح الإنجليزي والعربي. مفيش حاجة بتتحفظ قبل ما تشوف المعاينة وتوافق، والكلمة اللي عدّلتها بإيدك مش بتتغيّر غير لو علّمت عليها بنفسك.</p>
+      <div class="row wrap gap">
+        <label class="switch"><input type="checkbox" id="bulkAll"><span></span>تحديد المعروض</label>
+        <button class="btn sm" id="bulkAllEvery">تحديد المحصلة كلها</button>
+        <button class="btn sm" id="bulkNone">مسح التحديد</button>
+        <span class="pill" id="bulkCount">مفيش تحديد</span>
+        <button class="btn primary" id="bulkTranslate">ترجمة دفعية</button>
+        <button class="btn" id="bulkCorrect">تصحيح دفعي</button>
+      </div>
+      <div class="bulk-progress" id="bulkProgress" hidden>
+        <div class="bulk-bar"><i id="bulkBar"></i></div>
+        <div class="row between mt">
+          <span class="status" id="bulkProgressText"></span>
+          <button class="btn sm" id="bulkStop">وقّف</button>
+        </div>
+      </div>
+      <div id="bulkPreview" class="bulk-preview" hidden></div>
+    </div>
+
+  <div class="card" id="dupesCard">
+      <div class="row between wrap">
+        <h2>كلمات مكررة <em>Duplicates</em></h2>
+        <div class="row gap wrap">
+          <button class="btn sm" id="dupesFind">دوّر على المكرر</button>
+          <button class="btn sm primary" id="dupesRemoveAll" hidden>امسح كل المكرر</button>
+        </div>
+      </div>
+      <p class="muted">بيجمّع العناصر اللي إنجليزيها واحد بعد تجاهل الحروف الكبيرة والمسافات والعلامات، والعربي بعد توحيد الهمزات والتاء المربوطة والألف المقصورة. بتختار النسخة اللي تفضل وتمسح الباقي، وفيه تراجع.</p>
+      <div id="dupesOut" class="dupes-out"></div>
+    </div>
+
+  <div class="card import-card">
+      <h2>استيراد جمل وكلمات بلصق JSON <em>Paste JSON</em></h2>
+      <p class="muted">الصق النص هنا مباشرة — تصدير الأداة نفسه، أو مصفوفة <code dir="ltr">[{ "en": "apple", "ar": "تفاحة" }]</code>، أو <code dir="ltr">{ "apple": "تفاحة" }</code>، أو <code dir="ltr">word / translation</code>. هتشوف معاينة وعدد قبل ما يتضاف، والمكرر بيتخطى لوحده.</p>
+      <textarea id="pasteBox" dir="ltr" rows="6" spellcheck="false" placeholder='[{"en":"apple","ar":"تفاحة"},{"word":"book","translation":"كتاب"}]'></textarea>
+      <div class="row wrap gap mt">
+        <button class="btn primary" id="pastePreview">معاينة <em>Preview</em></button>
+        <button class="btn" id="pasteFormat">ترتيب النص</button>
+        <button class="btn" id="pasteSample">حط مثال</button>
+        <button class="btn" id="pasteClear">مسح</button>
+        <button class="btn" id="pasteFile">من ملف</button>
+        <input type="file" id="pasteFileInput" accept=".json,application/json,.txt,text/plain" hidden>
+      </div>
+      <div id="pasteOut" class="paste-out"></div>
+    </div>
+
+  <div class="card" id="starterCard"></div>
+
+  <div class="card" id="packsCard">
+      <h2>باقات إنجليزي الشغل <em>Work packs</em></h2>
+      <p class="muted">مجموعات جاهزة للستانداب، مراجعة الكود، الإيميلات، الانترفيو وكومنتات الكود. كل باقة بتنزل المحصلة بتصنيفها، والمكرر بيتخطى لوحده.</p>
+      <div id="packsOut" class="mt"></div>
+    </div>
+
+  <div class="card" id="csvCard"></div>
+
+  <div class="card" id="exportCard"></div>
+
+  <div class="card" id="speechCard">
+      <h2>اسمع واتكلم <em>Listen & speak</em></h2>
+      <p class="muted">دوس اسمع تسمع النطق، وبعدين اتكلم وانت شايف إيه اللي طلع غلط بالكلمة. التقييم بيستخدم التعرف على الكلام بتاع المتصفح.</p>
+      <div id="spOutList" class="mt"></div>
+    </div>
+
+  <div class="card" id="bankFixCard"></div>
 </section>
 
 <!-- ============ AI ============ -->

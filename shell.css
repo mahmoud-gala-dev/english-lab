@@ -792,3 +792,12 @@ select.input{appearance:none; background-image:linear-gradient(45deg,transparent
 #strip .w:hover{background:color-mix(in srgb, var(--ac) 22%, transparent); box-shadow:0 0 0 2px color-mix(in srgb, var(--ac) 35%, transparent); border-radius:6px}
 #strip .w.wnext{outline:2px dashed color-mix(in srgb, var(--ac2) 60%, transparent); outline-offset:2px; border-radius:6px}
 .pill.tiny{font-size:.68rem; padding:1px 7px; line-height:1.6}
+
+/* ---- المحصلة uses the whole screen: a wide workspace, not a narrow column ---- */
+@media (min-width:1024px){
+  html[data-view="bank"] main,
+  html[data-view="bank"] #subTabs,
+  html[data-view="bank"] .secbar{
+    max-width:min(1880px, calc(100vw - var(--rail) - 40px)); width:auto;
+  }
+}

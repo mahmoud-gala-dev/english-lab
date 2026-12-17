@@ -1354,3 +1354,51 @@ body.kb-open{padding-bottom:250px}
 .mtg-out{display:grid; gap:10px}
 .mtg-out:empty{display:none}
 .mtg-out .mt{font-size:.98rem; line-height:1.9}
+
+/* ---- المحصلة: a full-width workspace, the list is the main area ---- */
+@media (min-width:1024px){
+  #view-bank.on > .card{margin-bottom:0}
+  #view-bank.on{
+    display:grid; grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:16px; column-count:auto; align-items:start;
+  }
+  #view-bank.on > .card, #view-bank.on > .hero{
+    display:block; width:auto; margin:0; break-inside:auto; column-span:none;
+  }
+  #view-bank.on > #bankListCard, #view-bank.on > .bank-tools, #view-bank.on > #genCard,
+  #view-bank.on > #bankList, #view-bank.on > #bankEmpty,
+  #view-bank.on > #bulkCard, #view-bank.on > #dupesCard{grid-column:1 / -1}
+  #view-bank.on > .import-card, #view-bank.on > #starterCard, #view-bank.on > #packsCard,
+  #view-bank.on > #csvCard, #view-bank.on > #exportCard, #view-bank.on > #speechCard,
+  #view-bank.on > #bankFixCard{grid-column:span 6}
+}
+@media (min-width:1600px){
+  #view-bank.on > .import-card{grid-column:span 7}
+  #view-bank.on > #starterCard{grid-column:span 5}
+}
+/* rows that scan and act well: fill the width in comfortable columns */
+.bank-list{grid-template-columns:1fr}
+@media (min-width:1100px){
+  .bank-list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; align-items:start}
+}
+.entry{padding:14px 16px; gap:8px}
+.entry-en{font-size:1.05rem}
+.entry-ar{font-size:1rem}
+/* the search and filters stay in reach while the list scrolls */
+@media (min-width:1024px){
+  .bank-tools{
+    position:sticky; top:calc(var(--topbar) + 58px); z-index:20;
+    background:color-mix(in srgb,var(--card) 94%, transparent); backdrop-filter:blur(10px);
+  }
+}
+#bankTools #bankSearch{flex:1; min-width:220px}
+#bankListCard .hero-stats{margin-inline-start:auto}
+@media (min-width:1100px){ #bankListCard .hero-stats .st{min-width:104px} }
+
+/* the generate panel: one control line that reads left to right, button at the end */
+@media (min-width:900px){
+  #genCard .gen-controls{display:grid; grid-template-columns:auto auto minmax(200px,1fr) auto; align-items:center; gap:10px}
+  #genCard .gen-controls #genTopic{width:100%}
+  #genCard .gen-controls #genRun{justify-self:end; min-width:150px; padding-block:12px}
+}
+#genCard .gen-list:not(:empty){margin-top:14px}
