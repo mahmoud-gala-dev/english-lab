@@ -82,7 +82,7 @@ export async function checkReminder() {
   c.last = today;
   store.save();
   const dueCount = Object.values(store.state.srs || {}).filter((s) => s && s.due && s.due <= today).length;
-  const body = dueCount ? `${dueCount} عنصر مستني مراجعة النهاردة` : 'خمس دقايق مراجعة تفرق كتير';
+  const body = dueCount ? `${dueCount} عنصر مستحق مراجعة النهاردة` : 'خمس دقايق مراجعة تفرق كتير';
   try {
     const reg = await navigator.serviceWorker?.getRegistration();
     if (reg && reg.showNotification) {

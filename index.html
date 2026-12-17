@@ -17,6 +17,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="theme.css">
+<script>
+/* paint the right mode before the first frame: system by default, his choice when he set one */
+(function(){try{
+  var raw=localStorage.getItem('englishlab.v1');
+  var st=raw?JSON.parse(raw):{};
+  var pref=(st.settings&&st.settings.theme)||'system';
+  var dark=pref==='dark'||(pref==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  var r=document.documentElement;
+  r.dataset.theme=dark?'dark':'light'; r.dataset.themePref=pref;
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content',dark?'#0B0E14':'#E9EEF7');
+}catch(e){}})();
+</script>
 </head>
 <body>
   <div class="bg-art" id="bgArt" aria-hidden="true"></div>
@@ -43,9 +57,14 @@
       <div class="hud-xpbar"><i id="hudXpFill"></i></div>
       <div class="hud-xptext" id="hudXpText">0 / 60</div>
     </div>
-    <div class="hud-chip" id="hudStreak" title="أيام متتالية">🔥 <b>0</b></div>
+    <div class="hud-chip" id="hudStreak" title="يوم متتالي">🔥 <b>0</b></div>
     <div class="hud-hearts" id="hudHearts"></div>
-    <button class="btn icon" id="themeBtn" title="الوضع الليلي / النهاري" data-lbl="ليلي">🌙</button>
+    <div class="theme-seg" id="themeSeg" role="group" aria-label="الوضع">
+      <button type="button" data-theme-set="system" title="حسب النظام" aria-label="حسب النظام">◐</button>
+      <button type="button" data-theme-set="light" title="نهاري" aria-label="نهاري">☀️</button>
+      <button type="button" data-theme-set="dark" title="ليلي" aria-label="ليلي">🌙</button>
+    </div>
+    <button class="btn icon" id="themeBtn" title="الوضع الليلي / النهاري" data-lbl="ليلي" hidden>🌙</button>
     <button class="btn icon" id="fontBtn" title="حجم الخط" data-lbl="الخط">A±</button>
     <button class="btn icon" id="soundBtn" title="الصوت" data-lbl="الصوت">🔊</button>
     <button class="btn icon" id="kbBtn" title="كيبورد على الشاشة" data-lbl="كيبورد">⌨️</button>
@@ -651,7 +670,14 @@
   <div class="card">
     <h2>الشكل <em>Look</em></h2>
     <div class="row wrap gap">
-      <button class="btn" id="themeBtn2">تبديل الوضع الليلي / النهاري</button>
+      <div class="field">
+        <span>الوضع</span>
+        <div class="theme-seg" id="themeSeg2" role="group" aria-label="الوضع">
+          <button type="button" data-theme-set="system">حسب النظام</button>
+          <button type="button" data-theme-set="light">نهاري</button>
+          <button type="button" data-theme-set="dark">ليلي</button>
+        </div>
+      </div>
       <label class="field grow">
         <span>حجم الخط: <b id="fontVal">100%</b></span>
         <input type="range" id="fontRange" min="90" max="130" step="5" value="100">

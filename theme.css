@@ -1,0 +1,251 @@
+/* theme.css — the design language for English Lab in both modes.
+   Loaded last on purpose: it owns the tokens and the OS chrome, and it overrides
+   nothing functional — every selector here is a surface, a border, a shadow or a
+   colour. Modules keep their own rules and inherit the tokens.
+
+   Tokens come in two families:
+     --bg/--card/--tx…   the legacy names every module already uses
+     --os-…              the chrome: wallpaper, glass, window, rail, dock
+   One mode block per theme; nothing below hard-codes a colour. */
+
+/* ===================== tokens: dark (default) ===================== */
+html[data-theme="dark"]{
+  --bg:#0B0E14; --bg2:#0E131C;
+  --card:#11151F; --card2:#161C28;
+  --bd:#232B3A; --line:#1D2432; --line2:#2A3346;
+  --panel:#0E131E; --panel2:#131A28;
+  --tx:#E8ECF6; --mu:#8B94A8;
+  --ac:#6C8CFF; --ac2:#2ED3C6;
+  --ok:#3DDC97; --bad:#FF6B7F; --warn:#FFB454;
+  --shadow:0 22px 60px rgba(0,0,0,.55);
+
+  --os-wall-1:#080B11; --os-wall-2:#0A0E16; --os-wall-3:#070A10;
+  --os-glow-1:rgba(74,104,255,.16); --os-glow-2:rgba(20,190,170,.10);
+  --os-grid:rgba(255,255,255,.035);
+  --os-top:rgba(12,16,24,.82);
+  --os-rail:rgba(13,17,25,.92); --os-rail-line:rgba(255,255,255,.07);
+  --os-win:rgba(17,21,31,.92); --os-win-line:rgba(255,255,255,.08);
+  --os-win-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+  --os-glass:rgba(18,23,33,.72); --os-glass-line:rgba(255,255,255,.12);
+  --os-glass-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.10);
+  --os-hover:rgba(255,255,255,.07);
+  --os-scrim:rgba(8,11,17,.86);
+  --os-name-shadow:0 1px 6px rgba(0,0,0,.75);
+  --os-art-shadow:0 14px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.28);
+  --os-tile-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+/* ===================== tokens: light ===================== */
+html[data-theme="light"]{
+  --bg:#E9EEF7; --bg2:#F2F5FB;
+  --card:#FFFFFF; --card2:#F4F7FC;
+  --bd:#DFE5F0; --line:#E6EAF3; --line2:#D3DBEA;
+  --panel:#FFFFFF; --panel2:#F7F9FF;
+  --tx:#111827; --mu:#5B6478;
+  --ac:#3B5BFD; --ac2:#0E9A9A;
+  --ok:#0D9B66; --bad:#D92742; --warn:#A86400;
+  --shadow:0 18px 40px rgba(23,34,66,.10);
+
+  --os-wall-1:#E9EEF7; --os-wall-2:#F6F8FC; --os-wall-3:#EDF1F9;
+  --os-glow-1:rgba(59,91,253,.10); --os-glow-2:rgba(14,154,154,.08);
+  --os-grid:rgba(24,38,72,.045);
+  --os-top:rgba(255,255,255,.86);
+  --os-rail:rgba(255,255,255,.94); --os-rail-line:#E2E7F1;
+  --os-win:#FFFFFF; --os-win-line:#E2E7F1;
+  --os-win-shadow:0 22px 50px rgba(23,34,66,.10), 0 1px 0 rgba(255,255,255,.9) inset;
+  --os-glass:rgba(255,255,255,.86); --os-glass-line:#DCE3F0;
+  --os-glass-shadow:0 20px 44px rgba(23,34,66,.14), inset 0 1px 0 rgba(255,255,255,.9);
+  --os-hover:rgba(24,38,72,.06);
+  --os-scrim:rgba(233,238,247,.92);
+  --os-name-shadow:none;
+  --os-art-shadow:0 10px 22px rgba(23,34,66,.18), inset 0 1px 0 rgba(255,255,255,.45);
+  --os-tile-shadow:0 6px 14px rgba(23,34,66,.16), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+/* ===================== the wallpaper ===================== */
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(920px 540px at 92% -12%, var(--os-glow-1), transparent 62%),
+    radial-gradient(820px 500px at 2% 104%, var(--os-glow-2), transparent 64%),
+    repeating-linear-gradient(0deg, var(--os-grid) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, var(--os-grid) 0 1px, transparent 1px 34px),
+    linear-gradient(168deg, var(--os-wall-1) 0%, var(--os-wall-2) 46%, var(--os-wall-3) 100%) fixed;
+  background-attachment:fixed;
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(880px 520px at 94% -14%, var(--os-glow-1), transparent 62%),
+    radial-gradient(760px 480px at 0% 106%, var(--os-glow-2), transparent 64%),
+    repeating-linear-gradient(0deg, var(--os-grid) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, var(--os-grid) 0 1px, transparent 1px 34px),
+    linear-gradient(160deg, var(--os-wall-1) 0%, var(--os-wall-2) 48%, var(--os-wall-3) 100%) fixed;
+  background-attachment:fixed;
+}
+/* the old painted backdrop art is replaced by the wallpaper above */
+body > .bg-art{opacity:.28}
+html[data-theme="light"] body > .bg-art{opacity:.12}
+
+/* ===================== top bar ===================== */
+.top{
+  background:var(--os-top);
+  border-bottom:1px solid var(--os-rail-line);
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset;
+  backdrop-filter:blur(20px) saturate(1.15);
+  -webkit-backdrop-filter:blur(20px) saturate(1.15);
+}
+html[data-theme="light"] .top{box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 8px 22px rgba(23,34,66,.06)}
+.top .btn.icon{background:color-mix(in srgb, var(--card) 70%, transparent); border-color:var(--bd)}
+.top .btn.icon:hover{background:color-mix(in srgb, var(--ac) 12%, var(--card)); border-color:var(--ac)}
+
+/* the mode switch: system / light / dark */
+.theme-seg{
+  display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:11px;
+  background:color-mix(in srgb, var(--card2) 88%, transparent); border:1px solid var(--bd);
+}
+.theme-seg button{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:grid; place-items:center; width:30px; height:26px; border:0; cursor:pointer;
+  border-radius:8px; background:transparent; color:var(--mu); font-size:.82rem; line-height:1;
+  transition:background .16s ease, color .16s ease;
+}
+.theme-seg button:hover{color:var(--tx); background:var(--os-hover)}
+.theme-seg button.on{
+  background:color-mix(in srgb, var(--ac) 18%, var(--card));
+  color:var(--tx); box-shadow:0 1px 0 rgba(255,255,255,.14) inset;
+}
+html[data-theme="light"] .theme-seg button.on{background:var(--ac); color:#fff; box-shadow:0 2px 8px rgba(59,91,253,.28)}
+
+/* ===================== the sidebar ===================== */
+.rail{
+  background:var(--os-rail);
+  border-inline-end:1px solid var(--os-rail-line);
+  box-shadow:1px 0 24px rgba(0,0,0,.18);
+  backdrop-filter:blur(22px) saturate(1.1);
+  -webkit-backdrop-filter:blur(22px) saturate(1.1);
+}
+html[data-theme="light"] .rail{box-shadow:1px 0 26px rgba(23,34,66,.07)}
+.rail-item:hover{background:var(--os-hover)}
+.rail-item.on{
+  background:color-mix(in srgb, var(--ac) 16%, transparent);
+  border-color:color-mix(in srgb, var(--ac) 30%, transparent);
+}
+.rail-group > span{color:color-mix(in srgb, var(--mu) 88%, transparent)}
+.rail-foot{border-top:1px solid var(--os-rail-line)}
+.rail{padding-block:12px}
+.rail-scroll{min-height:0; padding-block-end:4px}
+
+/* ===================== the window ===================== */
+@media (min-width:1024px){
+  /* the whole work area is one window: title bar, sub-tabs and content share
+     the frame instead of being three loose panels */
+  main{
+    margin-top:16px; padding:0; overflow:hidden;
+    background:var(--os-win); border:1px solid var(--os-win-line);
+    border-radius:var(--r-xl); box-shadow:var(--os-win-shadow);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+  }
+  /* the desktop itself is not a window */
+  html[data-view="launcher"] main{
+    background:transparent; border:0; box-shadow:none; border-radius:0;
+    overflow:visible; margin-top:0; backdrop-filter:none;
+  }
+  /* these live inside the window now, so the old "offset past the sidebar"
+     margins have to go — that offset is what made the title bar and the
+     sub-tabs stop halfway across the window */
+  main > .secbar, main > #subTabs{
+    margin-inline:0; margin-block:0; width:auto; max-width:none;
+  }
+  .secbar{
+    background:transparent; border:0; border-bottom:1px solid var(--os-win-line);
+    box-shadow:none; border-radius:0; padding:11px 16px;
+  }
+  #subTabs{
+    background:color-mix(in srgb, var(--card2) 85%, transparent);
+    border:0; border-bottom:1px solid var(--os-win-line); padding:9px 16px;
+    width:auto; max-width:none; margin-inline:0; align-self:stretch;
+  }
+  #subTabs .sub-tabs{padding-bottom:0}
+  main > .view.on{
+    background:transparent; border:0; box-shadow:none; border-radius:0;
+    padding:18px 18px 6px; margin:0; animation:none;
+  }
+  main > .view.on:not(#view-launcher){min-height:0}
+  /* the window ends where its content ends; the dock keeps its own space */
+  body{padding-bottom:112px}
+  main{padding-bottom:0}
+}
+
+/* ===================== the dock ===================== */
+.dock{
+  background:var(--os-glass);
+  border:1px solid var(--os-glass-line);
+  box-shadow:var(--os-glass-shadow);
+  backdrop-filter:blur(24px) saturate(1.25);
+  -webkit-backdrop-filter:blur(24px) saturate(1.25);
+}
+.dock-sep{background:var(--os-glass-line)}
+.dock-app:hover{background:var(--os-hover)}
+.dock-app.on::after{background:var(--ac); box-shadow:0 0 8px color-mix(in srgb,var(--ac) 70%, transparent)}
+.dock-art{box-shadow:var(--os-tile-shadow)}
+.dock-tip{background:var(--card2); border-color:var(--bd); color:var(--tx); box-shadow:var(--shadow)}
+.dock-scrim{background:linear-gradient(to top, var(--os-scrim) 34%, transparent)}
+
+/* ===================== the desktop ===================== */
+.desk{min-height:0}
+.desk-bar{border-bottom:1px solid var(--os-rail-line)}
+.desk-brand i{box-shadow:var(--os-tile-shadow)}
+.dico:hover, .dico:focus-visible{background:var(--os-hover)}
+.dico-art{box-shadow:var(--os-art-shadow)}
+.dico-name{text-shadow:var(--os-name-shadow); color:var(--tx)}
+.dw{background:color-mix(in srgb, var(--card) 86%, transparent); border:1px solid var(--bd); box-shadow:var(--shadow)}
+
+/* ===================== the small leftovers of the old look ===================== */
+/* the guided tour: a themed popover, not the old outlined card */
+.tour-box{
+  background:var(--card); border:1px solid color-mix(in srgb, var(--ac) 40%, var(--bd));
+  border-radius:var(--r-lg); box-shadow:var(--shadow); color:var(--tx);
+}
+.tour-box .tour-step{color:var(--ac)}
+.tour-target{outline:2px solid var(--ac); outline-offset:3px; border-radius:14px}
+/* toasts, modals, sheets, palette, context menu */
+.toast{background:var(--ok); color:#04231a; box-shadow:var(--shadow); border:1px solid color-mix(in srgb,#000 10%, transparent)}
+html[data-theme="light"] .toast{background:var(--ok); color:#fff}
+.toast.bad{background:var(--bad); color:#fff}
+.modal{background:color-mix(in srgb, var(--os-wall-1) 62%, transparent)}
+.modal-card,.sheet,.palette,.ctx,.levelup .lu-card{background:var(--card); border-color:var(--bd); box-shadow:var(--shadow); color:var(--tx)}
+.ctx{background:var(--card); border:1px solid var(--bd); box-shadow:var(--shadow)}
+.levelup{background:color-mix(in srgb, var(--os-wall-1) 78%, transparent)}
+.sheet-wrap,.palette-wrap{background:color-mix(in srgb, var(--os-wall-1) 55%, transparent)}
+/* the light mode gets a real shadow instead of the white inset line */
+html[data-theme="light"] .card{box-shadow:0 1px 2px rgba(23,34,66,.05), var(--shadow)}
+html[data-theme="light"] .btn{background:var(--card2); border-color:var(--bd); color:var(--tx)}
+html[data-theme="light"] .btn:hover{background:color-mix(in srgb, var(--ac) 10%, #fff); border-color:color-mix(in srgb, var(--ac) 45%, var(--bd))}
+html[data-theme="light"] .sub-tab{background:var(--card2)}
+html[data-theme="light"] .pill, html[data-theme="light"] .tag{background:var(--card2)}
+html[data-theme="light"] .input, html[data-theme="light"] input, html[data-theme="light"] textarea, html[data-theme="light"] select{background:var(--card2); color:var(--tx)}
+
+/* focus, selection, scrollbars: themed once for the whole app */
+:focus-visible{outline:2px solid color-mix(in srgb, var(--ac) 85%, transparent); outline-offset:2px}
+::selection{background:color-mix(in srgb, var(--ac) 28%, transparent); color:var(--tx)}
+*{scrollbar-color:color-mix(in srgb, var(--mu) 45%, transparent) transparent; scrollbar-width:thin}
+::-webkit-scrollbar{width:10px; height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb, var(--mu) 40%, transparent); border-radius:99px; border:2px solid transparent; background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--mu) 62%, transparent); background-clip:content-box}
+
+/* a toast must never land behind the dock */
+@media (min-width:1024px){
+  .toast{bottom:98px}
+}
+
+/* phone: the tab bar and the sheets follow the same tokens */
+@media (max-width:1023px){
+  /* the three-state switch would push the phone bar past the screen edge;
+     on a phone the mode lives in the settings card and the quick sheet */
+  .top .theme-seg{display:none}
+  .top{max-width:100%; overflow:hidden}
+  body{padding-bottom:0}
+  .top{background:var(--os-top)}
+  .mnav, .tabbar{background:var(--os-glass); border-color:var(--os-glass-line)}
+}

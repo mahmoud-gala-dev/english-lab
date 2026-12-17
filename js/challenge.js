@@ -47,7 +47,7 @@ export function telegramSummary() {
   lines.push(`• متوسط الدقة: ${s.avg}% · نقاط الأسبوع: ${s.xpWeek}`);
   lines.push(`• أيام نشطة: ${grid.filter((d) => d.n > 0).length} من 7`);
   if (s.weak.length) lines.push(`• أكتر حاجة بتتكرر في غلطاتك: ${s.weak.slice(0, 4).map(([w, n]) => `${w} (${n})`).join(' · ')}`);
-  if (s.due) lines.push(`• مستني مراجعة دلوقتي: ${s.due}`);
+  if (s.due) lines.push(`• مستحق مراجعة دلوقتي: ${s.due}`);
   lines.push(`• خطة الأسبوع الجاي: ${(s.weak.length ? 'ثبّت الكلمات اللي بتتكرر، ' : '')}${s.results < g ? `كمّل ${g} جلسات على الأقل، ` : 'كمّل على نفس الإيقاع، '}وخلّي المراجعة قبل أي جديد.`);
   return lines.join('\n');
 }

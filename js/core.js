@@ -49,7 +49,7 @@ const DEFAULT_GAME = {
 const DEFAULT = {
   version: 2,
   settings: {
-    theme: 'dark',
+    theme: 'system',   /* system | light | dark — system follows prefers-color-scheme */
     fontScale: 1,
     autoSave: true,
     sound: true,
@@ -463,10 +463,45 @@ export function toast(msg, kind) {
 }
 
 /* ---------- theme / font ---------- */
+/** The mode actually painted: his pick, or what the system asks for. */
+export function resolvedTheme() {
+  const pref = (store.state.settings && store.state.settings.theme) || 'system';
+  if (pref === 'light' || pref === 'dark') return pref;
+  try { return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  catch (e) { return 'dark'; }
+}
+
 export function applyTheme() {
   const s = store.state.settings;
-  document.documentElement.dataset.theme = s.theme;
-  document.documentElement.style.setProperty('--fs', s.fontScale || 1);
+  const pref = s.theme === 'light' || s.theme === 'dark' ? s.theme : 'system';
+  const mode = resolvedTheme();
+  const root = document.documentElement;
+  root.dataset.theme = mode;
+  root.dataset.themePref = pref;
+  root.style.setProperty('--fs', s.fontScale || 1);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', mode === 'dark' ? '#0B0E14' : '#E9EEF7');
   const btn = document.getElementById('themeBtn');
-  if (btn) btn.textContent = s.theme === 'dark' ? '🌙' : '☀️';
+  if (btn) btn.textContent = mode === 'dark' ? '🌙' : '☀️';
+  document.querySelectorAll('[data-theme-set]').forEach((b) => {
+    const on = (b.dataset.themeSet || 'system') === pref;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+/** Set the preference (system | light | dark) and repaint. */
+export function setTheme(pref) {
+  store.state.settings.theme = pref === 'light' || pref === 'dark' ? pref : 'system';
+  store.save();
+  applyTheme();
+}
+
+/** Cycle system → light → dark, for the keyboard shortcut and the sheet row. */
+export function cycleTheme() {
+  const order = ['system', 'light', 'dark'];
+  const cur = store.state.settings.theme || 'system';
+  const next = order[(order.indexOf(cur) + 1) % order.length];
+  setTheme(next);
+  return next;
 }

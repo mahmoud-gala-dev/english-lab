@@ -1,10 +1,11 @@
 /* English Lab service worker — offline shell, network-first for the app files */
-const CACHE = 'english-lab-v73';
+const CACHE = 'english-lab-v74';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './shell.css',
+  './theme.css',
   './icon.svg',
   './manifest.webmanifest',
   './js/app.js',

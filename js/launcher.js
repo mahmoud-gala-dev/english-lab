@@ -100,11 +100,11 @@ export function renderLauncher() {
         <aside class="desk-widgets">
           <div class="dw dw-hello">
             <b>أهلاً يا محمود</b>
-            <p>${bank.length ? `${bank.length} عنصر في محصلتك${due ? ` · ${due} مستني مراجعة النهاردة` : ''}` : 'المحصلة فاضية — ابدأ بمحتوى جاهز أو ترجم كلمة.'}</p>
+            <p>${bank.length ? `${bank.length} عنصر في محصلتك${due ? ` · ${due} مستحق مراجعة النهاردة` : ''}` : 'المحصلة فاضية — ابدأ بمحتوى جاهز أو ترجم كلمة.'}</p>
             <div class="home-stats">
-              ${statChip('أيام متتالية', streak, 'سلسلة')}
+              ${statChip('يوم متتالي', streak, 'سلسلة')}
               ${statChip('مستواك', level, 'مستوى')}
-              ${statChip('مستني مراجعة', due, 'النهاردة')}
+              ${statChip('مستحق مراجعة', due, 'النهاردة')}
               ${statChip('في المحصلة', bank.length, 'عنصر')}
             </div>
           </div>

@@ -1,7 +1,7 @@
 // app.js — views and wiring
 import {
   store, addToBank, findDuplicate, recordMistake, bankStats, normAr, normEn, tokenize, compareWords, esc, speak, toast,
-  loadVoices, englishVoices, applyTheme, exportJSON, exportCSV, importJSON, detectLang, sameWord,
+  loadVoices, englishVoices, applyTheme, setTheme, cycleTheme, exportJSON, exportCSV, importJSON, detectLang, sameWord,
   kindLabel, nowISO, recordResult,
 } from './core.js';
 import { translateFree, wordMeaning, wordSpans } from './translate.js';
@@ -148,12 +148,21 @@ window.addEventListener('popstate', (e) => {
 
 /* ================= theme + font ================= */
 function toggleTheme() {
-  settings().theme = settings().theme === 'dark' ? 'light' : 'dark';
-  store.save();
-  applyTheme();
+  const pref = cycleTheme();
+  toast(pref === 'system' ? 'الوضع: حسب النظام' : pref === 'light' ? 'الوضع النهاري' : 'الوضع الليلي');
 }
-$('themeBtn').addEventListener('click', toggleTheme);
-$('themeBtn2')?.addEventListener('click', toggleTheme);
+$('themeBtn')?.addEventListener('click', toggleTheme);
+/* the three-state switch in the top bar and in the settings card */
+document.querySelectorAll('[data-theme-set]').forEach((b) => {
+  b.addEventListener('click', () => { setTheme(b.dataset.themeSet); });
+});
+/* system mode follows the OS live, without a reload */
+try {
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const onChange = () => applyTheme();
+  if (mq.addEventListener) mq.addEventListener('change', onChange);
+  else if (mq.addListener) mq.addListener(onChange);
+} catch (e) {}
 
 $('fontBtn').addEventListener('click', () => {
   const next = Math.min(1.3, Math.round(((settings().fontScale || 1) + 0.1) * 10) / 10);

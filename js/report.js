@@ -64,7 +64,7 @@ export function renderReport() {
       <span class="pill">متوسط الدقة: <b>${s.avg}%</b></span>
       <span class="pill">نقاط: <b>${s.xpWeek}</b></span>
       <span class="pill">غلطات مسجلة: <b>${s.mistakes}</b></span>
-      <span class="pill">مستني مراجعة: <b>${s.due}</b></span>
+      <span class="pill">مستحق مراجعة: <b>${s.due}</b></span>
     </div>
     <div class="muted mt">${esc(typeLine)} — من ${s.from} لحد النهاردة</div>
     ${s.weak.length ? `<div class="mt"><b>أكتر حاجة بتتكرر:</b> ${s.weak.map(([w, n]) => `<span class="chip bad-chip">${esc(w)} ×${n}</span>`).join(' ')}</div>` : ''}
