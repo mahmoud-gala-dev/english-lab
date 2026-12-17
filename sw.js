@@ -1,5 +1,5 @@
 /* English Lab service worker — offline shell, network-first for the app files */
-const CACHE = 'english-lab-v71';
+const CACHE = 'english-lab-v72';
 const SHELL = [
   './',
   './index.html',
@@ -71,6 +71,8 @@ const SHELL = [
   './js/azure.js',
   './js/bankfix.js',
   './js/writekeys.js',
+  './js/audio.js',
+  './audio/manifest.json',
 ];
 
 self.addEventListener('install', (event) => {

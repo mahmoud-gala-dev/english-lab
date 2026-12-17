@@ -23,6 +23,7 @@ import { initReading } from './reading.js';
 import { initBackup } from './backup.js';
 import { initWorkWriter } from './workwriter.js';
 import { initShadow } from './shadow.js';
+import { initAudio, loadLibrary, libraryStatus } from './audio.js';
 import { initPlacement } from './placement.js';
 import { initListenReal } from './listenreal.js';
 import { initListenLib } from './listenlib.js';
@@ -1979,8 +1980,24 @@ function showAiError(el, prefix, err) {
   el.className = 'status bad';
   el.innerHTML = (prefix ? `<div class="errLead">${esc(prefix)}</div>` : '') + aiErrorHtml(err);
 }
+/** The النطق card says where the voice comes from: our clips, or the browser's. */
+function renderVoiceLibNote() {
+  const el = $('voiceLibNote');
+  if (!el) return;
+  const lib = libraryStatus();
+  if (!lib) { el.textContent = 'بيتأكد من مكتبة الصوت…'; return; }
+  if (!lib.count) {
+    el.textContent = 'مكتبة الصوت لسه فاضية — الكلام بيتقرا بصوت المتصفح دلوقتي.';
+    return;
+  }
+  const accent = lib.accent === 'en-GB' ? 'بريطاني' : lib.accent === 'en-AU' ? 'أسترالي' : 'أمريكي';
+  el.innerHTML = `مكتبة الصوت: <b>${lib.count}</b> ملف جاهز (${accent}) — بتتقدم على صوت المتصفح وبتشتغل أوفلاين. `
+    + 'الكلام اللي مش في المكتبة بس هو اللي بيتقرا بصوت المتصفح.';
+}
+
 function fillSettings() {
   const s = settings();
+  renderVoiceLibNote();
   $('aiProvider').value = s.provider || 'gemini';
   onProviderChange(false);
   $('aiKey').value = (s.keys && s.keys[s.provider]) || '';
@@ -2730,6 +2747,8 @@ initReview();
 initNotebook();
 initPacks();
 initSpeech();
+initAudio();
+loadLibrary().then(renderVoiceLibNote).catch(() => {});
 initSyncUI();
 initInstall();
 initPwaUI();

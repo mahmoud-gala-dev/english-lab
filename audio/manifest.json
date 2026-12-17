@@ -1,0 +1,1089 @@
+{
+ "version": 1,
+ "accent": "en-US",
+ "engine": "",
+ "generated": "",
+ "count": 180,
+ "items": {
+  "w-6b5465bf": {
+   "t": "airport",
+   "f": "words/w-6b5465bf.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-cca50207": {
+   "t": "flight",
+   "f": "words/w-cca50207.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-2e869b90": {
+   "t": "plane",
+   "f": "words/w-2e869b90.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-346d34a0": {
+   "t": "ticket",
+   "f": "words/w-346d34a0.mp3",
+   "d": 0.92,
+   "b": 6141
+  },
+  "w-a3cfd09d": {
+   "t": "boarding pass",
+   "f": "words/w-a3cfd09d.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-a3404013": {
+   "t": "passport",
+   "f": "words/w-a3404013.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-68111b2d": {
+   "t": "visa",
+   "f": "words/w-68111b2d.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-a750c613": {
+   "t": "luggage",
+   "f": "words/w-a750c613.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-b6d19848": {
+   "t": "suitcase",
+   "f": "words/w-b6d19848.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-08e18375": {
+   "t": "carry-on",
+   "f": "words/w-08e18375.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-a0ba606b": {
+   "t": "check-in",
+   "f": "words/w-a0ba606b.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-8eb9612e": {
+   "t": "departure",
+   "f": "words/w-8eb9612e.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-7933e585": {
+   "t": "arrival",
+   "f": "words/w-7933e585.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-3c5b4927": {
+   "t": "gate",
+   "f": "words/w-3c5b4927.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-46d551da": {
+   "t": "terminal",
+   "f": "words/w-46d551da.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-ab464f02": {
+   "t": "delay",
+   "f": "words/w-ab464f02.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-8761d26f": {
+   "t": "cancelled",
+   "f": "words/w-8761d26f.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-5a94729c": {
+   "t": "on time",
+   "f": "words/w-5a94729c.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-6fb4fbe7": {
+   "t": "boarding",
+   "f": "words/w-6fb4fbe7.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-b9561877": {
+   "t": "landing",
+   "f": "words/w-b9561877.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-4444b47e": {
+   "t": "security check",
+   "f": "words/w-4444b47e.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-2f477683": {
+   "t": "immigration",
+   "f": "words/w-2f477683.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-d3e9ac97": {
+   "t": "aisle seat",
+   "f": "words/w-d3e9ac97.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-1435b208": {
+   "t": "window seat",
+   "f": "words/w-1435b208.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-12e0502b": {
+   "t": "overhead bin",
+   "f": "words/w-12e0502b.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-00cb4e18": {
+   "t": "connecting flight",
+   "f": "words/w-00cb4e18.mp3",
+   "d": 1.56,
+   "b": 9885
+  },
+  "w-69cdbf18": {
+   "t": "one-way",
+   "f": "words/w-69cdbf18.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-270a7596": {
+   "t": "return ticket",
+   "f": "words/w-270a7596.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-c3c18aee": {
+   "t": "extra baggage",
+   "f": "words/w-c3c18aee.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-7814ee42": {
+   "t": "flight number",
+   "f": "words/w-7814ee42.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-b284f948": {
+   "t": "origin",
+   "f": "words/w-b284f948.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-eec7121e": {
+   "t": "pilot",
+   "f": "words/w-eec7121e.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-4d82205a": {
+   "t": "taxi",
+   "f": "words/w-4d82205a.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-5342f10b": {
+   "t": "shuttle bus",
+   "f": "words/w-5342f10b.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-cda0f61f": {
+   "t": "train station",
+   "f": "words/w-cda0f61f.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
+  "w-3c72abbe": {
+   "t": "platform",
+   "f": "words/w-3c72abbe.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-3d65de97": {
+   "t": "rent a car",
+   "f": "words/w-3d65de97.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-daec3699": {
+   "t": "traffic jam",
+   "f": "words/w-daec3699.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
+  "w-bcf112ef": {
+   "t": "reservation",
+   "f": "words/w-bcf112ef.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-2065075f": {
+   "t": "booking",
+   "f": "words/w-2065075f.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-cdb580e2": {
+   "t": "check out",
+   "f": "words/w-cdb580e2.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-bae87de1": {
+   "t": "room key",
+   "f": "words/w-bae87de1.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-aad06904": {
+   "t": "double room",
+   "f": "words/w-aad06904.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-3684c9d3": {
+   "t": "floor",
+   "f": "words/w-3684c9d3.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-d5360d9b": {
+   "t": "elevator",
+   "f": "words/w-d5360d9b.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-8b065e4f": {
+   "t": "breakfast included",
+   "f": "words/w-8b065e4f.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-482bfb97": {
+   "t": "room service",
+   "f": "words/w-482bfb97.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-81cebb9e": {
+   "t": "pillow",
+   "f": "words/w-81cebb9e.mp3",
+   "d": 1,
+   "b": 6573
+  },
+  "w-60791989": {
+   "t": "blanket",
+   "f": "words/w-60791989.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
+  "w-9424ac79": {
+   "t": "noise",
+   "f": "words/w-9424ac79.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-8f3a0754": {
+   "t": "view",
+   "f": "words/w-8f3a0754.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-6d55c097": {
+   "t": "balcony",
+   "f": "words/w-6d55c097.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-59a40b06": {
+   "t": "extra bed",
+   "f": "words/w-59a40b06.mp3",
+   "d": 2.28,
+   "b": 14205
+  },
+  "w-54198309": {
+   "t": "damage",
+   "f": "words/w-54198309.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-1ffb8796": {
+   "t": "deposit",
+   "f": "words/w-1ffb8796.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-14e60ace": {
+   "t": "receipt",
+   "f": "words/w-14e60ace.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-903571af": {
+   "t": "complaint",
+   "f": "words/w-903571af.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-61e62b21": {
+   "t": "review",
+   "f": "words/w-61e62b21.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-cce55e43": {
+   "t": "order",
+   "f": "words/w-cce55e43.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-c692d6a1": {
+   "t": "bill",
+   "f": "words/w-c692d6a1.mp3",
+   "d": 1,
+   "b": 6573
+  },
+  "w-306a967f": {
+   "t": "tip",
+   "f": "words/w-306a967f.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-e23cfbf9": {
+   "t": "main course",
+   "f": "words/w-e23cfbf9.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-7ca7a4ab": {
+   "t": "drink",
+   "f": "words/w-7ca7a4ab.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-6d5a4592": {
+   "t": "water",
+   "f": "words/w-6d5a4592.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-cef7e592": {
+   "t": "chicken",
+   "f": "words/w-cef7e592.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
+  "w-1b57bbec": {
+   "t": "beef",
+   "f": "words/w-1b57bbec.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-64875fcc": {
+   "t": "fish",
+   "f": "words/w-64875fcc.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-9cc860a0": {
+   "t": "vegetables",
+   "f": "words/w-9cc860a0.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-93ad1eda": {
+   "t": "soup",
+   "f": "words/w-93ad1eda.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-bcef7a04": {
+   "t": "cheese",
+   "f": "words/w-bcef7a04.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-cf5dbf0e": {
+   "t": "milk",
+   "f": "words/w-cf5dbf0e.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-30eef85d": {
+   "t": "sugar",
+   "f": "words/w-30eef85d.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-b295d117": {
+   "t": "salt",
+   "f": "words/w-b295d117.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-457774c6": {
+   "t": "sweet",
+   "f": "words/w-457774c6.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-67a4c84c": {
+   "t": "fresh",
+   "f": "words/w-67a4c84c.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-31ebb511": {
+   "t": "baked",
+   "f": "words/w-31ebb511.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
+  "w-8a74aebe": {
+   "t": "takeaway",
+   "f": "words/w-8a74aebe.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-391cb1e0": {
+   "t": "delivery",
+   "f": "words/w-391cb1e0.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-4ebbfae3": {
+   "t": "allergic",
+   "f": "words/w-4ebbfae3.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-eff2146b": {
+   "t": "hungry",
+   "f": "words/w-eff2146b.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-7ab9d188": {
+   "t": "delicious",
+   "f": "words/w-7ab9d188.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-9012c45d": {
+   "t": "plate",
+   "f": "words/w-9012c45d.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-e3f6b172": {
+   "t": "cover letter",
+   "f": "words/w-e3f6b172.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-47dfeb55": {
+   "t": "salary",
+   "f": "words/w-47dfeb55.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-d61ceadb": {
+   "t": "contract",
+   "f": "words/w-d61ceadb.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
+  "w-f96da029": {
+   "t": "experience",
+   "f": "words/w-f96da029.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
+  "w-e23839cd": {
+   "t": "deadline",
+   "f": "words/w-e23839cd.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-8d4ae7a0": {
+   "t": "resign",
+   "f": "words/w-8d4ae7a0.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-1f21316c": {
+   "t": "onboarding",
+   "f": "words/w-1f21316c.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "s-a2716578": {
+   "t": "My flight to Cairo has been delayed by two hours.",
+   "f": "sentences/s-a2716578.mp3",
+   "d": 4.16,
+   "b": 25581
+  },
+  "s-ba2e9056": {
+   "t": "Could you tell me which gate my boarding starts from?",
+   "f": "sentences/s-ba2e9056.mp3",
+   "d": 3.2,
+   "b": 19821
+  },
+  "s-66fc487a": {
+   "t": "I only have a carry-on, so I will go straight to security.",
+   "f": "sentences/s-66fc487a.mp3",
+   "d": 4.4,
+   "b": 27021
+  },
+  "s-0f42c0b1": {
+   "t": "The connection in Dubai leaves me forty minutes to change planes.",
+   "f": "sentences/s-0f42c0b1.mp3",
+   "d": 4.72,
+   "b": 28893
+  },
+  "s-5e6d5f65": {
+   "t": "My suitcase did not arrive on the belt, so I need to file a report.",
+   "f": "sentences/s-5e6d5f65.mp3",
+   "d": 5.12,
+   "b": 31341
+  },
+  "s-cd2c7339": {
+   "t": "I would like an aisle seat near the front if one is still available.",
+   "f": "sentences/s-cd2c7339.mp3",
+   "d": 4.4,
+   "b": 27021
+  },
+  "s-730cdd78": {
+   "t": "I have been working as a backend developer for four years.",
+   "f": "sentences/s-730cdd78.mp3",
+   "d": 5.12,
+   "b": 31341
+  },
+  "s-0ce4f04f": {
+   "t": "In my last role I owned the payments service end to end.",
+   "f": "sentences/s-0ce4f04f.mp3",
+   "d": 4.6,
+   "b": 28173
+  },
+  "s-ab2dbd58": {
+   "t": "My biggest strength is turning vague requirements into a clear plan.",
+   "f": "sentences/s-ab2dbd58.mp3",
+   "d": 5.88,
+   "b": 35805
+  },
+  "s-ee589303": {
+   "t": "I want to move because I need more ownership and harder problems.",
+   "f": "sentences/s-ee589303.mp3",
+   "d": 5.64,
+   "b": 34365
+  },
+  "s-31dabda7": {
+   "t": "Could you tell me what success looks like in the first three months?",
+   "f": "sentences/s-31dabda7.mp3",
+   "d": 4.44,
+   "b": 27165
+  },
+  "s-16f7f667": {
+   "t": "I am still interviewing elsewhere, but this role is my first choice.",
+   "f": "sentences/s-16f7f667.mp3",
+   "d": 5.2,
+   "b": 31773
+  },
+  "s-9d452b29": {
+   "t": "When would you like the decision by, so I can plan accordingly?",
+   "f": "sentences/s-9d452b29.mp3",
+   "d": 4.36,
+   "b": 26733
+  },
+  "s-f278270f": {
+   "t": "Thank you for the time, I enjoyed the technical discussion.",
+   "f": "sentences/s-f278270f.mp3",
+   "d": 4.24,
+   "b": 26013
+  },
+  "s-9315db79": {
+   "t": "This pull request touches the sync logic, so it needs a careful review.",
+   "f": "sentences/s-9315db79.mp3",
+   "d": 5.4,
+   "b": 32925
+  },
+  "s-0d1507dc": {
+   "t": "The tests pass locally, but the pipeline is still failing on lint.",
+   "f": "sentences/s-0d1507dc.mp3",
+   "d": 5.52,
+   "b": 33645
+  },
+  "s-2752e692": {
+   "t": "I would rename this variable, because it does not say what it holds.",
+   "f": "sentences/s-2752e692.mp3",
+   "d": 4.92,
+   "b": 30045
+  },
+  "s-f8ac57e1": {
+   "t": "This query will scan the whole table; we should add an index.",
+   "f": "sentences/s-f8ac57e1.mp3",
+   "d": 4.84,
+   "b": 29613
+  },
+  "s-91233a05": {
+   "t": "Can you split this into two commits so the history stays readable?",
+   "f": "sentences/s-91233a05.mp3",
+   "d": 4.36,
+   "b": 26733
+  },
+  "s-9bb86ddb": {
+   "t": "I left a comment where the error is swallowed silently.",
+   "f": "sentences/s-9bb86ddb.mp3",
+   "d": 4.64,
+   "b": 28461
+  },
+  "s-4e840d6e": {
+   "t": "Please add a regression test for the duplicate case before we merge.",
+   "f": "sentences/s-4e840d6e.mp3",
+   "d": 4.88,
+   "b": 29901
+  },
+  "s-31ee0e9b": {
+   "t": "I rolled the deploy back because the error rate doubled.",
+   "f": "sentences/s-31ee0e9b.mp3",
+   "d": 4.24,
+   "b": 26013
+  },
+  "s-2b2d7760": {
+   "t": "I am following up on the invoice we sent last Tuesday.",
+   "f": "sentences/s-2b2d7760.mp3",
+   "d": 4.2,
+   "b": 25725
+  },
+  "s-ba3905a6": {
+   "t": "Please find the revised scope attached, with the two extra screens included.",
+   "f": "sentences/s-ba3905a6.mp3",
+   "d": 5.6,
+   "b": 34221
+  },
+  "s-0e623ea6": {
+   "t": "Apologies for the delay, the release slipped because of a failed migration.",
+   "f": "sentences/s-0e623ea6.mp3",
+   "d": 5.36,
+   "b": 32781
+  },
+  "s-5297b301": {
+   "t": "Could you confirm by Thursday so we can keep the delivery date?",
+   "f": "sentences/s-5297b301.mp3",
+   "d": 4.08,
+   "b": 25005
+  },
+  "s-df967332": {
+   "t": "I have copied Ahmed so he has the full context for the handover.",
+   "f": "sentences/s-df967332.mp3",
+   "d": 5.2,
+   "b": 31773
+  },
+  "s-b9eb2ac6": {
+   "t": "I will be out of office on Sunday and back on Monday morning.",
+   "f": "sentences/s-b9eb2ac6.mp3",
+   "d": 5.08,
+   "b": 31053
+  },
+  "s-753cfadc": {
+   "t": "Let me know if you would rather discuss this on a quick call.",
+   "f": "sentences/s-753cfadc.mp3",
+   "d": 4,
+   "b": 24573
+  },
+  "s-442a1292": {
+   "t": "Thanks for the quick turnaround, the team reviewed it this morning.",
+   "f": "sentences/s-442a1292.mp3",
+   "d": 4.36,
+   "b": 26733
+  },
+  "s-4fef5d31": {
+   "t": "I am learning English every day.",
+   "f": "sentences/s-4fef5d31.mp3",
+   "d": 3.4,
+   "b": 20973
+  },
+  "s-86285153": {
+   "t": "My name is Mahmoud and I am a programmer.",
+   "f": "sentences/s-86285153.mp3",
+   "d": 3.92,
+   "b": 24141
+  },
+  "s-6e746079": {
+   "t": "I wake up at seven in the morning.",
+   "f": "sentences/s-6e746079.mp3",
+   "d": 3.12,
+   "b": 19245
+  },
+  "s-0fc05578": {
+   "t": "I drink a cup of tea before work.",
+   "f": "sentences/s-0fc05578.mp3",
+   "d": 3.6,
+   "b": 22125
+  },
+  "s-99dc8925": {
+   "t": "My laptop is on the desk.",
+   "f": "sentences/s-99dc8925.mp3",
+   "d": 2.8,
+   "b": 17373
+  },
+  "s-2a5d689b": {
+   "t": "I write code for three hours every night.",
+   "f": "sentences/s-2a5d689b.mp3",
+   "d": 3.88,
+   "b": 23853
+  },
+  "s-72170669": {
+   "t": "She works in a small office near the river.",
+   "f": "sentences/s-72170669.mp3",
+   "d": 3.88,
+   "b": 23853
+  },
+  "s-ae2dffbc": {
+   "t": "We eat lunch together at two.",
+   "f": "sentences/s-ae2dffbc.mp3",
+   "d": 2.92,
+   "b": 18093
+  },
+  "s-61d69a6e": {
+   "t": "The children play in the garden.",
+   "f": "sentences/s-61d69a6e.mp3",
+   "d": 2.88,
+   "b": 17805
+  },
+  "s-3e661b73": {
+   "t": "My mother makes very good food.",
+   "f": "sentences/s-3e661b73.mp3",
+   "d": 3.44,
+   "b": 21261
+  },
+  "s-c479bedf": {
+   "t": "I need to buy some bread and milk.",
+   "f": "sentences/s-c479bedf.mp3",
+   "d": 3.24,
+   "b": 19965
+  },
+  "s-ca76b64c": {
+   "t": "How much does this cost?",
+   "f": "sentences/s-ca76b64c.mp3",
+   "d": 2.08,
+   "b": 13053
+  },
+  "s-768f3549": {
+   "t": "Can you help me, please?",
+   "f": "sentences/s-768f3549.mp3",
+   "d": 1.96,
+   "b": 12333
+  },
+  "s-c09deab8": {
+   "t": "I do not understand this word.",
+   "f": "sentences/s-c09deab8.mp3",
+   "d": 3.08,
+   "b": 19101
+  },
+  "s-f9ecf4e3": {
+   "t": "Please say that again more slowly.",
+   "f": "sentences/s-f9ecf4e3.mp3",
+   "d": 2.92,
+   "b": 18093
+  },
+  "s-d8033bee": {
+   "t": "I would like a cup of coffee.",
+   "f": "sentences/s-d8033bee.mp3",
+   "d": 2.52,
+   "b": 15645
+  },
+  "s-c974d477": {
+   "t": "The bill, please.",
+   "f": "sentences/s-c974d477.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "s-7257ec76": {
+   "t": "The food here is very good.",
+   "f": "sentences/s-7257ec76.mp3",
+   "d": 3.16,
+   "b": 19533
+  },
+  "s-8d081859": {
+   "t": "I am waiting for the bus.",
+   "f": "sentences/s-8d081859.mp3",
+   "d": 2.76,
+   "b": 17085
+  },
+  "s-909348d6": {
+   "t": "Where is the train station?",
+   "f": "sentences/s-909348d6.mp3",
+   "d": 2.44,
+   "b": 15213
+  },
+  "s-4ba0e4b4": {
+   "t": "I want a ticket to Cairo.",
+   "f": "sentences/s-4ba0e4b4.mp3",
+   "d": 2.2,
+   "b": 13773
+  },
+  "s-dc645a6f": {
+   "t": "The weather is hot today.",
+   "f": "sentences/s-dc645a6f.mp3",
+   "d": 2.6,
+   "b": 16221
+  },
+  "s-7678d263": {
+   "t": "It is raining, take your coat.",
+   "f": "sentences/s-7678d263.mp3",
+   "d": 2.48,
+   "b": 15501
+  },
+  "s-c5009b34": {
+   "t": "I go to the gym three times a week.",
+   "f": "sentences/s-c5009b34.mp3",
+   "d": 3.16,
+   "b": 19533
+  },
+  "s-81b86d29": {
+   "t": "I have a headache this morning.",
+   "f": "sentences/s-81b86d29.mp3",
+   "d": 2.4,
+   "b": 14925
+  },
+  "s-4d40344e": {
+   "t": "You should sleep early tonight.",
+   "f": "sentences/s-4d40344e.mp3",
+   "d": 2.32,
+   "b": 14493
+  },
+  "s-bb2edd5e": {
+   "t": "I finished the report before noon.",
+   "f": "sentences/s-bb2edd5e.mp3",
+   "d": 3.16,
+   "b": 19533
+  },
+  "s-d68c33fe": {
+   "t": "My manager liked the new design.",
+   "f": "sentences/s-d68c33fe.mp3",
+   "d": 2.56,
+   "b": 15933
+  },
+  "s-742c4109": {
+   "t": "We have a meeting at ten.",
+   "f": "sentences/s-742c4109.mp3",
+   "d": 2.04,
+   "b": 12765
+  },
+  "s-6acb7ad6": {
+   "t": "I will send the file tomorrow.",
+   "f": "sentences/s-6acb7ad6.mp3",
+   "d": 2.88,
+   "b": 17805
+  },
+  "s-8a165ac7": {
+   "t": "He does not like waiting long.",
+   "f": "sentences/s-8a165ac7.mp3",
+   "d": 2.8,
+   "b": 17373
+  },
+  "s-05d7a008": {
+   "t": "This book is easy to read.",
+   "f": "sentences/s-05d7a008.mp3",
+   "d": 2.76,
+   "b": 17085
+  },
+  "s-6c994e1d": {
+   "t": "I listen to English songs in the car.",
+   "f": "sentences/s-6c994e1d.mp3",
+   "d": 3.12,
+   "b": 19245
+  },
+  "s-e9fe9dee": {
+   "t": "My friend speaks English very well.",
+   "f": "sentences/s-e9fe9dee.mp3",
+   "d": 3.16,
+   "b": 19533
+  },
+  "s-4a89e54d": {
+   "t": "What time does the shop open?",
+   "f": "sentences/s-4a89e54d.mp3",
+   "d": 2.24,
+   "b": 14061
+  },
+  "s-ab66c385": {
+   "t": "I forgot my password again.",
+   "f": "sentences/s-ab66c385.mp3",
+   "d": 2.96,
+   "b": 18381
+  },
+  "s-8ad79b97": {
+   "t": "The app works on my phone.",
+   "f": "sentences/s-8ad79b97.mp3",
+   "d": 2.32,
+   "b": 14493
+  },
+  "s-2ccfd59d": {
+   "t": "Thank you for your help.",
+   "f": "sentences/s-2ccfd59d.mp3",
+   "d": 1.92,
+   "b": 12045
+  },
+  "s-e6e982c4": {
+   "t": "See you tomorrow morning.",
+   "f": "sentences/s-e6e982c4.mp3",
+   "d": 2,
+   "b": 12621
+  },
+  "s-97c016c9": {
+   "t": "I am tired but I am happy.",
+   "f": "sentences/s-97c016c9.mp3",
+   "d": 2.76,
+   "b": 17085
+  },
+  "s-1815c2ba": {
+   "t": "My father drinks tea after dinner.",
+   "f": "sentences/s-1815c2ba.mp3",
+   "d": 3.2,
+   "b": 19821
+  },
+  "s-f5752a27": {
+   "t": "She reads a short story before sleep.",
+   "f": "sentences/s-f5752a27.mp3",
+   "d": 3.2,
+   "b": 19821
+  },
+  "s-6fcd2931": {
+   "t": "The bus stops in front of the hotel.",
+   "f": "sentences/s-6fcd2931.mp3",
+   "d": 2.84,
+   "b": 17661
+  },
+  "s-8ba7a109": {
+   "t": "I have a small bag and one suitcase.",
+   "f": "sentences/s-8ba7a109.mp3",
+   "d": 4.12,
+   "b": 25293
+  },
+  "s-ead17a87": {
+   "t": "My flight leaves at six in the evening.",
+   "f": "sentences/s-ead17a87.mp3",
+   "d": 3.16,
+   "b": 19533
+  },
+  "s-79ebebfc": {
+   "t": "Can you show me the way to the airport?",
+   "f": "sentences/s-79ebebfc.mp3",
+   "d": 2.84,
+   "b": 17661
+  },
+  "s-487ad7cc": {
+   "t": "I walk for twenty minutes every morning.",
+   "f": "sentences/s-487ad7cc.mp3",
+   "d": 3.52,
+   "b": 21693
+  },
+  "s-7b9b96fa": {
+   "t": "Drink more water and sleep eight hours.",
+   "f": "sentences/s-7b9b96fa.mp3",
+   "d": 4.12,
+   "b": 25293
+  },
+  "s-0e3c9d73": {
+   "t": "I feel much better after the walk.",
+   "f": "sentences/s-0e3c9d73.mp3",
+   "d": 3.04,
+   "b": 18813
+  },
+  "s-4d9bee72": {
+   "t": "My brother is taller than me.",
+   "f": "sentences/s-4d9bee72.mp3",
+   "d": 2.48,
+   "b": 15501
+  },
+  "s-77973fcd": {
+   "t": "We visit my grandmother every Friday.",
+   "f": "sentences/s-77973fcd.mp3",
+   "d": 3.32,
+   "b": 20541
+  },
+  "s-56c3ff84": {
+   "t": "The room is clean and the bed is soft.",
+   "f": "sentences/s-56c3ff84.mp3",
+   "d": 3.52,
+   "b": 21693
+  },
+  "s-daba9110": {
+   "t": "I open the laptop and read my email.",
+   "f": "sentences/s-daba9110.mp3",
+   "d": 3.52,
+   "b": 21693
+  },
+  "s-f85e58f3": {
+   "t": "The client wants a small change today.",
+   "f": "sentences/s-f85e58f3.mp3",
+   "d": 3.2,
+   "b": 19821
+  },
+  "s-c865354b": {
+   "t": "We finish the work before the deadline.",
+   "f": "sentences/s-c865354b.mp3",
+   "d": 3.4,
+   "b": 20973
+  },
+  "s-91678185": {
+   "t": "I need two cups of tea, please.",
+   "f": "sentences/s-91678185.mp3",
+   "d": 2.88,
+   "b": 17805
+  },
+  "s-5551f092": {
+   "t": "Do you have a table for two?",
+   "f": "sentences/s-5551f092.mp3",
+   "d": 1.84,
+   "b": 11613
+  },
+  "s-f466ed23": {
+   "t": "I buy bread, milk and some fruit.",
+   "f": "sentences/s-f466ed23.mp3",
+   "d": 3.64,
+   "b": 22413
+  },
+  "s-817f2e68": {
+   "t": "How can I pay, by card or cash?",
+   "f": "sentences/s-817f2e68.mp3",
+   "d": 3.72,
+   "b": 22845
+  },
+  "s-a9b31b86": {
+   "t": "I am still learning, please speak slowly.",
+   "f": "sentences/s-a9b31b86.mp3",
+   "d": 3.68,
+   "b": 22701
+  },
+  "s-d371bea4": {
+   "t": "Every day I learn something new.",
+   "f": "sentences/s-d371bea4.mp3",
+   "d": 2.84,
+   "b": 17661
+  }
+ }
+}

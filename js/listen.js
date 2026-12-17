@@ -49,12 +49,12 @@ function nextListen() {
   area.innerHTML = `
     <div class="row gap wrap"><span class="pill">سؤال ${lg.at + 1} من ${lg.total}</span><span class="pill ok">صح ${lg.right}</span></div>
     <div class="row gap wrap mt">
-      <button class="btn primary" id="lgPlay">🔊 اسمع تاني</button>
+      <button class="btn primary" id="lgPlay">🔊 اسمع</button>
       <span class="muted">مش شايف الكلمة — سمع بس</span>
     </div>
     <div class="lg-choices mt">${choices.map((c) => `<button class="btn lg-choice" data-id="${esc(c.id)}" dir="rtl">${esc(c.ar)}</button>`).join('')}</div>`;
+  // no autoplay: he taps the button when he is ready to listen
   $('lgPlay').onclick = () => speak(String(answer.en));
-  speak(String(answer.en));
   area.querySelectorAll('[data-id]').forEach((b) => { b.onclick = () => answerListen(b.dataset.id); });
 }
 

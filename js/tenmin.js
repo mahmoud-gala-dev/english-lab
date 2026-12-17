@@ -217,7 +217,6 @@ function listenPhase() {
     </div>
     <div id="tenFb" class="mt"></div>`;
   $('tenPlay').onclick = () => speak(pick.en, 0.85);
-  speak(pick.en, 0.85);
   const input = $('tenInput');
   input.focus();
   input.onkeydown = (ev) => { if (ev.key === 'Enter') checkListen(); };

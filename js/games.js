@@ -298,7 +298,6 @@ export function startDictation() {
   inp.focus();
   inp.onkeydown = (ev) => { if (ev.key === 'Enter') checkDictation(); };
   $('dicOk').onclick = checkDictation;
-  speak(dic.target);
 }
 
 function checkDictation() {

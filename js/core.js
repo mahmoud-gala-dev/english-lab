@@ -1,5 +1,9 @@
 // core.js — storage, text utils, speech, small UI helpers
 // (republished 2026-12-14: a CDN edge was serving this file as an empty 200)
+import * as audio from './audio.js';
+
+audio.setMissHandler((t, r) => speakBrowser(t, r));
+
 export const LS_KEY = 'englishlab.v1';
 
 export const KIND_LABELS = {
@@ -379,7 +383,18 @@ export function loadVoices() {
 }
 export function englishVoices() { return voicesCache.length ? voicesCache : loadVoices(); }
 
+// The app's own clips win; the browser voice is only the fallback for text the
+// library does not have (his own imported words, generated sentences, long text).
 export function speak(text, rateOverride) {
+  if (!text) return;
+  const s0 = store.state.settings;
+  const rate = rateOverride || s0.rate || 0.9;
+  if (audio.playClip(String(text), rate)) return;
+  speakBrowser(String(text), rate);
+}
+
+/** The device's own voice. Used when the text is not in the audio library. */
+export function speakBrowser(text, rateOverride) {
   if (!text) return;
   if (!('speechSynthesis' in window)) { toast('المتصفح ده مش بيدعم النطق', 'bad'); return; }
   window.speechSynthesis.cancel();
