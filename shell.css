@@ -949,7 +949,6 @@ html[data-theme="dark"] body{
 /* the section bar becomes the window's title bar */
 @media (min-width:1024px){
   .secbar{
-    position:sticky; top:0; z-index:6;
     background:color-mix(in srgb, var(--card) 97%, transparent);
     border:1px solid #ffffff14; border-bottom:0;
     border-radius:20px 20px 0 0; padding:11px 18px; margin-bottom:0;
@@ -962,5 +961,5 @@ html[data-theme="dark"] body{
   }
   .secbar b{flex:1; text-align:start; font-size:1.05rem}
   main > .view.on{border-top-left-radius:0; border-top-right-radius:0}
-  #subTabs{background:color-mix(in srgb, var(--card) 88%, transparent); border-inline:1px solid #ffffff14}
+  #subTabs{position:static; top:auto; background:color-mix(in srgb, var(--card) 88%, transparent); border-inline:1px solid #ffffff14}
 }
