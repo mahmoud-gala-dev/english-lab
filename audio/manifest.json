@@ -3,7 +3,7 @@
  "accent": "en-US",
  "engine": "",
  "generated": "",
- "count": 258,
+ "count": 614,
  "items": {
   "w-0e1ddfe7": {
    "t": "den",
@@ -62,6 +62,12 @@
   "w-a253ac32": {
    "t": "filch",
    "f": "words/w-a253ac32.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-2b8f007c": {
+   "t": "hot water",
+   "f": "words/w-2b8f007c.mp3",
    "d": 1.24,
    "b": 8013
   },
@@ -209,6 +215,12 @@
    "d": 1.48,
    "b": 9453
   },
+  "w-5646c290": {
+   "t": "seat belt",
+   "f": "words/w-5646c290.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
   "w-d3e9ac97": {
    "t": "aisle seat",
    "f": "words/w-d3e9ac97.mp3",
@@ -233,11 +245,23 @@
    "d": 1.56,
    "b": 9885
   },
+  "w-152ff4c4": {
+   "t": "layover",
+   "f": "words/w-152ff4c4.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
   "w-69cdbf18": {
    "t": "one-way",
    "f": "words/w-69cdbf18.mp3",
    "d": 1.28,
    "b": 8301
+  },
+  "w-1f401922": {
+   "t": "round trip",
+   "f": "words/w-1f401922.mp3",
+   "d": 1.44,
+   "b": 9165
   },
   "w-270a7596": {
    "t": "return ticket",
@@ -260,6 +284,12 @@
   "w-7814ee42": {
    "t": "flight number",
    "f": "words/w-7814ee42.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-0cf1bc84": {
+   "t": "destination",
+   "f": "words/w-0cf1bc84.mp3",
    "d": 1.36,
    "b": 8733
   },
@@ -323,11 +353,29 @@
    "d": 1.2,
    "b": 7725
   },
+  "w-fc166eb8": {
+   "t": "route",
+   "f": "words/w-fc166eb8.mp3",
+   "d": 1,
+   "b": 6573
+  },
   "w-daec3699": {
    "t": "traffic jam",
    "f": "words/w-daec3699.mp3",
    "d": 1.52,
    "b": 9741
+  },
+  "w-43505540": {
+   "t": "fuel",
+   "f": "words/w-43505540.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-14e83355": {
+   "t": "hotel",
+   "f": "words/w-14e83355.mp3",
+   "d": 1.24,
+   "b": 8013
   },
   "w-bcf112ef": {
    "t": "reservation",
@@ -340,6 +388,12 @@
    "f": "words/w-2065075f.mp3",
    "d": 1.16,
    "b": 7581
+  },
+  "w-44057e3f": {
+   "t": "reception",
+   "f": "words/w-44057e3f.mp3",
+   "d": 1.44,
+   "b": 9165
   },
   "w-cdb580e2": {
    "t": "check out",
@@ -365,6 +419,12 @@
    "d": 1.32,
    "b": 8445
   },
+  "w-5cd55651": {
+   "t": "suite",
+   "f": "words/w-5cd55651.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
   "w-3684c9d3": {
    "t": "floor",
    "f": "words/w-3684c9d3.mp3",
@@ -389,6 +449,12 @@
    "d": 1.68,
    "b": 10605
   },
+  "w-451af4d1": {
+   "t": "housekeeping",
+   "f": "words/w-451af4d1.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
   "w-d617b78e": {
    "t": "towel",
    "f": "words/w-d617b78e.mp3",
@@ -406,6 +472,12 @@
    "f": "words/w-60791989.mp3",
    "d": 0.96,
    "b": 6285
+  },
+  "w-30e72458": {
+   "t": "air conditioning",
+   "f": "words/w-30e72458.mp3",
+   "d": 1.4,
+   "b": 9021
   },
   "w-9424ac79": {
    "t": "noise",
@@ -473,11 +545,29 @@
    "d": 1.24,
    "b": 8013
   },
+  "w-252a2566": {
+   "t": "menu",
+   "f": "words/w-252a2566.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
   "w-cce55e43": {
    "t": "order",
    "f": "words/w-cce55e43.mp3",
    "d": 1.2,
    "b": 7725
+  },
+  "w-bda55eb0": {
+   "t": "waiter",
+   "f": "words/w-bda55eb0.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-2d053d3f": {
+   "t": "table for two",
+   "f": "words/w-2d053d3f.mp3",
+   "d": 1.48,
+   "b": 9453
   },
   "w-c692d6a1": {
    "t": "bill",
@@ -503,6 +593,12 @@
    "d": 1.68,
    "b": 10605
   },
+  "w-f5194be9": {
+   "t": "dessert",
+   "f": "words/w-f5194be9.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
   "w-7ca7a4ab": {
    "t": "drink",
    "f": "words/w-7ca7a4ab.mp3",
@@ -520,6 +616,12 @@
    "f": "words/w-6ff291d8.mp3",
    "d": 0.96,
    "b": 6285
+  },
+  "w-6939278d": {
+   "t": "rice",
+   "f": "words/w-6939278d.mp3",
+   "d": 1.04,
+   "b": 6861
   },
   "w-cef7e592": {
    "t": "chicken",
@@ -563,6 +665,12 @@
    "d": 1.28,
    "b": 8301
   },
+  "w-4fa6024f": {
+   "t": "egg",
+   "f": "words/w-4fa6024f.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
   "w-cf5dbf0e": {
    "t": "milk",
    "f": "words/w-cf5dbf0e.mp3",
@@ -581,6 +689,12 @@
    "d": 1.28,
    "b": 8301
   },
+  "w-64356bcf": {
+   "t": "pepper",
+   "f": "words/w-64356bcf.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
   "w-680c1e02": {
    "t": "spicy",
    "f": "words/w-680c1e02.mp3",
@@ -593,11 +707,23 @@
    "d": 1.16,
    "b": 7581
   },
+  "w-000b4b94": {
+   "t": "sour",
+   "f": "words/w-000b4b94.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
   "w-67a4c84c": {
    "t": "fresh",
    "f": "words/w-67a4c84c.mp3",
    "d": 1.08,
    "b": 7005
+  },
+  "w-c405fd11": {
+   "t": "frozen",
+   "f": "words/w-c405fd11.mp3",
+   "d": 1.24,
+   "b": 8013
   },
   "w-9a7f516a": {
    "t": "grilled",
@@ -610,6 +736,12 @@
    "f": "words/w-982d88e0.mp3",
    "d": 1.2,
    "b": 7725
+  },
+  "w-1fbc4e00": {
+   "t": "boiled",
+   "f": "words/w-1fbc4e00.mp3",
+   "d": 1.4,
+   "b": 9021
   },
   "w-31ebb511": {
    "t": "baked",
@@ -629,17 +761,41 @@
    "d": 1.28,
    "b": 8301
   },
+  "w-7b813d63": {
+   "t": "portion",
+   "f": "words/w-7b813d63.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
   "w-4ebbfae3": {
    "t": "allergic",
    "f": "words/w-4ebbfae3.mp3",
    "d": 1.16,
    "b": 7581
   },
+  "w-35a14b14": {
+   "t": "vegetarian",
+   "f": "words/w-35a14b14.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
   "w-eff2146b": {
    "t": "hungry",
    "f": "words/w-eff2146b.mp3",
    "d": 1.16,
    "b": 7581
+  },
+  "w-31a02cf9": {
+   "t": "thirsty",
+   "f": "words/w-31a02cf9.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-270fdbaa": {
+   "t": "taste",
+   "f": "words/w-270fdbaa.mp3",
+   "d": 1.2,
+   "b": 7725
   },
   "w-7ab9d188": {
    "t": "delicious",
@@ -653,6 +809,18 @@
    "d": 1.16,
    "b": 7581
   },
+  "w-2f56c0ac": {
+   "t": "kitchen",
+   "f": "words/w-2f56c0ac.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-3a82c7a5": {
+   "t": "fridge",
+   "f": "words/w-3a82c7a5.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
   "w-9012c45d": {
    "t": "plate",
    "f": "words/w-9012c45d.mp3",
@@ -665,9 +833,27 @@
    "d": 0.96,
    "b": 6285
   },
+  "w-3f673f2a": {
+   "t": "fork",
+   "f": "words/w-3f673f2a.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-6e32618e": {
+   "t": "knife",
+   "f": "words/w-6e32618e.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
   "w-af537eeb": {
    "t": "interview",
    "f": "words/w-af537eeb.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-a2b41bba": {
+   "t": "resume",
+   "f": "words/w-a2b41bba.mp3",
    "d": 1.16,
    "b": 7581
   },
@@ -683,6 +869,12 @@
    "d": 1.16,
    "b": 7581
   },
+  "w-266ec841": {
+   "t": "candidate",
+   "f": "words/w-266ec841.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
   "w-93d225ea": {
    "t": "recruiter",
    "f": "words/w-93d225ea.mp3",
@@ -694,6 +886,12 @@
    "f": "words/w-47dfeb55.mp3",
    "d": 1.24,
    "b": 8013
+  },
+  "w-0c1a64f3": {
+   "t": "negotiate",
+   "f": "words/w-0c1a64f3.mp3",
+   "d": 1.4,
+   "b": 9021
   },
   "w-98362e3f": {
    "t": "offer",
@@ -707,6 +905,18 @@
    "d": 1.52,
    "b": 9741
   },
+  "w-27d373f6": {
+   "t": "probation period",
+   "f": "words/w-27d373f6.mp3",
+   "d": 1.76,
+   "b": 11181
+  },
+  "w-6bff61cb": {
+   "t": "notice period",
+   "f": "words/w-6bff61cb.mp3",
+   "d": 1.72,
+   "b": 10893
+  },
   "w-f96da029": {
    "t": "experience",
    "f": "words/w-f96da029.mp3",
@@ -718,6 +928,18 @@
    "f": "words/w-816f2b87.mp3",
    "d": 1.28,
    "b": 8301
+  },
+  "w-57a4e7ca": {
+   "t": "strength",
+   "f": "words/w-57a4e7ca.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-301ce395": {
+   "t": "weakness",
+   "f": "words/w-301ce395.mp3",
+   "d": 1.2,
+   "b": 7725
   },
   "w-93753c21": {
    "t": "team player",
@@ -731,17 +953,35 @@
    "d": 1.16,
    "b": 7581
   },
+  "w-0cbd2645": {
+   "t": "responsibility",
+   "f": "words/w-0cbd2645.mp3",
+   "d": 1.72,
+   "b": 10893
+  },
   "w-c979f9ed": {
    "t": "achievement",
    "f": "words/w-c979f9ed.mp3",
    "d": 1.52,
    "b": 9741
   },
+  "w-410c25c9": {
+   "t": "promotion",
+   "f": "words/w-410c25c9.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
   "w-8d4ae7a0": {
    "t": "resign",
    "f": "words/w-8d4ae7a0.mp3",
    "d": 1.28,
    "b": 8301
+  },
+  "w-1a8565a9": {
+   "t": "manager",
+   "f": "words/w-1a8565a9.mp3",
+   "d": 1.32,
+   "b": 8445
   },
   "w-ace6752b": {
    "t": "colleague",
@@ -755,6 +995,12 @@
    "d": 1.28,
    "b": 8301
   },
+  "w-6091029a": {
+   "t": "stakeholder",
+   "f": "words/w-6091029a.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
   "w-1f21316c": {
    "t": "onboarding",
    "f": "words/w-1f21316c.mp3",
@@ -767,11 +1013,35 @@
    "d": 1.56,
    "b": 9885
   },
+  "w-10ed59ba": {
+   "t": "full time",
+   "f": "words/w-10ed59ba.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-558b1a45": {
+   "t": "part time",
+   "f": "words/w-558b1a45.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-2e048910": {
+   "t": "freelance",
+   "f": "words/w-2e048910.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
   "w-adf3f461": {
    "t": "overtime",
    "f": "words/w-adf3f461.mp3",
    "d": 1.44,
    "b": 9165
+  },
+  "w-57da3dfb": {
+   "t": "bonus",
+   "f": "words/w-57da3dfb.mp3",
+   "d": 1.24,
+   "b": 8013
   },
   "w-d43ba224": {
    "t": "benefits",
@@ -785,9 +1055,51 @@
    "d": 1.8,
    "b": 11325
   },
+  "w-39025d2a": {
+   "t": "sick leave",
+   "f": "words/w-39025d2a.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-3015d5bd": {
+   "t": "performance review",
+   "f": "words/w-3015d5bd.mp3",
+   "d": 1.76,
+   "b": 11181
+  },
+  "w-ef15f48c": {
+   "t": "feedback",
+   "f": "words/w-ef15f48c.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
   "w-db9a022b": {
    "t": "goal",
    "f": "words/w-db9a022b.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-0e8a3ad9": {
+   "t": "target",
+   "f": "words/w-0e8a3ad9.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-158f340e": {
+   "t": "KPI",
+   "f": "words/w-158f340e.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-0a2b9827": {
+   "t": "training",
+   "f": "words/w-0a2b9827.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-735ad571": {
+   "t": "certificate",
+   "f": "words/w-735ad571.mp3",
    "d": 1.2,
    "b": 7725
   },
@@ -803,11 +1115,35 @@
    "d": 1.48,
    "b": 9453
   },
+  "w-c498ae69": {
+   "t": "hire",
+   "f": "words/w-c498ae69.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-1da84024": {
+   "t": "fire",
+   "f": "words/w-1da84024.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
   "w-69f45da1": {
    "t": "apply",
    "f": "words/w-69f45da1.mp3",
    "d": 1.04,
    "b": 6861
+  },
+  "w-cc2fab6a": {
+   "t": "shortlist",
+   "f": "words/w-cc2fab6a.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-02ab610f": {
+   "t": "reference",
+   "f": "words/w-02ab610f.mp3",
+   "d": 1.24,
+   "b": 8013
   },
   "w-7d98ad90": {
    "t": "repository",
@@ -815,17 +1151,53 @@
    "d": 1.52,
    "b": 9741
   },
+  "w-4015b57a": {
+   "t": "commit",
+   "f": "words/w-4015b57a.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-10d735e5": {
+   "t": "branch",
+   "f": "words/w-10d735e5.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-14091a9f": {
+   "t": "merge",
+   "f": "words/w-14091a9f.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
   "w-ae214513": {
    "t": "conflict",
    "f": "words/w-ae214513.mp3",
    "d": 1.32,
    "b": 8445
   },
+  "w-51ae8d2d": {
+   "t": "pull request",
+   "f": "words/w-51ae8d2d.mp3",
+   "d": 1.76,
+   "b": 11181
+  },
   "w-e4788b8a": {
    "t": "approve",
    "f": "words/w-e4788b8a.mp3",
    "d": 1.48,
    "b": 9453
+  },
+  "w-118a9989": {
+   "t": "comment",
+   "f": "words/w-118a9989.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-00819c0e": {
+   "t": "issue",
+   "f": "words/w-00819c0e.mp3",
+   "d": 1.04,
+   "b": 6861
   },
   "w-68858584": {
    "t": "bug",
@@ -845,11 +1217,29 @@
    "d": 1.28,
    "b": 8301
   },
+  "w-4b7615dc": {
+   "t": "feature",
+   "f": "words/w-4b7615dc.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-90b816bb": {
+   "t": "refactor",
+   "f": "words/w-90b816bb.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
   "w-b0d51b9f": {
    "t": "deploy",
    "f": "words/w-b0d51b9f.mp3",
    "d": 1.24,
    "b": 8013
+  },
+  "w-01f561ac": {
+   "t": "release",
+   "f": "words/w-01f561ac.mp3",
+   "d": 1.2,
+   "b": 7725
   },
   "w-ff3a6f3b": {
    "t": "rollback",
@@ -881,6 +1271,24 @@
    "d": 1.44,
    "b": 9165
   },
+  "w-6dafbcf6": {
+   "t": "coverage",
+   "f": "words/w-6dafbcf6.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-ea585073": {
+   "t": "regression",
+   "f": "words/w-ea585073.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-32faaeca": {
+   "t": "debug",
+   "f": "words/w-32faaeca.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
   "w-7babc233": {
    "t": "log",
    "f": "words/w-7babc233.mp3",
@@ -890,6 +1298,36 @@
   "w-f63fed47": {
    "t": "stack trace",
    "f": "words/w-f63fed47.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-11f9578d": {
+   "t": "error",
+   "f": "words/w-11f9578d.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-383fd7bf": {
+   "t": "warning",
+   "f": "words/w-383fd7bf.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-5d42ad17": {
+   "t": "exception",
+   "f": "words/w-5d42ad17.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-2fc7f145": {
+   "t": "crash",
+   "f": "words/w-2fc7f145.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-476ee0f6": {
+   "t": "performance",
+   "f": "words/w-476ee0f6.mp3",
    "d": 1.4,
    "b": 9021
   },
@@ -905,6 +1343,18 @@
    "d": 1.4,
    "b": 9021
   },
+  "w-6d613a1e": {
+   "t": "database",
+   "f": "words/w-6d613a1e.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-7cd9148e": {
+   "t": "query",
+   "f": "words/w-7cd9148e.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
   "w-e540cdd1": {
    "t": "index",
    "f": "words/w-e540cdd1.mp3",
@@ -916,6 +1366,12 @@
    "f": "words/w-c5590b16.mp3",
    "d": 1.4,
    "b": 9021
+  },
+  "w-fe7042cb": {
+   "t": "schema",
+   "f": "words/w-fe7042cb.mp3",
+   "d": 1.24,
+   "b": 8013
   },
   "w-a033a528": {
    "t": "API",
@@ -929,11 +1385,35 @@
    "d": 1.32,
    "b": 8445
   },
+  "w-088e29b0": {
+   "t": "request",
+   "f": "words/w-088e29b0.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-0ec6d150": {
+   "t": "response",
+   "f": "words/w-0ec6d150.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
   "w-f07e5a81": {
    "t": "payload",
    "f": "words/w-f07e5a81.mp3",
    "d": 1.04,
    "b": 6861
+  },
+  "w-17693963": {
+   "t": "authentication",
+   "f": "words/w-17693963.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-2abb6437": {
+   "t": "authorization",
+   "f": "words/w-2abb6437.mp3",
+   "d": 1.4,
+   "b": 9021
   },
   "w-ee977806": {
    "t": "token",
@@ -947,17 +1427,65 @@
    "d": 1.4,
    "b": 9021
   },
+  "w-b46d0172": {
+   "t": "variable",
+   "f": "words/w-b46d0172.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
   "w-c218e39e": {
    "t": "function",
    "f": "words/w-c218e39e.mp3",
    "d": 1.36,
    "b": 8733
   },
+  "w-1df823e4": {
+   "t": "loop",
+   "f": "words/w-1df823e4.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-19edc121": {
+   "t": "array",
+   "f": "words/w-19edc121.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-1615307c": {
+   "t": "object",
+   "f": "words/w-1615307c.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
   "w-ecb25204": {
    "t": "string",
    "f": "words/w-ecb25204.mp3",
    "d": 1,
    "b": 6573
+  },
+  "w-48647474": {
+   "t": "boolean",
+   "f": "words/w-48647474.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-2be88ca4": {
+   "t": "null",
+   "f": "words/w-2be88ca4.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-de58e2b1": {
+   "t": "dependency",
+   "f": "words/w-de58e2b1.mp3",
+   "d": 1.56,
+   "b": 9885
+  },
+  "w-582681c2": {
+   "t": "package",
+   "f": "words/w-582681c2.mp3",
+   "d": 1.36,
+   "b": 8733
   },
   "w-c692273d": {
    "t": "version",
@@ -977,6 +1505,12 @@
    "d": 1.08,
    "b": 7005
   },
+  "w-93831291": {
+   "t": "duplicate code",
+   "f": "words/w-93831291.mp3",
+   "d": 2.92,
+   "b": 18093
+  },
   "w-91e4fb54": {
    "t": "deadline pressure",
    "f": "words/w-91e4fb54.mp3",
@@ -989,11 +1523,131 @@
    "d": 1.08,
    "b": 7005
   },
+  "w-08a5564a": {
+   "t": "inbox",
+   "f": "words/w-08a5564a.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-1625e5ed": {
+   "t": "attachment",
+   "f": "words/w-1625e5ed.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
   "w-a5dfd1e2": {
    "t": "reply",
    "f": "words/w-a5dfd1e2.mp3",
    "d": 1.2,
    "b": 7725
+  },
+  "w-ace0c5e9": {
+   "t": "forward",
+   "f": "words/w-ace0c5e9.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-bdb480de": {
+   "t": "cc",
+   "f": "words/w-bdb480de.mp3",
+   "d": 1,
+   "b": 6573
+  },
+  "w-e87b4595": {
+   "t": "bcc",
+   "f": "words/w-e87b4595.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-fc8cac73": {
+   "t": "subject line",
+   "f": "words/w-fc8cac73.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-fab5f628": {
+   "t": "signature",
+   "f": "words/w-fab5f628.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
+  "w-0e7766b4": {
+   "t": "draft",
+   "f": "words/w-0e7766b4.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-af153c29": {
+   "t": "follow up",
+   "f": "words/w-af153c29.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-348be0ed": {
+   "t": "reminder",
+   "f": "words/w-348be0ed.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-8d0cdea0": {
+   "t": "urgent",
+   "f": "words/w-8d0cdea0.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-f485867c": {
+   "t": "as soon as possible",
+   "f": "words/w-f485867c.mp3",
+   "d": 2.08,
+   "b": 13053
+  },
+  "w-e372bf26": {
+   "t": "regarding",
+   "f": "words/w-e372bf26.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-bb8ca310": {
+   "t": "please find attached",
+   "f": "words/w-bb8ca310.mp3",
+   "d": 2.2,
+   "b": 13773
+  },
+  "w-15bbd9dd": {
+   "t": "looking forward",
+   "f": "words/w-15bbd9dd.mp3",
+   "d": 1.64,
+   "b": 10461
+  },
+  "w-dd0456ed": {
+   "t": "kind regards",
+   "f": "words/w-dd0456ed.mp3",
+   "d": 1.72,
+   "b": 10893
+  },
+  "w-64980b70": {
+   "t": "apologies for the delay",
+   "f": "words/w-64980b70.mp3",
+   "d": 2.12,
+   "b": 13341
+  },
+  "w-68a23075": {
+   "t": "thank you in advance",
+   "f": "words/w-68a23075.mp3",
+   "d": 1.6,
+   "b": 10173
+  },
+  "w-d0c4047c": {
+   "t": "confirm",
+   "f": "words/w-d0c4047c.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-4fd0653c": {
+   "t": "cancel",
+   "f": "words/w-4fd0653c.mp3",
+   "d": 1.28,
+   "b": 8301
   },
   "w-b021df71": {
    "t": "reschedule",
@@ -1001,9 +1655,1491 @@
    "d": 1.36,
    "b": 8733
   },
+  "w-0a25ba59": {
+   "t": "update",
+   "f": "words/w-0a25ba59.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-05535ecf": {
+   "t": "summary",
+   "f": "words/w-05535ecf.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-a27297bd": {
+   "t": "report",
+   "f": "words/w-a27297bd.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-46934276": {
+   "t": "spreadsheet",
+   "f": "words/w-46934276.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-e4c8d951": {
+   "t": "presentation",
+   "f": "words/w-e4c8d951.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-4f8278c8": {
+   "t": "document",
+   "f": "words/w-4f8278c8.mp3",
+   "d": 1.56,
+   "b": 9885
+  },
+  "w-afffdd08": {
+   "t": "folder",
+   "f": "words/w-afffdd08.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-971c419d": {
+   "t": "file",
+   "f": "words/w-971c419d.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
   "w-89121dc9": {
    "t": "backup",
    "f": "words/w-89121dc9.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-5baa61e4": {
+   "t": "password",
+   "f": "words/w-5baa61e4.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-3d3221b2": {
+   "t": "printer",
+   "f": "words/w-3d3221b2.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-1605dc2a": {
+   "t": "scanner",
+   "f": "words/w-1605dc2a.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-b56d0bee": {
+   "t": "photocopy",
+   "f": "words/w-b56d0bee.mp3",
+   "d": 1.6,
+   "b": 10173
+  },
+  "w-526f6f27": {
+   "t": "meeting room",
+   "f": "words/w-526f6f27.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-d70ea575": {
+   "t": "whiteboard",
+   "f": "words/w-d70ea575.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-dafd5013": {
+   "t": "agenda",
+   "f": "words/w-dafd5013.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-be2e2bb6": {
+   "t": "minutes",
+   "f": "words/w-be2e2bb6.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-0ff96f90": {
+   "t": "attendee",
+   "f": "words/w-0ff96f90.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-e01278ee": {
+   "t": "action item",
+   "f": "words/w-e01278ee.mp3",
+   "d": 1.56,
+   "b": 9885
+  },
+  "w-8501a34f": {
+   "t": "decision",
+   "f": "words/w-8501a34f.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-81e4a552": {
+   "t": "budget",
+   "f": "words/w-81e4a552.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-baeba7e7": {
+   "t": "invoice",
+   "f": "words/w-baeba7e7.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-c8c986c6": {
+   "t": "purchase order",
+   "f": "words/w-c8c986c6.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-3a85e310": {
+   "t": "expense",
+   "f": "words/w-3a85e310.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-19b7d3af": {
+   "t": "reimbursement",
+   "f": "words/w-19b7d3af.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-b85635b2": {
+   "t": "timesheet",
+   "f": "words/w-b85635b2.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-3082878b": {
+   "t": "on behalf of",
+   "f": "words/w-3082878b.mp3",
+   "d": 1.8,
+   "b": 11325
+  },
+  "w-6f488c26": {
+   "t": "per my last email",
+   "f": "words/w-6f488c26.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-bdc30de3": {
+   "t": "loop in",
+   "f": "words/w-bdc30de3.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-2d4ffe3d": {
+   "t": "touch base",
+   "f": "words/w-2d4ffe3d.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-3af3e7ac": {
+   "t": "circle back",
+   "f": "words/w-3af3e7ac.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-7396636f": {
+   "t": "at your earliest convenience",
+   "f": "words/w-7396636f.mp3",
+   "d": 2.24,
+   "b": 14061
+  },
+  "w-e3753eec": {
+   "t": "please advise",
+   "f": "words/w-e3753eec.mp3",
+   "d": 1.92,
+   "b": 12045
+  },
+  "w-7b78454a": {
+   "t": "noted",
+   "f": "words/w-7b78454a.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-a1df3771": {
+   "t": "standup",
+   "f": "words/w-a1df3771.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-5fdfe4ad": {
+   "t": "kickoff",
+   "f": "words/w-5fdfe4ad.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-6b387ced": {
+   "t": "sync",
+   "f": "words/w-6b387ced.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-8e645d21": {
+   "t": "one-on-one",
+   "f": "words/w-8e645d21.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-098f189a": {
+   "t": "retrospective",
+   "f": "words/w-098f189a.mp3",
+   "d": 1.56,
+   "b": 9885
+  },
+  "w-4e95058a": {
+   "t": "brainstorm",
+   "f": "words/w-4e95058a.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-aacd3103": {
+   "t": "scope",
+   "f": "words/w-aacd3103.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-b245723d": {
+   "t": "blocker",
+   "f": "words/w-b245723d.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-16c00449": {
+   "t": "timeline",
+   "f": "words/w-16c00449.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
+  "w-8fbbd07f": {
+   "t": "milestone",
+   "f": "words/w-8fbbd07f.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-4042128c": {
+   "t": "deliverable",
+   "f": "words/w-4042128c.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-579233b2": {
+   "t": "owner",
+   "f": "words/w-579233b2.mp3",
+   "d": 1,
+   "b": 6573
+  },
+  "w-b056362d": {
+   "t": "deadline extension",
+   "f": "words/w-b056362d.mp3",
+   "d": 2.84,
+   "b": 17661
+  },
+  "w-4f170d6a": {
+   "t": "consensus",
+   "f": "words/w-4f170d6a.mp3",
+   "d": 1.56,
+   "b": 9885
+  },
+  "w-fd63f1ed": {
+   "t": "vote",
+   "f": "words/w-fd63f1ed.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-cdbd03bc": {
+   "t": "postpone",
+   "f": "words/w-cdbd03bc.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-bea79731": {
+   "t": "wrap up",
+   "f": "words/w-bea79731.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-3b2484e6": {
+   "t": "take notes",
+   "f": "words/w-3b2484e6.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-ef8fe782": {
+   "t": "clarify",
+   "f": "words/w-ef8fe782.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-66c495a2": {
+   "t": "summarise",
+   "f": "words/w-66c495a2.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-691911bb": {
+   "t": "interrupt",
+   "f": "words/w-691911bb.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-c9600527": {
+   "t": "agree",
+   "f": "words/w-c9600527.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-f584439d": {
+   "t": "disagree",
+   "f": "words/w-f584439d.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-fd0a4950": {
+   "t": "suggest",
+   "f": "words/w-fd0a4950.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-426144f4": {
+   "t": "proposal",
+   "f": "words/w-426144f4.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-c5c3bf59": {
+   "t": "concern",
+   "f": "words/w-c5c3bf59.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-5d67934c": {
+   "t": "next steps",
+   "f": "words/w-5d67934c.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-4fd84394": {
+   "t": "parking lot",
+   "f": "words/w-4fd84394.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-ab71f031": {
+   "t": "timeboxed",
+   "f": "words/w-ab71f031.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-e83249bd": {
+   "t": "home",
+   "f": "words/w-e83249bd.mp3",
+   "d": 0.88,
+   "b": 5853
+  },
+  "w-2cdbffdc": {
+   "t": "apartment",
+   "f": "words/w-2cdbffdc.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-b8a81885": {
+   "t": "neighbour",
+   "f": "words/w-b8a81885.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-3a3c2036": {
+   "t": "landlord",
+   "f": "words/w-3a3c2036.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-511bd3eb": {
+   "t": "rent",
+   "f": "words/w-511bd3eb.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-3894e207": {
+   "t": "electricity",
+   "f": "words/w-3894e207.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-25cede02": {
+   "t": "water bill",
+   "f": "words/w-25cede02.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-facafa74": {
+   "t": "gas",
+   "f": "words/w-facafa74.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-7b6e7a25": {
+   "t": "furniture",
+   "f": "words/w-7b6e7a25.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-68e0dce5": {
+   "t": "sofa",
+   "f": "words/w-68e0dce5.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-fefe2393": {
+   "t": "bed",
+   "f": "words/w-fefe2393.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-c3ee137d": {
+   "t": "table",
+   "f": "words/w-c3ee137d.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-851e13a6": {
+   "t": "chair",
+   "f": "words/w-851e13a6.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-2680b674": {
+   "t": "door",
+   "f": "words/w-2680b674.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
+  "w-320ad267": {
+   "t": "window",
+   "f": "words/w-320ad267.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-dfccc06f": {
+   "t": "light",
+   "f": "words/w-dfccc06f.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-01ba7992": {
+   "t": "switch",
+   "f": "words/w-01ba7992.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-68560150": {
+   "t": "plug",
+   "f": "words/w-68560150.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-e2faa921": {
+   "t": "charger",
+   "f": "words/w-e2faa921.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-3f3c58ae": {
+   "t": "battery",
+   "f": "words/w-3f3c58ae.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-946b6d2c": {
+   "t": "washing machine",
+   "f": "words/w-946b6d2c.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-35f1e81b": {
+   "t": "dishwasher",
+   "f": "words/w-35f1e81b.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-0fdef884": {
+   "t": "vacuum cleaner",
+   "f": "words/w-0fdef884.mp3",
+   "d": 1.76,
+   "b": 11181
+  },
+  "w-b6a8f895": {
+   "t": "iron",
+   "f": "words/w-b6a8f895.mp3",
+   "d": 0.76,
+   "b": 5133
+  },
+  "w-a78fb138": {
+   "t": "tidy",
+   "f": "words/w-a78fb138.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-fd278a35": {
+   "t": "messy",
+   "f": "words/w-fd278a35.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-e8a7d6f2": {
+   "t": "repair",
+   "f": "words/w-e8a7d6f2.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-0b8a1cae": {
+   "t": "broken",
+   "f": "words/w-0b8a1cae.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-065c5c29": {
+   "t": "leak",
+   "f": "words/w-065c5c29.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-6b719d2b": {
+   "t": "neighbourhood",
+   "f": "words/w-6b719d2b.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-d3a9fb07": {
+   "t": "street",
+   "f": "words/w-d3a9fb07.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-b8114546": {
+   "t": "building",
+   "f": "words/w-b8114546.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-084d902b": {
+   "t": "floor number",
+   "f": "words/w-084d902b.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-7862ca67": {
+   "t": "elevator broken",
+   "f": "words/w-7862ca67.mp3",
+   "d": 2.88,
+   "b": 17805
+  },
+  "w-78c67c12": {
+   "t": "garbage",
+   "f": "words/w-78c67c12.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-7f848c72": {
+   "t": "recycling",
+   "f": "words/w-7f848c72.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-a62f2225": {
+   "t": "key",
+   "f": "words/w-a62f2225.mp3",
+   "d": 0.92,
+   "b": 6141
+  },
+  "w-e1177974": {
+   "t": "lock",
+   "f": "words/w-e1177974.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-73468898": {
+   "t": "alarm",
+   "f": "words/w-73468898.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-012da8a9": {
+   "t": "routine",
+   "f": "words/w-012da8a9.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-d34c12c7": {
+   "t": "laundry",
+   "f": "words/w-d34c12c7.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-3c835957": {
+   "t": "dishes",
+   "f": "words/w-3c835957.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-ef4d07e4": {
+   "t": "sweep",
+   "f": "words/w-ef4d07e4.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-b6294947": {
+   "t": "water the plants",
+   "f": "words/w-b6294947.mp3",
+   "d": 1.8,
+   "b": 11325
+  },
+  "w-5fc860e2": {
+   "t": "feed the cat",
+   "f": "words/w-5fc860e2.mp3",
+   "d": 1.76,
+   "b": 11181
+  },
+  "w-af945255": {
+   "t": "wake up early",
+   "f": "words/w-af945255.mp3",
+   "d": 1.96,
+   "b": 12333
+  },
+  "w-834b34f1": {
+   "t": "health",
+   "f": "words/w-834b34f1.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-1f016007": {
+   "t": "doctor",
+   "f": "words/w-1f016007.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-cdaaa129": {
+   "t": "clinic",
+   "f": "words/w-cdaaa129.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
+  "w-2b2d005e": {
+   "t": "hospital",
+   "f": "words/w-2b2d005e.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-d93e8eec": {
+   "t": "appointment",
+   "f": "words/w-d93e8eec.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-3e15bf38": {
+   "t": "symptom",
+   "f": "words/w-3e15bf38.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-4582cd02": {
+   "t": "pain",
+   "f": "words/w-4582cd02.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-9023bc9b": {
+   "t": "headache",
+   "f": "words/w-9023bc9b.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-e2f347fb": {
+   "t": "fever",
+   "f": "words/w-e2f347fb.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-1b9bcbed": {
+   "t": "cough",
+   "f": "words/w-1b9bcbed.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-424fa439": {
+   "t": "cold",
+   "f": "words/w-424fa439.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-852cec1c": {
+   "t": "sore throat",
+   "f": "words/w-852cec1c.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-22113ca2": {
+   "t": "stomach ache",
+   "f": "words/w-22113ca2.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-aa462de2": {
+   "t": "allergy",
+   "f": "words/w-aa462de2.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-ea5eb8e2": {
+   "t": "medicine",
+   "f": "words/w-ea5eb8e2.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-9fd01ae4": {
+   "t": "prescription",
+   "f": "words/w-9fd01ae4.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-fddd2dca": {
+   "t": "dose",
+   "f": "words/w-fddd2dca.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-816b2d5b": {
+   "t": "side effect",
+   "f": "words/w-816b2d5b.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-adfa59cc": {
+   "t": "pharmacy",
+   "f": "words/w-adfa59cc.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-3cc6cc51": {
+   "t": "injection",
+   "f": "words/w-3cc6cc51.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-8d341cf4": {
+   "t": "blood test",
+   "f": "words/w-8d341cf4.mp3",
+   "d": 1.64,
+   "b": 10461
+  },
+  "w-4b4de01d": {
+   "t": "x-ray",
+   "f": "words/w-4b4de01d.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-532735d1": {
+   "t": "treatment",
+   "f": "words/w-532735d1.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-8b60e9d7": {
+   "t": "recovery",
+   "f": "words/w-8b60e9d7.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-27ad1672": {
+   "t": "rest",
+   "f": "words/w-27ad1672.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-eb70d1fc": {
+   "t": "exercise",
+   "f": "words/w-eb70d1fc.mp3",
+   "d": 1.56,
+   "b": 9885
+  },
+  "w-0a96963b": {
+   "t": "diet",
+   "f": "words/w-0a96963b.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-afe04441": {
+   "t": "weight",
+   "f": "words/w-afe04441.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-c5b0c16a": {
+   "t": "injury",
+   "f": "words/w-c5b0c16a.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-a4b7517f": {
+   "t": "emergency",
+   "f": "words/w-a4b7517f.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-d036c133": {
+   "t": "ambulance",
+   "f": "words/w-d036c133.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-7a972d07": {
+   "t": "insurance",
+   "f": "words/w-7a972d07.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-24f8ef8c": {
+   "t": "checkup",
+   "f": "words/w-24f8ef8c.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-de18ccfa": {
+   "t": "healthy",
+   "f": "words/w-de18ccfa.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-511e9911": {
+   "t": "tired",
+   "f": "words/w-511e9911.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-01845c60": {
+   "t": "nausea",
+   "f": "words/w-01845c60.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-55bc5de4": {
+   "t": "recover",
+   "f": "words/w-55bc5de4.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-3978d009": {
+   "t": "happy",
+   "f": "words/w-3978d009.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
+  "w-b4914600": {
+   "t": "sad",
+   "f": "words/w-b4914600.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-246d1dc7": {
+   "t": "angry",
+   "f": "words/w-246d1dc7.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-2c4bbb20": {
+   "t": "annoyed",
+   "f": "words/w-2c4bbb20.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-2ec3d0c7": {
+   "t": "calm",
+   "f": "words/w-2ec3d0c7.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-e159bc52": {
+   "t": "nervous",
+   "f": "words/w-e159bc52.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-7c3dc388": {
+   "t": "worried",
+   "f": "words/w-7c3dc388.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-aa6897a9": {
+   "t": "bored",
+   "f": "words/w-aa6897a9.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-39a449bf": {
+   "t": "confident",
+   "f": "words/w-39a449bf.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-df399330": {
+   "t": "shy",
+   "f": "words/w-df399330.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-0f4d4213": {
+   "t": "proud",
+   "f": "words/w-0f4d4213.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-ecc16fe2": {
+   "t": "embarrassed",
+   "f": "words/w-ecc16fe2.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
+  "w-54bb9bd5": {
+   "t": "grateful",
+   "f": "words/w-54bb9bd5.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-b12fb7ef": {
+   "t": "jealous",
+   "f": "words/w-b12fb7ef.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-05a2a1ad": {
+   "t": "hopeful",
+   "f": "words/w-05a2a1ad.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-74699616": {
+   "t": "disappointed",
+   "f": "words/w-74699616.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-bc622619": {
+   "t": "confused",
+   "f": "words/w-bc622619.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-34c5beaa": {
+   "t": "relieved",
+   "f": "words/w-34c5beaa.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-cfb2a5fc": {
+   "t": "overwhelmed",
+   "f": "words/w-cfb2a5fc.mp3",
+   "d": 1.6,
+   "b": 10173
+  },
+  "w-58b3e45f": {
+   "t": "motivated",
+   "f": "words/w-58b3e45f.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-9bcaa08f": {
+   "t": "frustrated",
+   "f": "words/w-9bcaa08f.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-293028aa": {
+   "t": "curious",
+   "f": "words/w-293028aa.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-b1b0b8de": {
+   "t": "patient",
+   "f": "words/w-b1b0b8de.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-53861851": {
+   "t": "honest",
+   "f": "words/w-53861851.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-0ef25ae0": {
+   "t": "kind",
+   "f": "words/w-0ef25ae0.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-06458dcb": {
+   "t": "rude",
+   "f": "words/w-06458dcb.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-16f57568": {
+   "t": "polite",
+   "f": "words/w-16f57568.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-bf48095d": {
+   "t": "funny",
+   "f": "words/w-bf48095d.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-2b334818": {
+   "t": "serious",
+   "f": "words/w-2b334818.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-06d9b468": {
+   "t": "stubborn",
+   "f": "words/w-06d9b468.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-feb97d0e": {
+   "t": "generous",
+   "f": "words/w-feb97d0e.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-c5e8cfa7": {
+   "t": "reliable",
+   "f": "words/w-c5e8cfa7.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-1078cf41": {
+   "t": "lazy",
+   "f": "words/w-1078cf41.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-7a9b93cf": {
+   "t": "sensitive",
+   "f": "words/w-7a9b93cf.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-478d190a": {
+   "t": "easy-going",
+   "f": "words/w-478d190a.mp3",
+   "d": 1.52,
+   "b": 9741
+  },
+  "w-89b9fb53": {
+   "t": "mood",
+   "f": "words/w-89b9fb53.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-ccfcd366": {
+   "t": "feel",
+   "f": "words/w-ccfcd366.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-2dac81d6": {
+   "t": "tomorrow",
+   "f": "words/w-2dac81d6.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-1aa96b8f": {
+   "t": "yesterday",
+   "f": "words/w-1aa96b8f.mp3",
+   "d": 1.32,
+   "b": 8445
+  },
+  "w-45a21e4b": {
+   "t": "morning",
+   "f": "words/w-45a21e4b.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-c1e8ec03": {
+   "t": "noon",
+   "f": "words/w-c1e8ec03.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-1be2a44c": {
+   "t": "night",
+   "f": "words/w-1be2a44c.mp3",
+   "d": 0.84,
+   "b": 5565
+  },
+  "w-62b487bc": {
+   "t": "midnight",
+   "f": "words/w-62b487bc.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-c0ee32d8": {
+   "t": "week",
+   "f": "words/w-c0ee32d8.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-021710fa": {
+   "t": "month",
+   "f": "words/w-021710fa.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-4ff0b153": {
+   "t": "year",
+   "f": "words/w-4ff0b153.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-04987fca": {
+   "t": "minute",
+   "f": "words/w-04987fca.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-352f7829": {
+   "t": "second",
+   "f": "words/w-352f7829.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-818743b9": {
+   "t": "early",
+   "f": "words/w-818743b9.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-5d6200f8": {
+   "t": "late",
+   "f": "words/w-5d6200f8.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-3f934e4f": {
+   "t": "soon",
+   "f": "words/w-3f934e4f.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-e9bc90ed": {
+   "t": "already",
+   "f": "words/w-e9bc90ed.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-677c1bfa": {
+   "t": "still",
+   "f": "words/w-677c1bfa.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-1002ea7f": {
+   "t": "yet",
+   "f": "words/w-1002ea7f.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-66c2fa4e": {
+   "t": "usually",
+   "f": "words/w-66c2fa4e.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-297f31f0": {
+   "t": "sometimes",
+   "f": "words/w-297f31f0.mp3",
+   "d": 1.44,
+   "b": 9165
+  },
+  "w-bc87c943": {
+   "t": "rarely",
+   "f": "words/w-bc87c943.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-85777c03": {
+   "t": "never",
+   "f": "words/w-85777c03.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-6b77993c": {
+   "t": "often",
+   "f": "words/w-6b77993c.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-18638356": {
+   "t": "once",
+   "f": "words/w-18638356.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-f99abcfa": {
+   "t": "twice",
+   "f": "words/w-f99abcfa.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-2fe14b9b": {
+   "t": "daily",
+   "f": "words/w-2fe14b9b.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-c803e426": {
+   "t": "weekly",
+   "f": "words/w-c803e426.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-745d1918": {
+   "t": "monthly",
+   "f": "words/w-745d1918.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-80ff69d5": {
+   "t": "annual",
+   "f": "words/w-80ff69d5.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-7fa1f943": {
+   "t": "quarter",
+   "f": "words/w-7fa1f943.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-75a03fc2": {
+   "t": "century",
+   "f": "words/w-75a03fc2.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-964ec44c": {
+   "t": "decade",
+   "f": "words/w-964ec44c.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-df8caaed": {
+   "t": "deadline day",
+   "f": "words/w-df8caaed.mp3",
+   "d": 3.04,
+   "b": 18813
+  },
+  "w-11e9ba26": {
+   "t": "schedule",
+   "f": "words/w-11e9ba26.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-e927d067": {
+   "t": "date",
+   "f": "words/w-e927d067.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-6dbdd59a": {
+   "t": "half",
+   "f": "words/w-6dbdd59a.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-34fb3300": {
+   "t": "third",
+   "f": "words/w-34fb3300.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-bdb36bb2": {
+   "t": "double",
+   "f": "words/w-bdb36bb2.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-56b24954": {
+   "t": "percent",
+   "f": "words/w-56b24954.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
+  "w-2097c337": {
+   "t": "price",
+   "f": "words/w-2097c337.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-885dc4a9": {
+   "t": "cost",
+   "f": "words/w-885dc4a9.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-fb8df41a": {
+   "t": "cheap",
+   "f": "words/w-fb8df41a.mp3",
+   "d": 0.76,
+   "b": 5133
+  },
+  "w-e0d587ce": {
+   "t": "expensive",
+   "f": "words/w-e0d587ce.mp3",
+   "d": 1.68,
+   "b": 10605
+  },
+  "w-c467ca0f": {
+   "t": "discount",
+   "f": "words/w-c467ca0f.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-5b8a763b": {
+   "t": "sale",
+   "f": "words/w-5b8a763b.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-a34c860a": {
+   "t": "cash",
+   "f": "words/w-a34c860a.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-2ab0591d": {
+   "t": "card",
+   "f": "words/w-2ab0591d.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-e16d3ca1": {
+   "t": "debit",
+   "f": "words/w-e16d3ca1.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-7550b672": {
+   "t": "change",
+   "f": "words/w-7550b672.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-b51118f5": {
+   "t": "refund",
+   "f": "words/w-b51118f5.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-0cf5f9cd": {
+   "t": "warranty",
+   "f": "words/w-0cf5f9cd.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-9c24114b": {
+   "t": "shopping list",
+   "f": "words/w-9c24114b.mp3",
+   "d": 1.4,
+   "b": 9021
+  },
+  "w-8bfb4e1a": {
+   "t": "cart",
+   "f": "words/w-8bfb4e1a.mp3",
+   "d": 0.96,
+   "b": 6285
+  },
+  "w-20ba3182": {
+   "t": "shipping",
+   "f": "words/w-20ba3182.mp3",
+   "d": 1.16,
+   "b": 7581
+  },
+  "w-7525badf": {
+   "t": "tracking number",
+   "f": "words/w-7525badf.mp3",
+   "d": 1.48,
+   "b": 9453
+  },
+  "w-8f3d7592": {
+   "t": "packaging",
+   "f": "words/w-8f3d7592.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
+  "w-e459e5a0": {
+   "t": "damaged item",
+   "f": "words/w-e459e5a0.mp3",
+   "d": 1.76,
+   "b": 11181
+  },
+  "w-89368e1d": {
+   "t": "size",
+   "f": "words/w-89368e1d.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-63acf68c": {
+   "t": "brand",
+   "f": "words/w-63acf68c.mp3",
+   "d": 1.28,
+   "b": 8301
+  },
+  "w-4ff18f00": {
+   "t": "quality",
+   "f": "words/w-4ff18f00.mp3",
+   "d": 1.36,
+   "b": 8733
+  },
+  "w-13a4a113": {
+   "t": "save",
+   "f": "words/w-13a4a113.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-72cd0a82": {
+   "t": "borrow",
+   "f": "words/w-72cd0a82.mp3",
+   "d": 1.24,
+   "b": 8013
+  },
+  "w-5e4fc9a5": {
+   "t": "lend",
+   "f": "words/w-5e4fc9a5.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-e52ec7a1": {
+   "t": "debt",
+   "f": "words/w-e52ec7a1.mp3",
+   "d": 1.08,
+   "b": 7005
+  },
+  "w-8faf7430": {
+   "t": "salary day",
+   "f": "words/w-8faf7430.mp3",
+   "d": 1.64,
+   "b": 10461
+  },
+  "w-86ac911c": {
+   "t": "savings",
+   "f": "words/w-86ac911c.mp3",
    "d": 1.24,
    "b": 8013
   },
