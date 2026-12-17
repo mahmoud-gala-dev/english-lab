@@ -3,7 +3,7 @@
  "accent": "en-US",
  "engine": "",
  "generated": "",
- "count": 636,
+ "count": 644,
  "items": {
   "w-0e1ddfe7": {
    "t": "den",
@@ -1775,6 +1775,12 @@
    "d": 1.16,
    "b": 7581
   },
+  "w-59494695": {
+   "t": "approval",
+   "f": "words/w-59494695.mp3",
+   "d": 1.2,
+   "b": 7725
+  },
   "w-81e4a552": {
    "t": "budget",
    "f": "words/w-81e4a552.mp3",
@@ -2189,6 +2195,12 @@
    "d": 0.76,
    "b": 5133
   },
+  "w-6a1cec45": {
+   "t": "clean",
+   "f": "words/w-6a1cec45.mp3",
+   "d": 1,
+   "b": 6573
+  },
   "w-a78fb138": {
    "t": "tidy",
    "f": "words/w-a78fb138.mp3",
@@ -2476,6 +2488,12 @@
    "f": "words/w-27ad1672.mp3",
    "d": 1.28,
    "b": 8301
+  },
+  "w-c3ca5f78": {
+   "t": "sleep",
+   "f": "words/w-c3ca5f78.mp3",
+   "d": 1.24,
+   "b": 8013
   },
   "w-eb70d1fc": {
    "t": "exercise",
@@ -2909,6 +2927,12 @@
    "d": 1.2,
    "b": 7725
   },
+  "w-3f14ecc8": {
+   "t": "later",
+   "f": "words/w-3f14ecc8.mp3",
+   "d": 0.92,
+   "b": 6141
+  },
   "w-e9bc90ed": {
    "t": "already",
    "f": "words/w-e9bc90ed.mp3",
@@ -3137,6 +3161,12 @@
    "d": 1.2,
    "b": 7725
   },
+  "w-9cf5e7cd": {
+   "t": "credit",
+   "f": "words/w-9cf5e7cd.mp3",
+   "d": 1.04,
+   "b": 6861
+  },
   "w-e16d3ca1": {
    "t": "debit",
    "f": "words/w-e16d3ca1.mp3",
@@ -3184,6 +3214,18 @@
    "f": "words/w-8bfb4e1a.mp3",
    "d": 0.96,
    "b": 6285
+  },
+  "w-d5491e7e": {
+   "t": "checkout",
+   "f": "words/w-d5491e7e.mp3",
+   "d": 1.12,
+   "b": 7293
+  },
+  "w-a58030b4": {
+   "t": "order number",
+   "f": "words/w-a58030b4.mp3",
+   "d": 1.28,
+   "b": 8301
   },
   "w-20ba3182": {
    "t": "shipping",
@@ -3238,6 +3280,12 @@
    "f": "words/w-13a4a113.mp3",
    "d": 1.24,
    "b": 8013
+  },
+  "w-91c38fc7": {
+   "t": "spend",
+   "f": "words/w-91c38fc7.mp3",
+   "d": 1.16,
+   "b": 7581
   },
   "w-72cd0a82": {
    "t": "borrow",
