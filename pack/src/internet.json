@@ -1930,5 +1930,353 @@
 [
 "class traffic shaping",
 "تشكيل الحركة فئة"
+],
+[
+"permanent redirect",
+"تحويل دائم"
+],
+[
+"temporary redirect",
+"تحويل مؤقت"
+],
+[
+"chain redirect",
+"تحويل سلسلة"
+],
+[
+"loop redirect",
+"تحويل حلقة"
+],
+[
+"client side redirect",
+"تحويل من العميل"
+],
+[
+"server side redirect",
+"تحويل من السيرفر"
+],
+[
+"mixed content",
+"محتوى مختلط"
+],
+[
+"dynamic content",
+"محتوى ديناميكي"
+],
+[
+"static content",
+"محتوى ثابت"
+],
+[
+"blocked content",
+"محتوى محجوب"
+],
+[
+"cached content",
+"محتوى مخزّن"
+],
+[
+"minified content",
+"محتوى مصغّر"
+],
+[
+"lazy load",
+"تحميل مؤجل"
+],
+[
+"eager load",
+"تحميل فوري"
+],
+[
+"balanced load",
+"تحميل موزّع"
+],
+[
+"prefetched load",
+"تحميل مسبق"
+],
+[
+"blocking load",
+"تحميل معطّل للعرض"
+],
+[
+"async load",
+"تحميل غير متزامن"
+],
+[
+"access token",
+"توكن وصول"
+],
+[
+"refresh token",
+"توكن تحديث"
+],
+[
+"bearer token",
+"توكن حامل"
+],
+[
+"session token",
+"توكن جلسة"
+],
+[
+"one time token",
+"توكن لمرة واحدة"
+],
+[
+"revoked token",
+"توكن ملغى"
+],
+[
+"search bot",
+"روبوت بحث"
+],
+[
+"crawler bot",
+"روبوت زاحف"
+],
+[
+"spam bot",
+"روبوت سبام"
+],
+[
+"monitoring bot",
+"روبوت مراقبة"
+],
+[
+"chat bot",
+"روبوت محادثة"
+],
+[
+"scraper bot",
+"روبوت كشط"
+],
+[
+"push notification",
+"إشعار فوري"
+],
+[
+"email notification",
+"إشعار بريد"
+],
+[
+"in app notification",
+"إشعار داخل التطبيق"
+],
+[
+"webhook notification",
+"إشعار خطاف"
+],
+[
+"digest notification",
+"إشعار ملخّص"
+],
+[
+"muted notification",
+"إشعار مكتوم"
+],
+[
+"landing page",
+"صفحة هبوط"
+],
+[
+"error page",
+"صفحة خطأ"
+],
+[
+"archive page",
+"صفحة أرشيف"
+],
+[
+"login page",
+"صفحة دخول"
+],
+[
+"checkout page",
+"صفحة دفع"
+],
+[
+"status page",
+"صفحة حالة"
+],
+[
+"privacy page",
+"صفحة خصوصية"
+],
+[
+"terms page",
+"صفحة شروط"
+],
+[
+"login form",
+"نموذج دخول"
+],
+[
+"signup form",
+"نموذج تسجيل"
+],
+[
+"contact form",
+"نموذج تواصل"
+],
+[
+"search form",
+"نموذج بحث"
+],
+[
+"checkout form",
+"نموذج دفع"
+],
+[
+"survey form",
+"نموذج استبيان"
+],
+[
+"privacy policy",
+"سياسة خصوصية"
+],
+[
+"cookie policy",
+"سياسة كوكيز"
+],
+[
+"retention policy",
+"سياسة احتفاظ"
+],
+[
+"password policy",
+"سياسة كلمات مرور"
+],
+[
+"rate limit policy",
+"سياسة حد معدّل"
+],
+[
+"moderation policy",
+"سياسة محتوى"
+],
+[
+"verified account",
+"حساب موثّق"
+],
+[
+"suspended account",
+"حساب موقوف"
+],
+[
+"premium account",
+"حساب مميز"
+],
+[
+"guest account",
+"حساب زائر"
+],
+[
+"service account",
+"حساب خدمة"
+],
+[
+"admin account",
+"حساب إدارة"
+],
+[
+"organic traffic",
+"زيارات طبيعية"
+],
+[
+"paid traffic",
+"زيارات مدفوعة"
+],
+[
+"referral traffic",
+"زيارات إحالة"
+],
+[
+"direct traffic",
+"زيارات مباشرة"
+],
+[
+"social traffic",
+"زيارات اجتماعية"
+],
+[
+"bot traffic",
+"زيارات آلية"
+],
+[
+"deep link",
+"رابط عميق"
+],
+[
+"universal link",
+"رابط شامل"
+],
+[
+"affiliate link",
+"رابط تسويقي"
+],
+[
+"sponsored link",
+"رابط مدفوع"
+],
+[
+"broken link",
+"رابط مكسور"
+],
+[
+"permanent link",
+"رابط دائم"
+],
+[
+"tracking link",
+"رابط تتبّع"
+],
+[
+"dns record",
+"سجل DNS"
+],
+[
+"mx record",
+"سجل بريد"
+],
+[
+"verification record",
+"سجل تحقق"
+],
+[
+"wildcard record",
+"سجل شامل"
+],
+[
+"reverse record",
+"سجل عكسي"
+],
+[
+"glue record",
+"سجل ربط"
+],
+[
+"wildcard certificate",
+"شهادة شامل النطاقات"
+],
+[
+"self signed certificate",
+"شهادة موقّعة ذاتيًا"
+],
+[
+"client certificate",
+"شهادة عميل"
+],
+[
+"intermediate certificate",
+"شهادة وسيطة"
+],
+[
+"root certificate",
+"شهادة جذرية"
+],
+[
+"expired certificate",
+"شهادة منتهية"
 ]
 ]

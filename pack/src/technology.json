@@ -2026,5 +2026,457 @@
 [
 "backup power",
 "طاقة احتياطي"
+],
+[
+"power adapter",
+"محوّل طاقة"
+],
+[
+"usb adapter",
+"محوّل USB"
+],
+[
+"network adapter",
+"محوّل شبكة"
+],
+[
+"display adapter",
+"محوّل عرض"
+],
+[
+"audio adapter",
+"محوّل صوت"
+],
+[
+"bluetooth adapter",
+"محوّل بلوتوث"
+],
+[
+"performance core",
+"نواة أداء"
+],
+[
+"efficiency core",
+"نواة كفاءة"
+],
+[
+"physical core",
+"نواة فيزيائية"
+],
+[
+"logical core",
+"نواة منطقية"
+],
+[
+"dedicated core",
+"نواة مخصصة"
+],
+[
+"memory bus",
+"ناقل ذاكرة"
+],
+[
+"system bus",
+"ناقل نظام"
+],
+[
+"usb bus",
+"ناقل USB"
+],
+[
+"pcie bus",
+"ناقل PCIe"
+],
+[
+"data bus",
+"ناقل بيانات"
+],
+[
+"design thermal",
+"حراري تصميم"
+],
+[
+"throttling thermal",
+"حراري خفض الأداء"
+],
+[
+"paste thermal",
+"حراري معجون"
+],
+[
+"pad thermal",
+"حراري وسادة"
+],
+[
+"camera thermal",
+"حراري كاميرا"
+],
+[
+"profile thermal",
+"حراري ملف أداء"
+],
+[
+"update firmware",
+"برنامج ثابت تحديث"
+],
+[
+"rollback firmware",
+"برنامج ثابت تراجع"
+],
+[
+"signed firmware",
+"برنامج ثابت موقّع"
+],
+[
+"beta firmware",
+"برنامج ثابت تجريبي"
+],
+[
+"charging port",
+"منفذ شحن"
+],
+[
+"data port",
+"منفذ بيانات"
+],
+[
+"display port",
+"منفذ عرض"
+],
+[
+"network port",
+"منفذ شبكة"
+],
+[
+"debug port",
+"منفذ تنقيح"
+],
+[
+"expansion port",
+"منفذ توسعة"
+],
+[
+"input device",
+"جهاز إدخال"
+],
+[
+"output device",
+"جهاز إخراج"
+],
+[
+"storage device",
+"جهاز تخزين"
+],
+[
+"wearable device",
+"جهاز قابل للارتداء"
+],
+[
+"mobile device",
+"جهاز محمول"
+],
+[
+"embedded device",
+"جهاز مدمج"
+],
+[
+"peripheral device",
+"جهاز طرفي"
+],
+[
+"smart home device",
+"جهاز منزل ذكي"
+],
+[
+"medical device",
+"جهاز طبي"
+],
+[
+"local network",
+"شبكة محلية"
+],
+[
+"wide network",
+"شبكة واسعة"
+],
+[
+"wireless network",
+"شبكة لاسلكية"
+],
+[
+"mesh network",
+"شبكة شبكية"
+],
+[
+"private network",
+"شبكة خاصة"
+],
+[
+"virtual network",
+"شبكة افتراضية"
+],
+[
+"storage network",
+"شبكة تخزين"
+],
+[
+"local storage",
+"تخزين محلي"
+],
+[
+"network storage",
+"تخزين شبكي"
+],
+[
+"cloud storage",
+"تخزين سحابي"
+],
+[
+"flash storage",
+"تخزين فلاش"
+],
+[
+"optical storage",
+"تخزين بصري"
+],
+[
+"magnetic storage",
+"تخزين مغناطيسي"
+],
+[
+"removable storage",
+"تخزين قابل للإزالة"
+],
+[
+"graphics chip",
+"شريحة رسوميات"
+],
+[
+"network chip",
+"شريحة شبكة"
+],
+[
+"sound chip",
+"شريحة صوت"
+],
+[
+"memory chip",
+"شريحة ذاكرة"
+],
+[
+"security chip",
+"شريحة أمان"
+],
+[
+"sensor chip",
+"شريحة حسّاس"
+],
+[
+"controller chip",
+"شريحة تحكم"
+],
+[
+"logic chip",
+"شريحة منطق"
+],
+[
+"temperature sensor",
+"حسّاس حرارة"
+],
+[
+"pressure sensor",
+"حسّاس ضغط"
+],
+[
+"motion sensor",
+"حسّاس حركة"
+],
+[
+"light sensor",
+"حسّاس ضوء"
+],
+[
+"proximity sensor",
+"حسّاس قرب"
+],
+[
+"humidity sensor",
+"حسّاس رطوبة"
+],
+[
+"gas sensor",
+"حسّاس غاز"
+],
+[
+"current sensor",
+"حسّاس تيار"
+],
+[
+"touch display",
+"شاشة لمس"
+],
+[
+"oled display",
+"شاشة OLED"
+],
+[
+"lcd display",
+"شاشة LCD"
+],
+[
+"curved display",
+"شاشة منحنية"
+],
+[
+"external display",
+"شاشة خارجية"
+],
+[
+"primary display",
+"شاشة رئيسية"
+],
+[
+"fast charger",
+"شاحن سريع"
+],
+[
+"wireless charger",
+"شاحن لاسلكي"
+],
+[
+"usb c charger",
+"شاحن USB-C"
+],
+[
+"solar charger",
+"شاحن شمسي"
+],
+[
+"portable charger",
+"شاحن محمول"
+],
+[
+"car charger",
+"شاحن سيارة"
+],
+[
+"laser printer",
+"طابعة ليزر"
+],
+[
+"inkjet printer",
+"طابعة نافثة حبر"
+],
+[
+"thermal printer",
+"طابعة حرارية"
+],
+[
+"3d printer",
+"طابعة ثلاثية الأبعاد"
+],
+[
+"label printer",
+"طابعة ملصقات"
+],
+[
+"network printer",
+"طابعة شبكية"
+],
+[
+"front camera",
+"كاميرا أمامية"
+],
+[
+"rear camera",
+"كاميرا خلفية"
+],
+[
+"wide angle camera",
+"كاميرا واسعة"
+],
+[
+"telephoto camera",
+"كاميرا تقريب"
+],
+[
+"depth camera",
+"كاميرا عمق"
+],
+[
+"thermal camera",
+"كاميرا حرارية"
+],
+[
+"security camera",
+"كاميرا مراقبة"
+],
+[
+"lithium ion battery",
+"بطارية ليثيوم أيون"
+],
+[
+"lithium polymer battery",
+"بطارية ليثيوم بوليمر"
+],
+[
+"backup battery",
+"بطارية احتياطية"
+],
+[
+"external battery",
+"بطارية خارجية"
+],
+[
+"rechargeable battery",
+"بطارية قابلة للشحن"
+],
+[
+"network protocol",
+"بروتوكول شبكة"
+],
+[
+"transfer protocol",
+"بروتوكول نقل"
+],
+[
+"messaging protocol",
+"بروتوكول رسائل"
+],
+[
+"security protocol",
+"بروتوكول أمان"
+],
+[
+"routing protocol",
+"بروتوكول توجيه"
+],
+[
+"synchronization protocol",
+"بروتوكول مزامنة"
+],
+[
+"cpu benchmark",
+"اختبار أداء المعالج"
+],
+[
+"gpu benchmark",
+"اختبار أداء كرت الرسوميات"
+],
+[
+"disk benchmark",
+"اختبار أداء القرص"
+],
+[
+"network benchmark",
+"اختبار أداء الشبكة"
+],
+[
+"battery benchmark",
+"اختبار أداء البطارية"
+],
+[
+"browser benchmark",
+"اختبار أداء المتصفح"
 ]
 ]

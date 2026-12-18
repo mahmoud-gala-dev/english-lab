@@ -3142,5 +3142,621 @@
 [
 "webhook hook",
 "خطاف ويب"
+],
+[
+"sorted array",
+"مصفوفة مرتّبة"
+],
+[
+"sparse array",
+"مصفوفة متناثرة"
+],
+[
+"dynamic array",
+"مصفوفة ديناميكية"
+],
+[
+"associative array",
+"مصفوفة ترابطية"
+],
+[
+"nested array",
+"مصفوفة متداخلة"
+],
+[
+"typed array",
+"مصفوفة محددة النوع"
+],
+[
+"immutable object",
+"كائن ثابت"
+],
+[
+"serializable object",
+"كائن قابل للتسلسل"
+],
+[
+"proxy object",
+"كائن وسيط"
+],
+[
+"frozen object",
+"كائن مجمّد"
+],
+[
+"plain object",
+"كائن بسيط"
+],
+[
+"nested object",
+"كائن متداخل"
+],
+[
+"abstract class",
+"صنف مجرّد"
+],
+[
+"sealed class",
+"صنف مغلق"
+],
+[
+"final class",
+"صنف نهائي"
+],
+[
+"base class",
+"صنف أساسي"
+],
+[
+"helper class",
+"صنف مساعدة"
+],
+[
+"wrapper class",
+"صنف غلاف"
+],
+[
+"static method",
+"دالة ساكنة"
+],
+[
+"instance method",
+"دالة نسخة"
+],
+[
+"abstract method",
+"دالة مجرّدة"
+],
+[
+"override method",
+"دالة معاد تعريفها"
+],
+[
+"factory method",
+"دالة مصنعة"
+],
+[
+"hook method",
+"دالة خطاف"
+],
+[
+"generic type",
+"نوع عام"
+],
+[
+"union type",
+"نوع اتحاد"
+],
+[
+"optional type",
+"نوع اختياري"
+],
+[
+"nullable type",
+"نوع يقبل عدم القيمة"
+],
+[
+"literal type",
+"نوع حرفي"
+],
+[
+"inferred type",
+"نوع مستنتج"
+],
+[
+"primitive type",
+"نوع بدائي"
+],
+[
+"syntax error",
+"خطأ صياغة"
+],
+[
+"runtime error",
+"خطأ وقت التشغيل"
+],
+[
+"type error",
+"خطأ نوع"
+],
+[
+"network error",
+"خطأ شبكة"
+],
+[
+"validation error",
+"خطأ تحقق"
+],
+[
+"permission error",
+"خطأ صلاحية"
+],
+[
+"timeout error",
+"خطأ مهلة"
+],
+[
+"internal error",
+"خطأ داخلي"
+],
+[
+"error message",
+"رسالة خطأ"
+],
+[
+"warning message",
+"رسالة تحذير"
+],
+[
+"info message",
+"رسالة معلومة"
+],
+[
+"debug message",
+"رسالة تنقيح"
+],
+[
+"system message",
+"رسالة نظام"
+],
+[
+"queued message",
+"رسالة مصفوفة"
+],
+[
+"rate limit",
+"حد معدّل"
+],
+[
+"memory limit",
+"حد ذاكرة"
+],
+[
+"time limit",
+"حد زمن"
+],
+[
+"size limit",
+"حد حجم"
+],
+[
+"retry limit",
+"حد محاولات"
+],
+[
+"concurrency limit",
+"حد تزامن"
+],
+[
+"depth limit",
+"حد عمق"
+],
+[
+"primary index",
+"فهرس أساسي"
+],
+[
+"secondary index",
+"فهرس ثانوي"
+],
+[
+"composite index",
+"فهرس مركّب"
+],
+[
+"unique index",
+"فهرس فريد"
+],
+[
+"partial index",
+"فهرس جزئي"
+],
+[
+"inverted index",
+"فهرس معكوس"
+],
+[
+"primary key",
+"مفتاح أساسي"
+],
+[
+"foreign key",
+"مفتاح خارجي"
+],
+[
+"candidate key",
+"مفتاح مرشح"
+],
+[
+"composite key",
+"مفتاح مركّب"
+],
+[
+"natural key",
+"مفتاح طبيعي"
+],
+[
+"surrogate key",
+"مفتاح بديل"
+],
+[
+"compiled language",
+"لغة مترجمة"
+],
+[
+"interpreted language",
+"لغة مفسّرة"
+],
+[
+"statically typed language",
+"لغة ثابتة الأنواع"
+],
+[
+"dynamically typed language",
+"لغة ديناميكية الأنواع"
+],
+[
+"functional language",
+"لغة وظيفية"
+],
+[
+"object oriented language",
+"لغة كائنية"
+],
+[
+"scripting language",
+"لغة سكربتية"
+],
+[
+"markup language",
+"لغة ترميز"
+],
+[
+"query language",
+"لغة استعلامات"
+],
+[
+"assembly language",
+"لغة تجميع"
+],
+[
+"domain specific language",
+"لغة خاصة بمجال"
+],
+[
+"web framework",
+"إطار ويب"
+],
+[
+"testing framework",
+"إطار اختبار"
+],
+[
+"ui framework",
+"إطار واجهات"
+],
+[
+"backend framework",
+"إطار خلفي"
+],
+[
+"frontend framework",
+"إطار أمامي"
+],
+[
+"mobile framework",
+"إطار موبايل"
+],
+[
+"machine learning framework",
+"إطار تعلّم آلي"
+],
+[
+"standard library",
+"مكتبة قياسية"
+],
+[
+"third party library",
+"مكتبة طرف ثالث"
+],
+[
+"ui component library",
+"مكتبة مكوّنات واجهة"
+],
+[
+"http client library",
+"مكتبة عميل HTTP"
+],
+[
+"date time library",
+"مكتبة تاريخ ووقت"
+],
+[
+"charting library",
+"مكتبة رسوم بيانية"
+],
+[
+"web server",
+"سيرفر ويب"
+],
+[
+"application server",
+"سيرفر تطبيقات"
+],
+[
+"database server",
+"سيرفر قواعد بيانات"
+],
+[
+"mail server",
+"سيرفر بريد"
+],
+[
+"proxy server",
+"سيرفر وسيط"
+],
+[
+"cache server",
+"سيرفر كاش"
+],
+[
+"build server",
+"سيرفر بناء"
+],
+[
+"source file",
+"ملف مصدر"
+],
+[
+"config file",
+"ملف إعدادات"
+],
+[
+"log file",
+"ملف سجل"
+],
+[
+"lock file",
+"ملف قفل"
+],
+[
+"binary file",
+"ملف ثنائي"
+],
+[
+"temporary file",
+"ملف مؤقت"
+],
+[
+"manifest file",
+"ملف تعريف"
+],
+[
+"license file",
+"ملف رخصة"
+],
+[
+"source folder",
+"مجلد مصدر"
+],
+[
+"build folder",
+"مجلد بناء"
+],
+[
+"output folder",
+"مجلد مخرجات"
+],
+[
+"asset folder",
+"مجلد أصول"
+],
+[
+"test folder",
+"مجلد اختبار"
+],
+[
+"config folder",
+"مجلد إعدادات"
+],
+[
+"temp folder",
+"مجلد مؤقت"
+],
+[
+"global variable",
+"متغيّر عام"
+],
+[
+"local variable",
+"متغيّر محلي"
+],
+[
+"static variable",
+"متغيّر ساكن"
+],
+[
+"environment variable",
+"متغيّر بيئة"
+],
+[
+"boolean variable",
+"متغيّر منطقي"
+],
+[
+"numeric variable",
+"متغيّر عددي"
+],
+[
+"string variable",
+"متغيّر نصي"
+],
+[
+"if statement",
+"جملة شرطية"
+],
+[
+"switch statement",
+"جملة تبديل"
+],
+[
+"return statement",
+"جملة إرجاع"
+],
+[
+"import statement",
+"جملة استيراد"
+],
+[
+"break statement",
+"جملة كسر"
+],
+[
+"continue statement",
+"جملة متابعة"
+],
+[
+"throw statement",
+"جملة رمي استثناء"
+],
+[
+"logical operator",
+"معامل منطقي"
+],
+[
+"arithmetic operator",
+"معامل حسابي"
+],
+[
+"comparison operator",
+"معامل مقارنة"
+],
+[
+"assignment operator",
+"معامل إسناد"
+],
+[
+"bitwise operator",
+"معامل بتي"
+],
+[
+"ternary operator",
+"معامل ثلاثي"
+],
+[
+"image container",
+"حاوية صورة"
+],
+[
+"registry container",
+"حاوية سجل"
+],
+[
+"runtime container",
+"حاوية مشغّل"
+],
+[
+"orchestrator container",
+"حاوية منسّق"
+],
+[
+"volume container",
+"حاوية وحدة تخزين"
+],
+[
+"network container",
+"حاوية شبكة"
+],
+[
+"main branch",
+"فرع رئيسي"
+],
+[
+"feature branch",
+"فرع ميزة"
+],
+[
+"release branch",
+"فرع إصدار"
+],
+[
+"hotfix branch",
+"فرع إصلاح عاجل"
+],
+[
+"protected branch",
+"فرع محمي"
+],
+[
+"stale branch",
+"فرع قديم"
+],
+[
+"code review",
+"مراجعة كود"
+],
+[
+"pull request review",
+"مراجعة طلب دمج"
+],
+[
+"design review",
+"مراجعة تصميم"
+],
+[
+"security review",
+"مراجعة أمان"
+],
+[
+"performance review",
+"مراجعة أداء"
+],
+[
+"pair review",
+"مراجعة ثنائية"
+],
+[
+"api documentation",
+"توثيق واجهة"
+],
+[
+"code documentation",
+"توثيق كود"
+],
+[
+"user documentation",
+"توثيق مستخدم"
+],
+[
+"release documentation",
+"توثيق إصدار"
+],
+[
+"architecture documentation",
+"توثيق معمارية"
+],
+[
+"onboarding documentation",
+"توثيق تأهيل"
 ]
 ]

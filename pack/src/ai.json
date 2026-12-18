@@ -1422,5 +1422,329 @@
 [
 "binary label",
 "تصنيف ثنائي"
+],
+[
+"long context",
+"سياق طويل"
+],
+[
+"short context",
+"سياق قصير"
+],
+[
+"shared context",
+"سياق مشترك"
+],
+[
+"conversation context",
+"سياق محادثة"
+],
+[
+"document context",
+"سياق مستند"
+],
+[
+"retrieved context",
+"سياق مسترجع"
+],
+[
+"cached context",
+"سياق مخزّن"
+],
+[
+"query vector",
+"متجه استعلام"
+],
+[
+"document vector",
+"متجه مستند"
+],
+[
+"sparse vector",
+"متجه متناثر"
+],
+[
+"dense vector",
+"متجه كثيف"
+],
+[
+"normalized vector",
+"متجه مطبّع"
+],
+[
+"indexed vector",
+"متجه مفهرس"
+],
+[
+"training batch",
+"دفعة تدريب"
+],
+[
+"inference batch",
+"دفعة استدلال"
+],
+[
+"embedding batch",
+"دفعة تمثيل"
+],
+[
+"evaluation batch",
+"دفعة تقييم"
+],
+[
+"nightly batch",
+"دفعة ليلية"
+],
+[
+"small batch",
+"دفعة صغيرة"
+],
+[
+"confidence score",
+"درجة ثقة"
+],
+[
+"similarity score",
+"درجة تشابه"
+],
+[
+"relevance score",
+"درجة صلة"
+],
+[
+"quality score",
+"درجة جودة"
+],
+[
+"risk score",
+"درجة مخاطرة"
+],
+[
+"toxicity score",
+"درجة سمّية"
+],
+[
+"training pipeline",
+"خط تدريب"
+],
+[
+"inference pipeline",
+"خط استدلال"
+],
+[
+"evaluation pipeline",
+"خط تقييم"
+],
+[
+"data pipeline",
+"خط بيانات"
+],
+[
+"annotation pipeline",
+"خط تعليق"
+],
+[
+"retrieval pipeline",
+"خط استرجاع"
+],
+[
+"input feature",
+"خاصية إدخال"
+],
+[
+"derived feature",
+"خاصية مشتقة"
+],
+[
+"sparse feature",
+"خاصية متناثرة"
+],
+[
+"numeric feature",
+"خاصية عددية"
+],
+[
+"categorical feature",
+"خاصية فئوية"
+],
+[
+"text feature",
+"خاصية نصية"
+],
+[
+"training loss",
+"خسارة تدريب"
+],
+[
+"validation loss",
+"خسارة تحقق"
+],
+[
+"contrastive loss",
+"خسارة تباينية"
+],
+[
+"cross entropy loss",
+"خسارة إنتروبيا متقاطعة"
+],
+[
+"greedy decoding",
+"فك ترميز جشع"
+],
+[
+"beam decoding",
+"فك ترميز شعاعي"
+],
+[
+"sampling decoding",
+"فك ترميز بالعيّنات"
+],
+[
+"constrained decoding",
+"فك ترميز مقيّد"
+],
+[
+"language model",
+"موديل لغوي"
+],
+[
+"vision model",
+"موديل رؤية"
+],
+[
+"speech model",
+"موديل كلام"
+],
+[
+"embedding model",
+"موديل تمثيل متجهي"
+],
+[
+"reward model",
+"موديل مكافأة"
+],
+[
+"base model",
+"موديل أساسي"
+],
+[
+"production model",
+"موديل إنتاج"
+],
+[
+"system prompt",
+"أمر نظام"
+],
+[
+"user prompt",
+"أمر مستخدم"
+],
+[
+"template prompt",
+"أمر قالب"
+],
+[
+"few shot prompt",
+"أمر بأمثلة قليلة"
+],
+[
+"zero shot prompt",
+"أمر بدون أمثلة"
+],
+[
+"safety prompt",
+"أمر أمان"
+],
+[
+"training dataset",
+"مجموعة بيانات تدريب"
+],
+[
+"validation dataset",
+"مجموعة بيانات تحقق"
+],
+[
+"test dataset",
+"مجموعة بيانات اختبار"
+],
+[
+"labeled dataset",
+"مجموعة بيانات معلّمة"
+],
+[
+"synthetic dataset",
+"مجموعة بيانات مصنّعة"
+],
+[
+"curated dataset",
+"مجموعة بيانات منتقاة"
+],
+[
+"accuracy metric",
+"مقياس دقة"
+],
+[
+"precision metric",
+"مقياس إحكام"
+],
+[
+"recall metric",
+"مقياس استرجاع"
+],
+[
+"latency metric",
+"مقياس تأخير"
+],
+[
+"throughput metric",
+"مقياس إنتاجية"
+],
+[
+"cost metric",
+"مقياس تكلفة"
+],
+[
+"input layer",
+"طبقة إدخال"
+],
+[
+"output layer",
+"طبقة إخراج"
+],
+[
+"hidden layer",
+"طبقة مخفية"
+],
+[
+"dense layer",
+"طبقة كثيفة"
+],
+[
+"attention layer",
+"طبقة انتباه"
+],
+[
+"normalization layer",
+"طبقة تطبيع"
+],
+[
+"supervised training",
+"تدريب بإشراف"
+],
+[
+"unsupervised training",
+"تدريب بلا إشراف"
+],
+[
+"reinforcement training",
+"تدريب معزّز"
+],
+[
+"distributed training",
+"تدريب موزّع"
+],
+[
+"incremental training",
+"تدريب تزايدي"
 ]
 ]

@@ -1866,5 +1866,305 @@
 [
 "record type dns",
 "DNS نوع سجل"
+],
+[
+"plan upgrade",
+"ترقية خطة"
+],
+[
+"storage upgrade",
+"ترقية تخزين"
+],
+[
+"bandwidth upgrade",
+"ترقية عرض نطاق"
+],
+[
+"php version upgrade",
+"ترقية إصدار PHP"
+],
+[
+"node version upgrade",
+"ترقية إصدار نود"
+],
+[
+"database upgrade",
+"ترقية قاعدة بيانات"
+],
+[
+"planned downtime",
+"توقف مخطط"
+],
+[
+"unplanned downtime",
+"توقف غير مخطط"
+],
+[
+"partial downtime",
+"توقف جزئي"
+],
+[
+"window downtime",
+"توقف نافذة"
+],
+[
+"malware scan",
+"فحص برمجيات خبيثة"
+],
+[
+"vulnerability scan",
+"فحص ثغرات"
+],
+[
+"port scan",
+"فحص منافذ"
+],
+[
+"dependency scan",
+"فحص تبعيات"
+],
+[
+"scheduled scan",
+"فحص مجدول"
+],
+[
+"deep scan",
+"فحص عميق"
+],
+[
+"firewall rule",
+"قاعدة جدار حماية"
+],
+[
+"redirect rule",
+"قاعدة تحويل"
+],
+[
+"rewrite rule",
+"قاعدة إعادة كتابة"
+],
+[
+"cache rule",
+"قاعدة كاش"
+],
+[
+"rate limit rule",
+"قاعدة حد معدّل"
+],
+[
+"access rule",
+"قاعدة وصول"
+],
+[
+"access log",
+"سجل زيارات"
+],
+[
+"error log",
+"سجل أخطاء"
+],
+[
+"audit log",
+"سجل تدقيق"
+],
+[
+"mail log",
+"سجل بريد"
+],
+[
+"slow query log",
+"سجل استعلامات بطيئة"
+],
+[
+"rotation log",
+"سجل تدوير"
+],
+[
+"panel user",
+"مستخدم لوحة"
+],
+[
+"database user",
+"مستخدم قاعدة بيانات"
+],
+[
+"ftp user",
+"مستخدم FTP"
+],
+[
+"ssh user",
+"مستخدم SSH"
+],
+[
+"email user",
+"مستخدم بريد"
+],
+[
+"api user",
+"مستخدم واجهة"
+],
+[
+"mail server",
+"سيرفر بريد"
+],
+[
+"web server",
+"سيرفر ويب"
+],
+[
+"database server",
+"سيرفر قواعد بيانات"
+],
+[
+"file server",
+"سيرفر ملفات"
+],
+[
+"application server",
+"سيرفر تطبيقات"
+],
+[
+"proxy server",
+"سيرفر وسيط"
+],
+[
+"dns server",
+"سيرفر أسماء نطاقات"
+],
+[
+"backup server",
+"سيرفر نسخ"
+],
+[
+"shared plan",
+"خطة مشتركة"
+],
+[
+"cloud plan",
+"خطة سحابية"
+],
+[
+"vps plan",
+"خطة سيرفر افتراضي"
+],
+[
+"reseller plan",
+"خطة موزعين"
+],
+[
+"dedicated plan",
+"خطة مخصصة"
+],
+[
+"managed plan",
+"خطة مُدارة"
+],
+[
+"trial plan",
+"خطة تجريبية"
+],
+[
+"cpu limit",
+"حد المعالج"
+],
+[
+"memory limit",
+"حد الذاكرة"
+],
+[
+"disk limit",
+"حد القرص"
+],
+[
+"bandwidth limit",
+"حد عرض النطاق"
+],
+[
+"inode limit",
+"حد عدد الملفات"
+],
+[
+"process limit",
+"حد العمليات"
+],
+[
+"connection limit",
+"حد الاتصالات"
+],
+[
+"daily backup",
+"نسخة احتياطية يومية"
+],
+[
+"weekly backup",
+"نسخة احتياطية أسبوعية"
+],
+[
+"monthly backup",
+"نسخة احتياطية شهرية"
+],
+[
+"incremental backup",
+"نسخة احتياطية تزايدية"
+],
+[
+"full backup",
+"نسخة احتياطية كاملة"
+],
+[
+"encrypted backup",
+"نسخة احتياطية مشفّرة"
+],
+[
+"offsite backup",
+"نسخة احتياطية خارج الموقع"
+],
+[
+"website migration",
+"نقل موقع"
+],
+[
+"database migration",
+"نقل قاعدة بيانات"
+],
+[
+"email migration",
+"نقل بريد"
+],
+[
+"dns migration",
+"نقل أسماء نطاقات"
+],
+[
+"server migration",
+"نقل سيرفر"
+],
+[
+"zero downtime migration",
+"نقل بدون توقف"
+],
+[
+"page cache",
+"كاش صفحة"
+],
+[
+"object cache",
+"كاش كائنات"
+],
+[
+"opcode cache",
+"كاش أكواد"
+],
+[
+"edge cache",
+"كاش طرفي"
+],
+[
+"warm cache",
+"كاش مهيّأ"
+],
+[
+"purge cache",
+"كاش مسح"
 ]
 ]
