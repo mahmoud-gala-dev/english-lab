@@ -446,7 +446,7 @@ html[data-theme="light"] .ten-card{background:linear-gradient(120deg,#EEF2FF 0%,
 
 /* ===================== right-click context menu ===================== */
 .ctx-menu{
-  position:fixed; z-index:9999; min-width:232px; max-width:300px; padding:6px;
+  position:fixed; z-index:9999; min-width:236px; max-width:320px; padding:6px;
   background:var(--card); border:1px solid var(--bd); border-radius:12px;
   box-shadow:var(--shadow); color:var(--tx); direction:rtl;
   font-family:Cairo,system-ui,sans-serif; font-size:13.5px;
@@ -455,15 +455,18 @@ html[data-theme="light"] .ten-card{background:linear-gradient(120deg,#EEF2FF 0%,
 }
 @keyframes ctxIn{from{opacity:0; transform:translateY(-4px) scale(.985)}to{opacity:1; transform:none}}
 .ctx-item{
-  display:flex; align-items:center; justify-content:space-between; gap:18px; width:100%;
-  padding:8px 11px; border:0; border-radius:8px; background:transparent; color:var(--tx);
-  font:inherit; text-align:start; cursor:pointer;
+  display:flex; align-items:center; justify-content:flex-start; gap:10px; width:100%;
+  min-height:34px; padding:6px 11px; border:0; border-radius:8px; background:transparent;
+  color:var(--tx); font:inherit; text-align:start; cursor:pointer; white-space:nowrap;
 }
+.ctx-label{flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .ctx-item:hover, .ctx-item.on, .ctx-item:focus-visible{
   background:color-mix(in srgb, var(--ac) 14%, transparent); outline:none;
 }
 .ctx-item[disabled]{opacity:.45; cursor:default}
-.ctx-kbd{font-size:11px; color:var(--mu); flex:none}
+.ctx-ico{width:18px; flex:none; display:grid; place-items:center; opacity:.9}
+.ctx-ico svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.ctx-kbd{font-size:11px; color:var(--mu); flex:none; margin-inline-start:auto; padding-inline-start:10px}
 .ctx-sep{height:1px; margin:5px 8px; background:var(--bd)}
 html[data-theme="light"] .ctx-menu{background:#FFFFFF; border-color:#E4E8F0; box-shadow:0 18px 44px rgba(23,34,66,.18)}
 html[data-theme="light"] .ctx-item:hover, html[data-theme="light"] .ctx-item.on{background:#EEF2FF}

@@ -2966,10 +2966,16 @@ document.addEventListener('click', (e) => {
 
   function close() {
     if (!menu || menu.hidden) return;
+    const hadFocus = menu.contains(document.activeElement);
     menu.hidden = true;
     menu.innerHTML = '';
     items = []; idx = -1; openFor = null;
     document.removeEventListener('keydown', onKey, true);
+    /* closing with the keyboard puts the cursor back where it was */
+    if (hadFocus && opener && document.contains(opener) && opener.focus) {
+      try { opener.focus({ preventScroll: true }); } catch (e) {}
+    }
+    opener = null;
   }
 
   function paint() {
@@ -2977,15 +2983,19 @@ document.addEventListener('click', (e) => {
     m.innerHTML = items.map((it, i) => (it.sep
       ? '<div class="ctx-sep" role="separator"></div>'
       : `<button class="ctx-item${i === idx ? ' on' : ''}" role="menuitem" data-i="${i}"${it.disabled ? ' disabled' : ''}>
+           <span class="ctx-ico" aria-hidden="true">${it.icon || ''}</span>
            <span class="ctx-label">${esc(it.label)}</span>${it.kbd ? `<span class="ctx-kbd">${esc(it.kbd)}</span>` : ''}
          </button>`)).join('');
   }
+
+  let opener = null;
 
   function open(x, y, list, target) {
     const m = host();
     items = list.filter(Boolean);
     idx = -1;
     openFor = target;
+    opener = document.activeElement;
     m.hidden = false;
     paint();
     const pad = 8;
@@ -3047,12 +3057,61 @@ document.addEventListener('click', (e) => {
   }, true);
   document.addEventListener('scroll', () => close(), true);
   addEventListener('resize', () => close());
+
+  /* a touch screen: a long press opens the same menu, and the browser's own
+     long-press menu never appears inside the shell */
+  let pressTimer = null;
+  document.addEventListener('touchstart', (e) => {
+    if (e.target.closest('input, textarea, select')) return;
+    const t = e.touches[0];
+    const target = e.target;
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => {
+      const list = itemsFor(target);
+      if (list && list.length) open(t.clientX, t.clientY, list, target);
+    }, 550);
+  }, { passive: true });
+  const cancelPress = () => clearTimeout(pressTimer);
+  document.addEventListener('touchend', cancelPress);
+  document.addEventListener('touchmove', cancelPress, { passive: true });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('#ctxMenu .ctx-item');
     if (!b) return;
     e.preventDefault();
     run(Number(b.dataset.i));
   });
+
+  /* ---------- the menu's own glyphs: one stroke language, no emoji ---------- */
+  const MI = {
+    refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/>',
+    image: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l4-4 4 4 3-3 4 4"/>',
+    theme: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16"/>',
+    grid: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.5 6.5l1.5 1.5M16 16l1.5 1.5M17.5 6.5L16 8M8 16l-1.5 1.5"/>',
+    info: '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>',
+    back: '<path d="M14 6l-6 6 6 6"/>',
+    home: '<path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/>',
+    minimize: '<path d="M5 12h14"/>',
+    maximize: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    open: '<path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M5 9v10h10"/>',
+    newwin: '<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 3h13v13"/>',
+    pin: '<path d="M9 4h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 15v5"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+    cut: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 16L18 4M16 16L6 4"/>',
+    paste: '<rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3h6v2"/>',
+    selectAll: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/>',
+    title: '<path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/>',
+    search: '<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',
+    edit: '<path d="M5 19l1-4 8-8 3 3-8 8z"/><path d="M14 6l2-2 3 3-2 2"/>',
+    speak: '<path d="M4 10v4h3l4 3V7L7 10z"/><path d="M15 9a4 4 0 0 1 0 6"/>',
+    write: '<path d="M4 19h16"/><path d="M8 15l1-3 7-7 2 2-7 7z"/>',
+    star: '<path d="M12 4l2.4 5 5.6.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.6-.8z"/>',
+    swap: '<path d="M4 8h12l-3-3M20 16H8l3 3"/>',
+    calendar: '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v4M16 3v4M4 11h16"/>',
+    trash: '<path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 12h8l1-12"/>',
+  };
+  const mi = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${MI[n] || ''}</svg>`;
 
   /* ---------- the items, per surface ---------- */
   const themeLabel = () => (document.documentElement.dataset.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي');
@@ -3063,31 +3122,48 @@ document.addEventListener('click', (e) => {
     if (field) return fieldItems(field);
     if (target.closest('.dock-app, [data-dock]')) return dockItems(target.closest('.dock-app, [data-dock]'));
     if (target.closest('.secbar')) return windowItems();
-    /* the bank rows already have their own menu (js/nav.js), so let it own them */
-    if (target.closest('#bankList .entry')) return null;
+    if (target.closest('#bankList .entry')) return entryItems(target.closest('#bankList .entry'));
     if (target.closest('.rail-item')) return railItems(target.closest('.rail-item'));
+    const card = target.closest('.card, .hero, .entry, .tile');
+    if (card) return cardItems(card);
     return shellItems();
+  }
+
+  /* a card or a row: what you can do with the thing under the cursor */
+  function cardItems(card) {
+    const title = (card.querySelector('h1, h2, h3, .plan-title, .entry-en') || {}).textContent || '';
+    const text = (card.innerText || '').trim();
+    return [
+      { label: 'نسخ نص البطاقة', icon: mi('copy'), run: () => copyText(text) },
+      { label: 'نسخ العنوان', icon: mi('title'), run: () => copyText(title.trim()) },
+      { sep: true },
+      { label: 'تحديث البطاقة', icon: mi('refresh'), run: () => { renderBank(); renderStats(); toast('اتحدّثت'); } },
+      { label: 'ابحث عن نصها', icon: mi('search'), run: () => { const b = $('cmdBtn'); if (b) b.click(); } },
+    ];
   }
 
   function shellItems() {
     return [
-      { label: 'تحديث', kbd: 'F5', run: () => location.reload() },
-      { label: 'تغيير الخلفية', run: () => cycleWallpaper() },
-      { label: themeLabel(), run: () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark') },
+      { label: 'تحديث', icon: mi('refresh'), kbd: 'F5', run: () => location.reload() },
+      { label: 'تغيير الخلفية', icon: mi('image'), run: () => cycleWallpaper() },
+      { label: themeLabel(), icon: mi('theme'), run: () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark') },
       { sep: true },
-      { label: 'ترتيب الأيقونات', run: () => { renderHome(); toast('اتظبطت أيقونات الشاشة'); } },
-      { label: 'الإعدادات', run: () => showView('settings') },
+      { label: 'ترتيب الأيقونات', icon: mi('grid'), run: () => { renderHome(); toast('اتظبطت أيقونات الشاشة'); } },
+      { label: 'الإعدادات', icon: mi('gear'), run: () => showView('settings') },
       { sep: true },
-      { label: 'حول البرنامج', run: () => showAbout() },
+      { label: 'حول البرنامج', icon: mi('info'), run: () => showAbout() },
     ];
   }
 
   function windowItems() {
     return [
-      { label: 'تصغير النافذة', run: () => { document.body.classList.toggle('win-min'); toast('اتصغرت'); } },
-      { label: document.body.classList.contains('win-max') ? 'استعادة الحجم' : 'تكبير النافذة', run: () => { document.body.classList.toggle('win-max'); } },
+      { label: 'رجوع', icon: mi('back'), run: () => { const b = $('secBack'); if (b) b.click(); } },
+      { label: 'الرئيسية', icon: mi('home'), run: () => showView('launcher', { stack: false }) },
       { sep: true },
-      { label: 'إغلاق', kbd: 'Esc', run: () => showView('launcher', { stack: false }) },
+      { label: 'تصغير النافذة', icon: mi('minimize'), run: () => { document.body.classList.toggle('win-min'); toast('اتصغرت'); } },
+      { label: document.body.classList.contains('win-max') ? 'استعادة الحجم' : 'تكبير النافذة', icon: mi('maximize'), run: () => { document.body.classList.toggle('win-max'); } },
+      { sep: true },
+      { label: 'إغلاق', icon: mi('close'), kbd: 'Esc', run: () => showView('launcher', { stack: false }) },
     ];
   }
 
@@ -3095,10 +3171,10 @@ document.addEventListener('click', (e) => {
     const g = app.dataset.dock || app.dataset.g;
     const pinned = (settings().pinned || []).includes(g);
     return [
-      { label: 'فتح', run: () => showView(g) },
-      { label: 'فتح في نافذة جديدة', run: () => window.open(location.pathname + '#' + g, '_blank') },
+      { label: 'فتح', icon: mi('open'), run: () => showView(g) },
+      { label: 'فتح في نافذة جديدة', icon: mi('newwin'), run: () => window.open(location.pathname + '#' + g, '_blank') },
       { sep: true },
-      { label: pinned ? 'إزالة من الدوك' : 'تثبيت في الدوك', run: () => {
+      { label: pinned ? 'إزالة من الدوك' : 'تثبيت في الدوك', icon: mi('pin'), run: () => {
         const list = new Set(settings().pinned || []);
         if (pinned) list.delete(g); else list.add(g);
         settings().pinned = [...list];
@@ -3109,15 +3185,17 @@ document.addEventListener('click', (e) => {
         });
         toast(pinned ? 'اتشالت من المثبت' : 'اتثبتت في الدوك');
       } },
-      { label: 'إغلاق', run: () => showView('launcher', { stack: false }) },
+      { label: 'إغلاق', icon: mi('close'), run: () => showView('launcher', { stack: false }) },
     ];
   }
 
   function railItems(item) {
-    const g = item.dataset.view || item.dataset.rail || item.dataset.dock;
+    const g = item.dataset.go || item.dataset.view || item.dataset.rail || item.dataset.dock;
     return [
-      { label: 'فتح', run: () => g && showView(g) },
-      { label: 'نسخ اسم القسم', run: () => copyText((item.textContent || '').trim()) },
+      { label: 'فتح', icon: mi('open'), run: () => g && showView(g) },
+      { label: 'نسخ اسم القسم', icon: mi('copy'), run: () => copyText((item.textContent || '').trim()) },
+      { sep: true },
+      { label: 'أوامر سريعة', icon: mi('search'), kbd: 'Ctrl K', run: () => { const b = $('cmdBtn'); if (b) b.click(); } },
     ];
   }
 
@@ -3128,18 +3206,26 @@ document.addEventListener('click', (e) => {
       ? entry.lines.map((l) => `${l.en} — ${l.ar}`).join('\n')
       : `${entry.en} — ${entry.ar}`;
     return [
-      { label: 'فتح وتعديل', run: () => openEditEntry(entry) },
+      { label: 'فتح وتعديل', icon: mi('edit'), run: () => openEditEntry(entry) },
+      { label: 'اسمعها', icon: mi('speak'), run: () => speak(entry.kind === 'story' && entry.lines ? entry.lines.map((l) => l.en).join('. ') : entry.en) },
+      { label: 'اكتبها كلمة بكلمة', icon: mi('write'), run: () => {
+        const en = entry.kind === 'story' && entry.lines?.length ? entry.lines[0].en : entry.en;
+        const ar = entry.kind === 'story' && entry.lines?.length ? entry.lines[0].ar : entry.ar;
+        showView('write');
+        startDrill({ en, ar });
+      } },
+      { label: entry.starred ? 'شيل من المفضلة' : 'ضيف للمفضلة', icon: mi('star'), run: () => { entry.starred = !entry.starred; store.save(); renderBank(); } },
       { sep: true },
-      { label: 'نسخ النص', kbd: 'Ctrl C', run: () => copyText(text) },
-      { label: 'نسخ الكلمة وترجمتها', run: () => copyText(`${entry.en} — ${entry.ar}`) },
+      { label: 'نسخ النص', icon: mi('copy'), kbd: 'Ctrl C', run: () => copyText(text) },
+      { label: 'نسخ الكلمة وترجمتها', icon: mi('swap'), run: () => copyText(`${entry.en} — ${entry.ar}`) },
       { sep: true },
-      { label: 'إضافة للمراجعة', run: () => {
+      { label: 'إضافة للمراجعة', icon: mi('calendar'), run: () => {
         if (!store.state.srs || typeof store.state.srs !== 'object') store.state.srs = {};
         store.state.srs[entry.id] = { stage: 'learning', due: new Date().toISOString().slice(0, 10), interval: 0, ease: 2.5, reps: 0, lapses: 0, last: '' };
         store.save();
         toast('ضفته لمراجعة النهاردة');
       } },
-      { label: 'حذف', run: () => {
+      { label: 'حذف', icon: mi('trash'), run: () => {
         if (!confirm('تمسح العنصر ده؟')) return;
         store.state.bank = store.state.bank.filter((x) => x.id !== entry.id);
         store.save(); renderBank(); toast('اتمسح');
@@ -3149,9 +3235,9 @@ document.addEventListener('click', (e) => {
 
   function fieldItems(field) {
     return [
-      { label: 'قص', kbd: 'Ctrl X', run: () => document.execCommand('cut') },
-      { label: 'نسخ', kbd: 'Ctrl C', run: () => document.execCommand('copy') },
-      { label: 'لصق', kbd: 'Ctrl V', run: async () => {
+      { label: 'قص', icon: mi('cut'), kbd: 'Ctrl X', run: () => document.execCommand('cut') },
+      { label: 'نسخ', icon: mi('copy'), kbd: 'Ctrl C', run: () => document.execCommand('copy') },
+      { label: 'لصق', icon: mi('paste'), kbd: 'Ctrl V', run: async () => {
         try {
           const t = await navigator.clipboard.readText();
           if (document.activeElement !== field) field.focus();
@@ -3161,7 +3247,7 @@ document.addEventListener('click', (e) => {
         }
       } },
       { sep: true },
-      { label: 'تحديد الكل', kbd: 'Ctrl A', run: () => { field.focus(); field.select ? field.select() : document.execCommand('selectAll'); } },
+      { label: 'تحديد الكل', icon: mi('selectAll'), kbd: 'Ctrl A', run: () => { field.focus(); field.select ? field.select() : document.execCommand('selectAll'); } },
     ];
   }
 
