@@ -1826,5 +1826,205 @@
 [
 "display standard",
 "معيار عرض"
+],
+[
+"retina display",
+"شاشة عالي الكثافة"
+],
+[
+"amoled display",
+"شاشة AMOLED"
+],
+[
+"ips display",
+"شاشة IPS"
+],
+[
+"tn display",
+"شاشة TN"
+],
+[
+"e ink display",
+"شاشة حبر إلكتروني"
+],
+[
+"secondary display",
+"شاشة ثانوية"
+],
+[
+"foldable display",
+"شاشة قابلة للطي"
+],
+[
+"front camera",
+"كاميرا أمامية"
+],
+[
+"rear camera",
+"كاميرا خلفية"
+],
+[
+"wide angle camera",
+"كاميرا واسعة"
+],
+[
+"telephoto camera",
+"كاميرا تقريب"
+],
+[
+"depth camera",
+"كاميرا عمق"
+],
+[
+"thermal camera",
+"كاميرا حرارية"
+],
+[
+"security camera",
+"كاميرا مراقبة"
+],
+[
+"bluetooth speaker",
+"مكبّر صوت بلوتوث"
+],
+[
+"smart speaker",
+"مكبّر صوت ذكي"
+],
+[
+"studio speaker",
+"مكبّر صوت استوديو"
+],
+[
+"portable speaker",
+"مكبّر صوت محمول"
+],
+[
+"surround speaker",
+"مكبّر صوت محيطي"
+],
+[
+"built in speaker",
+"مكبّر صوت مدمج"
+],
+[
+"condenser microphone",
+"ميكروفون مكثف"
+],
+[
+"dynamic microphone",
+"ميكروفون ديناميكي"
+],
+[
+"usb microphone",
+"ميكروفون USB"
+],
+[
+"lavalier microphone",
+"ميكروفون مثبّت"
+],
+[
+"array microphone",
+"ميكروفون مصفوفة"
+],
+[
+"noise cancelling microphone",
+"ميكروفون عازل ضوضاء"
+],
+[
+"laser printer",
+"طابعة ليزر"
+],
+[
+"inkjet printer",
+"طابعة نافثة حبر"
+],
+[
+"thermal printer",
+"طابعة حرارية"
+],
+[
+"3d printer",
+"طابعة ثلاثية الأبعاد"
+],
+[
+"label printer",
+"طابعة ملصقات"
+],
+[
+"network printer",
+"طابعة شبكية"
+],
+[
+"mechanical keyboard",
+"لوحة مفاتيح ميكانيكية"
+],
+[
+"membrane keyboard",
+"لوحة مفاتيح غشائية"
+],
+[
+"wireless keyboard",
+"لوحة مفاتيح لاسلكية"
+],
+[
+"compact keyboard",
+"لوحة مفاتيح مدمجة"
+],
+[
+"gaming keyboard",
+"لوحة مفاتيح ألعاب"
+],
+[
+"ergonomic keyboard",
+"لوحة مفاتيح مريحة"
+],
+[
+"liquid cooling",
+"تبريد سائل"
+],
+[
+"air cooling",
+"تبريد هوائي"
+],
+[
+"passive cooling",
+"تبريد سلبي"
+],
+[
+"active cooling",
+"تبريد نشط"
+],
+[
+"vapor chamber cooling",
+"تبريد غرفة بخار"
+],
+[
+"consumption power",
+"طاقة استهلاك"
+],
+[
+"efficiency power",
+"طاقة كفاءة"
+],
+[
+"rating power",
+"طاقة تصنيف"
+],
+[
+"budget power",
+"طاقة ميزانية"
+],
+[
+"draw power",
+"طاقة سحب"
+],
+[
+"surge power",
+"طاقة اندفاع"
+],
+[
+"backup power",
+"طاقة احتياطي"
 ]
 ]

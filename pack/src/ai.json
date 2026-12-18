@@ -1310,5 +1310,117 @@
 [
 "flash attention",
 "انتباه فلاش"
+],
+[
+"safety alignment",
+"مواءمة أمان"
+],
+[
+"value alignment",
+"مواءمة قيم"
+],
+[
+"policy alignment",
+"مواءمة سياسة"
+],
+[
+"human feedback alignment",
+"مواءمة تغذية بشرية"
+],
+[
+"factual hallucination",
+"هلوسة واقعية"
+],
+[
+"citation hallucination",
+"هلوسة مرجعية"
+],
+[
+"numeric hallucination",
+"هلوسة عددية"
+],
+[
+"code hallucination",
+"هلوسة برمجية"
+],
+[
+"dense retrieval",
+"استرجاع كثيف"
+],
+[
+"sparse retrieval",
+"استرجاع متناثر"
+],
+[
+"hybrid retrieval",
+"استرجاع مختلط"
+],
+[
+"multimodal retrieval",
+"استرجاع متعدد الوسائط"
+],
+[
+"reranked retrieval",
+"استرجاع معاد ترتيبه"
+],
+[
+"text generation",
+"توليد نص"
+],
+[
+"image generation",
+"توليد صور"
+],
+[
+"audio generation",
+"توليد صوت"
+],
+[
+"video generation",
+"توليد فيديو"
+],
+[
+"code generation",
+"توليد كود"
+],
+[
+"augmented generation",
+"توليد معزّز"
+],
+[
+"data drift",
+"انحراف بيانات"
+],
+[
+"concept drift",
+"انحراف مفهوم"
+],
+[
+"model drift",
+"انحراف موديل"
+],
+[
+"feature drift",
+"انحراف خصائص"
+],
+[
+"training label",
+"تصنيف تدريب"
+],
+[
+"gold label",
+"تصنيف ذهبي"
+],
+[
+"noisy label",
+"تصنيف مشوّش"
+],
+[
+"multi class label",
+"تصنيف متعدد الأصناف"
+],
+[
+"binary label",
+"تصنيف ثنائي"
 ]
 ]

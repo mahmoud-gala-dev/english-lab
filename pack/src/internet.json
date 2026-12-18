@@ -1774,5 +1774,161 @@
 [
 "privacy first analytics",
 "تحليلات خصوصية أولًا"
+],
+[
+"organic traffic",
+"زيارات طبيعية"
+],
+[
+"paid traffic",
+"زيارات مدفوعة"
+],
+[
+"referral traffic",
+"زيارات إحالة"
+],
+[
+"direct traffic",
+"زيارات مباشرة"
+],
+[
+"social traffic",
+"زيارات اجتماعية"
+],
+[
+"bot traffic",
+"زيارات آلية"
+],
+[
+"spike traffic",
+"زيارات مفاجئة"
+],
+[
+"static content",
+"محتوى ثابت"
+],
+[
+"dynamic content",
+"محتوى ديناميكي"
+],
+[
+"user generated content",
+"محتوى من المستخدمين"
+],
+[
+"gated content",
+"محتوى مقيّد"
+],
+[
+"duplicate content",
+"محتوى مكرّر"
+],
+[
+"localized content",
+"محتوى مترجم محليًا"
+],
+[
+"evergreen content",
+"محتوى دائم الفائدة"
+],
+[
+"headless browser",
+"متصفح بلا واجهة"
+],
+[
+"mobile browser",
+"متصفح موبايل"
+],
+[
+"desktop browser",
+"متصفح سطح مكتب"
+],
+[
+"default browser",
+"متصفح افتراضي"
+],
+[
+"legacy browser",
+"متصفح قديم"
+],
+[
+"embedded browser",
+"متصفح مدمج"
+],
+[
+"anonymous session",
+"جلسة مجهولة"
+],
+[
+"authenticated session",
+"جلسة مصادَقة"
+],
+[
+"expired session",
+"جلسة منتهية"
+],
+[
+"concurrent session",
+"جلسة متزامنة"
+],
+[
+"persistent session",
+"جلسة دائمة"
+],
+[
+"verified account",
+"حساب موثّق"
+],
+[
+"suspended account",
+"حساب موقوف"
+],
+[
+"premium account",
+"حساب مميز"
+],
+[
+"guest account",
+"حساب زائر"
+],
+[
+"service account",
+"حساب خدمة"
+],
+[
+"admin account",
+"حساب إدارة"
+],
+[
+"policy content security",
+"أمان المحتوى سياسة"
+],
+[
+"report content security",
+"أمان المحتوى تقرير"
+],
+[
+"header content security",
+"أمان المحتوى ترويسة"
+],
+[
+"violation content security",
+"أمان المحتوى مخالفة"
+],
+[
+"policy traffic shaping",
+"تشكيل الحركة سياسة"
+],
+[
+"rule traffic shaping",
+"تشكيل الحركة قاعدة"
+],
+[
+"queue traffic shaping",
+"تشكيل الحركة طابور"
+],
+[
+"class traffic shaping",
+"تشكيل الحركة فئة"
 ]
 ]

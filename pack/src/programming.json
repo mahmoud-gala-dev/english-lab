@@ -2878,5 +2878,269 @@
 [
 "client id",
 "مُعرِّف عميل"
+],
+[
+"global state",
+"حالة عامة"
+],
+[
+"local state",
+"حالة محلية"
+],
+[
+"persisted state",
+"حالة محفوظة"
+],
+[
+"derived state",
+"حالة مشتقة"
+],
+[
+"initial state",
+"حالة ابتدائية"
+],
+[
+"loading state",
+"حالة تحميل"
+],
+[
+"error state",
+"حالة خطأ"
+],
+[
+"empty state",
+"حالة فارغة"
+],
+[
+"event handler",
+"معالج أحداث"
+],
+[
+"error handler",
+"معالج أخطاء"
+],
+[
+"request handler",
+"معالج طلبات"
+],
+[
+"response handler",
+"معالج استجابات"
+],
+[
+"click handler",
+"معالج نقر"
+],
+[
+"submit handler",
+"معالج إرسال"
+],
+[
+"route handler",
+"معالج مسارات"
+],
+[
+"event listener",
+"مستمع أحداث"
+],
+[
+"port listener",
+"مستمع منفذ"
+],
+[
+"change listener",
+"مستمع تغيير"
+],
+[
+"resize listener",
+"مستمع تغيير حجم"
+],
+[
+"input validation",
+"تحقق مدخلات"
+],
+[
+"schema validation",
+"تحقق مخطّط"
+],
+[
+"form validation",
+"تحقق نموذج"
+],
+[
+"type validation",
+"تحقق نوع"
+],
+[
+"server side validation",
+"تحقق من السيرفر"
+],
+[
+"client side validation",
+"تحقق من العميل"
+],
+[
+"database migration",
+"ترحيل قاعدة بيانات"
+],
+[
+"schema migration",
+"ترحيل مخطّط"
+],
+[
+"data migration",
+"ترحيل بيانات"
+],
+[
+"rollback migration",
+"ترحيل تراجع"
+],
+[
+"versioned migration",
+"ترحيل بإصدارات"
+],
+[
+"direct dependency",
+"تبعية مباشرة"
+],
+[
+"transitive dependency",
+"تبعية غير مباشرة"
+],
+[
+"dev dependency",
+"تبعية تطوير"
+],
+[
+"peer dependency",
+"تبعية مشتركة"
+],
+[
+"outdated dependency",
+"تبعية قديمة"
+],
+[
+"vulnerable dependency",
+"تبعية بها ثغرة"
+],
+[
+"npm package",
+"حزمة npm"
+],
+[
+"python package",
+"حزمة بايثون"
+],
+[
+"system package",
+"حزمة نظام"
+],
+[
+"binary package",
+"حزمة ثنائية"
+],
+[
+"source package",
+"حزمة مصدر"
+],
+[
+"optional package",
+"حزمة اختيارية"
+],
+[
+"major version",
+"إصدار رئيسي"
+],
+[
+"minor version",
+"إصدار ثانوي"
+],
+[
+"patch version",
+"إصدار تصحيحي"
+],
+[
+"beta version",
+"إصدار تجريبي"
+],
+[
+"stable version",
+"إصدار مستقر"
+],
+[
+"nightly version",
+"إصدار ليلي"
+],
+[
+"pinned version",
+"إصدار مثبّت"
+],
+[
+"signed commit",
+"كوميت موقّع"
+],
+[
+"merge commit",
+"كوميت دمج"
+],
+[
+"squashed commit",
+"كوميت مدموج"
+],
+[
+"reverted commit",
+"كوميت مرجع"
+],
+[
+"atomic commit",
+"كوميت ذري"
+],
+[
+"initial commit",
+"كوميت أول"
+],
+[
+"build pipeline",
+"خط بناء"
+],
+[
+"test pipeline",
+"خط اختبار"
+],
+[
+"deploy pipeline",
+"خط نشر"
+],
+[
+"data pipeline",
+"خط بيانات"
+],
+[
+"release pipeline",
+"خط إصدار"
+],
+[
+"ci pipeline",
+"خط تكامل مستمر"
+],
+[
+"pre commit hook",
+"خطاف قبل الكوميت"
+],
+[
+"post commit hook",
+"خطاف بعد الكوميت"
+],
+[
+"pre push hook",
+"خطاف قبل الرفع"
+],
+[
+"lifecycle hook",
+"خطاف دورة حياة"
+],
+[
+"webhook hook",
+"خطاف ويب"
 ]
 ]

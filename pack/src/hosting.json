@@ -1634,5 +1634,237 @@
 [
 "sec dns",
 "DNS تأمين"
+],
+[
+"firewall security",
+"أمان جدار حماية"
+],
+[
+"scanner security",
+"أمان فاحص"
+],
+[
+"patch security",
+"أمان تحديث"
+],
+[
+"certificate security",
+"أمان شهادة"
+],
+[
+"audit security",
+"أمان تدقيق"
+],
+[
+"hardening security",
+"أمان تحصين"
+],
+[
+"incident security",
+"أمان حادث"
+],
+[
+"tuning performance",
+"أداء ضبط"
+],
+[
+"monitor performance",
+"أداء مراقب"
+],
+[
+"test performance",
+"أداء اختبار"
+],
+[
+"budget performance",
+"أداء ميزانية"
+],
+[
+"baseline performance",
+"أداء خط أساس"
+],
+[
+"profile performance",
+"أداء بصمة"
+],
+[
+"layer cache",
+"كاش طبقة"
+],
+[
+"purge cache",
+"كاش مسح"
+],
+[
+"warmup cache",
+"كاش تهيئة"
+],
+[
+"ttl cache",
+"كاش مدة صلاحية"
+],
+[
+"hit rate cache",
+"كاش نسبة إصابة"
+],
+[
+"miss cache",
+"كاش فقدان"
+],
+[
+"report uptime",
+"زمن تشغيل تقرير"
+],
+[
+"monitor uptime",
+"زمن تشغيل مراقب"
+],
+[
+"sla uptime",
+"زمن تشغيل اتفاقية مستوى"
+],
+[
+"target uptime",
+"زمن تشغيل هدف"
+],
+[
+"parking domain",
+"نطاق إيقاف"
+],
+[
+"forwarding domain",
+"نطاق تحويل"
+],
+[
+"privacy domain",
+"نطاق خصوصية"
+],
+[
+"transfer lock domain",
+"نطاق قفل نقل"
+],
+[
+"auto renew domain",
+"نطاق تجديد تلقائي"
+],
+[
+"key ssh",
+"SSH مفتاح"
+],
+[
+"agent ssh",
+"SSH وكيل"
+],
+[
+"config ssh",
+"SSH إعداد"
+],
+[
+"tunnel ssh",
+"SSH نفق"
+],
+[
+"port ssh",
+"SSH منفذ"
+],
+[
+"fingerprint ssh",
+"SSH بصمة"
+],
+[
+"passive mode ftp",
+"FTP وضع سلبي"
+],
+[
+"active mode ftp",
+"FTP وضع نشط"
+],
+[
+"over tls ftp",
+"FTP عبر TLS"
+],
+[
+"user ftp",
+"FTP مستخدم"
+],
+[
+"quota ftp",
+"FTP حصة"
+],
+[
+"version php",
+"PHP إصدار"
+],
+[
+"extension php",
+"PHP إضافة"
+],
+[
+"ini php",
+"PHP ملف إعداد"
+],
+[
+"fpm pool php",
+"PHP مجموعة عمليات"
+],
+[
+"opcache php",
+"PHP كاش الأكواد"
+],
+[
+"error log php",
+"PHP سجل أخطاء"
+],
+[
+"user mysql",
+"MySQL مستخدم"
+],
+[
+"database mysql",
+"MySQL قاعدة بيانات"
+],
+[
+"dump mysql",
+"MySQL نسخة"
+],
+[
+"import mysql",
+"MySQL استيراد"
+],
+[
+"charset mysql",
+"MySQL ترميز حروف"
+],
+[
+"collation mysql",
+"MySQL ترتيب مقارنة"
+],
+[
+"slow query mysql",
+"MySQL استعلام بطيء"
+],
+[
+"zone file dns",
+"DNS ملف منطقة"
+],
+[
+"ttl dns",
+"DNS مدة صلاحية"
+],
+[
+"propagation dns",
+"DNS انتشار"
+],
+[
+"resolver dns",
+"DNS محلل"
+],
+[
+"nameserver dns",
+"DNS خادم أسماء"
+],
+[
+"record type dns",
+"DNS نوع سجل"
 ]
 ]
