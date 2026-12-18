@@ -2169,3 +2169,10 @@ body.welcome-open{ overflow:hidden }
   .bank-move select{flex:1; max-width:none; min-width:0}
   .bank-bulk-strip .btn{flex:0 1 auto}
 }
+
+/* pronunciation row under the typing target: hear it, loop it, or record for a score */
+.ty-pron{ align-items:center; }
+.ty-pron .btn.on{ border-color:var(--ac); color:var(--ac); background:color-mix(in srgb, var(--ac) 14%, transparent); }
+.ty-pron .status{ font-size:.82rem; }
+.ty-pron-out{ margin-top:8px; }
+.ty-pron-out[hidden]{ display:none; }

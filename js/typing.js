@@ -1,7 +1,7 @@
 // typing.js — typing speed on the sentences he is actually learning (WPM + accuracy)
 // The sentence always comes from a real one: his own bank first, the built-in library
 // next. A placeholder key (original_word, translated_word…) can never reach the screen.
-import { store, esc, toast, recordResult } from './core.js';
+import { store, esc, toast, recordResult, speak } from './core.js';
 import { brokenReason } from './bankfix.js';
 import { isKeyLike, looksLikeSentence } from './textcheck.js';
 import { guide as guideKeyboard } from './keyboard.js';
@@ -9,6 +9,7 @@ import { translateFree, wordMeaning } from './translate.js';
 import { translateAI, hasKey } from './ai.js';
 import { addToBank } from './core.js';
 import { typingArt, setTypingMood } from './tyart.js';
+import { azReady, startRecorder, assess, renderAssessment } from './azure.js';
 
 let run = null;
 let lastMsg = '';
@@ -251,6 +252,13 @@ function startTyping() {
       <div class="ty-fig" id="tyFig">${typingArt('lean')}</div>
       <div class="ty-target" dir="ltr" id="tyChars">${target.split('').map((c, i) => `<span class="ty-ch${c === ' ' ? ' space' : ''}" data-c="${i}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</div>
     </div>
+    <div class="row gap wrap mt ty-pron">
+      <button class="btn sm" id="tySay" title="اسمع نطق الجملة">🔊 اسمع النطق</button>
+      <button class="btn sm" id="tySayLoop" title="النطق ٣ مرات ورا بعض">🔁 كرّر النطق</button>
+      <button class="btn sm" id="tyMe" title="سجّل نطقك وخد تقييم لكل كلمة">🎤 نطقي أنا</button>
+      <span class="status" id="tyPronStatus"></span>
+    </div>
+    <div class="ty-pron-out" id="tyPronOut" hidden></div>
     <div class="ty-words mt ty-dim" id="tyWords" dir="ltr">${run.words.map((w, i) => `<button class="ty-word" data-w="${i}" title="${esc(knownMeaning(w) || 'دوس تشوف المعنى')}">${esc(w)}</button>`).join(' ')}</div>
     <div class="ty-word-panel ty-dim" id="tyWordPanel" hidden></div>
     <textarea class="input ty-input mt" id="tyInput" data-kb="on" dir="ltr" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا…"></textarea>
@@ -264,6 +272,7 @@ function startTyping() {
   document.querySelectorAll('#tyWords [data-w]').forEach((b) => {
     b.onclick = (ev) => { ev.preventDefault(); showWordPanel(b.dataset.w); };
   });
+  wirePron(target);
   const f2 = document.getElementById('tyFocus2');
   if (f2) f2.onclick = () => { setFocus(!focusOn()); f2.classList.toggle('on', focusOn()); const f1 = document.getElementById('tyFocus'); if (f1) f1.classList.toggle('on', focusOn()); };
   const input = document.getElementById('tyInput');
@@ -286,6 +295,93 @@ function startTyping() {
   };
   input.onfocus = () => guideKeyboard(input, run ? run.target : '');
   input.onkeydown = (ev) => { if (ev.key === 'Enter') finishTyping(input.value); };
+}
+
+
+/* ---------- pronunciation: hear it, repeat it, or record and get scored ---------- */
+let tyRec = null;
+let tyLoopTimer = null;
+
+function tyPronStatus(text, kind) {
+  const el = document.getElementById('tyPronStatus');
+  if (!el) return;
+  el.className = 'status' + (kind ? ' ' + kind : '');
+  el.textContent = text || '';
+}
+
+function wirePron(target) {
+  const say = document.getElementById('tySay');
+  const loop = document.getElementById('tySayLoop');
+  const me = document.getElementById('tyMe');
+  const out = document.getElementById('tyPronOut');
+  if (tyLoopTimer) { clearInterval(tyLoopTimer); tyLoopTimer = null; }
+
+  if (say) say.onclick = () => { tyPronStatus(''); speak(target); };
+
+  if (loop) loop.onclick = () => {
+    if (tyLoopTimer) {
+      clearInterval(tyLoopTimer); tyLoopTimer = null;
+      loop.classList.remove('on');
+      tyPronStatus('وقفت التكرار');
+      return;
+    }
+    let left = 3;
+    loop.classList.add('on');
+    tyPronStatus('بكرّر النطق ٣ مرات…');
+    const once = () => {
+      speak(target);
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(tyLoopTimer); tyLoopTimer = null;
+        loop.classList.remove('on');
+        tyPronStatus('خلص التكرار — دوس 🔊 لو عايز تسمعه تاني');
+      }
+    };
+    once();
+    tyLoopTimer = setInterval(once, 2600);
+  };
+
+  if (me) me.onclick = async () => {
+    if (tyRec) {
+      /* second press: stop and send what was recorded */
+      const rec = tyRec;
+      tyRec = null;
+      me.classList.remove('on');
+      me.textContent = '🎤 نطقي أنا';
+      tyPronStatus('بقيّم النطق…');
+      let blob;
+      try { blob = rec.stop(); } catch (e) { blob = null; }
+      if (!blob) { tyPronStatus('التسجيل مش ناجح — جرّب تاني', 'bad'); return; }
+      if (!azReady()) {
+        tyPronStatus('التقييم محتاج مفتاح TonePerfect في الإعدادات', 'bad');
+        return;
+      }
+      const r = await assess(blob, target);
+      if (out) out.hidden = false;
+      if (r.ok) {
+        tyPronStatus(`درجة النطق ${r.score}${r.credits != null ? ` · باقي ${r.credits} كريدت` : ''}`, 'ok');
+        if (out) renderAssessment(r, out);
+      } else {
+        const why = r.reason === 'bad-key' ? 'المفتاح مرفوض — راجعه في الإعدادات'
+          : r.reason === 'no-speech' || r.reason === 'initialsilence' ? 'مسمعتش كلام واضح — قرّب من الميكروفون'
+          : r.reason === 'no-key' ? 'مفيش مفتاح TonePerfect في الإعدادات'
+          : 'التقييم مش متاح دلوقتي (' + r.reason + ')';
+        tyPronStatus(why, 'bad');
+        if (out) out.innerHTML = '';
+      }
+      return;
+    }
+    try {
+      tyRec = await startRecorder();
+      me.classList.add('on');
+      me.textContent = '⏹ وقّف وسجّل التقييم';
+      tyPronStatus('بسجّل… اتكلم وانت بتبص على الجملة، وبعدين دوس الزرار تاني');
+      if (out) { out.hidden = true; out.innerHTML = ''; }
+    } catch (e) {
+      tyRec = null;
+      tyPronStatus('المتصفح مش مسموح له بالميكروفون — اسمح له من إعدادات الموقع', 'bad');
+    }
+  };
 }
 
 /** Focus mode: one thing on screen. Remembered in settings, so it survives a reload. */
