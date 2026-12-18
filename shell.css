@@ -934,10 +934,18 @@ html[data-theme="dark"] body{
   html{scrollbar-gutter:stable}
   html[data-view="launcher"] .bg-art{display:none}
   .rail-scroll{padding-inline-end:10px}
+  /* a soft fade under the dock, never a black band: the cards keep their
+     colours and text right up to the edge, and the dock floats on its own blur */
   .dock-scrim{
-    display:block; position:fixed; inset-inline:0; bottom:0; height:130px; z-index:44;
+    display:block; position:fixed; inset-inline:0; bottom:0; height:104px; z-index:44;
     pointer-events:none;
-    background:linear-gradient(to top, var(--bg) 42%, color-mix(in srgb, var(--bg) 55%, transparent) 72%, transparent);
+    background:linear-gradient(to top,
+      color-mix(in srgb, var(--bg) 72%, transparent) 0,
+      color-mix(in srgb, var(--bg) 34%, transparent) 46%,
+      transparent 100%);
+    -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+    -webkit-mask-image:linear-gradient(to top, #000 0, #000 40%, transparent 100%);
+    mask-image:linear-gradient(to top, #000 0, #000 40%, transparent 100%);
   }
   body{ --dock-space:96px; }
   main{padding-bottom:calc(96px + var(--dock-space))}

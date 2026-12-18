@@ -382,7 +382,23 @@
       </div>
     </div>
 
+  <div class="bank-grid-bar" id="bankGridBar">
+      <label class="bank-checkall"><input type="checkbox" id="bankPickAll"><span>تحديد الصفحة</span></label>
+      <span class="bank-range" id="bankRange"></span>
+      <div class="bank-grid-right">
+        <label class="bank-size">لكل صفحة
+          <select id="bankPageSize" aria-label="عدد العناصر في الصفحة">
+            <option value="30">30</option>
+            <option value="60">60</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
   <div id="bankList" class="bank-list"></div>
+
+  <nav class="bank-pager" id="bankPager" aria-label="صفحات المحصلة" hidden></nav>
 
   <div class="empty" id="bankEmpty" hidden>المحصلة فاضية لسه. اترجم حاجة أو ولّد جملة، وهتلاقيها هنا.</div>
 
@@ -390,7 +406,7 @@
       <h2>تعديل دفعي <em>Bulk</em></h2>
       <p class="muted">اختار كلمات من القايمة تحت (العلامة جنب كل كلمة)، وبعدها «ترجمة دفعية» تملأ العربي، أو «تصحيح دفعي» تصلّح الإنجليزي والعربي. مفيش حاجة بتتحفظ قبل ما تشوف المعاينة وتوافق، والكلمة اللي عدّلتها بإيدك مش بتتغيّر غير لو علّمت عليها بنفسك.</p>
       <div class="row wrap gap">
-        <label class="switch"><input type="checkbox" id="bulkAll"><span></span>تحديد المعروض</label>
+        <label class="switch"><input type="checkbox" id="bulkAll"><span></span>تحديد الصفحة</label>
         <button class="btn sm" id="bulkAllEvery">تحديد المحصلة كلها</button>
         <button class="btn sm" id="bulkNone">مسح التحديد</button>
         <span class="pill" id="bulkCount">مفيش تحديد</span>

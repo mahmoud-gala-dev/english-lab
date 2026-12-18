@@ -460,11 +460,60 @@ document.addEventListener('click', (e) => {
 });
 window.__renderBank = renderBank;
 
+/* the grid is paged: 30/60/100 at a time, page numbers, and a select-all that
+   only ever acts on the page in front of him */
+let bankPage = 1;
+let bankPageSize = [30, 60, 100].includes(Number(settings().bankPageSize)) ? Number(settings().bankPageSize) : 30;
+let bankFilterSig = '';
+
+function pageNumbers(cur, pages) {
+  const set = new Set([1, pages, cur, cur - 1, cur + 1]);
+  if (cur <= 3) [2, 3, 4].forEach((n) => set.add(n));
+  if (cur >= pages - 2) [pages - 1, pages - 2, pages - 3].forEach((n) => set.add(n));
+  const list = [...set].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  const out = [];
+  let prev = 0;
+  for (const n of list) {
+    if (prev && n - prev > 1) out.push('…');
+    out.push(n);
+    prev = n;
+  }
+  return out;
+}
+
+function renderBankPager(total, start, shown, pages) {
+  const range = $('bankRange');
+  if (range) range.textContent = total ? `${start + 1}–${start + shown} من ${total}` : 'مفيش عناصر';
+  const pager = $('bankPager');
+  if (!pager) return;
+  if (pages <= 1) { pager.hidden = true; pager.innerHTML = ''; return; }
+  const btn = (label, page, opts = {}) => `<button type="button" class="pg${opts.on ? ' on' : ''}" data-page="${page}"${opts.dis ? ' disabled' : ''}${opts.on ? ' aria-current="page"' : ''}>${label}</button>`;
+  pager.hidden = false;
+  pager.innerHTML = [
+    btn('› السابق', bankPage - 1, { dis: bankPage === 1 }),
+    ...pageNumbers(bankPage, pages).map((n) => (n === '…' ? '<span class="pg-gap" aria-hidden="true">…</span>' : btn(String(n), n, { on: n === bankPage }))),
+    btn('التالي ‹', bankPage + 1, { dis: bankPage === pages }),
+  ].join('');
+}
+
+function goBankPage(page) {
+  const pager = $('bankPager');
+  const pages = pager ? Number(pager.dataset.pages || 1) : 1;
+  const next = Math.max(1, Math.min(pages, page));
+  if (next === bankPage) return;
+  bankPage = next;
+  renderBank();
+  const bar = $('bankGridBar');
+  if (bar) bar.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
 function renderBank() {
   const q = $('bankSearch').value.trim();
   const kind = $('bankKind').value;
   const cat = $('bankCat').value;
   const starOnly = $('bankStar').checked;
+  const sizeSel = $('bankPageSize');
+  if (sizeSel && sizeSel.value !== String(bankPageSize)) sizeSel.value = String(bankPageSize);
 
   const cats = bankCategories();
   const catSel = $('bankCat');
@@ -482,7 +531,18 @@ function renderBank() {
     return (qa && normAr(hay).includes(qa)) || (qe && normEn(hay).includes(qe));
   });
 
-  bulkShownIds = rows.map((e) => e.id);
+  /* a new search or filter starts again from page one; paging keeps the filter */
+  const sig = [q, kind, cat, starOnly ? '1' : '0'].join('|');
+  if (sig !== bankFilterSig) { bankFilterSig = sig; bankPage = 1; }
+  const total = rows.length;
+  const pages = Math.max(1, Math.ceil(total / bankPageSize));
+  if (bankPage > pages) bankPage = pages;
+  const start = (bankPage - 1) * bankPageSize;
+  const pageRows = rows.slice(start, start + bankPageSize);
+  const pager = $('bankPager');
+  if (pager) pager.dataset.pages = String(pages);
+
+  bulkShownIds = pageRows.map((e) => e.id);
   renderBulkCount();
   renderDupes();
   $('bankStatus').textContent = rows.length ? `${rows.length} عنصر` : '';
@@ -504,7 +564,8 @@ function renderBank() {
       renderBank();
     };
   }
-  $('bankList').innerHTML = rows.map((e) => {
+  renderBankPager(total, start, pageRows.length, pages);
+  $('bankList').innerHTML = pageRows.map((e) => {
     const kindText = kindLabel(e.kind);
     const lines = Array.isArray(e.lines) && e.lines.length
       ? `<div class="entry-ex">${e.lines.map((l) => `<div><b dir="ltr">${esc(l.en)}</b><br><span>${esc(l.ar)}</span></div>`).join('')}</div>`
@@ -709,6 +770,14 @@ function renderBulkCount() {
   const n = bulkSelected().length;
   $('bulkCount').textContent = n ? `${n} محدّد` : 'مفيش تحديد';
   $('bulkAll').checked = bulkShownIds.length > 0 && bulkShownIds.every((id) => bulkSel.has(id));
+  /* the select-all above the grid: on, off, or half — and it only ever means this page */
+  const pageAll = $('bankPickAll');
+  if (pageAll) {
+    const picked = bulkShownIds.filter((id) => bulkSel.has(id)).length;
+    pageAll.checked = bulkShownIds.length > 0 && picked === bulkShownIds.length;
+    pageAll.indeterminate = picked > 0 && picked < bulkShownIds.length;
+    pageAll.disabled = bulkShownIds.length === 0;
+  }
 }
 
 function bulkProgress(info) {
@@ -917,6 +986,23 @@ $('bulkAllEvery').addEventListener('click', () => {
   renderBank();
 });
 $('bulkNone').addEventListener('click', () => { bulkSel.clear(); renderBank(); });
+$('bankPickAll').addEventListener('change', () => {
+  if ($('bankPickAll').checked) bulkShownIds.forEach((id) => bulkSel.add(id));
+  else bulkShownIds.forEach((id) => bulkSel.delete(id));
+  renderBank();
+});
+$('bankPageSize').addEventListener('change', () => {
+  const n = Number($('bankPageSize').value);
+  bankPageSize = [30, 60, 100].includes(n) ? n : 30;
+  settings().bankPageSize = bankPageSize;
+  store.save();
+  bankPage = 1;
+  renderBank();
+});
+$('bankPager').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-page]');
+  if (b && !b.disabled) goBankPage(Number(b.dataset.page));
+});
 $('bulkTranslate').addEventListener('click', () => startBulk('translate'));
 $('bulkCorrect').addEventListener('click', () => startBulk('correct'));
 $('bulkStop').addEventListener('click', () => {

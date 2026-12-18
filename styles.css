@@ -184,9 +184,40 @@ textarea.input{resize:vertical}
 
 /* bank */
 .bank-list{display:grid; gap:10px}
+
+/* the grid's own bar: the page select-all, the range he is looking at, and the page size */
+.bank-grid-bar{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  margin:6px 0 10px; padding:8px 12px;
+  border:1px solid var(--bd); border-radius:14px;
+  background:color-mix(in srgb, var(--card) 72%, transparent);
+}
+.bank-checkall{display:inline-flex; align-items:center; gap:8px; font-size:.86rem; color:var(--tx); cursor:pointer; user-select:none}
+.bank-checkall input{width:18px; height:18px; accent-color:var(--ac); cursor:pointer; flex:none}
+.bank-checkall input:indeterminate{outline:2px solid color-mix(in srgb, var(--ac) 65%, transparent); outline-offset:1px}
+.bank-range{font-size:.84rem; color:var(--mu); font-variant-numeric:tabular-nums}
+.bank-grid-right{margin-inline-start:auto; display:flex; align-items:center; gap:10px}
+.bank-size{display:inline-flex; align-items:center; gap:7px; font-size:.82rem; color:var(--mu)}
+.bank-size select{
+  font:inherit; font-size:.84rem; color:var(--tx); background:var(--card2);
+  border:1px solid var(--bd); border-radius:9px; padding:4px 8px; cursor:pointer;
+}
+.bank-size select:focus-visible{outline:2px solid color-mix(in srgb, var(--ac) 70%, transparent); outline-offset:2px}
+.bank-pager{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; margin:14px 0 6px}
+.bank-pager[hidden]{display:none}
+.pg{
+  min-width:36px; height:34px; padding:0 11px; border-radius:10px; cursor:pointer;
+  background:var(--card); border:1px solid var(--bd); color:var(--tx);
+  font:inherit; font-size:.86rem; font-variant-numeric:tabular-nums;
+  transition:background .15s, border-color .15s, color .15s;
+}
+.pg:hover:not(:disabled){border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)); color:var(--tx)}
+.pg.on{background:var(--ac); border-color:var(--ac); color:#fff; font-weight:700}
+.pg:disabled{opacity:.38; cursor:default}
+.pg-gap{color:var(--mu); padding:0 2px; font-size:.9rem}
 .entry{
   background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:13px 15px;
-  display:grid; gap:6px; animation:rise .3s both; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:6px; animation:rise .3s both; box-shadow:var(--shadow);
 }
 .entry-top{display:flex; align-items:flex-start; gap:10px; justify-content:space-between}
 .entry.picked{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd)); box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent)}
@@ -215,7 +246,7 @@ textarea.input{resize:vertical}
   padding-inline-start:10px; line-height:1.8;
 }
 .entry-ex b{font-family:Inter,sans-serif; font-weight:500; color:var(--tx); opacity:.85}
-.entry-foot{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.entry-foot{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:2px}
 .chip{
   font-size:.72rem; padding:2px 9px; border-radius:999px; background:var(--card2);
   border:1px solid var(--bd); color:var(--mu);
@@ -1367,6 +1398,7 @@ body.kb-open{padding-bottom:250px}
   }
   #view-bank.on > #bankListCard, #view-bank.on > .bank-tools, #view-bank.on > #genCard,
   #view-bank.on > #bankList, #view-bank.on > #bankEmpty,
+  #view-bank.on > #bankGridBar, #view-bank.on > #bankPager,
   #view-bank.on > #bulkCard, #view-bank.on > #dupesCard{grid-column:1 / -1}
   #view-bank.on > .import-card, #view-bank.on > #starterCard, #view-bank.on > #packsCard,
   #view-bank.on > #csvCard, #view-bank.on > #exportCard, #view-bank.on > #speechCard,
@@ -1379,7 +1411,7 @@ body.kb-open{padding-bottom:250px}
 /* rows that scan and act well: fill the width in comfortable columns */
 .bank-list{grid-template-columns:1fr}
 @media (min-width:1100px){
-  .bank-list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; align-items:start}
+  .bank-list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; align-items:stretch}
 }
 .entry{padding:14px 16px; gap:8px}
 .entry-en{font-size:1.05rem}

@@ -205,7 +205,9 @@ html[data-theme="light"] .rail{box-shadow:1px 0 26px rgba(23,34,66,.07)}
 .dock-app.on::after{background:var(--ac); box-shadow:0 0 8px color-mix(in srgb,var(--ac) 70%, transparent)}
 .dock-art{box-shadow:var(--os-tile-shadow)}
 .dock-tip{background:var(--card2); border-color:var(--bd); color:var(--tx); box-shadow:var(--shadow)}
-.dock-scrim{background:linear-gradient(to top, var(--os-scrim) 34%, transparent)}
+.dock-scrim{background:linear-gradient(to top,
+  color-mix(in srgb, var(--os-scrim) 70%, transparent) 0,
+  color-mix(in srgb, var(--os-scrim) 28%, transparent) 52%, transparent 100%)}
 
 /* ===================== the desktop ===================== */
 .desk{min-height:0}
