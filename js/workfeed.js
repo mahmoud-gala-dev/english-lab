@@ -27,6 +27,11 @@ async function readWork(user, token) {
 
   if (token) {
     const rr = await fetch('https://api.github.com/user/repos?sort=pushed&per_page=10', { headers });
+    if (rr.status === 401 || rr.status === 403) {
+      const err = new Error(rr.status === 403 ? 'حد GitHub خلص — استنى ساعة أو حط توكن.' : 'GitHub رفض التوكن — غالبًا انتهت صلاحيته أو ناقصه صلاحية.');
+      err.rateLimited = rr.status === 403;
+      throw err;
+    }
     if (!rr.ok) throw new Error('GitHub رفض التوكن (HTTP ' + rr.status + '). غالبًا التوكن انتهت صلاحيته.');
     const list = await rr.json();
     repoCount = Array.isArray(list) ? list.length : 0;
@@ -41,6 +46,14 @@ async function readWork(user, token) {
     // public events carry commit messages only sometimes, so read the repos themselves
     const rr = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=pushed&per_page=10`, { headers });
     if (rr.status === 404) throw new Error('مفيش حساب GitHub بالاسم ده.');
+    if (rr.status === 403 || rr.status === 429) {
+      const left = rr.headers && rr.headers.get ? rr.headers.get('x-ratelimit-remaining') : '';
+      const err = new Error(left === '0'
+        ? 'حد GitHub خلص — استنى ساعة أو حط توكن.'
+        : 'حد GitHub خلص — استنى ساعة أو حط توكن.');
+      err.rateLimited = true;
+      throw err;
+    }
     if (!rr.ok) throw new Error('GitHub رفض الطلب (HTTP ' + rr.status + '). جرّب تاني بعد شوية.');
     const list = await rr.json();
     const mine = (Array.isArray(list) ? list : []).filter((r) => !r.fork && !r.archived).slice(0, 6);
@@ -142,7 +155,7 @@ export function renderWorkFeed() {
               <input class="input grow" id="wfUser" dir="ltr" placeholder="GitHub username" value="${esc(user)}">
             </div>
             <div class="row gap wrap mt">
-              <input class="input grow" id="wfToken" type="password" dir="ltr" placeholder="GitHub token (اختياري — للمستودعات الخاصة)" value="${esc(gh.token || '')}" autocomplete="off">
+              <input class="input grow" id="wfToken" type="password" dir="ltr" placeholder="${gh.token ? 'توكن محفوظ — الصق توكن جديد لو عايز تغيّره' : 'GitHub token (اختياري — للمستودعات الخاصة)'}" autocomplete="off">
             </div>
             <p class="muted mt">من غير توكن بيقرا الشغل العام بس. التوكن بيتخزن في متصفحك وبيستخدم لقراءة مستودعاتك الخاصة.</p>
           </div>
@@ -270,7 +283,7 @@ async function load(userOverride) {
   if (busy) return;
   const gh = state();
   const user = (userOverride || $('wfUser')?.value || gh.user || DEFAULT_USER).trim().replace(/^@/, '');
-  const token = ($('wfToken')?.value || gh.token || '').trim();
+  const token = ($('wfToken')?.value || gh.token || (store.state.settings && store.state.settings.ghToken) || '').trim();
   if (!user) { toast('اكتب اسم الحساب', 'bad'); return; }
   busy = true;
   const btn = $('wfGo');
@@ -292,11 +305,17 @@ async function load(userOverride) {
     busy = false;
     const msg = String(e.message || e);
     if (detail) {
+      const rate = /حد GitHub/.test(msg);
       detail.innerHTML = `
         <div class="status bad" style="line-height:1.9">${esc(msg)}</div>
-        <div class="wb-actions"><button class="btn sm" id="wfRetry">جرّب تاني</button></div>`;
+        <div class="wb-actions">
+          ${rate ? '<button class="btn sm primary" id="wfTokenGo">افتح الإعدادات وحط توكن</button>' : ''}
+          <button class="btn sm" id="wfRetry">جرّب تاني</button>
+        </div>`;
       const r = $('wfRetry');
       if (r) r.onclick = () => load(user);
+      const g = $('wfTokenGo');
+      if (g) g.onclick = () => { import('./ghkey.js').then((m) => m.openGhToken()).catch(() => { location.hash = 'settings'; }); };
     }
     if (btn) { btn.disabled = false; btn.textContent = 'اقرأ شغلك'; }
   }
