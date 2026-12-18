@@ -2012,7 +2012,7 @@ function startQuiz() {
     .map((k) => ({ kind: k, count: Math.min(Number(quizCfg.plan[k]) || 0, av.by[k] || 0) }))
     .filter((x) => x.count > 0);
   const questions = buildQuestions(store.state.bank, { plan, types: quizCfg.types });
-  if (!questions.length) { toast('محتاج ٣ عناصر على الأقل في المحصلة', 'bad'); return; }
+  if (!questions.length) { toast('الاختبار محتاج ٣ عناصر على الأقل — ترجم كلمتين أو استورد قائمة، وبعدها ابدأ.', 'bad'); return; }
   quiz = {
     questions, idx: 0, answers: [], combo: 0, bestCombo: 0,
     startedAt: Date.now(), timerId: null, left: 0, locked: false, timed: quizCfg.timer,
@@ -2099,7 +2099,7 @@ function renderQuizQuestion() {
 function answerQuiz(value, timedOut = false) {
   if (!quiz || quiz.locked) return;
   const q = quiz.questions[quiz.idx];
-  if (!timedOut && q.type === 'spell' && !String(value || '').trim()) { toast('اكتب الإجابة الأول', 'bad'); return; }
+  if (!timedOut && q.type === 'spell' && !String(value || '').trim()) { toast('اكتب إجابتك الأول وبعدها «تحقق»', 'bad'); return; }
   quiz.locked = true;
   stopQuizTimer();
   const res = gradeAnswer(q, value);
