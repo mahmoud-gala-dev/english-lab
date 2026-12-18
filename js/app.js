@@ -20,6 +20,7 @@ import { initWordGame } from './wordgame3.js';
 import { initTranslateExtras } from './translatestats.js';
 import { initTenMin } from './tenmin.js';
 import { initReading } from './reading.js';
+import { initPractice } from './practice.js';
 import { initBackup } from './backup.js';
 import { initWorkWriter } from './workwriter.js';
 import { initShadow } from './shadow.js';
@@ -90,7 +91,7 @@ const SEC_TITLES = {
   launcher: 'الأقسام',
   play: 'لوحتي', translate: 'ترجمة', bank: 'المحصلة', review: 'مراجعة',
   notebook: 'أخطائي', train: 'تدريب', games: 'ألعاب', chat: 'محادثة',
-  ai: 'ذكاء اصطناعي', write: 'اكتب', settings: 'الإعدادات', guide: 'شرح', read: 'قراءة',
+  ai: 'ذكاء اصطناعي', write: 'اكتب', practice: 'الجلسة', settings: 'الإعدادات', guide: 'شرح', read: 'قراءة',
 };
 let currentView = 'launcher';
 const viewStack = [];
@@ -159,6 +160,7 @@ function showView(name, opts = {}) {
   if (name === 'write') { renderWriteStats(); renderWriteStatsCard(); renderWriteBar(); renderTyping(); initWriteKeys(); }
   if (name === 'translate') initTranslateExtras();
   if (name === 'read') initReading();
+  if (name === 'practice') initPractice();
   if (name === 'play') { renderHome(); initMore(); }
   if (name === 'launcher') renderLauncher();
   window.scrollTo({ top: 0, behavior: 'auto' });
@@ -3136,7 +3138,7 @@ maybeAutoBackup();
 
 /* ================= the dock: the OS taskbar under every screen ================= */
 /* the dock, in the design's order: the twelve sections, nothing else */
-const DOCK_ITEMS = ['play', 'translate', 'train', 'read', 'write', 'chat', 'ai', 'review', 'notebook', 'bank', 'games', 'settings'];
+const DOCK_ITEMS = ['play', 'translate', 'train', 'read', 'write', 'practice', 'chat', 'ai', 'review', 'notebook', 'bank', 'games', 'settings'];
 function renderDock() {
   const host = $('dock');
   if (!host || host.dataset.wired) return;

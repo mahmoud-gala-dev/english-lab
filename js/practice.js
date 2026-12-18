@@ -1,0 +1,319 @@
+// practice.js — «الجلسة»: a standalone work session over his own words.
+// One word at a time: the Arabic is in front of him, he types the English, and a word
+// he finishes leaves the queue for good (unless he asks for it back). The clock, the
+// target and the finished words all survive a reload, and a word can never be counted twice.
+import { store, esc, toast, speak } from './core.js';
+
+const $ = (id) => document.getElementById(id);
+
+const DEFAULT = {
+  target: 10, queue: [], done: [], skipped: [],
+  startedAt: 0, pausedAt: 0, pausedTotal: 0,
+  ok: 0, miss: 0, fastest: null, finished: null, active: false,
+};
+
+function st() {
+  const s = store.state;
+  if (!s.practice || typeof s.practice !== 'object') s.practice = JSON.parse(JSON.stringify(DEFAULT));
+  for (const k of Object.keys(DEFAULT)) if (s.practice[k] === undefined) s.practice[k] = DEFAULT[k];
+  if (!Array.isArray(s.practice.queue)) s.practice.queue = [];
+  if (!Array.isArray(s.practice.done)) s.practice.done = [];
+  return s.practice;
+}
+
+const bankWords = () => (store.state.bank || []).filter((e) => e.kind === 'word' && e.en && e.ar);
+const byId = (id) => (store.state.bank || []).find((e) => e.id === id);
+
+function save() { store.save(); }
+
+/* ---------- the clock: elapsed minus every pause ---------- */
+function elapsedMs(p) {
+  if (!p.startedAt) return 0;
+  const now = Date.now();
+  const pausedNow = p.pausedAt ? now - p.pausedAt : 0;
+  return Math.max(0, now - p.startedAt - (p.pausedTotal || 0) - pausedNow);
+}
+function mmss(ms) {
+  const total = Math.floor(ms / 1000);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+let ticker = null;
+function startTicker() {
+  stopTicker();
+  ticker = setInterval(() => {
+    const p = st();
+    const clock = $('prClock');
+    if (clock) clock.textContent = mmss(elapsedMs(p));
+  }, 500);
+}
+function stopTicker() { if (ticker) { clearInterval(ticker); ticker = null; } }
+
+/* ---------- the page ---------- */
+export function renderPractice() {
+  const hero = $('practiceStats');
+  const words = bankWords();
+  const sentences = (store.state.bank || []).filter((e) => e.kind === 'sentence').length;
+  const phrases = (store.state.bank || []).filter((e) => e.kind === 'phrase').length;
+  if (hero) {
+    hero.innerHTML = `
+      <span class="pill">كلمات <b>${words.length}</b></span>
+      <span class="pill">جمل <b>${sentences}</b></span>
+      <span class="pill">عبارات <b>${phrases}</b></span>`;
+  }
+  const p = st();
+  const card = $('practiceCard');
+  if (!card) return;
+  if (p.finished) renderSummary(card, p);
+  else if (p.active && p.queue.length) renderSession(card, p);
+  else renderSetup(card, p);
+  renderList();
+}
+
+function renderSetup(card, p) {
+  stopTicker();
+  const words = bankWords();
+  const openDone = (p.done || []).length;
+  card.innerHTML = `
+    <div class="plan-head"><span class="plan-title">ابدأ جلسة <em>Start a session</em></span>
+      <span class="pill">${words.length} كلمة جاهزة</span></div>
+    <p class="muted">كل كلمة بتكتبها صح بتخرج من الجلسة ومش بترجع تاني غير لما تطلبها. الساعة بتقف لما توقف، والتارجت انت اللي تحدده.</p>
+    ${openDone ? `<div class="row gap wrap mt"><span class="pill ok">عندك ${openDone} كلمة خلصتها في جلسة قبل كده</span><button class="btn sm" id="prResumeOld">كمّل على اللي خلصته</button></div>` : ''}
+    <div class="row gap wrap mt">
+      <label class="field"><span>التارجت <em>words</em></span>
+        <select class="input" id="prTarget">
+          ${[5, 10, 20, 30].map((n) => `<option value="${n}" ${p.target === n ? 'selected' : ''}>${n} كلمة</option>`).join('')}
+          <option value="0" ${p.target === 0 ? 'selected' : ''}>كل الكلمات (${words.length})</option>
+        </select>
+      </label>
+      <button class="btn primary" id="prStart">ابدأ الجلسة</button>
+      <button class="btn" id="prPickSome">جرّب ٥ كلمات بس</button>
+    </div>`;
+  $('prStart').onclick = () => begin(Number($('prTarget').value));
+  $('prPickSome').onclick = () => begin(5);
+  const old = $('prResumeOld');
+  if (old) old.onclick = () => { p.finished = null; p.active = true; save(); renderPractice(); };
+}
+
+function begin(target) {
+  const p = st();
+  const pool = bankWords();
+  if (!pool.length) { toast('مفيش كلمات في المحصلة — احفظ كام كلمة الأول', 'bad'); return; }
+  const want = target > 0 ? target : pool.length;
+  const ids = pool.map((e) => e.id).filter((id) => !(p.done || []).some((d) => d.id === id));
+  /* shuffled, never repeated inside one session */
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  p.queue = ids.slice(0, Math.max(1, Math.min(want, ids.length)));
+  p.done = [];
+  p.skipped = [];
+  p.target = target;
+  p.startedAt = Date.now();
+  p.pausedAt = 0;
+  p.pausedTotal = 0;
+  p.ok = 0;
+  p.miss = 0;
+  p.fastest = null;
+  p.finished = null;
+  p.active = true;
+  p.wordAt = Date.now();
+  save();
+  renderPractice();
+}
+
+function renderSession(card, p) {
+  const cur = byId(p.queue[0]);
+  if (!cur) { finishSession(); return; }
+  const total = Math.max(p.queue.length + p.done.length, 1);
+  const pct = Math.round((p.done.length / total) * 100);
+  card.innerHTML = `
+    <div class="row between wrap pr-top">
+      <div class="row gap wrap">
+        <span class="pill" id="prClock">${mmss(elapsedMs(p))}</span>
+        <button class="btn sm" id="prPause">${p.pausedAt ? '▶ كمّل' : '⏸ وقّف الساعة'}</button>
+        <span class="pill"><span dir="ltr">${p.done.length}</span> من <span dir="ltr">${total}</span></span>
+      </div>
+      <div class="row gap wrap">
+        <button class="btn sm" id="prFinish">خلّص الجلسة</button>
+        <button class="btn sm" id="prExit">↩ رجوع</button>
+      </div>
+    </div>
+    <div class="bulk-bar mt"><i id="prBar" style="width:${pct}%"></i></div>
+    <div class="pr-card mt">
+      <div class="pr-ar" dir="rtl">${esc(cur.ar)}</div>
+      <div class="pr-meta">${cur.category ? `<span class="pill">${esc(cur.category)}</span>` : ''}<span class="pill">${esc(String(cur.en).length)} حرف</span></div>
+      <div class="row gap wrap mt">
+        <input class="input grow" id="prInput" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة بالإنجليزي…">
+        <button class="btn primary" id="prCheck">تحقّق</button>
+        <button class="btn sm" id="prSkip">عدّيها</button>
+      </div>
+      <div class="status mt" id="prFb"></div>
+    </div>
+    ${p.done.length ? `<div class="pr-lane mt">
+      <div class="row between wrap"><span class="muted">خلصتها في الجلسة دي (دوس ✕ ترجّعها)</span></div>
+      <div class="row gap wrap mt">${p.done.map((d) => {
+        const e = byId(d.id);
+        return e ? `<button class="chip pr-done" data-undo="${esc(d.id)}" title="ارجّعها للجلسة">${esc(e.en)} ✕</button>` : '';
+      }).join('')}</div>
+    </div>` : ''}`;
+  startTicker();
+  const input = $('prInput');
+  input.focus();
+  input.onkeydown = (ev) => { if (ev.key === 'Enter') check(); };
+  $('prCheck').onclick = check;
+  $('prSkip').onclick = () => { const q = st().queue; q.push(q.shift()); save(); renderPractice(); };
+  $('prPause').onclick = () => {
+    const s = st();
+    if (s.pausedAt) { s.pausedTotal += Date.now() - s.pausedAt; s.pausedAt = 0; }
+    else s.pausedAt = Date.now();
+    save(); renderPractice();
+  };
+  $('prFinish').onclick = () => finishSession();
+  $('prExit').onclick = () => { if (window.__showView) window.__showView('launcher'); };
+  card.querySelectorAll('[data-undo]').forEach((b) => {
+    b.onclick = () => {
+      const s = st();
+      const id = b.dataset.undo;
+      s.done = s.done.filter((d) => d.id !== id);
+      if (!s.queue.includes(id)) s.queue.unshift(id);
+      s.ok = Math.max(0, s.ok - 1);
+      save(); renderPractice();
+    };
+  });
+}
+
+function norm(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z' ]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function check() {
+  const p = st();
+  const input = $('prInput');
+  const fb = $('prFb');
+  const cur = byId(p.queue[0]);
+  if (!cur || !input) return;
+  const typed = input.value;
+  if (!norm(typed)) return;
+  if (norm(typed) === norm(cur.en)) {
+    const ms = Date.now() - (p.wordAt || Date.now());
+    p.done.push({ id: cur.id, ms });
+    p.ok += 1;
+    if (!p.fastest || ms < p.fastest.ms) p.fastest = { w: cur.en, ms };
+    p.queue.shift();
+    p.wordAt = Date.now();
+    save();
+    if (!p.queue.length) { finishSession(); return; }
+    renderPractice();
+    const i2 = $('prInput'); if (i2) i2.focus();
+    return;
+  }
+  p.miss += 1;
+  save();
+  if (fb) {
+    const n = norm(cur.en).length;
+    const head = norm(cur.en).slice(0, 2);
+    fb.className = 'status bad';
+    fb.textContent = `مش دي — تبدأ بـ ${head}… و${n} حرف`;
+  }
+  input.select();
+}
+
+function finishSession() {
+  const p = st();
+  stopTicker();
+  const mins = elapsedMs(p) / 60000;
+  p.finished = {
+    at: Date.now(),
+    words: p.done.length,
+    minutes: Math.round(mins * 10) / 10,
+    accuracy: p.ok + p.miss ? Math.round((p.ok / (p.ok + p.miss)) * 100) : 100,
+    fastest: p.fastest || null,
+  };
+  p.active = false;
+  p.pausedAt = 0;
+  save();
+  renderPractice();
+}
+
+function renderSummary(card, p) {
+  stopTicker();
+  const f = p.finished;
+  card.innerHTML = `
+    <div class="plan-head"><span class="plan-title">خلاص الجلسة <em>Session done</em></span>
+      <span class="pill ok">${f.words} كلمة</span></div>
+    <div class="row gap wrap mt">
+      <span class="pill">الوقت <b>${f.minutes}</b> دقيقة</span>
+      <span class="pill">الدقة <b>${f.accuracy}%</b></span>
+      ${f.fastest ? `<span class="pill">أسرع كلمة <b dir="ltr">${esc(f.fastest.w)}</b> في ${(f.fastest.ms / 1000).toFixed(1)} ث</span>` : ''}
+    </div>
+    <p class="muted mt">الكلمات اللي خلصتها بقت محفوظة ومش هترجع في الجلسة الجاية غير لو رجّعتها بنفسك.</p>
+    <div class="row gap wrap mt">
+      <button class="btn primary" id="prAgain">جلسة جديدة</button>
+      <button class="btn" id="prReview">راجع اللي خلصته</button>
+    </div>
+    ${(p.done || []).length ? `<div class="row gap wrap mt">${p.done.map((d) => { const e = byId(d.id); return e ? `<span class="chip">${esc(e.en)}</span>` : ''; }).join('')}</div>` : ''}`;
+  $('prAgain').onclick = () => { const s = st(); s.finished = null; s.done = []; save(); renderPractice(); };
+  $('prReview').onclick = () => { const s = st(); s.finished = null; s.active = true; save(); renderPractice(); };
+}
+
+/* ---------- every word, with its meaning and its pronunciation ---------- */
+let listQuery = '';
+function renderList() {
+  const card = $('practiceListCard');
+  if (!card) return;
+  const all = bankWords();
+  const q = listQuery.trim().toLowerCase();
+  const rows = (q ? all.filter((e) => (e.en + ' ' + e.ar).toLowerCase().includes(q)) : all).slice(0, 60);
+  card.innerHTML = `
+    <div class="plan-head"><span class="plan-title">كل الكلمات <em>All words</em></span>
+      <span class="pill">${all.length}</span></div>
+    <p class="muted">دوس على أي كلمة تشوف معناها وتسمع نطقها.</p>
+    <input class="input mt" id="prSearch" placeholder="دوّر على كلمة أو معنى…" value="${esc(listQuery)}">
+    <div class="pr-list mt" id="prRows">
+      ${rows.map((e) => `<button class="pr-row" data-w="${esc(e.id)}"><b dir="ltr">${esc(e.en)}</b><span>${esc(e.ar)}</span></button>`).join('') || '<div class="muted">مفيش كلمة مطابقة.</div>'}
+    </div>
+    <div class="pr-word-panel" id="prWordPanel" hidden></div>`;
+  const search = $('prSearch');
+  if (search) {
+    search.oninput = () => { listQuery = search.value; renderList(); const s = $('prSearch'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } };
+  }
+  card.querySelectorAll('[data-w]').forEach((b) => {
+    b.onclick = () => showWord(b.dataset.w);
+  });
+}
+
+function showWord(id) {
+  const e = byId(id);
+  const host = $('prWordPanel');
+  if (!e || !host) return;
+  host.hidden = false;
+  host.innerHTML = `
+    <div class="pr-panel-in">
+      <div class="row between wrap">
+        <div>
+          <div class="pr-panel-en" dir="ltr">${esc(e.en)}</div>
+          <div class="pr-panel-ar">${esc(e.ar)}</div>
+        </div>
+        <div class="row gap">
+          <button class="btn sm" id="prSay">🔊 نطق</button>
+          <button class="btn sm" id="prAdd">ضيفه للجلسة</button>
+        </div>
+      </div>
+      ${e.example_en ? `<div class="wc-meta" dir="ltr">${esc(e.example_en)}</div>` : ''}
+    </div>`;
+  const say = $('prSay');
+  if (say) say.onclick = () => speak(e.en);
+  const add = $('prAdd');
+  if (add) add.onclick = () => {
+    const p = st();
+    if (!p.active) { toast('ابدأ جلسة الأول', 'bad'); return; }
+    if (p.queue.includes(id) || p.done.some((d) => d.id === id)) { toast('الكلمة دي في الجلسة خلاص'); return; }
+    p.queue.unshift(id); save(); renderPractice();
+    toast('اتضافت لأول الجلسة');
+  };
+}
+
+export function initPractice() {
+  renderPractice();
+}

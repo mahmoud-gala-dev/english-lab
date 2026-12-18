@@ -2176,3 +2176,21 @@ body.welcome-open{ overflow:hidden }
 .ty-pron .status{ font-size:.82rem; }
 .ty-pron-out{ margin-top:8px; }
 .ty-pron-out[hidden]{ display:none; }
+
+/* ---------- «الجلسة»: one word at a time, a clock, and a target ---------- */
+.pr-card{ background:var(--card2); border:1px solid var(--bd); border-radius:16px; padding:16px; display:grid; gap:6px }
+.pr-ar{ font-size:1.5rem; font-weight:700; color:var(--ac); }
+.pr-meta{ display:flex; gap:8px; flex-wrap:wrap; }
+.pr-lane{ border-top:1px dashed var(--bd); padding-top:10px }
+.chip.pr-done{ cursor:pointer }
+.pr-list{ display:grid; gap:8px; max-height:420px; overflow:auto }
+.pr-row{ display:flex; gap:10px; align-items:baseline; justify-content:space-between; width:100%; text-align:start;
+  background:var(--card2); border:1px solid var(--bd); border-radius:12px; padding:9px 12px; cursor:pointer; color:var(--tx); font:inherit }
+.pr-row:hover{ border-color:var(--ac) }
+.pr-row b{ font-family:Inter,sans-serif; }
+.pr-row span{ color:var(--mu); font-size:.88rem }
+.pr-word-panel{ margin-top:12px; border:1px solid color-mix(in srgb, var(--ac) 35%, var(--bd)); border-radius:14px; padding:12px; background:color-mix(in srgb, var(--ac) 7%, var(--card)) }
+.pr-word-panel[hidden]{ display:none }
+.pr-panel-en{ font-family:Inter,sans-serif; font-size:1.2rem; font-weight:700 }
+.pr-panel-ar{ color:var(--ac) }
+.pr-top{ gap:10px }
