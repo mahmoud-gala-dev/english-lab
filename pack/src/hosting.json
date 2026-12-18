@@ -3190,5 +3190,221 @@
 [
 "hsts preload",
 "تحميل HSTS المسبق"
+],
+[
+"whm panel",
+"لوحة WHM"
+],
+[
+"reseller account",
+"حساب موزع"
+],
+[
+"hosting package limit",
+"حد حزمة الاستضافة"
+],
+[
+"account suspend",
+"إيقاف الحساب"
+],
+[
+"quota exceeded",
+"تجاوز الحصة"
+],
+[
+"bandwidth overage",
+"تجاوز النطاق"
+],
+[
+"disk space alert",
+"تنبيه مساحة القرص"
+],
+[
+"inode alert",
+"تنبيه عدد الملفات"
+],
+[
+"email account create",
+"إنشاء بريد"
+],
+[
+"forwarder rule",
+"قاعدة تحويل"
+],
+[
+"mailing list manager",
+"مدير القوائم"
+],
+[
+"autoresponder set",
+"ضبط الرد التلقائي"
+],
+[
+"spam score",
+"درجة الازعاج"
+],
+[
+"greylisting",
+"القائمة الرمادية"
+],
+[
+"rbl check",
+"فحص القوائم السوداء"
+],
+[
+"blacklist removal",
+"إزالة من القائمة السوداء"
+],
+[
+"bounce handling",
+"معالجة الارتداد"
+],
+[
+"delivery delay",
+"تأخر التسليم"
+],
+[
+"mail queue",
+"طابور البريد"
+],
+[
+"relay server",
+"سيرفر التمرير"
+],
+[
+"smtp port",
+"منفذ SMTP"
+],
+[
+"imap folder",
+"مجلد IMAP"
+],
+[
+"webmail login",
+"دخول الويب ميل"
+],
+[
+"email client setup",
+"إعداد عميل البريد"
+],
+[
+"app password",
+"كلمة مرور التطبيق"
+],
+[
+"two step mail",
+"تحقق بريد بخطوتين"
+],
+[
+"domain alias",
+"اسم نطاق بديل"
+],
+[
+"parked domain",
+"نطاق موقوف"
+],
+[
+"subdomain setup",
+"إعداد نطاق فرعي"
+],
+[
+"dns template",
+"قالب DNS"
+],
+[
+"ssl error",
+"خطأ الشهادة"
+],
+[
+"mixed content warning",
+"تحذير المحتوى المختلط"
+],
+[
+"redirect loop",
+"حلقة تحويل"
+],
+[
+"http status check",
+"فحص كود الحالة"
+],
+[
+"uptime alert",
+"تنبيه توقف"
+],
+[
+"ping monitor",
+"مراقب بينج"
+],
+[
+"response time chart",
+"رسم زمن الاستجابة"
+],
+[
+"error rate chart",
+"رسم معدل الأخطاء"
+],
+[
+"traffic report",
+"تقرير الزيارات"
+],
+[
+"referrer report",
+"تقرير المصادر"
+],
+[
+"bandwidth report",
+"تقرير النطاق"
+],
+[
+"resource chart",
+"رسم الموارد"
+],
+[
+"cron email output",
+"مخرجات المهمة"
+],
+[
+"shell access",
+"وصول الشل"
+],
+[
+"php version picker",
+"اختيار إصدار PHP"
+],
+[
+"node app deploy",
+"نشر تطبيق Node"
+],
+[
+"python app deploy",
+"نشر تطبيق Python"
+],
+[
+"docker compose file",
+"ملف دوكر كومبوز"
+],
+[
+"git deploy hook",
+"خطاف نشر Git"
+],
+[
+"build log view",
+"عرض سجل البناء"
+],
+[
+"environment secret",
+"سر البيئة"
+],
+[
+"restart app",
+"إعادة تشغيل التطبيق"
+],
+[
+"ssl chain check",
+"فحص سلسلة الشهادة"
+],
+[
+"port scan result",
+"نتيجة فحص المنافذ"
 ]
 ]

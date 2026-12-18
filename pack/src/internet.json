@@ -3494,5 +3494,229 @@
 [
 "mirror server",
 "سيرفر بديل"
+],
+[
+"web app manifest",
+"بيان تطبيق الويب"
+],
+[
+"install prompt",
+"طلب التثبيت"
+],
+[
+"app icon set",
+"مجموعة أيقونات"
+],
+[
+"splash screen",
+"شاشة البداية"
+],
+[
+"offline indicator",
+"مؤشر عدم الاتصال"
+],
+[
+"sync status",
+"حالة المزامنة"
+],
+[
+"push subscription",
+"اشتراك الإشعارات"
+],
+[
+"notification permission",
+"صلاحية الإشعارات"
+],
+[
+"geolocation prompt",
+"طلب الموقع"
+],
+[
+"camera permission",
+"صلاحية الكاميرا"
+],
+[
+"clipboard permission",
+"صلاحية الحافظة"
+],
+[
+"file picker",
+"منتقي الملفات"
+],
+[
+"drag drop upload",
+"رفع بالسحب"
+],
+[
+"resumable upload",
+"رفع قابل للاستكمال"
+],
+[
+"chunk size",
+"حجم الجزء"
+],
+[
+"upload retry",
+"إعادة محاولة الرفع"
+],
+[
+"download manager",
+"مدير التنزيل"
+],
+[
+"file hash check",
+"فحص بصمة الملف"
+],
+[
+"share sheet",
+"ورقة المشاركة"
+],
+[
+"copy link action",
+"إجراء نسخ الرابط"
+],
+[
+"qr scan",
+"مسح رمز QR"
+],
+[
+"barcode lookup",
+"بحث بالباركود"
+],
+[
+"address autocomplete",
+"إكمال العنوان"
+],
+[
+"map embed",
+"خريطة مدمجة"
+],
+[
+"route preview",
+"معاينة المسار"
+],
+[
+"delivery estimate",
+"تقدير التوصيل"
+],
+[
+"order tracking",
+"تتبع الطلب"
+],
+[
+"status timeline",
+"خط زمني للحالة"
+],
+[
+"return request",
+"طلب إرجاع"
+],
+[
+"refund status",
+"حالة الاسترداد"
+],
+[
+"checkout step",
+"خطوة الدفع"
+],
+[
+"payment method card",
+"بطاقة الدفع"
+],
+[
+"saved address",
+"عنوان محفوظ"
+],
+[
+"promo code field",
+"خانة كود الخصم"
+],
+[
+"order summary",
+"ملخص الطلب"
+],
+[
+"tax line",
+"سطر الضريبة"
+],
+[
+"shipping option",
+"خيار الشحن"
+],
+[
+"delivery window",
+"نافذة التوصيل"
+],
+[
+"inventory count",
+"عدد المخزون"
+],
+[
+"back in stock",
+"عاد للمخزون"
+],
+[
+"wishlist item",
+"عنصر قائمة الرغبات"
+],
+[
+"cart total",
+"إجمالي السلة"
+],
+[
+"review rating",
+"تقييم بالنجوم"
+],
+[
+"verified purchase",
+"شراء موثق"
+],
+[
+"product variant",
+"نسخة المنتج"
+],
+[
+"size guide",
+"دليل المقاسات"
+],
+[
+"comparison table",
+"جدول المقارنة"
+],
+[
+"related items",
+"عناصر مشابهة"
+],
+[
+"recommended for you",
+"مقترح لك"
+],
+[
+"recently viewed",
+"شوهد حديثاً"
+],
+[
+"search suggestion",
+"اقتراح البحث"
+],
+[
+"no results state",
+"حالة بلا نتائج"
+],
+[
+"coupon expiry",
+"انتهاء الكوبون"
+],
+[
+"gift card code",
+"كود بطاقة هدية"
+],
+[
+"loyalty points",
+"نقاط الولاء"
+],
+[
+"referral credit",
+"رصيد الإحالة"
 ]
 ]

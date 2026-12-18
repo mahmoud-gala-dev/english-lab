@@ -2970,5 +2970,229 @@
 [
 "dense retrieval",
 "استرجاع كثيف"
+],
+[
+"data pipeline stage",
+"مرحلة خط البيانات"
+],
+[
+"raw dataset",
+"بيانات خام"
+],
+[
+"cleaned corpus",
+"مدونة منظفة"
+],
+[
+"annotation tool",
+"أداة التصنيف"
+],
+[
+"label schema",
+"مخطط التصنيف"
+],
+[
+"class label",
+"تسمية الفئة"
+],
+[
+"ground truth set",
+"مجموعة الحقيقة"
+],
+[
+"model checkpoint",
+"نقطة تحقق الموديل"
+],
+[
+"training job",
+"مهمة تدريب"
+],
+[
+"gpu cluster",
+"عنقود معالجات"
+],
+[
+"batch size",
+"حجم الدفعة"
+],
+[
+"epoch count",
+"عدد الدورات"
+],
+[
+"learning curve",
+"منحنى التعلم"
+],
+[
+"convergence point",
+"نقطة التقارب"
+],
+[
+"gradient noise",
+"ضوضاء التدرج"
+],
+[
+"weight init",
+"تهيئة الأوزان"
+],
+[
+"token count",
+"عدد التوكنز"
+],
+[
+"vocabulary size",
+"حجم المفردات"
+],
+[
+"subword unit",
+"وحدة تحت الكلمة"
+],
+[
+"byte pair",
+"زوج البايت"
+],
+[
+"sequence length",
+"طول التسلسل"
+],
+[
+"padding token",
+"توكن الحشو"
+],
+[
+"mask token",
+"توكن الإخفاء"
+],
+[
+"special token",
+"توكن خاص"
+],
+[
+"prompt format",
+"صيغة الأمر"
+],
+[
+"few shot prompt",
+"أمر بأمثلة قليلة"
+],
+[
+"zero shot",
+"بدون أمثلة"
+],
+[
+"instruction pair",
+"زوج تعليمات"
+],
+[
+"response ranking",
+"ترتيب الاستجابات"
+],
+[
+"preference model",
+"موديل التفضيل"
+],
+[
+"safety classifier",
+"مصنف السلامة"
+],
+[
+"content label",
+"تسمية المحتوى"
+],
+[
+"moderation queue",
+"طابور المراجعة"
+],
+[
+"appeal process",
+"عملية الاعتراض"
+],
+[
+"usage policy",
+"سياسة الاستخدام"
+],
+[
+"terms acceptance",
+"قبول الشروط"
+],
+[
+"model version pin",
+"تثبيت إصدار الموديل"
+],
+[
+"deprecation date",
+"تاريخ الإهمال"
+],
+[
+"migration path",
+"مسار الترحيل"
+],
+[
+"compatibility matrix",
+"مصفوفة التوافق"
+],
+[
+"benchmark harness",
+"منظومة القياس"
+],
+[
+"eval dataset",
+"بيانات التقييم"
+],
+[
+"score threshold",
+"حد الدرجة"
+],
+[
+"false positive rate",
+"معدل الإيجابية الخاطئة"
+],
+[
+"false negative cost",
+"تكلفة السلبية الخاطئة"
+],
+[
+"precision recall curve",
+"منحنى الدقة والاستدعاء"
+],
+[
+"calibration curve",
+"منحنى المعايرة"
+],
+[
+"abstain option",
+"خيار الامتناع"
+],
+[
+"fallback rule",
+"قاعدة بديلة"
+],
+[
+"escalation trigger",
+"مُشغل التصعيد"
+],
+[
+"human review flag",
+"علامة المراجعة البشرية"
+],
+[
+"quality sample",
+"عينة الجودة"
+],
+[
+"incident report",
+"تقرير حادث"
+],
+[
+"root cause analysis",
+"تحليل السبب الجذري"
+],
+[
+"remediation step",
+"خطوة المعالجة"
+],
+[
+"monitoring alert",
+"تنبيه المراقبة"
 ]
 ]

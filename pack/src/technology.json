@@ -3638,5 +3638,237 @@
 [
 "thermal pad",
 "وسادة حرارية"
+],
+[
+"dot matrix printer",
+"طابعة نقطية"
+],
+[
+"laser printer",
+"طابعة ليزر"
+],
+[
+"inkjet head",
+"رأس طابعة نفاثة"
+],
+[
+"print resolution",
+"دقة الطباعة"
+],
+[
+"paper tray",
+"درج الورق"
+],
+[
+"duplex printing",
+"طباعة على الوجهين"
+],
+[
+"scan resolution",
+"دقة المسح"
+],
+[
+"flatbed scanner",
+"ماسح مسطح"
+],
+[
+"document feeder",
+"مغذي المستندات"
+],
+[
+"shredder machine",
+"ماكينة تقطيع"
+],
+[
+"laminator unit",
+"جهاز تغليف حراري"
+],
+[
+"binding machine",
+"ماكينة تجليد"
+],
+[
+"projector lens",
+"عدسة البروجكتور"
+],
+[
+"lamp hours",
+"ساعات المصباح"
+],
+[
+"screen size inch",
+"حجم الشاشة بالبوصة"
+],
+[
+"aspect ratio",
+"نسبة العرض"
+],
+[
+"panel type",
+"نوع اللوحة"
+],
+[
+"viewing angle",
+"زاوية الرؤية"
+],
+[
+"brightness nits",
+"السطوع بالنت"
+],
+[
+"contrast ratio",
+"نسبة التباين"
+],
+[
+"response time",
+"زمن الاستجابة"
+],
+[
+"dead pixel",
+"بكسل ميت"
+],
+[
+"touch layer",
+"طبقة اللمس"
+],
+[
+"screen coating",
+"طلاء الشاشة"
+],
+[
+"hdd platter",
+"قرص صلب مغناطيسي"
+],
+[
+"nvme slot",
+"فتحة NVMe"
+],
+[
+"raid controller",
+"متحكم المصفوفة"
+],
+[
+"hot swap bay",
+"فتحة تبديل ساخن"
+],
+[
+"backup tape",
+"شريط نسخ احتياطي"
+],
+[
+"archive drive",
+"قرص أرشيف"
+],
+[
+"cloud storage plan",
+"خطة تخزين سحابي"
+],
+[
+"sync folder",
+"مجلد مزامنة"
+],
+[
+"shared drive",
+"قرص مشترك"
+],
+[
+"network share",
+"مشاركة شبكية"
+],
+[
+"file permission",
+"صلاحية الملف"
+],
+[
+"version history",
+"سجل الإصدارات"
+],
+[
+"deleted items bin",
+"سلة المحذوفات"
+],
+[
+"restore request",
+"طلب استعادة"
+],
+[
+"storage quota",
+"حصة التخزين"
+],
+[
+"encryption key",
+"مفتاح التشفير"
+],
+[
+"secure erase",
+"مسح آمن"
+],
+[
+"disk clone",
+"نسخ القرص"
+],
+[
+"bootable usb",
+"فلاشة إقلاع"
+],
+[
+"iso image",
+"صورة ISO"
+],
+[
+"virtual machine host",
+"مضيف الأجهزة الافتراضية"
+],
+[
+"snapshot restore",
+"استعادة اللقطة"
+],
+[
+"remote desktop",
+"سطح مكتب عن بعد"
+],
+[
+"screen sharing app",
+"تطبيق مشاركة الشاشة"
+],
+[
+"kvm switch",
+"مبدل KVM"
+],
+[
+"cable length",
+"طول الكابل"
+],
+[
+"signal booster",
+"مقوي الإشارة"
+],
+[
+"repeater unit",
+"وحدة تكرار"
+],
+[
+"poe injector",
+"مغذي POE"
+],
+[
+"rack ups",
+"بطارية رف"
+],
+[
+"thermal imaging",
+"تصوير حراري"
+],
+[
+"laser pointer",
+"مؤشر ليزر"
+],
+[
+"whiteboard camera",
+"كاميرا السبورة"
+],
+[
+"document camera",
+"كاميرا مستندات"
 ]
 ]

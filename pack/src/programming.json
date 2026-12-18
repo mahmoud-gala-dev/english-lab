@@ -5238,5 +5238,237 @@
 [
 "format check",
 "فحص التنسيق"
+],
+[
+"component library",
+"مكتبة المكونات"
+],
+[
+"design system",
+"نظام التصميم"
+],
+[
+"prop drilling",
+"تمرير الخصائص"
+],
+[
+"state container",
+"حاوية الحالة"
+],
+[
+"store slice",
+"شريحة المخزن"
+],
+[
+"reducer function",
+"دالة المخفض"
+],
+[
+"action creator",
+"منشئ الإجراء"
+],
+[
+"selector function",
+"دالة الاختيار"
+],
+[
+"hook rule",
+"قاعدة الخطاف"
+],
+[
+"effect dependency",
+"اعتمادية التأثير"
+],
+[
+"render prop",
+"خاصية العرض"
+],
+[
+"higher order component",
+"مكون أعلى رتبة"
+],
+[
+"portal target",
+"هدف البوابة"
+],
+[
+"ref callback",
+"دالة المرجع"
+],
+[
+"virtual dom",
+"شجرة العناصر الافتراضية"
+],
+[
+"diff algorithm",
+"خوارزمية الفروق"
+],
+[
+"hydration step",
+"خطوة الترطيب"
+],
+[
+"server render",
+"عرض من السيرفر"
+],
+[
+"static generation",
+"توليد ثابت"
+],
+[
+"incremental build",
+"بناء تزايدي"
+],
+[
+"route guard",
+"حارس المسار"
+],
+[
+"nested route",
+"مسار متداخل"
+],
+[
+"dynamic segment",
+"مقطع ديناميكي"
+],
+[
+"query parameter",
+"معامل الاستعلام"
+],
+[
+"form action",
+"إجراء النموذج"
+],
+[
+"validation message",
+"رسالة التحقق"
+],
+[
+"field mask",
+"قناع الحقل"
+],
+[
+"input type",
+"نوع الحقل"
+],
+[
+"select option",
+"خيار القائمة"
+],
+[
+"autocomplete list",
+"قائمة الإكمال"
+],
+[
+"toast message",
+"رسالة منبثقة"
+],
+[
+"modal dialog",
+"نافذة حوار"
+],
+[
+"confirm prompt",
+"طلب تأكيد"
+],
+[
+"empty state",
+"حالة فارغة"
+],
+[
+"skeleton loader",
+"هيكل تحميل"
+],
+[
+"progress indicator",
+"مؤشر التقدم"
+],
+[
+"error state",
+"حالة خطأ"
+],
+[
+"retry button",
+"زر إعادة المحاولة"
+],
+[
+"table column",
+"عمود الجدول"
+],
+[
+"sort direction",
+"اتجاه الترتيب"
+],
+[
+"filter chip",
+"شريحة الفلتر"
+],
+[
+"pagination control",
+"أداة الترقيم"
+],
+[
+"bulk action",
+"إجراء جماعي"
+],
+[
+"row selection",
+"تحديد الصفوف"
+],
+[
+"export button",
+"زر التصدير"
+],
+[
+"import dialog",
+"نافذة الاستيراد"
+],
+[
+"chart legend",
+"مفتاح الرسم"
+],
+[
+"axis label",
+"تسمية المحور"
+],
+[
+"tooltip text",
+"نص التلميح"
+],
+[
+"badge count",
+"عدد الشارة"
+],
+[
+"avatar group",
+"مجموعة الصور"
+],
+[
+"breadcrumb item",
+"عنصر المسار"
+],
+[
+"sidebar toggle",
+"مفتاح الشريط الجانبي"
+],
+[
+"theme switch",
+"مفتاح الثيم"
+],
+[
+"keyboard shortcut",
+"اختصار الكيبورد"
+],
+[
+"command palette",
+"لوحة الأوامر"
+],
+[
+"search index",
+"فهرس البحث"
+],
+[
+"fuzzy match",
+"مطابقة تقريبية"
 ]
 ]
