@@ -926,5 +926,1957 @@
 [
 "handshake",
 "مصافحة"
+],
+[
+"abstract syntax tree",
+"شجرة التركيب المجرّدة"
+],
+[
+"access modifier",
+"محدد الوصول"
+],
+[
+"adapter pattern",
+"نمط المحوّل"
+],
+[
+"algorithm complexity",
+"تعقيد الخوارزمية"
+],
+[
+"anonymous function",
+"دالة بلا اسم"
+],
+[
+"application server",
+"سيرفر تطبيقات"
+],
+[
+"argument list",
+"قائمة الوسائط"
+],
+[
+"array index",
+"فهرس المصفوفة"
+],
+[
+"assembly language",
+"لغة التجميع"
+],
+[
+"asynchronous task",
+"مهمة غير متزامنة"
+],
+[
+"authentication flow",
+"مسار المصادقة"
+],
+[
+"authorization header",
+"ترويسة التصريح"
+],
+[
+"base class",
+"صنف أساسي"
+],
+[
+"binary search",
+"بحث ثنائي"
+],
+[
+"binary search tree",
+"شجرة بحث ثنائية"
+],
+[
+"bit mask",
+"قناع بتات"
+],
+[
+"block scope",
+"نطاق الكتلة"
+],
+[
+"boolean expression",
+"تعبير منطقي"
+],
+[
+"bootstrap",
+"التحميل الأولي"
+],
+[
+"breakpoint",
+"نقطة توقف"
+],
+[
+"broadcast channel",
+"قناة بث"
+],
+[
+"build artifact",
+"ناتج البناء"
+],
+[
+"cache invalidation",
+"إبطال الكاش"
+],
+[
+"callback queue",
+"طابور ردود الدوال"
+],
+[
+"character encoding",
+"ترميز الحروف"
+],
+[
+"circular dependency",
+"تبعية دائرية"
+],
+[
+"class hierarchy",
+"تسلسل الأصناف"
+],
+[
+"clean architecture",
+"معمارية نظيفة"
+],
+[
+"client side",
+"جهة العميل"
+],
+[
+"code coverage report",
+"تقرير تغطية الكود"
+],
+[
+"code generation",
+"توليد الكود"
+],
+[
+"command line interface",
+"واجهة سطر الأوامر"
+],
+[
+"compile time",
+"زمن التصريف"
+],
+[
+"composite key",
+"مفتاح مركّب"
+],
+[
+"conditional statement",
+"جملة شرطية"
+],
+[
+"configuration management",
+"إدارة الإعدادات"
+],
+[
+"connection pool",
+"مجموعة اتصالات"
+],
+[
+"constructor",
+"دالة بناء"
+],
+[
+"content negotiation",
+"تفاوض المحتوى"
+],
+[
+"continuous delivery",
+"تسليم مستمر"
+],
+[
+"continuous integration",
+"تكامل مستمر"
+],
+[
+"contract test",
+"اختبار تعاقدي"
+],
+[
+"cross platform",
+"متعدد المنصات"
+],
+[
+"data structure",
+"بنية بيانات"
+],
+[
+"database schema",
+"مخطّط قاعدة البيانات"
+],
+[
+"date formatting",
+"تنسيق التاريخ"
+],
+[
+"dead code",
+"كود ميت"
+],
+[
+"debugger",
+"مُنقِّح الأخطاء"
+],
+[
+"declarative programming",
+"برمجة تصريحية"
+],
+[
+"deep copy",
+"نسخ عميق"
+],
+[
+"default parameter",
+"معامل افتراضي"
+],
+[
+"deployment pipeline",
+"خط النشر"
+],
+[
+"design pattern",
+"نمط تصميم"
+],
+[
+"destructuring",
+"تفكيك القيم"
+],
+[
+"dev environment",
+"بيئة تطوير"
+],
+[
+"dictionary comprehension",
+"بناء القاموس"
+],
+[
+"directory traversal",
+"التجول في المجلدات"
+],
+[
+"distributed lock",
+"قفل موزّع"
+],
+[
+"domain driven design",
+"تصميم مدفوع بالمجال"
+],
+[
+"double precision",
+"دقة مزدوجة"
+],
+[
+"dynamic programming",
+"برمجة ديناميكية"
+],
+[
+"edge case",
+"حالة حدّية"
+],
+[
+"end to end test",
+"اختبار من الطرف للطرف"
+],
+[
+"entity relationship",
+"علاقة كيانات"
+],
+[
+"error handling",
+"معالجة الأخطاء"
+],
+[
+"event driven",
+"مدفوع بالأحداث"
+],
+[
+"event sourcing",
+"تسجيل الأحداث"
+],
+[
+"exception handling",
+"معالجة الاستثناءات"
+],
+[
+"expression evaluation",
+"تقييم التعبير"
+],
+[
+"feature branch",
+"فرع ميزة"
+],
+[
+"finite state machine",
+"آلة حالة محدودة"
+],
+[
+"first class function",
+"دالة من الدرجة الأولى"
+],
+[
+"floating point error",
+"خطأ الفاصلة العائمة"
+],
+[
+"function overloading",
+"تحميل الدوال"
+],
+[
+"garbage collector",
+"جامع القمامة"
+],
+[
+"generic type",
+"نوع عام"
+],
+[
+"global state",
+"حالة عامة"
+],
+[
+"graph traversal",
+"اجتياز الرسم البياني"
+],
+[
+"hash collision",
+"تصادم التجزئة"
+],
+[
+"header file",
+"ملف ترويسة"
+],
+[
+"heap allocation",
+"تخصيص من الكومة"
+],
+[
+"helper function",
+"دالة مساعدة"
+],
+[
+"hexadecimal",
+"نظام ست عشري"
+],
+[
+"hot path",
+"مسار حرج"
+],
+[
+"identifier",
+"مُعرِّف"
+],
+[
+"idempotent operation",
+"عملية متكررة بأمان"
+],
+[
+"immutable data",
+"بيانات غير قابلة للتغيير"
+],
+[
+"index scan",
+"مسح الفهرس"
+],
+[
+"inheritance chain",
+"سلسلة الوراثة"
+],
+[
+"input validation",
+"التحقق من المدخلات"
+],
+[
+"insertion sort",
+"ترتيب بالإدراج"
+],
+[
+"instance variable",
+"متغيّر نسخة"
+],
+[
+"integer overflow",
+"تجاوز العدد الصحيح"
+],
+[
+"interface segregation",
+"فصل الواجهات"
+],
+[
+"job queue",
+"طابور مهام"
+],
+[
+"json schema",
+"مخطّط JSON"
+],
+[
+"kernel space",
+"فضاء النواة"
+],
+[
+"key value store",
+"مخزن مفتاح وقيمة"
+],
+[
+"lambda expression",
+"تعبير لامدا"
+],
+[
+"lazy evaluation",
+"تقييم مؤجل"
+],
+[
+"lexical scope",
+"نطاق معجمي"
+],
+[
+"lint rule",
+"قاعدة فحص"
+],
+[
+"load balancing",
+"توزيع الحمل"
+],
+[
+"local variable",
+"متغيّر محلي"
+],
+[
+"lock contention",
+"تنازع الأقفال"
+],
+[
+"log aggregation",
+"تجميع السجلات"
+],
+[
+"loop invariant",
+"ثابت الحلقة"
+],
+[
+"low level language",
+"لغة منخفضة المستوى"
+],
+[
+"macro expansion",
+"توسيع الماكرو"
+],
+[
+"memory footprint",
+"بصمة الذاكرة"
+],
+[
+"merge sort",
+"ترتيب بالدمج"
+],
+[
+"message queue",
+"طابور رسائل"
+],
+[
+"metadata store",
+"مخزن الميتاداتا"
+],
+[
+"method chaining",
+"تسلسل الاستدعاءات"
+],
+[
+"model view controller",
+"نمط MVC"
+],
+[
+"module resolution",
+"حل الوحدات"
+],
+[
+"multi threaded",
+"متعدد الخيوط"
+],
+[
+"mutation testing",
+"اختبار الطفرات"
+],
+[
+"name collision",
+"تصادم الأسماء"
+],
+[
+"native code",
+"كود أصلي"
+],
+[
+"nested loop",
+"حلقة متداخلة"
+],
+[
+"network call",
+"نداء شبكة"
+],
+[
+"null check",
+"فحص عدم القيمة"
+],
+[
+"object oriented",
+"كائني التوجه"
+],
+[
+"offset pagination",
+"تقسيم بالإزاحة"
+],
+[
+"operator overloading",
+"تحميل المعاملات"
+],
+[
+"optimistic locking",
+"قفل تفاؤلي"
+],
+[
+"optional chaining",
+"تسلسل اختياري"
+],
+[
+"output buffer",
+"مخزن المخرجات"
+],
+[
+"package registry",
+"سجل الحزم"
+],
+[
+"parallel execution",
+"تنفيذ متواز"
+],
+[
+"parameter binding",
+"ربط المعاملات"
+],
+[
+"parse tree",
+"شجرة التحليل"
+],
+[
+"pass by reference",
+"تمرير بالمرجع"
+],
+[
+"pass by value",
+"تمرير بالقيمة"
+],
+[
+"pattern matching",
+"مطابقة الأنماط"
+],
+[
+"payload size",
+"حجم الحمولة"
+],
+[
+"pessimistic locking",
+"قفل متشائم"
+],
+[
+"pointer arithmetic",
+"حساب المؤشرات"
+],
+[
+"positional argument",
+"وسيط موضعي"
+],
+[
+"priority queue",
+"طابور أولويات"
+],
+[
+"process id",
+"مُعرِّف العملية"
+],
+[
+"promise chaining",
+"تسلسل الوعود"
+],
+[
+"property accessor",
+"واصف الخاصية"
+],
+[
+"protocol buffer",
+"بروتوكول بافر"
+],
+[
+"proxy object",
+"كائن وسيط"
+],
+[
+"publish subscribe",
+"نشر واشتراك"
+],
+[
+"query optimizer",
+"مُحسِّن الاستعلام"
+],
+[
+"queue depth",
+"عمق الطابور"
+],
+[
+"read replica",
+"نسخة قراءة"
+],
+[
+"reactive stream",
+"تيار تفاعلي"
+],
+[
+"recursion depth",
+"عمق الاستدعاء الذاتي"
+],
+[
+"reference counting",
+"عدّ المراجع"
+],
+[
+"reflection api",
+"واجهة التأمل"
+],
+[
+"regex pattern",
+"نمط تعبير نمطي"
+],
+[
+"relational model",
+"النموذج العلاقي"
+],
+[
+"remote procedure call",
+"نداء إجراء عن بُعد"
+],
+[
+"render loop",
+"حلقة الرسم"
+],
+[
+"repository root",
+"جذر المستودع"
+],
+[
+"request body",
+"جسم الطلب"
+],
+[
+"response code",
+"رمز الاستجابة"
+],
+[
+"retry policy",
+"سياسة إعادة المحاولة"
+],
+[
+"rollback strategy",
+"خطة التراجع"
+],
+[
+"round robin",
+"توزيع بالتناوب"
+],
+[
+"runtime error",
+"خطأ وقت التشغيل"
+],
+[
+"sandbox mode",
+"وضع معزول"
+],
+[
+"schema migration",
+"ترحيل المخطّط"
+],
+[
+"scope chain",
+"سلسلة النطاق"
+],
+[
+"sealed class",
+"صنف مغلق"
+],
+[
+"seed value",
+"قيمة أولية"
+],
+[
+"semaphore count",
+"عدّاد الإشارات"
+],
+[
+"serial execution",
+"تنفيذ تسلسلي"
+],
+[
+"server side render",
+"رسم من السيرفر"
+],
+[
+"session store",
+"مخزن الجلسات"
+],
+[
+"shared memory",
+"ذاكرة مشتركة"
+],
+[
+"short circuit",
+"تقييم قصير الدائرة"
+],
+[
+"signed integer",
+"عدد صحيح بإشارة"
+],
+[
+"singleton instance",
+"نسخة وحيدة"
+],
+[
+"smart pointer",
+"مؤشر ذكي"
+],
+[
+"snapshot test",
+"اختبار لقطة"
+],
+[
+"software license",
+"رخصة برمجية"
+],
+[
+"sorting algorithm",
+"خوارزمية ترتيب"
+],
+[
+"source control",
+"التحكم في المصدر"
+],
+[
+"sparse matrix",
+"مصفوفة متناثرة"
+],
+[
+"stack overflow",
+"تجاوز المكدّس"
+],
+[
+"state machine",
+"آلة حالة"
+],
+[
+"static method",
+"دالة ساكنة"
+],
+[
+"stream processor",
+"معالج تيارات"
+],
+[
+"string interpolation",
+"إدراج نصي"
+],
+[
+"subquery",
+"استعلام فرعي"
+],
+[
+"symbol table",
+"جدول الرموز"
+],
+[
+"syntax error",
+"خطأ صياغة"
+],
+[
+"system call",
+"نداء نظام"
+],
+[
+"table scan",
+"مسح الجدول"
+],
+[
+"tagged union",
+"اتحاد موسوم"
+],
+[
+"task scheduler",
+"مجدول المهام"
+],
+[
+"template literal",
+"قالب نصي"
+],
+[
+"test fixture",
+"تجهيزة اختبار"
+],
+[
+"test runner",
+"مُشغّل الاختبارات"
+],
+[
+"thread safety",
+"أمان الخيوط"
+],
+[
+"throw statement",
+"جملة رمي استثناء"
+],
+[
+"time complexity",
+"تعقيد زمني"
+],
+[
+"timestamp format",
+"صيغة الطابع الزمني"
+],
+[
+"token bucket",
+"دلو التوكنات"
+],
+[
+"transaction isolation",
+"عزل المعاملات"
+],
+[
+"try catch block",
+"كتلة التقاط"
+],
+[
+"type guard",
+"حارس النوع"
+],
+[
+"type system",
+"نظام الأنواع"
+],
+[
+"unit of work",
+"وحدة عمل"
+],
+[
+"unsigned integer",
+"عدد صحيح بلا إشارة"
+],
+[
+"upstream branch",
+"فرع مصدر"
+],
+[
+"user defined type",
+"نوع معرف من المستخدم"
+],
+[
+"value object",
+"كائن قيمة"
+],
+[
+"variable shadowing",
+"تظليل المتغيّر"
+],
+[
+"version pinning",
+"تثبيت الإصدار"
+],
+[
+"virtual dom",
+"شجرة ظاهرية"
+],
+[
+"web worker",
+"عامل ويب"
+],
+[
+"wildcard import",
+"استيراد شامل"
+],
+[
+"wrapper class",
+"صنف غلاف"
+],
+[
+"git clone",
+"أمر git clone — استنساخ مستودع"
+],
+[
+"git pull",
+"أمر git pull — سحب التحديثات"
+],
+[
+"git push",
+"أمر git push — رفع التغييرات"
+],
+[
+"git fetch",
+"أمر git fetch — جلب بلا دمج"
+],
+[
+"git merge",
+"أمر git merge — دمج فرع"
+],
+[
+"git rebase",
+"أمر git rebase — إعادة تأسيس الفرع"
+],
+[
+"git reset",
+"أمر git reset — إرجاع التغييرات"
+],
+[
+"git revert",
+"أمر git revert — التراجع عن كوميت"
+],
+[
+"git stash",
+"أمر git stash — تخزين مؤقت للتغييرات"
+],
+[
+"git tag",
+"أمر git tag — وسم إصدار"
+],
+[
+"git blame",
+"أمر git blame — نسبة الأسطر لكاتبها"
+],
+[
+"git bisect",
+"أمر git bisect — تضييق نطاق الخطأ"
+],
+[
+"git cherry-pick",
+"أمر git cherry-pick — نقل كوميت واحد"
+],
+[
+"git log",
+"أمر git log — سجل الكوميتات"
+],
+[
+"git diff",
+"أمر git diff — فرق التغييرات"
+],
+[
+"git status",
+"أمر git status — حالة المستودع"
+],
+[
+"git checkout",
+"أمر git checkout — التبديل لفرع"
+],
+[
+"git branch",
+"أمر git branch — إنشاء فرع"
+],
+[
+"git remote",
+"أمر git remote — إدارة المستودع البعيد"
+],
+[
+"git submodule",
+"أمر git submodule — مستودع فرعي"
+],
+[
+"git worktree",
+"أمر git worktree — شجرة عمل إضافية"
+],
+[
+"git reflog",
+"أمر git reflog — سجل المراجع"
+],
+[
+"git gc",
+"أمر git gc — تنظيف المستودع"
+],
+[
+"git hooks",
+"أمر git hooks — خطافات Git"
+],
+[
+"kubernetes pod",
+"أصغر وحدة تشغيل في Kubernetes"
+],
+[
+"kubernetes service",
+"خدمة شبكية في Kubernetes"
+],
+[
+"kubernetes ingress",
+"مدخل حركة في Kubernetes"
+],
+[
+"kubernetes configmap",
+"خريطة إعدادات في Kubernetes"
+],
+[
+"kubernetes secret",
+"سر مشفّر في Kubernetes"
+],
+[
+"kubernetes helm chart",
+"حزمة Helm في Kubernetes"
+],
+[
+"kubernetes namespace",
+"فضاء أسماء في Kubernetes"
+],
+[
+"kubernetes deployment",
+"نشر تطبيق في Kubernetes"
+],
+[
+"kubernetes statefulset",
+"مجموعة حالة في Kubernetes"
+],
+[
+"kubernetes daemonset",
+"مجموعة خدمة في Kubernetes"
+],
+[
+"kubernetes persistent volume",
+"وحدة تخزين دائمة في Kubernetes"
+],
+[
+"kubernetes node pool",
+"مجموعة عقد في Kubernetes"
+],
+[
+"kubernetes kubelet",
+"وكيل العقدة في Kubernetes"
+],
+[
+"kubernetes kubectl",
+"أداة إدارة العنقود في Kubernetes"
+],
+[
+"kubernetes control plane",
+"مستوى التحكم في Kubernetes"
+],
+[
+"kubernetes worker node",
+"عقدة عمل في Kubernetes"
+],
+[
+"kubernetes service mesh",
+"شبكة خدمات في Kubernetes"
+],
+[
+"kubernetes sidecar",
+"حاوية مرافقة في Kubernetes"
+],
+[
+"docker build",
+"بناء صورة في دوكر"
+],
+[
+"docker run",
+"تشغيل حاوية في دوكر"
+],
+[
+"docker pull",
+"سحب صورة في دوكر"
+],
+[
+"docker push",
+"رفع صورة في دوكر"
+],
+[
+"docker compose",
+"تشغيل عدة حاويات في دوكر"
+],
+[
+"docker dockerfile",
+"ملف تعريف الصورة في دوكر"
+],
+[
+"docker image layer",
+"طبقة صورة في دوكر"
+],
+[
+"docker container registry",
+"سجل الحاويات في دوكر"
+],
+[
+"docker volume",
+"وحدة تخزين في دوكر"
+],
+[
+"docker network",
+"شبكة حاويات في دوكر"
+],
+[
+"docker healthcheck",
+"فحص صحة الحاوية في دوكر"
+],
+[
+"docker entrypoint",
+"نقطة دخول الحاوية في دوكر"
+],
+[
+"unit testing",
+"اختبار وحدة"
+],
+[
+"integration testing",
+"اختبار تكامل"
+],
+[
+"end to end testing",
+"اختبار من الطرف للطرف"
+],
+[
+"smoke testing",
+"اختبار دخان"
+],
+[
+"regression testing",
+"اختبار انحدار"
+],
+[
+"acceptance testing",
+"اختبار قبول"
+],
+[
+"load testing",
+"اختبار حمل"
+],
+[
+"stress testing",
+"اختبار إجهاد"
+],
+[
+"soak testing",
+"اختبار تحمّل طويل"
+],
+[
+"chaos testing",
+"اختبار فوضى"
+],
+[
+"fuzz testing",
+"اختبار إدخال عشوائي"
+],
+[
+"snapshot testing",
+"اختبار لقطة"
+],
+[
+"contract testing",
+"اختبار تعاقدي"
+],
+[
+"accessibility testing",
+"اختبار إتاحة"
+],
+[
+"security testing",
+"اختبار أمان"
+],
+[
+"primary key",
+"مفتاح أساسي"
+],
+[
+"foreign key",
+"مفتاح خارجي"
+],
+[
+"unique index",
+"فهرس فريد"
+],
+[
+"clustered index",
+"فهرس عنقودي"
+],
+[
+"covering index",
+"فهرس مغطّي"
+],
+[
+"query plan",
+"خطة تنفيذ"
+],
+[
+"full table scan",
+"مسح كامل للجدول"
+],
+[
+"write ahead log",
+"سجل الكتابة المسبقة"
+],
+[
+"sharding",
+"تقسيم أفقي"
+],
+[
+"partitioning",
+"تقسيم جدول"
+],
+[
+"replication lag",
+"تأخر النسخ"
+],
+[
+"point in time recovery",
+"استعادة لحظة زمنية"
+],
+[
+"connection string",
+"سلسلة اتصال"
+],
+[
+"stored procedure",
+"إجراء مخزّن"
+],
+[
+"trigger",
+"محفّز"
+],
+[
+"view",
+"عرض"
+],
+[
+"materialized view",
+"عرض محسوب"
+],
+[
+"deadlock detection",
+"كشف الجمود"
+],
+[
+"vacuum",
+"تنظيف الجدول"
+],
+[
+"autovacuum",
+"تنظيف تلقائي"
+],
+[
+"event listener",
+"مستمع حدث"
+],
+[
+"event bubbling",
+"فقاعات الأحداث"
+],
+[
+"event delegation",
+"تفويض الأحداث"
+],
+[
+"dom node",
+"عقدة DOM"
+],
+[
+"state management",
+"إدارة الحالة"
+],
+[
+"props drilling",
+"تمرير الخصائص"
+],
+[
+"component lifecycle",
+"دورة حياة المكوّن"
+],
+[
+"bundle size",
+"حجم الحزمة"
+],
+[
+"hot module replacement",
+"استبدال الوحدة الساخن"
+],
+[
+"server side rendering",
+"رسم من السيرفر"
+],
+[
+"static site generation",
+"توليد موقع ثابت"
+],
+[
+"incremental regeneration",
+"توليد تدريجي"
+],
+[
+"hydration",
+"ترطيب الصفحة"
+],
+[
+"islands architecture",
+"معمارية الجزر"
+],
+[
+"route guard",
+"حارس المسار"
+],
+[
+"lazy route",
+"مسار مؤجل"
+],
+[
+"form validation",
+"تحقق النموذج"
+],
+[
+"controlled input",
+"حقل متحكّم"
+],
+[
+"uncontrolled input",
+"حقل غير متحكّم"
+],
+[
+"custom hook",
+"خطاف مخصص"
+],
+[
+"context provider",
+"مزوّد السياق"
+],
+[
+"portal",
+"بوابة رسم"
+],
+[
+"ref forwarding",
+"تمرير المرجع"
+],
+[
+"suspense boundary",
+"حد الانتظار"
+],
+[
+"factory pattern",
+"نمط مصنع"
+],
+[
+"singleton pattern",
+"نمط وحيد"
+],
+[
+"observer pattern",
+"نمط مراقب"
+],
+[
+"adapter pattern",
+"نمط محوّل"
+],
+[
+"decorator pattern",
+"نمط مزيّن"
+],
+[
+"strategy pattern",
+"نمط استراتيجية"
+],
+[
+"builder pattern",
+"نمط بناء"
+],
+[
+"facade pattern",
+"نمط واجهة مبسطة"
+],
+[
+"proxy pattern",
+"نمط وسيط"
+],
+[
+"command pattern",
+"نمط أمر"
+],
+[
+"iterator pattern",
+"نمط مكرّر"
+],
+[
+"repository pattern",
+"نمط مستودع"
+],
+[
+"circuit breaker pattern",
+"نمط قاطع دائرة"
+],
+[
+"retry pattern",
+"نمط إعادة محاولة"
+],
+[
+"callback function",
+"دالة رد"
+],
+[
+"anonymous function",
+"دالة بلا اسم"
+],
+[
+"pure function",
+"دالة نقية"
+],
+[
+"recursive function",
+"دالة ذاتية الاستدعاء"
+],
+[
+"helper function",
+"دالة مساعدة"
+],
+[
+"factory function",
+"دالة مصنعة"
+],
+[
+"async function",
+"دالة غير متزامنة"
+],
+[
+"lambda function",
+"دالة لامدا"
+],
+[
+"getter function",
+"دالة قراءة"
+],
+[
+"setter function",
+"دالة كتابة"
+],
+[
+"message queue",
+"طابور رسائل"
+],
+[
+"job queue",
+"طابور مهام"
+],
+[
+"task queue",
+"طابور مهام"
+],
+[
+"dead letter queue",
+"طابور رسائل فاشلة"
+],
+[
+"priority queue",
+"طابور أولويات"
+],
+[
+"retry queue",
+"طابور إعادة محاولة"
+],
+[
+"event queue",
+"طابور أحداث"
+],
+[
+"memory cache",
+"كاش ذاكرة"
+],
+[
+"disk cache",
+"كاش قرص"
+],
+[
+"browser cache",
+"كاش متصفح"
+],
+[
+"edge cache",
+"كاش طرفي"
+],
+[
+"application cache",
+"كاش تطبيق"
+],
+[
+"session cache",
+"كاش جلسة"
+],
+[
+"query cache",
+"كاش استعلامات"
+],
+[
+"object cache",
+"كاش كائنات"
+],
+[
+"distributed cache",
+"كاش موزّع"
+],
+[
+"feature flag",
+"مفتاح ميزة"
+],
+[
+"debug flag",
+"مفتاح تنقيح"
+],
+[
+"beta flag",
+"مفتاح تجريبي"
+],
+[
+"deprecation flag",
+"مفتاح إيقاف تدريجي"
+],
+[
+"environment flag",
+"مفتاح بيئة"
+],
+[
+"permission flag",
+"مفتاح صلاحية"
+],
+[
+"config flag",
+"مفتاح إعداد"
+],
+[
+"source file",
+"ملف مصدر"
+],
+[
+"config file",
+"ملف إعدادات"
+],
+[
+"log file",
+"ملف سجل"
+],
+[
+"lock file",
+"ملف قفل"
+],
+[
+"binary file",
+"ملف ثنائي"
+],
+[
+"temporary file",
+"ملف مؤقت"
+],
+[
+"manifest file",
+"ملف تعريف"
+],
+[
+"backup file",
+"ملف نسخة"
+],
+[
+"readme file",
+"ملف دليل"
+],
+[
+"license file",
+"ملف رخصة"
+],
+[
+"debug mode",
+"وضع تنقيح"
+],
+[
+"production mode",
+"وضع إنتاج"
+],
+[
+"development mode",
+"وضع تطوير"
+],
+[
+"test mode",
+"وضع اختبار"
+],
+[
+"strict mode",
+"وضع صارم"
+],
+[
+"silent mode",
+"وضع صامت"
+],
+[
+"offline mode",
+"وضع بلا إنترنت"
+],
+[
+"read only mode",
+"وضع قراءة فقط"
+],
+[
+"rest api",
+"واجهة REST"
+],
+[
+"graphql api",
+"واجهة GraphQL"
+],
+[
+"grpc api",
+"واجهة gRPC"
+],
+[
+"public api",
+"واجهة عامة"
+],
+[
+"internal api",
+"واجهة داخلية"
+],
+[
+"versioned api",
+"واجهة بإصدارات"
+],
+[
+"deprecated api",
+"واجهة متوقفة"
+],
+[
+"documented api",
+"واجهة موثّقة"
+],
+[
+"rate limited api",
+"واجهة محدودة المعدّل"
+],
+[
+"rest endpoint",
+"نقطة نهاية REST"
+],
+[
+"graphql endpoint",
+"نقطة نهاية GraphQL"
+],
+[
+"health endpoint",
+"نقطة نهاية فحص حالة"
+],
+[
+"authenticated endpoint",
+"نقطة نهاية مصادَقة"
+],
+[
+"public endpoint",
+"نقطة نهاية عامة"
+],
+[
+"cached endpoint",
+"نقطة نهاية مخزّنة"
+],
+[
+"deprecated endpoint",
+"نقطة نهاية متوقفة"
+],
+[
+"asynchronous request",
+"طلب غير متزامن"
+],
+[
+"synchronous request",
+"طلب متزامن"
+],
+[
+"batched request",
+"طلب دُفعي"
+],
+[
+"retried request",
+"طلب معاد"
+],
+[
+"throttled request",
+"طلب مقيّد"
+],
+[
+"cancelled request",
+"طلب ملغى"
+],
+[
+"streamed request",
+"طلب متدفق"
+],
+[
+"unchecked exception",
+"استثناء غير مفحوص"
+],
+[
+"checked exception",
+"استثناء مفحوص"
+],
+[
+"custom exception",
+"استثناء مخصص"
+],
+[
+"runtime exception",
+"استثناء وقت التشغيل"
+],
+[
+"network exception",
+"استثناء شبكة"
+],
+[
+"validation exception",
+"استثناء تحقق"
+],
+[
+"unhandled exception",
+"استثناء غير معالج"
+],
+[
+"click event",
+"حدث نقر"
+],
+[
+"keydown event",
+"حدث ضغط مفتاح"
+],
+[
+"submit event",
+"حدث إرسال"
+],
+[
+"load event",
+"حدث تحميل"
+],
+[
+"error event",
+"حدث خطأ"
+],
+[
+"resize event",
+"حدث تغيير حجم"
+],
+[
+"scroll event",
+"حدث تمرير"
+],
+[
+"custom event",
+"حدث مخصص"
+],
+[
+"bubbling event",
+"حدث متقاطع"
+],
+[
+"delegated event",
+"حدث مفوّض"
+],
+[
+"web worker",
+"عامل ويب"
+],
+[
+"service worker",
+"عامل خدمة"
+],
+[
+"background worker",
+"عامل خلفي"
+],
+[
+"queue worker",
+"عامل طابور"
+],
+[
+"cron worker",
+"عامل مجدول"
+],
+[
+"batch worker",
+"عامل دُفعي"
+],
+[
+"async worker",
+"عامل غير متزامن"
+],
+[
+"unit test",
+"اختبار وحدة"
+],
+[
+"integration test",
+"اختبار تكامل"
+],
+[
+"regression test",
+"اختبار انحدار"
+],
+[
+"smoke test",
+"اختبار دخان"
+],
+[
+"performance test",
+"اختبار أداء"
+],
+[
+"accessibility test",
+"اختبار إتاحة"
+],
+[
+"security test",
+"اختبار أمان"
+],
+[
+"snapshot test",
+"اختبار لقطة"
+],
+[
+"parameterized test",
+"اختبار مُعامَل"
+],
+[
+"main branch",
+"فرع رئيسي"
+],
+[
+"feature branch",
+"فرع ميزة"
+],
+[
+"release branch",
+"فرع إصدار"
+],
+[
+"hotfix branch",
+"فرع إصلاح عاجل"
+],
+[
+"develop branch",
+"فرع تطوير"
+],
+[
+"stale branch",
+"فرع قديم"
+],
+[
+"protected branch",
+"فرع محمي"
+],
+[
+"debug build",
+"بناء تنقيح"
+],
+[
+"release build",
+"بناء إصدار"
+],
+[
+"incremental build",
+"بناء تزايدي"
+],
+[
+"clean build",
+"بناء نظيف"
+],
+[
+"reproducible build",
+"بناء قابل للتكرار"
+],
+[
+"cached build",
+"بناء مخزّن"
+],
+[
+"failed build",
+"بناء فاشل"
+],
+[
+"rolling deployment",
+"نشر تدريجي"
+],
+[
+"blue green deployment",
+"نشر أزرق-أخضر"
+],
+[
+"canary deployment",
+"نشر كناري"
+],
+[
+"zero downtime deployment",
+"نشر بلا توقف"
+],
+[
+"automated deployment",
+"نشر آلي"
+],
+[
+"manual deployment",
+"نشر يدوي"
+],
+[
+"rollback deployment",
+"نشر تراجع"
+],
+[
+"error log",
+"سجل أخطاء"
+],
+[
+"access log",
+"سجل وصول"
+],
+[
+"audit log",
+"سجل تدقيق"
+],
+[
+"debug log",
+"سجل تنقيح"
+],
+[
+"structured log",
+"سجل منظّم"
+],
+[
+"rotated log",
+"سجل مدوّر"
+],
+[
+"centralized log",
+"سجل مركزي"
+],
+[
+"user id",
+"مُعرِّف مستخدم"
+],
+[
+"session id",
+"مُعرِّف جلسة"
+],
+[
+"request id",
+"مُعرِّف طلب"
+],
+[
+"correlation id",
+"مُعرِّف ربط"
+],
+[
+"transaction id",
+"مُعرِّف معاملة"
+],
+[
+"unique id",
+"مُعرِّف فريد"
+],
+[
+"client id",
+"مُعرِّف عميل"
 ]
 ]

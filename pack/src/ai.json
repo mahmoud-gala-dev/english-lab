@@ -658,5 +658,657 @@
 [
 "simulation",
 "محاكاة"
+],
+[
+"attention mask",
+"قناع الانتباه"
+],
+[
+"autoregressive",
+"توليدي تسلسلي"
+],
+[
+"batch normalization",
+"تطبيع الدفعات"
+],
+[
+"beam width",
+"عرض البحث الشعاعي"
+],
+[
+"candidate generation",
+"توليد المرشحين"
+],
+[
+"causal language model",
+"موديل لغوي سببي"
+],
+[
+"chat completion",
+"إكمال محادثة"
+],
+[
+"class imbalance",
+"عدم توازن الأصناف"
+],
+[
+"contrastive learning",
+"تعلّم تبايني"
+],
+[
+"data pipeline",
+"خط تجهيز البيانات"
+],
+[
+"data validation",
+"التحقق من البيانات"
+],
+[
+"dense layer",
+"طبقة كثيفة"
+],
+[
+"distributed training",
+"تدريب موزّع"
+],
+[
+"domain adaptation",
+"تكييف المجال"
+],
+[
+"embedding dimension",
+"بُعد التمثيل المتجهي"
+],
+[
+"ensemble",
+"تجميع موديلات"
+],
+[
+"evaluation harness",
+"منصة تقييم"
+],
+[
+"feature extraction",
+"استخراج الخصائص"
+],
+[
+"fine-tune job",
+"مهمة ضبط دقيق"
+],
+[
+"floating point",
+"الفاصلة العائمة"
+],
+[
+"foundation model",
+"موديل أساسي"
+],
+[
+"generative model",
+"موديل توليدي"
+],
+[
+"gradient clipping",
+"قص التدرّج"
+],
+[
+"grounded answer",
+"إجابة مسندة لمصدر"
+],
+[
+"hallucination rate",
+"معدّل الهلوسة"
+],
+[
+"hard negative",
+"مثال سلبي صعب"
+],
+[
+"hyperparameter search",
+"بحث المعاملات"
+],
+[
+"image captioning",
+"وصف الصور"
+],
+[
+"in-context learning",
+"تعلّم من السياق"
+],
+[
+"inference cost",
+"تكلفة الاستدلال"
+],
+[
+"instruction dataset",
+"بيانات أوامر"
+],
+[
+"intent classification",
+"تصنيف النية"
+],
+[
+"knowledge distillation",
+"تقطير المعرفة"
+],
+[
+"language model",
+"موديل لغوي"
+],
+[
+"latency percentile",
+"شريحة زمن الاستجابة"
+],
+[
+"layer norm",
+"تطبيع الطبقات"
+],
+[
+"learning curve",
+"منحنى التعلّم"
+],
+[
+"long context",
+"سياق طويل"
+],
+[
+"low rank adaptation",
+"تكييف منخفض الرتبة"
+],
+[
+"masked language model",
+"موديل لغوي مقنّع"
+],
+[
+"model compression",
+"ضغط الموديل"
+],
+[
+"model serving",
+"تشغيل الموديل"
+],
+[
+"multi-task learning",
+"تعلّم متعدد المهام"
+],
+[
+"negative sampling",
+"أخذ عينات سلبية"
+],
+[
+"next token prediction",
+"توقّع التوكن التالي"
+],
+[
+"noise schedule",
+"جدول الضوضاء"
+],
+[
+"offline evaluation",
+"تقييم دون اتصال"
+],
+[
+"online evaluation",
+"تقييم مباشر"
+],
+[
+"open weights",
+"أوزان مفتوحة"
+],
+[
+"parameter count",
+"عدد المعاملات"
+],
+[
+"perplexity score",
+"درجة الحَيرة"
+],
+[
+"prompt template",
+"قالب الأمر"
+],
+[
+"quantized model",
+"موديل مكمّم"
+],
+[
+"reasoning trace",
+"أثر الاستدلال"
+],
+[
+"regression test set",
+"مجموعة اختبار الانحدار"
+],
+[
+"retrieval augmented",
+"معزّز بالاسترجاع"
+],
+[
+"reward model",
+"موديل مكافأة"
+],
+[
+"sampling temperature",
+"حرارة أخذ العينات"
+],
+[
+"semantic chunking",
+"تقسيم دلالي"
+],
+[
+"sequence length",
+"طول التسلسل"
+],
+[
+"serving latency",
+"زمن استجابة الخدمة"
+],
+[
+"sparse retrieval",
+"استرجاع متناثر"
+],
+[
+"speech recognition",
+"التعرّف على الكلام"
+],
+[
+"structured output",
+"مخرجات منظمة"
+],
+[
+"temperature scaling",
+"قياس الحرارة"
+],
+[
+"test-time compute",
+"حساب وقت الاختبار"
+],
+[
+"token budget",
+"ميزانية التوكنات"
+],
+[
+"token limit",
+"حد التوكنات"
+],
+[
+"training loss",
+"خسارة التدريب"
+],
+[
+"transfer learning",
+"تعلّم بالنقل"
+],
+[
+"validation loss",
+"خسارة التحقق"
+],
+[
+"vector index",
+"فهرس متجهات"
+],
+[
+"vision model",
+"موديل رؤية"
+],
+[
+"weight initialization",
+"تهيئة الأوزان"
+],
+[
+"zero shot classifier",
+"مصنّف بدون أمثلة"
+],
+[
+"language model",
+"موديل لغوي"
+],
+[
+"vision model",
+"موديل رؤية"
+],
+[
+"speech model",
+"موديل كلام"
+],
+[
+"embedding model",
+"موديل تمثيل متجهي"
+],
+[
+"reward model",
+"موديل مكافأة"
+],
+[
+"base model",
+"موديل أساسي"
+],
+[
+"fine tuned model",
+"موديل مضبوط دقيق"
+],
+[
+"quantized model",
+"موديل مكمّم"
+],
+[
+"student model",
+"موديل طالب"
+],
+[
+"teacher model",
+"موديل معلّم"
+],
+[
+"production model",
+"موديل إنتاج"
+],
+[
+"open source model",
+"موديل مفتوح المصدر"
+],
+[
+"system prompt",
+"أمر نظام"
+],
+[
+"user prompt",
+"أمر مستخدم"
+],
+[
+"template prompt",
+"أمر قالب"
+],
+[
+"few shot prompt",
+"أمر بأمثلة قليلة"
+],
+[
+"zero shot prompt",
+"أمر بدون أمثلة"
+],
+[
+"chain prompt",
+"أمر سلسلة"
+],
+[
+"negative prompt",
+"أمر سلبي"
+],
+[
+"safety prompt",
+"أمر أمان"
+],
+[
+"training dataset",
+"مجموعة بيانات تدريب"
+],
+[
+"validation dataset",
+"مجموعة بيانات تحقق"
+],
+[
+"test dataset",
+"مجموعة بيانات اختبار"
+],
+[
+"labeled dataset",
+"مجموعة بيانات معلّمة"
+],
+[
+"synthetic dataset",
+"مجموعة بيانات مصنّعة"
+],
+[
+"imbalanced dataset",
+"مجموعة بيانات غير متوازنة"
+],
+[
+"curated dataset",
+"مجموعة بيانات منتقاة"
+],
+[
+"streaming dataset",
+"مجموعة بيانات متدفقة"
+],
+[
+"input layer",
+"طبقة إدخال"
+],
+[
+"output layer",
+"طبقة إخراج"
+],
+[
+"hidden layer",
+"طبقة مخفية"
+],
+[
+"dense layer",
+"طبقة كثيفة"
+],
+[
+"embedding layer",
+"طبقة تمثيل"
+],
+[
+"attention layer",
+"طبقة انتباه"
+],
+[
+"normalization layer",
+"طبقة تطبيع"
+],
+[
+"dropout layer",
+"طبقة إسقاط"
+],
+[
+"accuracy metric",
+"مقياس دقة"
+],
+[
+"precision metric",
+"مقياس إحكام"
+],
+[
+"recall metric",
+"مقياس استرجاع"
+],
+[
+"f1 metric",
+"مقياس F1"
+],
+[
+"bleu metric",
+"مقياس BLEU"
+],
+[
+"rouge metric",
+"مقياس ROUGE"
+],
+[
+"latency metric",
+"مقياس تأخير"
+],
+[
+"throughput metric",
+"مقياس إنتاجية"
+],
+[
+"cost per token metric",
+"مقياس تكلفة التوكن"
+],
+[
+"supervised training",
+"تدريب بإشراف"
+],
+[
+"unsupervised training",
+"تدريب بلا إشراف"
+],
+[
+"reinforcement training",
+"تدريب معزّز"
+],
+[
+"distributed training",
+"تدريب موزّع"
+],
+[
+"incremental training",
+"تدريب تزايدي"
+],
+[
+"curriculum training",
+"تدريب منهجي"
+],
+[
+"adversarial training",
+"تدريب خصومي"
+],
+[
+"text embedding",
+"تمثيل متجهي نص"
+],
+[
+"image embedding",
+"تمثيل متجهي صور"
+],
+[
+"audio embedding",
+"تمثيل متجهي صوت"
+],
+[
+"code embedding",
+"تمثيل متجهي كود"
+],
+[
+"multimodal embedding",
+"تمثيل متجهي متعدد الوسائط"
+],
+[
+"sparse embedding",
+"تمثيل متجهي متناثر"
+],
+[
+"dense embedding",
+"تمثيل متجهي كثيف"
+],
+[
+"batch inference",
+"استدلال دُفعي"
+],
+[
+"realtime inference",
+"استدلال لحظي"
+],
+[
+"distributed inference",
+"استدلال موزّع"
+],
+[
+"local inference",
+"استدلال محلي"
+],
+[
+"remote inference",
+"استدلال عن بُعد"
+],
+[
+"edge inference",
+"استدلال طرفي"
+],
+[
+"cached inference",
+"استدلال مخزّن"
+],
+[
+"autonomous agent",
+"وكيل مستقل"
+],
+[
+"tool using agent",
+"وكيل يستخدم أدوات"
+],
+[
+"multi agent agent",
+"وكيل متعدد الوكلاء"
+],
+[
+"planning agent",
+"وكيل مخطِّط"
+],
+[
+"reflection agent",
+"وكيل مراجعة ذاتية"
+],
+[
+"automatic evaluation",
+"تقييم آلي"
+],
+[
+"human evaluation",
+"تقييم بشري"
+],
+[
+"offline evaluation",
+"تقييم دون اتصال"
+],
+[
+"online evaluation",
+"تقييم مباشر"
+],
+[
+"pairwise evaluation",
+"تقييم ثنائي"
+],
+[
+"rubric based evaluation",
+"تقييم بمعايير"
+],
+[
+"byte level tokenizer",
+"مُقطّع نص على مستوى البايت"
+],
+[
+"word level tokenizer",
+"مُقطّع نص على مستوى الكلمة"
+],
+[
+"subword tokenizer",
+"مُقطّع نص تحت الكلمة"
+],
+[
+"sentence piece tokenizer",
+"مُقطّع نص SentencePiece"
+],
+[
+"custom tokenizer",
+"مُقطّع نص مخصص"
+],
+[
+"self attention",
+"انتباه ذاتي"
+],
+[
+"cross attention",
+"انتباه متقاطع"
+],
+[
+"multi head attention",
+"انتباه متعدد الرؤوس"
+],
+[
+"sparse attention",
+"انتباه متناثر"
+],
+[
+"causal attention",
+"انتباه سببي"
+],
+[
+"flash attention",
+"انتباه فلاش"
 ]
 ]

@@ -566,5 +566,1073 @@
 [
 "blacklist",
 "قائمة حظر"
+],
+[
+"account suspended",
+"حساب موقوف"
+],
+[
+"additional ip",
+"عنوان IP إضافي"
+],
+[
+"annual billing",
+"فوترة سنوية"
+],
+[
+"api token",
+"توكن واجهة"
+],
+[
+"application hosting",
+"استضافة تطبيقات"
+],
+[
+"auto scaling group",
+"مجموعة توسع تلقائي"
+],
+[
+"backup rotation",
+"تدوير النسخ"
+],
+[
+"bandwidth graph",
+"رسم عرض النطاق"
+],
+[
+"billing cycle",
+"دورة الفوترة"
+],
+[
+"block storage volume",
+"وحدة تخزين كتل"
+],
+[
+"browser caching rule",
+"قاعدة كاش المتصفح"
+],
+[
+"build command",
+"أمر البناء"
+],
+[
+"certificate pinning",
+"تثبيت الشهادة"
+],
+[
+"cluster node",
+"عقدة عنقود"
+],
+[
+"cold start",
+"بداية باردة"
+],
+[
+"compute instance",
+"نسخة حسابية"
+],
+[
+"container image",
+"صورة حاوية"
+],
+[
+"control panel login",
+"دخول لوحة التحكم"
+],
+[
+"cron schedule",
+"جدولة مهمة"
+],
+[
+"custom nameserver",
+"خادم أسماء مخصص"
+],
+[
+"daily backup",
+"نسخة يومية"
+],
+[
+"database dump",
+"نسخة قاعدة بيانات"
+],
+[
+"database replica",
+"نسخة قاعدة بيانات"
+],
+[
+"dedicated bandwidth",
+"نطاق مخصص"
+],
+[
+"dns template",
+"قالب DNS"
+],
+[
+"domain alias",
+"اسم نطاق بديل"
+],
+[
+"downgrade plan",
+"تخفيض الخطة"
+],
+[
+"egress traffic",
+"حركة خارجة"
+],
+[
+"elastic ip",
+"عنوان IP مرن"
+],
+[
+"email quota",
+"حصة البريد"
+],
+[
+"entry process",
+"عملية دخول"
+],
+[
+"environment file",
+"ملف بيئة"
+],
+[
+"failover ip",
+"عنوان IP احتياطي"
+],
+[
+"file permissions",
+"صلاحيات الملفات"
+],
+[
+"firewall group",
+"مجموعة جدار حماية"
+],
+[
+"free trial",
+"تجربة مجانية"
+],
+[
+"ftp account",
+"حساب FTP"
+],
+[
+"git hook",
+"خطاف Git"
+],
+[
+"grace period",
+"فترة سماح"
+],
+[
+"health endpoint",
+"نقطة فحص الحالة"
+],
+[
+"high availability",
+"توافر عالٍ"
+],
+[
+"hosting plan",
+"خطة استضافة"
+],
+[
+"hourly billing",
+"فوترة بالساعة"
+],
+[
+"http compression",
+"ضغط HTTP"
+],
+[
+"image registry",
+"سجل صور"
+],
+[
+"inbound traffic",
+"حركة داخلة"
+],
+[
+"instance type",
+"نوع النسخة"
+],
+[
+"ip allocation",
+"تخصيص عنوان"
+],
+[
+"kernel version",
+"إصدار النواة"
+],
+[
+"key pair",
+"زوج مفاتيح"
+],
+[
+"lamp stack",
+"حزمة LAMP"
+],
+[
+"load balancer pool",
+"مجموعة موزع الحمل"
+],
+[
+"log retention",
+"احتفاظ بالسجلات"
+],
+[
+"managed database",
+"قاعدة بيانات مُدارة"
+],
+[
+"memory overcommit",
+"تجاوز الذاكرة"
+],
+[
+"migration checklist",
+"قائمة النقل"
+],
+[
+"monthly transfer",
+"نقل شهري"
+],
+[
+"mount point",
+"نقطة تحميل"
+],
+[
+"nameserver change",
+"تغيير خادم الأسماء"
+],
+[
+"network acl",
+"قائمة تحكم شبكة"
+],
+[
+"object bucket",
+"حاوية كائنات"
+],
+[
+"one click restore",
+"استعادة بضغطة"
+],
+[
+"operating system template",
+"قالب نظام تشغيل"
+],
+[
+"outbound limit",
+"حد خارجي"
+],
+[
+"panel user",
+"مستخدم اللوحة"
+],
+[
+"password policy",
+"سياسة كلمات المرور"
+],
+[
+"php extension",
+"إضافة PHP"
+],
+[
+"plan upgrade",
+"ترقية الخطة"
+],
+[
+"private network",
+"شبكة خاصة"
+],
+[
+"provisioning",
+"تجهيز الموارد"
+],
+[
+"public ip",
+"عنوان IP عام"
+],
+[
+"quota alert",
+"تنبيه الحصة"
+],
+[
+"ram upgrade",
+"ترقية الذاكرة"
+],
+[
+"region selection",
+"اختيار المنطقة"
+],
+[
+"reserved instance",
+"نسخة محجوزة"
+],
+[
+"resolver config",
+"إعداد المحلل"
+],
+[
+"resource pool",
+"مجموعة موارد"
+],
+[
+"restart policy",
+"سياسة إعادة التشغيل"
+],
+[
+"root access",
+"دخول الجذر"
+],
+[
+"scheduled task",
+"مهمة مجدولة"
+],
+[
+"security group",
+"مجموعة أمان"
+],
+[
+"server location",
+"موقع السيرفر"
+],
+[
+"shared ip",
+"عنوان مشترك"
+],
+[
+"snapshot policy",
+"سياسة اللقطات"
+],
+[
+"ssh tunnel",
+"نفق SSH"
+],
+[
+"staging site",
+"موقع تجهيز"
+],
+[
+"storage class",
+"فئة التخزين"
+],
+[
+"subdomain mapping",
+"ربط نطاق فرعي"
+],
+[
+"support ticket",
+"تذكرة دعم"
+],
+[
+"suspended domain",
+"نطاق موقوف"
+],
+[
+"swap file",
+"ملف تبديل"
+],
+[
+"temp directory",
+"مجلد مؤقت"
+],
+[
+"termination protection",
+"حماية من الحذف"
+],
+[
+"traffic quota",
+"حصة الترافيك"
+],
+[
+"transfer limit",
+"حد النقل"
+],
+[
+"uptime guarantee",
+"ضمان التشغيل"
+],
+[
+"user isolation",
+"عزل المستخدمين"
+],
+[
+"virtual private cloud",
+"سحابة خاصة افتراضية"
+],
+[
+"volume snapshot",
+"لقطة وحدة تخزين"
+],
+[
+"web hosting panel",
+"لوحة استضافة"
+],
+[
+"web server config",
+"إعداد سيرفر الويب"
+],
+[
+"wordpress toolkit",
+"أدوات ووردبريس"
+],
+[
+"zone transfer",
+"نقل المنطقة"
+],
+[
+"virtual machine",
+"آلة افتراضية"
+],
+[
+"object storage",
+"تخزين كائنات"
+],
+[
+"block volume",
+"وحدة كتلة"
+],
+[
+"load balancer",
+"موزّع أحمال"
+],
+[
+"autoscaling group",
+"مجموعة توسع تلقائي"
+],
+[
+"serverless function",
+"دالة بلا سيرفر"
+],
+[
+"managed database",
+"قاعدة بيانات مُدارة"
+],
+[
+"message queue",
+"طابور رسائل"
+],
+[
+"iam role",
+"دور صلاحيات"
+],
+[
+"iam policy",
+"سياسة صلاحيات"
+],
+[
+"vpc",
+"سحابة خاصة افتراضية"
+],
+[
+"nat gateway",
+"بوابة ترجمة عناوين"
+],
+[
+"internet gateway",
+"بوابة إنترنت"
+],
+[
+"peering connection",
+"ربط شبكتين"
+],
+[
+"spot instance",
+"نسخة بمزايدة"
+],
+[
+"on demand instance",
+"نسخة عند الطلب"
+],
+[
+"reserved capacity",
+"سعة محجوزة"
+],
+[
+"edge location",
+"موقع طرفي"
+],
+[
+"cold storage",
+"تخزين بارد"
+],
+[
+"warm storage",
+"تخزين دافئ"
+],
+[
+"data egress",
+"حركة بيانات خارجة"
+],
+[
+"service quota",
+"حصة خدمة"
+],
+[
+"billing alarm",
+"تنبيه فوترة"
+],
+[
+"cost allocation tag",
+"وسم توزيع تكلفة"
+],
+[
+"starter hosting",
+"استضافة مبتدئ"
+],
+[
+"basic hosting",
+"استضافة أساسية"
+],
+[
+"business hosting",
+"استضافة أعمال"
+],
+[
+"premium hosting",
+"استضافة متقدمة"
+],
+[
+"enterprise hosting",
+"استضافة مؤسسات"
+],
+[
+"developer hosting",
+"استضافة مطورين"
+],
+[
+"agency hosting",
+"استضافة وكالات"
+],
+[
+"ecommerce hosting",
+"استضافة تجارة إلكترونية"
+],
+[
+"wordpress hosting",
+"استضافة ووردبريس"
+],
+[
+"node.js hosting",
+"استضافة نود"
+],
+[
+"python hosting",
+"استضافة بايثون"
+],
+[
+"django hosting",
+"استضافة جانغو"
+],
+[
+"laravel hosting",
+"استضافة لارافيل"
+],
+[
+"starter plan",
+"خطة مبتدئ"
+],
+[
+"basic plan",
+"خطة أساسية"
+],
+[
+"business plan",
+"خطة أعمال"
+],
+[
+"premium plan",
+"خطة متقدمة"
+],
+[
+"enterprise plan",
+"خطة مؤسسات"
+],
+[
+"developer plan",
+"خطة مطورين"
+],
+[
+"web server",
+"سيرفر ويب"
+],
+[
+"mail server",
+"سيرفر بريد"
+],
+[
+"database server",
+"سيرفر قواعد بيانات"
+],
+[
+"file server",
+"سيرفر ملفات"
+],
+[
+"application server",
+"سيرفر تطبيقات"
+],
+[
+"proxy server",
+"سيرفر وسيط"
+],
+[
+"dns server",
+"سيرفر أسماء نطاقات"
+],
+[
+"backup server",
+"سيرفر نسخ احتياطي"
+],
+[
+"build server",
+"سيرفر بناء"
+],
+[
+"staging server",
+"سيرفر تجهيز"
+],
+[
+"production server",
+"سيرفر إنتاج"
+],
+[
+"test server",
+"سيرفر اختبار"
+],
+[
+"cpu alert",
+"تنبيه معالج"
+],
+[
+"memory alert",
+"تنبيه ذاكرة"
+],
+[
+"disk alert",
+"تنبيه قرص"
+],
+[
+"network alert",
+"تنبيه شبكة"
+],
+[
+"uptime alert",
+"تنبيه تشغيل"
+],
+[
+"ssl expiry alert",
+"تنبيه انتهاء شهادة"
+],
+[
+"backup failure alert",
+"تنبيه فشل نسخة"
+],
+[
+"quota alert",
+"تنبيه حصة"
+],
+[
+"cpu limit",
+"حد المعالج"
+],
+[
+"memory limit",
+"حد الذاكرة"
+],
+[
+"disk limit",
+"حد القرص"
+],
+[
+"bandwidth limit",
+"حد عرض النطاق"
+],
+[
+"inode limit",
+"حد عدد الملفات"
+],
+[
+"process limit",
+"حد العمليات"
+],
+[
+"connection limit",
+"حد الاتصالات"
+],
+[
+"email limit",
+"حد البريد"
+],
+[
+"database limit",
+"حد قواعد البيانات"
+],
+[
+"disk quota",
+"حصة القرص"
+],
+[
+"bandwidth quota",
+"حصة عرض النطاق"
+],
+[
+"email quota",
+"حصة البريد"
+],
+[
+"database quota",
+"حصة قواعد البيانات"
+],
+[
+"inode quota",
+"حصة الملفات"
+],
+[
+"monthly quota",
+"حصة شهرية"
+],
+[
+"storage quota",
+"حصة التخزين"
+],
+[
+"control panel",
+"لوحة تحكم"
+],
+[
+"admin panel",
+"لوحة إدارة"
+],
+[
+"billing panel",
+"لوحة فوترة"
+],
+[
+"dns panel",
+"لوحة أسماء نطاقات"
+],
+[
+"mail panel",
+"لوحة بريد"
+],
+[
+"database panel",
+"لوحة قواعد بيانات"
+],
+[
+"file panel",
+"لوحة ملفات"
+],
+[
+"website migration",
+"نقل موقع"
+],
+[
+"database migration",
+"نقل قاعدة بيانات"
+],
+[
+"email migration",
+"نقل بريد"
+],
+[
+"dns migration",
+"نقل أسماء نطاقات"
+],
+[
+"server migration",
+"نقل سيرفر"
+],
+[
+"zero downtime migration",
+"نقل بدون توقف"
+],
+[
+"domain migration",
+"نقل نطاق"
+],
+[
+"daily backup",
+"نسخة احتياطية يومية"
+],
+[
+"weekly backup",
+"نسخة احتياطية أسبوعية"
+],
+[
+"monthly backup",
+"نسخة احتياطية شهرية"
+],
+[
+"incremental backup",
+"نسخة احتياطية تزايدية"
+],
+[
+"full backup",
+"نسخة احتياطية كاملة"
+],
+[
+"encrypted backup",
+"نسخة احتياطية مشفّرة"
+],
+[
+"offsite backup",
+"نسخة احتياطية خارج الموقع"
+],
+[
+"snapshot backup",
+"نسخة احتياطية لقطة"
+],
+[
+"restore point backup",
+"نسخة احتياطية نقطة استعادة"
+],
+[
+"shared plan",
+"خطة مشتركة"
+],
+[
+"cloud plan",
+"خطة سحابية"
+],
+[
+"vps plan",
+"خطة سيرفر افتراضي"
+],
+[
+"reseller plan",
+"خطة موزعين"
+],
+[
+"dedicated plan",
+"خطة مخصصة"
+],
+[
+"managed plan",
+"خطة مُدارة"
+],
+[
+"monthly plan",
+"خطة شهرية"
+],
+[
+"annual plan",
+"خطة سنوية"
+],
+[
+"trial plan",
+"خطة تجريبية"
+],
+[
+"hosting account",
+"حساب استضافة"
+],
+[
+"email account",
+"حساب بريد"
+],
+[
+"ftp account",
+"حساب FTP"
+],
+[
+"database account",
+"حساب قواعد بيانات"
+],
+[
+"reseller account",
+"حساب موزع"
+],
+[
+"billing account",
+"حساب فوترة"
+],
+[
+"admin account",
+"حساب إدارة"
+],
+[
+"mail server",
+"سيرفر بريد"
+],
+[
+"web server",
+"سيرفر ويب"
+],
+[
+"database server",
+"سيرفر قواعد بيانات"
+],
+[
+"file server",
+"سيرفر ملفات"
+],
+[
+"application server",
+"سيرفر تطبيقات"
+],
+[
+"proxy server",
+"سيرفر وسيط"
+],
+[
+"dns server",
+"سيرفر أسماء نطاقات"
+],
+[
+"build server",
+"سيرفر بناء"
+],
+[
+"staging server",
+"سيرفر تجهيز"
+],
+[
+"backup server",
+"سيرفر نسخ"
+],
+[
+"production environment",
+"بيئة إنتاج"
+],
+[
+"staging environment",
+"بيئة تجهيز"
+],
+[
+"development environment",
+"بيئة تطوير"
+],
+[
+"testing environment",
+"بيئة اختبار"
+],
+[
+"sandbox environment",
+"بيئة معزولة"
+],
+[
+"containerized environment",
+"بيئة حاويات"
+],
+[
+"serverless environment",
+"بيئة بلا سيرفرات"
+],
+[
+"monthly bandwidth",
+"عرض النطاق شهري"
+],
+[
+"unlimited bandwidth",
+"عرض النطاق غير محدود"
+],
+[
+"dedicated bandwidth",
+"عرض النطاق مخصص"
+],
+[
+"shared bandwidth",
+"عرض النطاق مشترك"
+],
+[
+"burstable bandwidth",
+"عرض النطاق متغيّر"
+],
+[
+"measured bandwidth",
+"عرض النطاق مقاس"
+],
+[
+"inbound traffic",
+"حركة داخلة"
+],
+[
+"outbound traffic",
+"حركة خارجة"
+],
+[
+"encrypted traffic",
+"حركة مشفّرة"
+],
+[
+"burst traffic",
+"حركة مفاجئة"
+],
+[
+"peak traffic",
+"حركة ذروة"
+],
+[
+"malicious traffic",
+"حركة خبيثة"
+],
+[
+"cached traffic",
+"حركة مخزّنة"
+],
+[
+"block storage",
+"تخزين كتل"
+],
+[
+"object storage",
+"تخزين كائنات"
+],
+[
+"file storage",
+"تخزين ملفات"
+],
+[
+"archive storage",
+"تخزين أرشيف"
+],
+[
+"hot storage",
+"تخزين ساخن"
+],
+[
+"cold storage",
+"تخزين بارد"
+],
+[
+"encrypted storage",
+"تخزين مشفّر"
+],
+[
+"replicated storage",
+"تخزين مكرّر"
+],
+[
+"snapshot storage",
+"تخزين لقطات"
+],
+[
+"zone dns",
+"DNS منطقة"
+],
+[
+"record dns",
+"DNS سجل"
+],
+[
+"propagation dns",
+"DNS انتشار"
+],
+[
+"hosting dns",
+"DNS استضافة"
+],
+[
+"failover dns",
+"DNS تحويل احتياطي"
+],
+[
+"load balancing dns",
+"DNS توزيع حمل"
+],
+[
+"sec dns",
+"DNS تأمين"
 ]
 ]

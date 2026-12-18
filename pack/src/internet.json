@@ -678,5 +678,1101 @@
 [
 "push notification",
 "إشعار فوري"
+],
+[
+"abuse report",
+"بلاغ إساءة"
+],
+[
+"acceptable use policy",
+"سياسة الاستخدام المقبول"
+],
+[
+"affiliate link",
+"رابط تسويق بالعمولة"
+],
+[
+"api key",
+"مفتاح واجهة برمجية"
+],
+[
+"api rate limit",
+"حد معدّل الواجهة"
+],
+[
+"application firewall",
+"جدار حماية تطبيقات"
+],
+[
+"archive page",
+"صفحة أرشيف"
+],
+[
+"authentication cookie",
+"كوكي مصادقة"
+],
+[
+"authoritative server",
+"سيرفر مرجعي"
+],
+[
+"bandwidth throttling",
+"تقييد عرض النطاق"
+],
+[
+"banner ad",
+"إعلان بانر"
+],
+[
+"blacklist feed",
+"قائمة حظر"
+],
+[
+"bookmark sync",
+"مزامنة المفضلة"
+],
+[
+"breadcrumb navigation",
+"مسار تنقل"
+],
+[
+"browser cache",
+"كاش المتصفح"
+],
+[
+"browser fingerprint",
+"بصمة المتصفح"
+],
+[
+"bulk redirect",
+"تحويل جماعي"
+],
+[
+"cache busting",
+"تجاوز الكاش"
+],
+[
+"canonical tag",
+"وسم العنوان الأساسي"
+],
+[
+"captcha challenge",
+"تحدي إثبات الإنسان"
+],
+[
+"checkout flow",
+"مسار الدفع"
+],
+[
+"client certificate",
+"شهادة العميل"
+],
+[
+"click fraud",
+"احتيال نقرات"
+],
+[
+"comment spam",
+"سبام التعليقات"
+],
+[
+"content delivery",
+"توصيل المحتوى"
+],
+[
+"content moderation",
+"مراجعة المحتوى"
+],
+[
+"cookie banner",
+"لافتة الكوكيز"
+],
+[
+"cookie consent",
+"موافقة الكوكيز"
+],
+[
+"crawl delay",
+"تأخير الزحف"
+],
+[
+"cross origin request",
+"طلب من مصدر متقاطع"
+],
+[
+"custom domain",
+"نطاق مخصص"
+],
+[
+"dark pattern",
+"نمط خادع"
+],
+[
+"data breach",
+"تسرّب بيانات"
+],
+[
+"delegation record",
+"سجل تفويض"
+],
+[
+"digest authentication",
+"مصادقة بالملخص"
+],
+[
+"directory listing",
+"قائمة مجلد"
+],
+[
+"dns over https",
+"DNS عبر HTTPS"
+],
+[
+"dnssec",
+"تأمين DNS"
+],
+[
+"domain age",
+"عمر النطاق"
+],
+[
+"domain lock",
+"قفل النطاق"
+],
+[
+"domain transfer",
+"نقل النطاق"
+],
+[
+"dynamic dns",
+"DNS ديناميكي"
+],
+[
+"email alias",
+"عنوان بريد بديل"
+],
+[
+"email header",
+"ترويسة بريد"
+],
+[
+"email spoofing",
+"انتحال بريد"
+],
+[
+"endpoint security",
+"أمان الأجهزة الطرفية"
+],
+[
+"error page",
+"صفحة خطأ"
+],
+[
+"favicon",
+"أيقونة الموقع"
+],
+[
+"feed reader",
+"قارئ تغذيات"
+],
+[
+"firewall rule",
+"قاعدة جدار حماية"
+],
+[
+"form spam",
+"سبام النماذج"
+],
+[
+"full text search",
+"بحث نصي كامل"
+],
+[
+"geo blocking",
+"حجب جغرافي"
+],
+[
+"geo targeting",
+"استهداف جغرافي"
+],
+[
+"guest post",
+"مقال ضيف"
+],
+[
+"hard bounce",
+"ارتداد دائم"
+],
+[
+"hidden field",
+"حقل مخفي"
+],
+[
+"honeypot",
+"مصيدة"
+],
+[
+"host header",
+"ترويسة المضيف"
+],
+[
+"hotlink",
+"سحب مباشر للملف"
+],
+[
+"http header",
+"ترويسة HTTP"
+],
+[
+"http method",
+"طريقة HTTP"
+],
+[
+"http request",
+"طلب HTTP"
+],
+[
+"http response",
+"استجابة HTTP"
+],
+[
+"identity provider",
+"مزوّد الهوية"
+],
+[
+"image cdn",
+"شبكة توصيل صور"
+],
+[
+"impression count",
+"عدد مرات الظهور"
+],
+[
+"inbound link",
+"رابط وارد"
+],
+[
+"interstitial ad",
+"إعلان بيني"
+],
+[
+"ip geolocation",
+"تحديد الموقع بالعنوان"
+],
+[
+"keyword research",
+"بحث الكلمات المفتاحية"
+],
+[
+"landing page",
+"صفحة هبوط"
+],
+[
+"lazy image",
+"صورة بتحميل مؤجل"
+],
+[
+"link building",
+"بناء الروابط"
+],
+[
+"local seo",
+"تحسين محلي"
+],
+[
+"log file rotation",
+"تدوير ملفات السجل"
+],
+[
+"mail relay",
+"مرحّل بريد"
+],
+[
+"meta description",
+"وصف ميتا"
+],
+[
+"meta keywords",
+"كلمات مفتاحية ميتا"
+],
+[
+"mobile first",
+"الموبايل أولًا"
+],
+[
+"native ad",
+"إعلان أصلي"
+],
+[
+"nofollow link",
+"رابط nofollow"
+],
+[
+"off page seo",
+"تحسين خارج الصفحة"
+],
+[
+"on page seo",
+"تحسين داخل الصفحة"
+],
+[
+"open graph",
+"وسوم Open Graph"
+],
+[
+"organic traffic",
+"زيارات طبيعية"
+],
+[
+"outbound link",
+"رابط خارج"
+],
+[
+"page authority",
+"قوة الصفحة"
+],
+[
+"page speed",
+"سرعة الصفحة"
+],
+[
+"paid search",
+"بحث مدفوع"
+],
+[
+"password reset",
+"إعادة تعيين كلمة المرور"
+],
+[
+"payment gateway",
+"بوابة دفع"
+],
+[
+"pay per click",
+"الدفع لكل نقرة"
+],
+[
+"permission prompt",
+"طلب إذن"
+],
+[
+"phishing email",
+"بريد تصيّد"
+],
+[
+"privacy policy",
+"سياسة خصوصية"
+],
+[
+"proxy log",
+"سجل الوسيط"
+],
+[
+"publish date",
+"تاريخ النشر"
+],
+[
+"referrer header",
+"ترويسة المرجع"
+],
+[
+"regional cdn",
+"شبكة إقليمية"
+],
+[
+"renewal date",
+"تاريخ التجديد"
+],
+[
+"replay attack",
+"هجوم إعادة إرسال"
+],
+[
+"resource hint",
+"تلميح موارد"
+],
+[
+"responsive design",
+"تصميم متجاوب"
+],
+[
+"returning visitor",
+"زائر عائد"
+],
+[
+"root domain",
+"النطاق الجذري"
+],
+[
+"safelist",
+"قائمة آمنة"
+],
+[
+"schema markup",
+"ترميز مخطّط"
+],
+[
+"scroll depth",
+"عمق التمرير"
+],
+[
+"search console",
+"وحدة تحكم البحث"
+],
+[
+"secure cookie",
+"كوكي آمن"
+],
+[
+"server log",
+"سجل السيرفر"
+],
+[
+"session id",
+"معرّف الجلسة"
+],
+[
+"sitemap index",
+"فهرس خرائط الموقع"
+],
+[
+"soft bounce",
+"ارتداد مؤقت"
+],
+[
+"spam score",
+"درجة السبام"
+],
+[
+"ssl renewal",
+"تجديد الشهادة"
+],
+[
+"staging domain",
+"نطاق تجهيز"
+],
+[
+"subscriber list",
+"قائمة مشتركين"
+],
+[
+"testimonials",
+"شهادات عملاء"
+],
+[
+"third party script",
+"سكربت طرف ثالث"
+],
+[
+"time on page",
+"زمن البقاء بالصفحة"
+],
+[
+"tracking script",
+"سكربت تتبّع"
+],
+[
+"traffic spike",
+"قفزة زيارات"
+],
+[
+"trust seal",
+"شارة ثقة"
+],
+[
+"unique visitor",
+"زائر فريد"
+],
+[
+"user agent",
+"وكيل المستخدم"
+],
+[
+"utm campaign",
+"حملة UTM"
+],
+[
+"verification record",
+"سجل تحقق"
+],
+[
+"virtual host",
+"مضيف افتراضي"
+],
+[
+"web analytics tag",
+"وسم تحليلات"
+],
+[
+"webhook event",
+"حدث خطاف"
+],
+[
+"http 400 error",
+"خطأ 400 — طلب غير صالح"
+],
+[
+"http 401 error",
+"خطأ 401 — غير مصرح"
+],
+[
+"http 403 error",
+"خطأ 403 — محجوب"
+],
+[
+"http 404 error",
+"خطأ 404 — غير موجود"
+],
+[
+"http 405 error",
+"خطأ 405 — طريقة غير مسموحة"
+],
+[
+"http 408 error",
+"خطأ 408 — انتهاء المهلة"
+],
+[
+"http 409 error",
+"خطأ 409 — تعارض"
+],
+[
+"http 410 error",
+"خطأ 410 — محذوف نهائيًا"
+],
+[
+"http 413 error",
+"خطأ 413 — حجم كبير جدًا"
+],
+[
+"http 415 error",
+"خطأ 415 — نوع غير مدعوم"
+],
+[
+"http 418 error",
+"خطأ 418 — إبريق شاي"
+],
+[
+"http 422 error",
+"خطأ 422 — بيانات غير قابلة للمعالجة"
+],
+[
+"http 429 error",
+"خطأ 429 — طلبات كثيرة"
+],
+[
+"http 500 error",
+"خطأ 500 — خطأ داخلي"
+],
+[
+"http 501 error",
+"خطأ 501 — غير منفّذ"
+],
+[
+"http 502 error",
+"خطأ 502 — بوابة خاطئة"
+],
+[
+"http 503 error",
+"خطأ 503 — خدمة غير متاحة"
+],
+[
+"http 504 error",
+"خطأ 504 — بوابة انتهت مهلتها"
+],
+[
+"dns record",
+"سجل DNS"
+],
+[
+"mail record",
+"سجل بريد"
+],
+[
+"verification record",
+"سجل تحقق"
+],
+[
+"wildcard record",
+"سجل شامل"
+],
+[
+"reverse record",
+"سجل عكسي"
+],
+[
+"glue record",
+"سجل ربط"
+],
+[
+"http request",
+"طلب HTTP"
+],
+[
+"https request",
+"طلب HTTPS"
+],
+[
+"api request",
+"طلب واجهة برمجية"
+],
+[
+"preflight request",
+"طلب تمهيدي"
+],
+[
+"cross origin request",
+"طلب متقاطع المصدر"
+],
+[
+"batch request",
+"طلب دُفعي"
+],
+[
+"retry request",
+"طلب معاد"
+],
+[
+"idempotent request",
+"طلب متكرر بأمان"
+],
+[
+"authenticated request",
+"طلب مصادَق"
+],
+[
+"http response",
+"استجابة HTTP"
+],
+[
+"error response",
+"استجابة خطأ"
+],
+[
+"cached response",
+"استجابة مخزّنة"
+],
+[
+"partial response",
+"استجابة جزئية"
+],
+[
+"redirect response",
+"استجابة تحويل"
+],
+[
+"json response",
+"استجابة JSON"
+],
+[
+"empty response",
+"استجابة فارغة"
+],
+[
+"slow response",
+"استجابة بطيئة"
+],
+[
+"cors policy",
+"سياسة CORS"
+],
+[
+"csp policy",
+"سياسة أمان المحتوى"
+],
+[
+"privacy policy",
+"سياسة خصوصية"
+],
+[
+"cookie policy",
+"سياسة كوكيز"
+],
+[
+"retention policy",
+"سياسة احتفاظ"
+],
+[
+"password policy",
+"سياسة كلمات مرور"
+],
+[
+"rate limit policy",
+"سياسة حد المعدّل"
+],
+[
+"moderation policy",
+"سياسة محتوى"
+],
+[
+"request header",
+"ترويسة طلب"
+],
+[
+"response header",
+"ترويسة استجابة"
+],
+[
+"security header",
+"ترويسة أمان"
+],
+[
+"cache header",
+"ترويسة كاش"
+],
+[
+"authorization header",
+"ترويسة تصريح"
+],
+[
+"content type header",
+"ترويسة نوع محتوى"
+],
+[
+"referrer header",
+"ترويسة مرجع"
+],
+[
+"cookie header",
+"ترويسة كوكي"
+],
+[
+"phishing attack",
+"هجوم تصيّد"
+],
+[
+"ddos attack",
+"هجوم حجب خدمة"
+],
+[
+"brute force attack",
+"هجوم تخمين"
+],
+[
+"injection attack",
+"هجوم حقن"
+],
+[
+"mitm attack",
+"هجوم اعتراض وسطي"
+],
+[
+"replay attack",
+"هجوم إعادة إرسال"
+],
+[
+"dictionary attack",
+"هجوم قاموسي"
+],
+[
+"privilege escalation attack",
+"هجوم رفع صلاحيات"
+],
+[
+"supply chain attack",
+"هجوم سلسلة توريد"
+],
+[
+"social engineering attack",
+"هجوم هندسة اجتماعية"
+],
+[
+"port scanner",
+"ماسح منافذ"
+],
+[
+"vulnerability scanner",
+"ماسح ثغرات"
+],
+[
+"malware scanner",
+"ماسح برمجيات خبيثة"
+],
+[
+"dependency scanner",
+"ماسح تبعيات"
+],
+[
+"ssl scanner",
+"ماسح شهادات"
+],
+[
+"dns scanner",
+"ماسح أسماء نطاقات"
+],
+[
+"email scanner",
+"ماسح بريد"
+],
+[
+"forward proxy",
+"وسيط أمامي"
+],
+[
+"reverse proxy",
+"وسيط عكسي"
+],
+[
+"transparent proxy",
+"وسيط شفاف"
+],
+[
+"socks proxy",
+"وسيط SOCKS"
+],
+[
+"http proxy",
+"وسيط HTTP"
+],
+[
+"caching proxy",
+"وسيط كاش"
+],
+[
+"load balancing proxy",
+"وسيط توزيع حمل"
+],
+[
+"primary domain",
+"نطاق أساسي"
+],
+[
+"secondary domain",
+"نطاق ثانوي"
+],
+[
+"internationalized domain",
+"نطاق دولي"
+],
+[
+"expired domain",
+"نطاق منتهي"
+],
+[
+"premium domain",
+"نطاق مميز"
+],
+[
+"parked domain",
+"نطاق موقوف"
+],
+[
+"redirected domain",
+"نطاق محوّل"
+],
+[
+"verified domain",
+"نطاق موثّق"
+],
+[
+"deep link",
+"رابط عميق"
+],
+[
+"universal link",
+"رابط شامل"
+],
+[
+"affiliate link",
+"رابط تسويقي"
+],
+[
+"sponsored link",
+"رابط مدفوع"
+],
+[
+"broken link",
+"رابط مكسور"
+],
+[
+"permanent link",
+"رابط دائم"
+],
+[
+"shortened link",
+"رابط مختصر"
+],
+[
+"tracking link",
+"رابط تتبّع"
+],
+[
+"download link",
+"رابط تحميل"
+],
+[
+"landing page",
+"صفحة هبوط"
+],
+[
+"error page",
+"صفحة خطأ"
+],
+[
+"archive page",
+"صفحة أرشيف"
+],
+[
+"login page",
+"صفحة دخول"
+],
+[
+"checkout page",
+"صفحة دفع"
+],
+[
+"status page",
+"صفحة حالة"
+],
+[
+"contact page",
+"صفحة تواصل"
+],
+[
+"privacy page",
+"صفحة خصوصية"
+],
+[
+"terms page",
+"صفحة شروط"
+],
+[
+"session cookie",
+"كوكي جلسة"
+],
+[
+"persistent cookie",
+"كوكي دائم"
+],
+[
+"secure cookie",
+"كوكي آمن"
+],
+[
+"http only cookie",
+"كوكي HTTP فقط"
+],
+[
+"third party cookie",
+"كوكي طرف ثالث"
+],
+[
+"tracking cookie",
+"كوكي تتبّع"
+],
+[
+"consent cookie",
+"كوكي موافقة"
+],
+[
+"wildcard certificate",
+"شهادة شامل النطاقات"
+],
+[
+"self signed certificate",
+"شهادة موقّعة ذاتيًا"
+],
+[
+"ev certificate",
+"شهادة تحقق موسّع"
+],
+[
+"client certificate",
+"شهادة عميل"
+],
+[
+"intermediate certificate",
+"شهادة وسيطة"
+],
+[
+"root certificate",
+"شهادة جذرية"
+],
+[
+"expired certificate",
+"شهادة منتهية"
+],
+[
+"transactional email",
+"بريد معاملات"
+],
+[
+"marketing email",
+"بريد تسويقي"
+],
+[
+"bulk email",
+"بريد جماعي"
+],
+[
+"html email",
+"بريد HTML"
+],
+[
+"plain text email",
+"بريد نص عادي"
+],
+[
+"verification email",
+"بريد تحقق"
+],
+[
+"notification email",
+"بريد إشعار"
+],
+[
+"browser cache",
+"كاش متصفح"
+],
+[
+"cdn cache",
+"كاش شبكة توصيل"
+],
+[
+"server cache",
+"كاش سيرفر"
+],
+[
+"page cache",
+"كاش صفحة"
+],
+[
+"image cache",
+"كاش صور"
+],
+[
+"api cache",
+"كاش واجهة"
+],
+[
+"stale cache",
+"كاش قديم"
+],
+[
+"web analytics",
+"تحليلات ويب"
+],
+[
+"traffic analytics",
+"تحليلات زيارات"
+],
+[
+"conversion analytics",
+"تحليلات تحويل"
+],
+[
+"product analytics",
+"تحليلات منتج"
+],
+[
+"campaign analytics",
+"تحليلات حملات"
+],
+[
+"realtime analytics",
+"تحليلات لحظية"
+],
+[
+"privacy first analytics",
+"تحليلات خصوصية أولًا"
 ]
 ]

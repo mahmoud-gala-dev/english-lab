@@ -674,5 +674,1157 @@
 [
 "spectrum analyzer",
 "محلل طيف"
+],
+[
+"accelerometer",
+"مقياس تسارع"
+],
+[
+"active cooling",
+"تبريد نشط"
+],
+[
+"adapter card",
+"كرت محوّل"
+],
+[
+"ambient light sensor",
+"حسّاس ضوء محيط"
+],
+[
+"analog signal",
+"إشارة تناظرية"
+],
+[
+"audio codec",
+"مُرمِّز صوت"
+],
+[
+"backlight",
+"إضاءة خلفية"
+],
+[
+"bandwidth cap",
+"حد عرض النطاق"
+],
+[
+"battery cycle life",
+"عمر دورات البطارية"
+],
+[
+"battery health",
+"صحة البطارية"
+],
+[
+"biometric authentication",
+"مصادقة حيوية"
+],
+[
+"bluetooth low energy",
+"بلوتوث منخفض الطاقة"
+],
+[
+"boot time",
+"زمن الإقلاع"
+],
+[
+"bus speed",
+"سرعة الناقل"
+],
+[
+"cable modem",
+"مودم كابل"
+],
+[
+"capacitive touch",
+"لمس سعوي"
+],
+[
+"card reader",
+"قارئ كروت"
+],
+[
+"charge controller",
+"منظم الشحن"
+],
+[
+"chip architecture",
+"معمارية الشريحة"
+],
+[
+"cloud storage gateway",
+"بوابة تخزين سحابي"
+],
+[
+"coaxial cable",
+"كابل محوري"
+],
+[
+"color gamut",
+"نطاق الألوان"
+],
+[
+"compute node",
+"عقدة حسابية"
+],
+[
+"contactless payment",
+"دفع بلا تلامس"
+],
+[
+"contrast ratio",
+"نسبة التباين"
+],
+[
+"crop sensor",
+"حسّاس اقتصاص"
+],
+[
+"cryptographic chip",
+"شريحة تشفير"
+],
+[
+"data retention",
+"مدة الاحتفاظ بالبيانات"
+],
+[
+"dc motor",
+"محرك تيار مستمر"
+],
+[
+"device tree",
+"شجرة الأجهزة"
+],
+[
+"die size",
+"حجم الشريحة"
+],
+[
+"digital pen",
+"قلم رقمي"
+],
+[
+"display panel",
+"لوحة العرض"
+],
+[
+"dock station",
+"قاعدة توصيل"
+],
+[
+"dual band",
+"نطاق مزدوج"
+],
+[
+"dynamic range",
+"المدى الديناميكي"
+],
+[
+"efficiency curve",
+"منحنى الكفاءة"
+],
+[
+"electromagnetic pulse",
+"نبضة كهرومغناطيسية"
+],
+[
+"energy harvesting",
+"حصاد الطاقة"
+],
+[
+"ethernet cable",
+"كابل إيثرنت"
+],
+[
+"external drive",
+"قرص خارجي"
+],
+[
+"fan speed",
+"سرعة المروحة"
+],
+[
+"fiber optic cable",
+"كابل ألياف بصرية"
+],
+[
+"field of view",
+"مجال الرؤية"
+],
+[
+"fingerprint reader",
+"قارئ بصمة"
+],
+[
+"flash memory",
+"ذاكرة فلاش"
+],
+[
+"flexible display",
+"شاشة مرنة"
+],
+[
+"frame buffer",
+"مخزن الإطارات"
+],
+[
+"frequency band",
+"نطاق ترددي"
+],
+[
+"gigabit ethernet",
+"إيثرنت جيجابت"
+],
+[
+"graphics driver",
+"تعريف الرسوميات"
+],
+[
+"gyroscope",
+"جيروسكوب"
+],
+[
+"hardware acceleration",
+"تسريع عتادي"
+],
+[
+"hardware wallet",
+"محفظة عتادية"
+],
+[
+"heat pipe",
+"أنبوب حراري"
+],
+[
+"hot swap",
+"تبديل ساخن"
+],
+[
+"hybrid drive",
+"قرص هجين"
+],
+[
+"infrared sensor",
+"حسّاس أشعة تحت حمرة"
+],
+[
+"inkjet printer",
+"طابعة نافثة للحبر"
+],
+[
+"input device",
+"جهاز إدخال"
+],
+[
+"integrated circuit",
+"دائرة متكاملة"
+],
+[
+"interrupt request",
+"طلب مقاطعة"
+],
+[
+"keyboard layout",
+"تخطيط لوحة المفاتيح"
+],
+[
+"laser printer",
+"طابعة ليزر"
+],
+[
+"led matrix",
+"مصفوفة LED"
+],
+[
+"lens aperture",
+"فتحة العدسة"
+],
+[
+"liquid cooling",
+"تبريد سائل"
+],
+[
+"lithium battery",
+"بطارية ليثيوم"
+],
+[
+"logic gate",
+"بوابة منطقية"
+],
+[
+"magnetic storage",
+"تخزين مغناطيسي"
+],
+[
+"mechanical keyboard",
+"كيبورد ميكانيكي"
+],
+[
+"memory bus",
+"ناقل الذاكرة"
+],
+[
+"memory module",
+"وحدة ذاكرة"
+],
+[
+"micro sd card",
+"كرت microSD"
+],
+[
+"microphone array",
+"مصفوفة ميكروفونات"
+],
+[
+"microprocessor",
+"معالج دقيق"
+],
+[
+"mobile hotspot",
+"نقطة اتصال محمولة"
+],
+[
+"modular design",
+"تصميم معياري"
+],
+[
+"motion sensor",
+"حسّاس حركة"
+],
+[
+"network card",
+"كرت شبكة"
+],
+[
+"noise cancellation",
+"إلغاء الضوضاء"
+],
+[
+"optical drive",
+"مشغّل بصري"
+],
+[
+"optical zoom",
+"تكبير بصري"
+],
+[
+"output device",
+"جهاز إخراج"
+],
+[
+"overheating",
+"ارتفاع حرارة"
+],
+[
+"passive cooling",
+"تبريد سلبي"
+],
+[
+"photodiode",
+"ثنائي ضوئي"
+],
+[
+"pixel density",
+"كثافة البكسلات"
+],
+[
+"platter",
+"قرص ممغنط"
+],
+[
+"power adapter",
+"محوّل طاقة"
+],
+[
+"power efficiency",
+"كفاءة الطاقة"
+],
+[
+"printed circuit board",
+"لوحة دوائر مطبوعة"
+],
+[
+"projector",
+"جهاز عرض"
+],
+[
+"proximity sensor",
+"حسّاس قرب"
+],
+[
+"quantum dot",
+"نقطة كمية"
+],
+[
+"radio frequency",
+"ترددات راديوية"
+],
+[
+"rare earth magnet",
+"مغناطيس أرضي نادر"
+],
+[
+"read write head",
+"رأس القراءة والكتابة"
+],
+[
+"regenerative braking",
+"فرملة استردادية"
+],
+[
+"remote control",
+"تحكم عن بُعد"
+],
+[
+"resistive touch",
+"لمس مقاومي"
+],
+[
+"robot arm",
+"ذراع روبوت"
+],
+[
+"sata cable",
+"كابل SATA"
+],
+[
+"screen protector",
+"حامي شاشة"
+],
+[
+"sd card",
+"كرت SD"
+],
+[
+"security chip",
+"شريحة أمان"
+],
+[
+"semiconductor fab",
+"مصنع أشباه موصلات"
+],
+[
+"silicon wafer",
+"شريحة سيليكون"
+],
+[
+"smart card",
+"كرت ذكي"
+],
+[
+"solar panel",
+"لوح شمسي"
+],
+[
+"sound card",
+"كرت صوت"
+],
+[
+"speaker driver",
+"مشغّل الصوت"
+],
+[
+"spindle speed",
+"سرعة الدوران"
+],
+[
+"storage controller",
+"متحكم التخزين"
+],
+[
+"switching power supply",
+"مزوّد طاقة مبدّل"
+],
+[
+"system on chip",
+"نظام على شريحة"
+],
+[
+"tactile feedback",
+"رد فعل لمسي"
+],
+[
+"thermal camera",
+"كاميرا حرارية"
+],
+[
+"thermal design power",
+"حد التصميم الحراري"
+],
+[
+"touch digitizer",
+"رقمنة اللمس"
+],
+[
+"trackball",
+"كرة تتبع"
+],
+[
+"trackpad",
+"لوحة تتبع"
+],
+[
+"transfer rate",
+"معدّل النقل"
+],
+[
+"ultrasonic sensor",
+"حسّاس فوق صوتي"
+],
+[
+"usb hub",
+"موزّع USB"
+],
+[
+"vibration motor",
+"محرك اهتزاز"
+],
+[
+"video card",
+"كرت شاشة"
+],
+[
+"virtual desktop",
+"سطح مكتب افتراضي"
+],
+[
+"voltage regulator",
+"منظّم جهد"
+],
+[
+"watt hour",
+"واط ساعة"
+],
+[
+"wear leveling",
+"توزيع التآكل"
+],
+[
+"wifi antenna",
+"هوائي واي فاي"
+],
+[
+"wifi channel",
+"قناة واي فاي"
+],
+[
+"wireless charging",
+"شحن لاسلكي"
+],
+[
+"zoom lens",
+"عدسة تكبير"
+],
+[
+"cpu monitor",
+"مراقب المعالج"
+],
+[
+"memory monitor",
+"مراقب الذاكرة"
+],
+[
+"disk monitor",
+"مراقب القرص"
+],
+[
+"network monitor",
+"مراقب الشبكة"
+],
+[
+"temperature monitor",
+"مراقب الحرارة"
+],
+[
+"fan monitor",
+"مراقب المروحة"
+],
+[
+"power monitor",
+"مراقب الطاقة"
+],
+[
+"bandwidth monitor",
+"مراقب عرض النطاق"
+],
+[
+"latency monitor",
+"مراقب التأخير"
+],
+[
+"security monitor",
+"مراقب الأمان"
+],
+[
+"uptime monitor",
+"مراقب زمن التشغيل"
+],
+[
+"battery monitor",
+"مراقب البطارية"
+],
+[
+"hard drive",
+"مشغّل صلب"
+],
+[
+"solid state drive",
+"مشغّل صلب إلكتروني"
+],
+[
+"optical drive",
+"مشغّل بصري"
+],
+[
+"flash drive",
+"مشغّل فلاش"
+],
+[
+"external drive",
+"مشغّل خارجي"
+],
+[
+"network drive",
+"مشغّل شبكي"
+],
+[
+"tape drive",
+"مشغّل شرائط"
+],
+[
+"boot drive",
+"مشغّل إقلاع"
+],
+[
+"usb port",
+"منفذ USB"
+],
+[
+"hdmi port",
+"منفذ HDMI"
+],
+[
+"ethernet port",
+"منفذ إيثرنت"
+],
+[
+"serial port",
+"منفذ تسلسلي"
+],
+[
+"parallel port",
+"منفذ متواز"
+],
+[
+"display port",
+"منفذ عرض"
+],
+[
+"audio port",
+"منفذ صوت"
+],
+[
+"power port",
+"منفذ طاقة"
+],
+[
+"charging port",
+"منفذ شحن"
+],
+[
+"debug port",
+"منفذ تنقيح"
+],
+[
+"usb cable",
+"كابل USB"
+],
+[
+"hdmi cable",
+"كابل HDMI"
+],
+[
+"ethernet cable",
+"كابل إيثرنت"
+],
+[
+"power cable",
+"كابل طاقة"
+],
+[
+"audio cable",
+"كابل صوت"
+],
+[
+"video cable",
+"كابل فيديو"
+],
+[
+"extension cable",
+"كابل تمديد"
+],
+[
+"adapter cable",
+"كابل محوّل"
+],
+[
+"charging cable",
+"كابل شحن"
+],
+[
+"fiber cable",
+"كابل ألياف"
+],
+[
+"graphics chip",
+"شريحة رسوميات"
+],
+[
+"network chip",
+"شريحة شبكة"
+],
+[
+"sound chip",
+"شريحة صوت"
+],
+[
+"memory chip",
+"شريحة ذاكرة"
+],
+[
+"security chip",
+"شريحة أمان"
+],
+[
+"sensor chip",
+"شريحة حسّاس"
+],
+[
+"controller chip",
+"شريحة تحكم"
+],
+[
+"logic chip",
+"شريحة منطق"
+],
+[
+"radio chip",
+"شريحة راديو"
+],
+[
+"power chip",
+"شريحة طاقة"
+],
+[
+"temperature sensor",
+"حسّاس حرارة"
+],
+[
+"pressure sensor",
+"حسّاس ضغط"
+],
+[
+"motion sensor",
+"حسّاس حركة"
+],
+[
+"light sensor",
+"حسّاس ضوء"
+],
+[
+"proximity sensor",
+"حسّاس قرب"
+],
+[
+"humidity sensor",
+"حسّاس رطوبة"
+],
+[
+"gas sensor",
+"حسّاس غاز"
+],
+[
+"current sensor",
+"حسّاس تيار"
+],
+[
+"voltage sensor",
+"حسّاس جهد"
+],
+[
+"hall sensor",
+"حسّاس مجال مغناطيسي"
+],
+[
+"memory module",
+"وحدة ذاكرة"
+],
+[
+"camera module",
+"وحدة كاميرا"
+],
+[
+"wifi module",
+"وحدة واي فاي"
+],
+[
+"bluetooth module",
+"وحدة بلوتوث"
+],
+[
+"gps module",
+"وحدة تحديد مواقع"
+],
+[
+"power module",
+"وحدة طاقة"
+],
+[
+"display module",
+"وحدة عرض"
+],
+[
+"audio module",
+"وحدة صوت"
+],
+[
+"storage module",
+"وحدة تخزين"
+],
+[
+"power unit",
+"وحدة طاقة"
+],
+[
+"control unit",
+"وحدة تحكم"
+],
+[
+"processing unit",
+"وحدة معالجة"
+],
+[
+"storage unit",
+"وحدة تخزين"
+],
+[
+"display unit",
+"وحدة عرض"
+],
+[
+"input unit",
+"وحدة إدخال"
+],
+[
+"output unit",
+"وحدة إخراج"
+],
+[
+"cooling unit",
+"وحدة تبريد"
+],
+[
+"display interface",
+"واجهة عرض"
+],
+[
+"storage interface",
+"واجهة تخزين"
+],
+[
+"network interface",
+"واجهة شبكة"
+],
+[
+"audio interface",
+"واجهة صوت"
+],
+[
+"usb interface",
+"واجهة USB"
+],
+[
+"serial interface",
+"واجهة تسلسلي"
+],
+[
+"wireless interface",
+"واجهة لاسلكي"
+],
+[
+"user interface",
+"واجهة مستخدم"
+],
+[
+"graphics processor",
+"معالج رسوميات"
+],
+[
+"signal processor",
+"معالج إشارات"
+],
+[
+"network processor",
+"معالج شبكة"
+],
+[
+"audio processor",
+"معالج صوت"
+],
+[
+"image processor",
+"معالج صور"
+],
+[
+"video processor",
+"معالج فيديو"
+],
+[
+"embedded processor",
+"معالج مدمج"
+],
+[
+"multi core processor",
+"معالج متعدد الأنوية"
+],
+[
+"memory controller",
+"متحكم ذاكرة"
+],
+[
+"disk controller",
+"متحكم قرص"
+],
+[
+"network controller",
+"متحكم شبكة"
+],
+[
+"display controller",
+"متحكم عرض"
+],
+[
+"usb controller",
+"متحكم USB"
+],
+[
+"raid controller",
+"متحكم RAID"
+],
+[
+"charge controller",
+"متحكم شحن"
+],
+[
+"interrupt controller",
+"متحكم مقاطعة"
+],
+[
+"cache memory",
+"ذاكرة كاش"
+],
+[
+"flash memory",
+"ذاكرة فلاش"
+],
+[
+"virtual memory",
+"ذاكرة افتراضية"
+],
+[
+"shared memory",
+"ذاكرة مشتركة"
+],
+[
+"read only memory",
+"ذاكرة للقراءة فقط"
+],
+[
+"random access memory",
+"ذاكرة عشوائية الوصول"
+],
+[
+"video memory",
+"ذاكرة فيديو"
+],
+[
+"buffer memory",
+"ذاكرة مؤقتة"
+],
+[
+"graphics card",
+"كرت رسوميات"
+],
+[
+"sound card",
+"كرت صوت"
+],
+[
+"network card",
+"كرت شبكة"
+],
+[
+"memory card",
+"كرت ذاكرة"
+],
+[
+"capture card",
+"كرت التقاط"
+],
+[
+"expansion card",
+"كرت توسعة"
+],
+[
+"riser card",
+"كرت رافع"
+],
+[
+"sim card",
+"كرت SIM"
+],
+[
+"input device",
+"جهاز إدخال"
+],
+[
+"output device",
+"جهاز إخراج"
+],
+[
+"storage device",
+"جهاز تخزين"
+],
+[
+"wearable device",
+"جهاز قابل للارتداء"
+],
+[
+"mobile device",
+"جهاز محمول"
+],
+[
+"embedded device",
+"جهاز مدمج"
+],
+[
+"peripheral device",
+"جهاز طرفي"
+],
+[
+"medical device",
+"جهاز طبي"
+],
+[
+"smart home device",
+"جهاز منزل ذكي"
+],
+[
+"touch screen",
+"شاشة لمس"
+],
+[
+"oled screen",
+"شاشة OLED"
+],
+[
+"lcd screen",
+"شاشة LCD"
+],
+[
+"curved screen",
+"شاشة منحنية"
+],
+[
+"external screen",
+"شاشة خارجية"
+],
+[
+"primary screen",
+"شاشة رئيسية"
+],
+[
+"high refresh screen",
+"شاشة تحديث عالي"
+],
+[
+"lithium ion battery",
+"بطارية ليثيوم أيون"
+],
+[
+"lithium polymer battery",
+"بطارية ليثيوم بوليمر"
+],
+[
+"backup battery",
+"بطارية احتياطية"
+],
+[
+"external battery",
+"بطارية خارجية"
+],
+[
+"rechargeable battery",
+"بطارية قابلة للشحن"
+],
+[
+"solid state battery",
+"بطارية صلبة"
+],
+[
+"network protocol",
+"بروتوكول شبكة"
+],
+[
+"transfer protocol",
+"بروتوكول نقل"
+],
+[
+"messaging protocol",
+"بروتوكول رسائل"
+],
+[
+"security protocol",
+"بروتوكول أمان"
+],
+[
+"routing protocol",
+"بروتوكول توجيه"
+],
+[
+"synchronization protocol",
+"بروتوكول مزامنة"
+],
+[
+"discovery protocol",
+"بروتوكول اكتشاف"
+],
+[
+"wireless standard",
+"معيار لاسلكي"
+],
+[
+"charging standard",
+"معيار شحن"
+],
+[
+"video standard",
+"معيار فيديو"
+],
+[
+"audio standard",
+"معيار صوت"
+],
+[
+"storage standard",
+"معيار تخزين"
+],
+[
+"security standard",
+"معيار أمان"
+],
+[
+"display standard",
+"معيار عرض"
 ]
 ]
