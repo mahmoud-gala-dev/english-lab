@@ -105,6 +105,7 @@ function analyze() {
     <div class="rd-bar">
       <span class="pill">${unknown.length} كلمة جديدة عليك</span>
       <span class="pill">${text.split(/\s+/).length} كلمة في النص</span>
+      <button class="btn sm primary" id="rdSaveAll" ${unknown.length ? '' : 'disabled'}>حفظ كل الكلمات (${unknown.length})</button>
       <button class="btn sm" id="rdQuestions" ${unknown.length || text ? '' : 'disabled'}>أسئلة الفهم</button>
       <button class="btn sm" id="rdSpeak">🔊 اسمع النص</button>
     </div>
@@ -121,11 +122,79 @@ function analyze() {
           : '<div class="rd-empty">مفيش كلمة جديدة — كل كلمات النص دي عندك.</div>'}</div>
       </aside>
     </div>
+    <div id="rdBulk" class="rd-bulk"></div>
     <div id="rdQuiz" class="rd-quiz"></div>`;
   out.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => gloss(b.dataset.w, b); });
+  $('rdSaveAll').onclick = saveAllWords;
   $('rdQuestions').onclick = buildQuestions;
   $('rdSpeak').onclick = () => speak(text.slice(0, 600), 0.9);
   if (!unknown.length) toast('كل الكلمات دي عندك في المحصلة 👌', 'ok');
+}
+
+/** «حفظ كل الكلمات»: the whole passage in one go, with a count and an undo. */
+async function saveAllWords() {
+  const out = document.getElementById('rdBulk');
+  if (!state || !state.unknown || !state.unknown.length) { toast('مفيش كلمات جديدة في النص ده', 'ok'); return; }
+  const words = state.unknown.slice();
+  const added = [];
+  const ids = {};
+  let already = 0;
+  for (const w of words) {
+    const hit = store.state.bank.find((e) => normEn(e.en) === w);
+    if (hit) { already += 1; continue; }
+    const row = addToBank({ kind: 'word', en: w, ar: '', category: 'قراءة', source: 'reading' });
+    if (row && row.id) { added.push(row.id); ids[w] = row.id; }
+  }
+  store.save();
+  const batch = added.slice();
+  const pending = words.filter((w) => ids[w]);
+  fillMeanings(pending, ids);
+  const paint = (msg) => {
+    if (!out) return;
+    out.innerHTML = `
+      <div class="rd-bulk-ok">
+        <b>اتحفظوا ${batch.length} كلمة</b>
+        <span class="muted">· ${already} كانوا موجودين قبل كده</span>
+        ${msg ? `<span class="muted">· ${esc(msg)}</span>` : ''}
+        <button class="btn sm" id="rdBulkUndo">تراجع عن الدفعة</button>
+      </div>`;
+    const undo = document.getElementById('rdBulkUndo');
+    if (undo) undo.onclick = () => {
+      const set = new Set(batch);
+      store.state.bank = store.state.bank.filter((e) => !set.has(e.id));
+      store.save();
+      if (window.__refreshBank) window.__refreshBank();
+      out.innerHTML = `<div class="rd-bulk-ok"><b>اترجع عن ${batch.length} كلمة</b><span class="muted">· المحصلة رجعت زي ما كانت</span></div>`;
+      toast('اترجع عن الدفعة', 'ok');
+    };
+  };
+  paint('');
+  window.__rdBulkPaint = paint;
+  if (window.__refreshBank) window.__refreshBank();
+  toast(`اتحفظوا ${batch.length} كلمة`, 'ok');
+}
+
+/** Fill in the meanings for a batch of saved words, a few at a time. */
+async function fillMeanings(words, ids) {
+  const queue = words.slice();
+  let done = 0;
+  const total = queue.length;
+  const worker = async () => {
+    while (queue.length) {
+      const w = queue.shift();
+      try {
+        const r = await translateFree(w, 'en', 'ar');
+        const ar = String((r && r.text) || '').trim().slice(0, 40);
+        const row = store.state.bank.find((e) => e.id === ids[w]);
+        if (row && !row.ar && ar) { row.ar = ar; store.save(); }
+      } catch (e) { /* offline: the word stays without a meaning, he can translate it later */ }
+      done += 1;
+      if (window.__rdBulkPaint && (done % 10 === 0 || done === total)) {
+        window.__rdBulkPaint(done < total ? `بجيب المعاني ${done}/${total}` : 'والمعاني جاهزة');
+      }
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
 }
 
 function sentenceWith(word) {

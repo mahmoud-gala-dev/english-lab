@@ -2106,3 +2106,16 @@ body.welcome-open{ overflow:hidden }
 #view-write.focus-on .ty-top{ gap:20px; }
 #tyFocus.on{ color:var(--ac); border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)); }
 @media (prefers-reduced-motion: reduce){ .ty-art *{ animation:none !important; } }
+
+/* ---------- reading: save the whole passage in one go ---------- */
+.rd-bulk{ margin-top:12px; }
+.rd-bulk-ok{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:12px 14px; border-radius:14px;
+  background:color-mix(in srgb, var(--ok) 14%, transparent);
+  border:1px solid color-mix(in srgb, var(--ok) 40%, var(--bd));
+  font-size:.95rem;
+}
+.rd-bulk-ok b{ color:var(--ok); }
+.rd-bulk-ok .muted{ color:var(--mu); }
+.rd-bulk-ok .btn{ margin-inline-start:auto; }
