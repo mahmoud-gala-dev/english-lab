@@ -57,9 +57,9 @@ export function renderChatbot() {
         </div>
       </div>
       <div class="chat-chips" id="cbChips">
-        ${TOPICS.map((t) => `<button class="chat-chip" data-topic="${t.id}" ${hasKey() ? '' : 'disabled'}>${esc(t.label)}</button>`).join('')}
+        ${TOPICS.map((t) => `<button class="chat-chip" data-topic="${t.id}">${esc(t.label)}</button>`).join('')}
       </div>
-      ${hasKey() ? '' : '<div class="chat-note">المحادثة بتشتغل بمفتاح Gemini بتاعك. حطه من «الإعدادات» → «اختبر المفتاح»، وبعدها اختار موضوع وهنبدأ.</div>'}
+      ${hasKey() ? '' : '<div class="chat-note">مفيش مفتاح محفوظ: المحادثة شغالة من مكتبة البرنامج — ردود جاهزة بالإنجليزي ومعاها العربي وكلمات تحفظها، والكيبورد بيعلّمك الحرف اللي جاي. للردود بالذكاء الاصطناعي حط مفتاح Gemini من «الإعدادات».</div>'}
       <div class="chat-scroll" id="cbLog">
         <div class="empty" style="border:0;padding:26px 10px;line-height:2">
           اختار موضوع تقني من فوق، والـAI هيبدأ المحادثة بالإنجليزي.<br>
@@ -67,8 +67,8 @@ export function renderChatbot() {
         </div>
       </div>
       <div class="chat-compose">
-        <input id="cbInput" dir="ltr" data-kb="on" placeholder="اكتب ردك بالإنجليزي…" autocomplete="off" spellcheck="false" disabled>
-        <button class="btn primary" id="cbSend" disabled>ابعت</button>
+        <input id="cbInput" dir="ltr" data-kb="on" placeholder="اكتب ردك بالإنجليزي…" autocomplete="off" spellcheck="false">
+        <button class="btn primary" id="cbSend">ابعت</button>
       </div>
     </div>
     <div id="cbFb" class="mt"></div>`;
@@ -88,10 +88,6 @@ export function renderChatbot() {
 
 /* ---------------- the conversation ---------------- */
 export async function startConvo(topicId) {
-  if (!hasKey()) {
-    noKey();
-    return;
-  }
   const topic = TOPICS.find((t) => t.id === topicId) || TOPICS[0];
   const log = $('cbLog');
   // a topic switch in the middle of a thread keeps the thread: the AI is told
@@ -115,6 +111,10 @@ export async function startConvo(topicId) {
   $('cbFb').innerHTML = '';
   sysLine(`موضوع: ${topic.label}`);
   typingOn(true);
+  if (!hasKey()) {
+    setTimeout(() => { typingOn(false); offlineAdd(); }, 400);
+    return;
+  }
   try {
     const parsed = await callAI({ opening: true });
     typingOn(false);
@@ -204,9 +204,104 @@ async function callAI({ opening = false } = {}) {
   return parsed;
 }
 
+/* ---------------- without a key: a real conversation from the app's own library ---------------- */
+/* Four exchanges per topic, English + Egyptian Arabic, with three words to save.
+   Not an AI answer — a rehearsal he can still type through, with the keyboard. */
+const OFFLINE = {
+  work: [
+    { en: 'Morning! What did you work on yesterday?', ar: 'صباح الخير! اشتغلت على إيه امبارح؟',
+      words: [{ en: 'work on', ar: 'يشتغل على' }, { en: 'yesterday', ar: 'امبارح' }, { en: 'morning', ar: 'الصبح' }] },
+    { en: 'Nice. Do you have any blockers today?', ar: 'حلو. عندك حاجة واقفة معاك النهاردة؟',
+      words: [{ en: 'blocker', ar: 'حاجة واقفة' }, { en: 'today', ar: 'النهاردة' }, { en: 'nice', ar: 'لطيف' }] },
+    { en: 'Good. When will you finish the task?', ar: 'تمام. هتخلّص المهمة امتى؟',
+      words: [{ en: 'finish', ar: 'يخلّص' }, { en: 'task', ar: 'مهمة' }, { en: 'when', ar: 'امتى' }] },
+    { en: 'Thanks for the update. Anything else?', ar: 'شكرًا على التحديث. فيه حاجة تانية؟',
+      words: [{ en: 'update', ar: 'تحديث' }, { en: 'anything', ar: 'أي حاجة' }, { en: 'thanks', ar: 'شكرًا' }] },
+  ],
+  interview: [
+    { en: 'Tell me a little about yourself.', ar: 'احكيلي شوية عن نفسك.',
+      words: [{ en: 'yourself', ar: 'نفسك' }, { en: 'little', ar: 'شوية' }, { en: 'tell', ar: 'يحكي' }] },
+    { en: 'What is your strongest skill?', ar: 'إيه أقوى مهارة عندك؟',
+      words: [{ en: 'skill', ar: 'مهارة' }, { en: 'strongest', ar: 'الأقوى' }, { en: 'what', ar: 'إيه' }] },
+    { en: 'Why do you want this job?', ar: 'ليه عايز الشغلانة دي؟',
+      words: [{ en: 'job', ar: 'شغلانة' }, { en: 'want', ar: 'عايز' }, { en: 'why', ar: 'ليه' }] },
+    { en: 'Do you have any questions for me?', ar: 'عندك أي أسئلة ليّا؟',
+      words: [{ en: 'questions', ar: 'أسئلة' }, { en: 'for me', ar: 'ليّا' }, { en: 'have', ar: 'عندك' }] },
+  ],
+  travel: [
+    { en: 'Where are you travelling next?', ar: 'هتسافر فين بعد كده؟',
+      words: [{ en: 'travelling', ar: 'مسافر' }, { en: 'where', ar: 'فين' }, { en: 'next', ar: 'بعد كده' }] },
+    { en: 'How long is the flight?', ar: 'الرحلة قد إيه؟',
+      words: [{ en: 'flight', ar: 'رحلة جوية' }, { en: 'how long', ar: 'قد إيه' }, { en: 'the', ar: 'الـ' }] },
+    { en: 'Have you booked the hotel yet?', ar: 'حجزت الفندق لسه؟',
+      words: [{ en: 'booked', ar: 'حجز' }, { en: 'hotel', ar: 'فندق' }, { en: 'yet', ar: 'لسه' }] },
+    { en: 'Do not forget your passport.', ar: 'متنساش جواز السفر.',
+      words: [{ en: 'forget', ar: 'ينسى' }, { en: 'passport', ar: 'جواز سفر' }, { en: 'your', ar: 'بتاعك' }] },
+  ],
+  meeting: [
+    { en: 'Can we start the meeting now?', ar: 'نقدر نبدأ الاجتماع دلوقتي؟',
+      words: [{ en: 'meeting', ar: 'اجتماع' }, { en: 'start', ar: 'يبدأ' }, { en: 'now', ar: 'دلوقتي' }] },
+    { en: 'Could you share your screen?', ar: 'تقدر تشيّر شاشتك؟',
+      words: [{ en: 'share', ar: 'يشارك' }, { en: 'screen', ar: 'شاشة' }, { en: 'could', ar: 'تقدر' }] },
+    { en: 'Let us take that offline.', ar: 'خلينا نكمّل ده برة الاجتماع.',
+      words: [{ en: 'offline', ar: 'برة الاجتماع' }, { en: 'take', ar: 'ياخد' }, { en: 'let us', ar: 'خلينا' }] },
+    { en: 'I will send the notes after the call.', ar: 'هبعت الملاحظات بعد المكالمة.',
+      words: [{ en: 'notes', ar: 'ملاحظات' }, { en: 'send', ar: 'يبعت' }, { en: 'call', ar: 'مكالمة' }] },
+  ],
+  code: [
+    { en: 'What does this function do?', ar: 'الدالة دي بتعمل إيه؟',
+      words: [{ en: 'function', ar: 'دالة' }, { en: 'does', ar: 'بتعمل' }, { en: 'this', ar: 'دي' }] },
+    { en: 'The build is failing on the last step.', ar: 'البناء بيفشل في الخطوة الأخيرة.',
+      words: [{ en: 'failing', ar: 'بيفشل' }, { en: 'build', ar: 'بناء' }, { en: 'step', ar: 'خطوة' }] },
+    { en: 'Did you push the fix to main?', ar: 'رفعت التصليح على main؟',
+      words: [{ en: 'push', ar: 'يرفع' }, { en: 'fix', ar: 'تصليح' }, { en: 'main', ar: 'الفرع الرئيسي' }] },
+    { en: 'Add a test before you merge it.', ar: 'ضيف تست قبل ما تدمجه.',
+      words: [{ en: 'merge', ar: 'يدمج' }, { en: 'test', ar: 'تست' }, { en: 'before', ar: 'قبل' }] },
+  ],
+  food: [
+    { en: 'What are you having for lunch?', ar: 'هتاكل إيه على الغدا؟',
+      words: [{ en: 'lunch', ar: 'غدا' }, { en: 'having', ar: 'هتاكل' }, { en: 'what', ar: 'إيه' }] },
+    { en: 'This place has great coffee.', ar: 'المكان ده قهوته جامدة.',
+      words: [{ en: 'place', ar: 'مكان' }, { en: 'coffee', ar: 'قهوة' }, { en: 'great', ar: 'جامد' }] },
+    { en: 'Can I get the bill, please?', ar: 'الحساب لو سمحت؟',
+      words: [{ en: 'bill', ar: 'حساب' }, { en: 'please', ar: 'لو سمحت' }, { en: 'get', ar: 'يجيب' }] },
+    { en: 'I would like it without sugar.', ar: 'عايزها من غير سكر.',
+      words: [{ en: 'without', ar: 'من غير' }, { en: 'sugar', ar: 'سكر' }, { en: 'would like', ar: 'عايز' }] },
+  ],
+};
+
+function offlineTurn() {
+  const id = convo && convo.topic ? convo.topic.id : 'work';
+  const pool = OFFLINE[id] || OFFLINE.work;
+  const used = convo.turns.filter((t) => t.role === 'ai').length;
+  return pool[Math.min(used, pool.length - 1)];
+}
+
+function offlineAdd() {
+  const t = offlineTurn();
+  addAITurn({ reply: t.en, reply_ar: t.ar, words: t.words });
+}
+
 async function sendConvo() {
   if (!convo || convo.busy) return;
-  if (!hasKey()) { noKey(); return; }
+  if (!hasKey()) {
+    /* no key: he still types, and the partner answers from the built-in library */
+    const inp0 = $('cbInput');
+    const text0 = inp0.value.trim();
+    if (!text0) return;
+    inp0.value = '';
+    convo.turns.push({ role: 'me', text: text0, ar: '' });
+    pushMe({ role: 'me', text: text0, ar: '' });
+    convo.busy = true;
+    typingOn(true);
+    setTimeout(() => {
+      typingOn(false);
+      offlineAdd();
+      convo.busy = false;
+      if ($('cbInput') && !$('cbInput').disabled) $('cbInput').focus();
+    }, 450);
+    return;
+  }
   const inp = $('cbInput');
   const text = inp.value.trim();
   if (!text) return;
