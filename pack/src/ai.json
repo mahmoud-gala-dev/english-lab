@@ -1746,5 +1746,245 @@
 [
 "incremental training",
 "تدريب تزايدي"
+],
+[
+"context window",
+"نافذة السياق"
+],
+[
+"token budget",
+"ميزانية التوكنز"
+],
+[
+"hallucination rate",
+"معدل التخريف"
+],
+[
+"grounding source",
+"مصدر الاستناد"
+],
+[
+"retrieval corpus",
+"مجموعة الاسترجاع"
+],
+[
+"chunk overlap",
+"تراكب الأجزاء"
+],
+[
+"embedding dimension",
+"أبعاد التضمين"
+],
+[
+"vector store",
+"مخزن المتجهات"
+],
+[
+"similarity threshold",
+"حد التشابه"
+],
+[
+"reranking model",
+"موديل إعادة الترتيب"
+],
+[
+"prompt injection",
+"حقن الأوامر"
+],
+[
+"jailbreak attempt",
+"محاولة كسر القيود"
+],
+[
+"guardrail policy",
+"سياسة الحماية"
+],
+[
+"output filter",
+"فلتر المخرجات"
+],
+[
+"red teaming",
+"الفريق الأحمر للاختبار"
+],
+[
+"model card",
+"بطاقة الموديل"
+],
+[
+"training cutoff",
+"تاريخ قطع التدريب"
+],
+[
+"fine-tune dataset",
+"بيانات الضبط الدقيق"
+],
+[
+"learning rate schedule",
+"جدول معدل التعلم"
+],
+[
+"gradient clipping",
+"قص التدرج"
+],
+[
+"loss curve",
+"منحنى الخطأ"
+],
+[
+"overfitting sign",
+"علامة الحفظ الزائد"
+],
+[
+"validation split",
+"تقسيم التحقق"
+],
+[
+"data leakage",
+"تسريب البيانات"
+],
+[
+"label noise",
+"ضوضاء التصنيف"
+],
+[
+"class imbalance",
+"اختلال الفئات"
+],
+[
+"inference latency",
+"زمن الاستدلال"
+],
+[
+"throughput per second",
+"معدل المعالجة في الثانية"
+],
+[
+"quantization level",
+"مستوى التكميم"
+],
+[
+"model distillation",
+"تقطير الموديل"
+],
+[
+"mixture of experts",
+"خليط الخبراء"
+],
+[
+"attention head",
+"رأس الانتباه"
+],
+[
+"positional encoding",
+"ترميز الموضع"
+],
+[
+"tokenizer vocabulary",
+"مفردات المُقطّع"
+],
+[
+"beam search",
+"البحث الشعاعي"
+],
+[
+"temperature setting",
+"إعداد الحرارة"
+],
+[
+"top-p sampling",
+"أخذ العينات top-p"
+],
+[
+"stop sequence",
+"تسلسل التوقف"
+],
+[
+"function calling",
+"استدعاء الدوال"
+],
+[
+"tool schema",
+"مخطط الأداة"
+],
+[
+"agent loop",
+"حلقة الوكيل"
+],
+[
+"plan step",
+"خطوة الخطة"
+],
+[
+"scratchpad memory",
+"ذاكرة المسودة"
+],
+[
+"conversation state",
+"حالة المحادثة"
+],
+[
+"system instruction",
+"تعليمات النظام"
+],
+[
+"few-shot example",
+"أمثلة قليلة"
+],
+[
+"chain of thought",
+"سلسلة التفكير"
+],
+[
+"self consistency",
+"الاتساق الذاتي"
+],
+[
+"human feedback loop",
+"حلقة التغذية البشرية"
+],
+[
+"preference pair",
+"زوج التفضيل"
+],
+[
+"reward hacking",
+"التلاعب بالمكافأة"
+],
+[
+"safety eval",
+"تقييم السلامة"
+],
+[
+"benchmark score",
+"درجة المقياس"
+],
+[
+"baseline model",
+"الموديل المرجعي"
+],
+[
+"ablation study",
+"دراسة الاستئصال"
+],
+[
+"error analysis",
+"تحليل الأخطاء"
+],
+[
+"confidence score",
+"درجة الثقة"
+],
+[
+"abstention policy",
+"سياسة الامتناع"
+],
+[
+"cost per call",
+"تكلفة النداء"
+],
+[
+"rate limit tier",
+"طبقة حد المعدل"
 ]
 ]

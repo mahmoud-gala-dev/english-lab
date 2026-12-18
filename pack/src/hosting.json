@@ -2166,5 +2166,197 @@
 [
 "purge cache",
 "كاش مسح"
+],
+[
+"dedicated server",
+"سيرفر مخصص"
+],
+[
+"bare metal box",
+"سيرفر عتاد مباشر"
+],
+[
+"virtual machine size",
+"حجم الآلة الافتراضية"
+],
+[
+"container image",
+"صورة الحاوية"
+],
+[
+"orchestration cluster",
+"عنقود التنسيق"
+],
+[
+"node pool",
+"مجموعة العقد"
+],
+[
+"autoscaling group",
+"مجموعة التوسع التلقائي"
+],
+[
+"load balancer rule",
+"قاعدة موازن الحمل"
+],
+[
+"health probe",
+"مسبار الحالة"
+],
+[
+"readiness gate",
+"بوابة الجاهزية"
+],
+[
+"persistent volume",
+"وحدة تخزين دائمة"
+],
+[
+"object storage bucket",
+"حاوية التخزين الكائني"
+],
+[
+"block storage",
+"تخزين كتل"
+],
+[
+"snapshot policy",
+"سياسة اللقطات"
+],
+[
+"backup window",
+"نافذة النسخ الاحتياطي"
+],
+[
+"restore point",
+"نقطة استعادة"
+],
+[
+"disaster recovery site",
+"موقع التعافي من الكوارث"
+],
+[
+"failover region",
+"منطقة التبديل"
+],
+[
+"uptime guarantee",
+"ضمان التشغيل"
+],
+[
+"service credit",
+"رصيد تعويضي"
+],
+[
+"billing cycle",
+"دورة الفوترة"
+],
+[
+"overage charge",
+"رسم تجاوز"
+],
+[
+"bandwidth allotment",
+"حصة النطاق الترددي"
+],
+[
+"egress fee",
+"رسم الخروج"
+],
+[
+"control panel",
+"لوحة التحكم"
+],
+[
+"one click install",
+"تثبيت بضغطة"
+],
+[
+"managed database",
+"قاعدة بيانات مُدارة"
+],
+[
+"connection pooler",
+"مجمّع الاتصالات"
+],
+[
+"private network",
+"شبكة خاصة"
+],
+[
+"firewall rule",
+"قاعدة جدار الحماية"
+],
+[
+"ssh key pair",
+"زوج مفاتيح SSH"
+],
+[
+"root access",
+"صلاحية الجذر"
+],
+[
+"cron job",
+"مهمة مجدولة"
+],
+[
+"log rotation",
+"تدوير السجلات"
+],
+[
+"disk quota",
+"حصة القرص"
+],
+[
+"inode limit",
+"حد الملفات"
+],
+[
+"php version switch",
+"تبديل إصدار PHP"
+],
+[
+"staging domain",
+"نطاق التجربة"
+],
+[
+"addon domain",
+"نطاق إضافي"
+],
+[
+"subdomain record",
+"سجل نطاق فرعي"
+],
+[
+"wildcard certificate",
+"شهادة شاملة"
+],
+[
+"migration tool",
+"أداة الترحيل"
+],
+[
+"support ticket",
+"تذكرة دعم"
+],
+[
+"response window",
+"مدة الرد"
+],
+[
+"sla tier",
+"طبقة اتفاقية الخدمة"
+],
+[
+"maintenance notice",
+"إشعار صيانة"
+],
+[
+"planned downtime",
+"توقف مخطط"
+],
+[
+"resource usage graph",
+"رسم استخدام الموارد"
 ]
 ]

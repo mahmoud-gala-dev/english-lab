@@ -3758,5 +3758,301 @@
 [
 "onboarding documentation",
 "توثيق تأهيل"
+],
+[
+"dependency graph",
+"مخطط الاعتماديات"
+],
+[
+"lock file",
+"ملف تثبيت الإصدارات"
+],
+[
+"semantic versioning",
+"الترقيم الدلالي"
+],
+[
+"breaking change",
+"تغيير كاسر"
+],
+[
+"deprecation notice",
+"إشعار الإهمال"
+],
+[
+"backward compatibility",
+"التوافق مع الإصدار القديم"
+],
+[
+"feature flag",
+"مفتاح الميزة"
+],
+[
+"canary release",
+"إصدار تجريبي محدود"
+],
+[
+"rollback plan",
+"خطة التراجع"
+],
+[
+"blue green deploy",
+"نشر أزرق أخضر"
+],
+[
+"build pipeline",
+"خط البناء"
+],
+[
+"test fixture",
+"بيانات الاختبار"
+],
+[
+"flaky test",
+"اختبار غير مستقر"
+],
+[
+"regression suite",
+"حزمة اختبارات الانحدار"
+],
+[
+"code coverage",
+"تغطية الكود"
+],
+[
+"mutation testing",
+"اختبار الطفرات"
+],
+[
+"lint rule",
+"قاعدة التنسيق"
+],
+[
+"type annotation",
+"تحديد النوع"
+],
+[
+"interface contract",
+"عقد الواجهة"
+],
+[
+"dependency injection",
+"حقن الاعتماديات"
+],
+[
+"middleware chain",
+"سلسلة الوسائط"
+],
+[
+"event bus",
+"ناقل الأحداث"
+],
+[
+"message queue",
+"طابور الرسائل"
+],
+[
+"dead letter queue",
+"طابور الرسائل الفاشلة"
+],
+[
+"idempotent request",
+"طلب لا يتكرر أثره"
+],
+[
+"retry backoff",
+"تراجع إعادة المحاولة"
+],
+[
+"circuit breaker",
+"قاطع الدائرة"
+],
+[
+"graceful shutdown",
+"إيقاف آمن"
+],
+[
+"memory leak",
+"تسريب الذاكرة"
+],
+[
+"race condition",
+"حالة تسابق"
+],
+[
+"deadlock state",
+"حالة الجمود"
+],
+[
+"thread pool",
+"مجمع الخيوط"
+],
+[
+"garbage collection",
+"جمع القمامة"
+],
+[
+"stack trace",
+"تتبع المكدس"
+],
+[
+"breakpoint debug",
+"نقطة توقف للتنقيح"
+],
+[
+"profiling report",
+"تقرير قياس الأداء"
+],
+[
+"hot path",
+"المسار الأكثر استخداماً"
+],
+[
+"lazy evaluation",
+"تقييم مؤجل"
+],
+[
+"pure function",
+"دالة نقية"
+],
+[
+"side effect",
+"أثر جانبي"
+],
+[
+"immutable state",
+"حالة غير قابلة للتغيير"
+],
+[
+"schema migration",
+"ترحيل المخطط"
+],
+[
+"seed data",
+"بيانات أولية"
+],
+[
+"pagination cursor",
+"مؤشر الترقيم"
+],
+[
+"rate limiter",
+"محدد المعدل"
+],
+[
+"cache invalidation",
+"إبطال الكاش"
+],
+[
+"load balancer",
+"موازن الحمل"
+],
+[
+"health check",
+"فحص الحالة"
+],
+[
+"graceful degradation",
+"تدهور تدريجي"
+],
+[
+"timeout threshold",
+"حد المهلة"
+],
+[
+"correlation id",
+"معرف التتبع"
+],
+[
+"structured logging",
+"تسجيل منظم"
+],
+[
+"observability stack",
+"منظومة الرصد"
+],
+[
+"error budget",
+"ميزانية الأخطاء"
+],
+[
+"postmortem note",
+"ملاحظة ما بعد الحادث"
+],
+[
+"runbook step",
+"خطوة دليل التشغيل"
+],
+[
+"on-call rotation",
+"تناوب الطوارئ"
+],
+[
+"staging environment",
+"بيئة التجربة"
+],
+[
+"production parity",
+"تطابق الإنتاج"
+],
+[
+"secret rotation",
+"تدوير الأسرار"
+],
+[
+"least privilege",
+"أقل صلاحية"
+],
+[
+"audit trail",
+"سجل التدقيق"
+],
+[
+"sandbox mode",
+"وضع العزل"
+],
+[
+"dry run",
+"تشغيل تجريبي"
+],
+[
+"feature branch",
+"فرع الميزة"
+],
+[
+"merge conflict",
+"تعارض الدمج"
+],
+[
+"rebase step",
+"خطوة إعادة الأساس"
+],
+[
+"commit hook",
+"خطاف الالتزام"
+],
+[
+"pull request review",
+"مراجعة طلب الدمج"
+],
+[
+"code owner",
+"مالك الكود"
+],
+[
+"technical debt",
+"الدين التقني"
+],
+[
+"refactor pass",
+"جولة إعادة هيكلة"
+],
+[
+"scaffold project",
+"توليد هيكل المشروع"
+],
+[
+"monorepo layout",
+"تخطيط المستودع الموحد"
 ]
 ]

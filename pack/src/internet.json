@@ -2278,5 +2278,253 @@
 [
 "expired certificate",
 "شهادة منتهية"
+],
+[
+"web standard body",
+"جهة معايير الويب"
+],
+[
+"request header",
+"ترويسة الطلب"
+],
+[
+"response code",
+"كود الاستجابة"
+],
+[
+"cors policy",
+"سياسة المشاركة بين المواقع"
+],
+[
+"content security policy",
+"سياسة أمان المحتوى"
+],
+[
+"cookie attribute",
+"خاصية الكوكي"
+],
+[
+"session token",
+"رمز الجلسة"
+],
+[
+"oauth scope",
+"نطاق التصريح"
+],
+[
+"refresh token",
+"رمز التجديد"
+],
+[
+"single sign on",
+"تسجيل دخول موحد"
+],
+[
+"two factor prompt",
+"طلب التحقق الثاني"
+],
+[
+"password manager",
+"مدير كلمات المرور"
+],
+[
+"phishing page",
+"صفحة تصيّد"
+],
+[
+"spoofed header",
+"ترويسة مزيفة"
+],
+[
+"mixed content",
+"محتوى مختلط"
+],
+[
+"certificate authority",
+"جهة إصدار الشهادات"
+],
+[
+"certificate expiry",
+"انتهاء الشهادة"
+],
+[
+"dns record",
+"سجل الـ DNS"
+],
+[
+"ttl value",
+"قيمة صلاحية السجل"
+],
+[
+"reverse proxy",
+"وسيط عكسي"
+],
+[
+"content delivery edge",
+"حافة شبكة التوصيل"
+],
+[
+"origin shield",
+"درع الأصل"
+],
+[
+"websocket handshake",
+"مصافحة الويب سوكت"
+],
+[
+"server sent event",
+"حدث من السيرفر"
+],
+[
+"push notification",
+"إشعار فوري"
+],
+[
+"service worker cache",
+"كاش عامل الخدمة"
+],
+[
+"manifest file",
+"ملف البيان"
+],
+[
+"offline fallback",
+"بديل بدون إنترنت"
+],
+[
+"progressive app",
+"تطبيق تدريجي"
+],
+[
+"web vitals",
+"مؤشرات الويب"
+],
+[
+"largest contentful paint",
+"أكبر عنصر مرئي"
+],
+[
+"first input delay",
+"تأخر أول إدخال"
+],
+[
+"layout shift",
+"انزياح التخطيط"
+],
+[
+"font loading",
+"تحميل الخطوط"
+],
+[
+"image compression",
+"ضغط الصور"
+],
+[
+"lazy loading",
+"تحميل مؤجل"
+],
+[
+"prefetch hint",
+"تلميح الجلب المسبق"
+],
+[
+"crawl budget",
+"ميزانية الزحف"
+],
+[
+"robots directive",
+"توجيه الروبوت"
+],
+[
+"sitemap entry",
+"مدخل خريطة الموقع"
+],
+[
+"canonical link",
+"الرابط الأساسي"
+],
+[
+"open graph tag",
+"وسم المشاركة"
+],
+[
+"utm parameter",
+"وسم التتبع"
+],
+[
+"referrer policy",
+"سياسة المُحيل"
+],
+[
+"bot traffic",
+"زيارات آلية"
+],
+[
+"captcha challenge",
+"اختبار بشري"
+],
+[
+"spam filter",
+"فلتر الرسائل المزعجة"
+],
+[
+"abuse report",
+"إبلاغ عن إساءة"
+],
+[
+"email deliverability",
+"قابلية تسليم البريد"
+],
+[
+"spf record",
+"سجل الـ SPF"
+],
+[
+"dkim signature",
+"توقيع DKIM"
+],
+[
+"dmarc policy",
+"سياسة DMARC"
+],
+[
+"bounce message",
+"رسالة ارتداد"
+],
+[
+"mailing list",
+"قائمة بريدية"
+],
+[
+"unsubscribe link",
+"رابط إلغاء الاشتراك"
+],
+[
+"webhook delivery",
+"تسليم الويب هوك"
+],
+[
+"api key scope",
+"نطاق مفتاح الواجهة"
+],
+[
+"quota limit",
+"حد الحصة"
+],
+[
+"usage dashboard",
+"لوحة الاستخدام"
+],
+[
+"uptime monitor",
+"مراقب التشغيل"
+],
+[
+"incident page",
+"صفحة الحوادث"
+],
+[
+"status feed",
+"تغذية الحالة"
 ]
 ]

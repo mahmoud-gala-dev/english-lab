@@ -2478,5 +2478,205 @@
 [
 "browser benchmark",
 "اختبار أداء المتصفح"
+],
+[
+"solid state drive",
+"قرص صلب إلكتروني"
+],
+[
+"thermal throttling",
+"خفض الأداء الحراري"
+],
+[
+"heat sink",
+"مشتت حراري"
+],
+[
+"power supply unit",
+"وحدة تزويد الطاقة"
+],
+[
+"motherboard slot",
+"فتحة اللوحة الأم"
+],
+[
+"memory module",
+"وحدة ذاكرة"
+],
+[
+"bus speed",
+"سرعة الناقل"
+],
+[
+"clock cycle",
+"دورة الساعة"
+],
+[
+"overclocking",
+"رفع التردد"
+],
+[
+"firmware update",
+"تحديث البرنامج الثابت"
+],
+[
+"boot loader",
+"محمل الإقلاع"
+],
+[
+"device driver",
+"برنامج تعريف الجهاز"
+],
+[
+"peripheral port",
+"منفذ طرفية"
+],
+[
+"usb hub",
+"موزع يو إس بي"
+],
+[
+"touch digitizer",
+"طبقة اللمس"
+],
+[
+"oled panel",
+"شاشة أوليد"
+],
+[
+"refresh rate",
+"معدل التحديث"
+],
+[
+"color gamut",
+"نطاق الألوان"
+],
+[
+"noise cancelling",
+"إلغاء الضوضاء"
+],
+[
+"frequency response",
+"استجابة التردد"
+],
+[
+"battery cycle",
+"دورة البطارية"
+],
+[
+"fast charging",
+"الشحن السريع"
+],
+[
+"wireless standard",
+"معيار اللاسلكي"
+],
+[
+"interference source",
+"مصدر التشويش"
+],
+[
+"satellite link",
+"وصلة أقمار صناعية"
+],
+[
+"fibre backbone",
+"العمود الفقري للألياف"
+],
+[
+"data centre hall",
+"قاعة مركز البيانات"
+],
+[
+"rack unit",
+"وحدة الرف"
+],
+[
+"cable management",
+"تنظيم الكابلات"
+],
+[
+"redundant array",
+"مصفوفة احتياطية"
+],
+[
+"power draw",
+"استهلاك الكهرباء"
+],
+[
+"efficiency rating",
+"تصنيف الكفاءة"
+],
+[
+"mean time between failures",
+"متوسط الزمن بين الأعطال"
+],
+[
+"spare part",
+"قطعة غيار"
+],
+[
+"warranty claim",
+"مطالبة ضمان"
+],
+[
+"device lifecycle",
+"دورة حياة الجهاز"
+],
+[
+"fleet management",
+"إدارة الأسطول"
+],
+[
+"remote wipe",
+"مسح عن بعد"
+],
+[
+"encryption at rest",
+"تشفير البيانات المخزنة"
+],
+[
+"hardware token",
+"مفتاح عتادي"
+],
+[
+"biometric sensor",
+"حساس حيوي"
+],
+[
+"ambient light sensor",
+"حساس الضوء المحيط"
+],
+[
+"thermal camera",
+"كاميرا حرارية"
+],
+[
+"lidar scan",
+"مسح ليدار"
+],
+[
+"robotic arm",
+"ذراع آلية"
+],
+[
+"printed circuit board",
+"لوحة دائرة مطبوعة"
+],
+[
+"solder joint",
+"وصلة لحام"
+],
+[
+"debug port",
+"منفذ التنقيح"
+],
+[
+"logic analyzer",
+"محلل منطقي"
+],
+[
+"oscilloscope",
+"راسم الذبذبات"
 ]
 ]
