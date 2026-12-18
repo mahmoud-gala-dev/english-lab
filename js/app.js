@@ -1356,7 +1356,7 @@ function computeStates(expected, raw) {
 }
 
 function startDrill({ en, ar, unit }) {
-  if (!en) { toast('مفيش جملة', 'bad'); return; }
+  if (!en) { toast('مفيش جملة جاهزة دلوقتي — اختار «جملة جاهزة» أو «من المحصلة»', 'bad'); return; }
   const why = brokenReason({ en, ar });
   if (why) {
     // a placeholder like "translated_word" must never be the thing he is asked to type
@@ -1369,7 +1369,7 @@ function startDrill({ en, ar, unit }) {
   if (h.n <= 0) {
     $('writeNote').className = 'status bad';
     $('writeNote').textContent = 'القلوب خلصت — كل ' + h.minutes + ' دقيقة يرجع قلب. تقدر تترجم أو تستورد لحد ما ترجع.';
-    toast('مفيش قلوب دلوقتي — استنى ' + h.minutes + ' دقيقة', 'bad');
+    toast('القلوب خلصت — بترجع بعد ' + h.minutes + ' دقيقة. خد بريك، أو راجع كلمة واحدة من «المحصلة».', 'bad');
     return;
   }
   drill = { en: en.trim(), ar: (ar || '').trim(), tokens: tokenize(en), hintIdx: -1, checked: false, unit: unit || null };
