@@ -115,6 +115,9 @@ export function renderListenLib() {
       filter = b.dataset.f;
       host.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('primary', x === b));
       paintList();
+    };
+  });
+
   const dl = $('llDl');
   const info = $('llCacheInfo');
   const paintCache = async () => {
@@ -133,8 +136,6 @@ export function renderListenLib() {
     };
   }
   paintCache();
-    };
-  });
   host.querySelectorAll('[data-lrate]').forEach((b) => {
     b.onclick = () => { if (llAudio) llAudio.playbackRate = Number(b.dataset.lrate); };
   });
