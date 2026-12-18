@@ -1,0 +1,662 @@
+[
+[
+"model",
+"موديل"
+],
+[
+"dataset",
+"مجموعة بيانات"
+],
+[
+"training",
+"تدريب"
+],
+[
+"inference",
+"استدلال"
+],
+[
+"token",
+"توكن"
+],
+[
+"tokenizer",
+"مُقطّع النص"
+],
+[
+"embedding",
+"تمثيل متجهي"
+],
+[
+"attention",
+"انتباه"
+],
+[
+"transformer",
+"محوّل"
+],
+[
+"gradient",
+"تدرّج"
+],
+[
+"backpropagation",
+"الانتشار العكسي"
+],
+[
+"loss function",
+"دالة الخسارة"
+],
+[
+"overfitting",
+"حفظ زائد"
+],
+[
+"underfitting",
+"تقصير في التعلّم"
+],
+[
+"regularization",
+"تنظيم"
+],
+[
+"dropout",
+"إسقاط عشوائي"
+],
+[
+"batch",
+"دفعة"
+],
+[
+"epoch",
+"دورة تدريب"
+],
+[
+"learning rate",
+"معدّل التعلّم"
+],
+[
+"optimizer",
+"مُحسِّن"
+],
+[
+"checkpoint",
+"نقطة حفظ"
+],
+[
+"fine-tuning",
+"ضبط دقيق"
+],
+[
+"prompt",
+"أمر إدخال"
+],
+[
+"context window",
+"نافذة السياق"
+],
+[
+"hallucination",
+"هلوسة"
+],
+[
+"vector database",
+"قاعدة بيانات متجهات"
+],
+[
+"semantic search",
+"بحث بالمعنى"
+],
+[
+"cosine similarity",
+"تشابه الجيب التمامي"
+],
+[
+"agent",
+"وكيل"
+],
+[
+"tool calling",
+"استدعاء أدوات"
+],
+[
+"function calling",
+"استدعاء دوال"
+],
+[
+"temperature",
+"درجة العشوائية"
+],
+[
+"beam search",
+"بحث شعاعي"
+],
+[
+"quantization",
+"تكميم"
+],
+[
+"distillation",
+"تقطير"
+],
+[
+"pruning",
+"تقليم"
+],
+[
+"alignment",
+"مواءمة"
+],
+[
+"benchmark",
+"اختبار مرجعي"
+],
+[
+"evaluation",
+"تقييم"
+],
+[
+"confusion matrix",
+"مصفوفة الالتباس"
+],
+[
+"precision",
+"دقة الإيجابيات"
+],
+[
+"recall",
+"استرجاع"
+],
+[
+"F1 score",
+"مقياس F1"
+],
+[
+"true positive",
+"إيجابي صحيح"
+],
+[
+"false positive",
+"إيجابي خاطئ"
+],
+[
+"ROC curve",
+"منحنى ROC"
+],
+[
+"classification",
+"تصنيف"
+],
+[
+"regression",
+"انحدار"
+],
+[
+"clustering",
+"تجميع"
+],
+[
+"k-means",
+"كيه-مينز"
+],
+[
+"feature engineering",
+"هندسة الخصائص"
+],
+[
+"feature scaling",
+"قياس الخصائص"
+],
+[
+"normalization",
+"تطبيع"
+],
+[
+"one-hot encoding",
+"ترميز واحد-من-كثير"
+],
+[
+"label",
+"تصنيف مرجعي"
+],
+[
+"annotation",
+"تعليق توضيحي"
+],
+[
+"ground truth",
+"الحقيقة المرجعية"
+],
+[
+"data cleaning",
+"تنظيف البيانات"
+],
+[
+"data augmentation",
+"تكبير البيانات"
+],
+[
+"synthetic data",
+"بيانات مُصنّعة"
+],
+[
+"bias",
+"تحيّز"
+],
+[
+"variance",
+"تباين"
+],
+[
+"hyperparameter",
+"معامل فائق"
+],
+[
+"cross-validation",
+"تحقّق متقاطع"
+],
+[
+"validation set",
+"مجموعة تحقّق"
+],
+[
+"test set",
+"مجموعة اختبار"
+],
+[
+"train-test split",
+"تقسيم تدريب واختبار"
+],
+[
+"gradient descent",
+"هبوط تدريجي"
+],
+[
+"momentum",
+"زخم"
+],
+[
+"early stopping",
+"إيقاف مبكر"
+],
+[
+"activation function",
+"دالة تنشيط"
+],
+[
+"ReLU",
+"دالة ReLU"
+],
+[
+"sigmoid",
+"دالة سيجمويد"
+],
+[
+"softmax",
+"دالة سوفت ماكس"
+],
+[
+"hidden layer",
+"طبقة مخفية"
+],
+[
+"neural network",
+"شبكة عصبية"
+],
+[
+"convolutional network",
+"شبكة التفافية"
+],
+[
+"recurrent network",
+"شبكة تكرارية"
+],
+[
+"LSTM",
+"ذاكرة قصيرة طويلة"
+],
+[
+"GAN",
+"شبكة خصومية توليدية"
+],
+[
+"diffusion model",
+"موديل انتشار"
+],
+[
+"autoencoder",
+"مُرمِّز تلقائي"
+],
+[
+"latent space",
+"فضاء كامن"
+],
+[
+"attention head",
+"رأس انتباه"
+],
+[
+"positional encoding",
+"ترميز موضعي"
+],
+[
+"self-attention",
+"انتباه ذاتي"
+],
+[
+"encoder",
+"مُرمِّز"
+],
+[
+"decoder",
+"مُفكِّك"
+],
+[
+"BLEU score",
+"مقياس BLEU"
+],
+[
+"perplexity",
+"حَيرة النموذج"
+],
+[
+"logits",
+"قيم خام قبل التنشيط"
+],
+[
+"vocabulary size",
+"حجم المفردات"
+],
+[
+"subword",
+"وحدة نص جزئية"
+],
+[
+"byte pair encoding",
+"ترميز أزواج البايت"
+],
+[
+"special token",
+"توكن خاص"
+],
+[
+"padding",
+"حشو"
+],
+[
+"causal mask",
+"قناع سببي"
+],
+[
+"sampling",
+"أخذ عينات"
+],
+[
+"greedy decoding",
+"فك ترميز جشع"
+],
+[
+"nucleus sampling",
+"أخذ عينات نووي"
+],
+[
+"prompt injection",
+"حقن أوامر"
+],
+[
+"jailbreak",
+"كسر الحماية"
+],
+[
+"guardrails",
+"حواجز حماية"
+],
+[
+"moderation",
+"مراقبة المحتوى"
+],
+[
+"red teaming",
+"فريق اختبار هجومي"
+],
+[
+"model card",
+"بطاقة الموديل"
+],
+[
+"data leakage",
+"تسرّب البيانات"
+],
+[
+"model drift",
+"انحراف الموديل"
+],
+[
+"observability",
+"قابلية المراقبة"
+],
+[
+"throughput",
+"معدّل الإنتاجية"
+],
+[
+"batch size",
+"حجم الدفعة"
+],
+[
+"GPU memory",
+"ذاكرة كرت الرسوميات"
+],
+[
+"VRAM",
+"ذاكرة كرت الشاشة"
+],
+[
+"tensor",
+"تنسور"
+],
+[
+"mixed precision",
+"دقة مختلطة"
+],
+[
+"inference server",
+"سيرفر استدلال"
+],
+[
+"model registry",
+"سجل الموديلات"
+],
+[
+"experiment tracking",
+"تتبّع التجارب"
+],
+[
+"pipeline",
+"خط معالجة"
+],
+[
+"feature store",
+"مخزن الخصائص"
+],
+[
+"online learning",
+"تعلّم متصل"
+],
+[
+"active learning",
+"تعلّم نشط"
+],
+[
+"few-shot",
+"بأمثلة قليلة"
+],
+[
+"zero-shot",
+"بدون أمثلة"
+],
+[
+"chain of thought",
+"سلسلة تفكير"
+],
+[
+"system prompt",
+"أمر النظام"
+],
+[
+"completion",
+"إكمال النص"
+],
+[
+"instruction tuning",
+"ضبط بالأوامر"
+],
+[
+"supervised fine-tuning",
+"ضبط دقيق بإشراف"
+],
+[
+"preference data",
+"بيانات تفضيلات"
+],
+[
+"human in the loop",
+"إنسان في الحلقة"
+],
+[
+"safety filter",
+"فلتر أمان"
+],
+[
+"watermark",
+"علامة مائية"
+],
+[
+"deepfake",
+"تزييف عميق"
+],
+[
+"speech to text",
+"تحويل الكلام لنص"
+],
+[
+"text to speech",
+"تحويل النص لكلام"
+],
+[
+"object detection",
+"كشف الأجسام"
+],
+[
+"bounding box",
+"إطار محيط"
+],
+[
+"recommendation system",
+"نظام توصيات"
+],
+[
+"collaborative filtering",
+"فلترة تعاونية"
+],
+[
+"ranking",
+"ترتيب النتائج"
+],
+[
+"retrieval",
+"استرجاع المعلومات"
+],
+[
+"reranking",
+"إعادة ترتيب"
+],
+[
+"hybrid search",
+"بحث مختلط"
+],
+[
+"inverted index",
+"فهرس معكوس"
+],
+[
+"dense vector",
+"متجه كثيف"
+],
+[
+"chunking",
+"تقسيم لمقاطع"
+],
+[
+"knowledge base",
+"قاعدة معرفة"
+],
+[
+"entity extraction",
+"استخراج الكيانات"
+],
+[
+"summarization",
+"تلخيص"
+],
+[
+"sentiment analysis",
+"تحليل المشاعر"
+],
+[
+"topic modeling",
+"نمذجة المواضيع"
+],
+[
+"anomaly detection",
+"كشف الشواذ"
+],
+[
+"time series",
+"سلاسل زمنية"
+],
+[
+"forecasting",
+"تنبؤ"
+],
+[
+"reinforcement learning",
+"تعلّم معزّز"
+],
+[
+"reward",
+"مكافأة"
+],
+[
+"policy",
+"سياسة"
+],
+[
+"value function",
+"دالة قيمة"
+],
+[
+"Q-learning",
+"تعلّم Q"
+],
+[
+"exploration",
+"استكشاف"
+],
+[
+"exploitation",
+"استغلال"
+],
+[
+"environment",
+"بيئة"
+],
+[
+"episode",
+"حلقة تدريب"
+],
+[
+"simulation",
+"محاكاة"
+]
+]

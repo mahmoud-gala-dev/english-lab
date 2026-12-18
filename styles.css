@@ -1824,3 +1824,7 @@ body.welcome-open{ overflow:hidden }
 .key-state.bad{ border-color:#e0575b55; background:#e0575b1a; color:#ff9a9d }
 .key-state.warn{ border-color:#e0a80055; background:#e0a8001a; color:#ffd27a }
 .key-state.idle{ opacity:.85 }
+
+/* ---------- the technical pack card ---------- */
+#packCard .key-state b{ font-weight:700 }
+#packCats .chip b{ font-weight:700; opacity:.8 }

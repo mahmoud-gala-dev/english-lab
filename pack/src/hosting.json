@@ -1,0 +1,570 @@
+[
+[
+"shared hosting",
+"استضافة مشتركة"
+],
+[
+"VPS",
+"سيرفر افتراضي خاص"
+],
+[
+"dedicated server",
+"سيرفر مخصص"
+],
+[
+"cloud hosting",
+"استضافة سحابية"
+],
+[
+"reseller hosting",
+"استضافة موزعين"
+],
+[
+"managed hosting",
+"استضافة مُدارة"
+],
+[
+"colocation",
+"تجميع سيرفرات لدى مركز بيانات"
+],
+[
+"bare metal",
+"سيرفر عتاد مباشر"
+],
+[
+"serverless hosting",
+"استضافة بدون سيرفرات"
+],
+[
+"static hosting",
+"استضافة مواقع ثابتة"
+],
+[
+"cPanel",
+"لوحة cPanel"
+],
+[
+"WHM",
+"لوحة WHM"
+],
+[
+"Plesk",
+"لوحة Plesk"
+],
+[
+"DirectAdmin",
+"لوحة DirectAdmin"
+],
+[
+"control panel",
+"لوحة تحكم"
+],
+[
+"addon domain",
+"نطاق إضافي"
+],
+[
+"parked domain",
+"نطاق موقوف"
+],
+[
+"document root",
+"مجلد الموقع"
+],
+[
+"public_html",
+"مجلد الموقع الرئيسي"
+],
+[
+"FTP",
+"بروتوكول نقل ملفات"
+],
+[
+"SFTP",
+"نقل ملفات مشفّر"
+],
+[
+"file manager",
+"مدير الملفات"
+],
+[
+"SSH access",
+"دخول SSH"
+],
+[
+"SSH key",
+"مفتاح SSH"
+],
+[
+"terminal",
+"طرفية أوامر"
+],
+[
+"phpMyAdmin",
+"أداة phpMyAdmin"
+],
+[
+"MySQL database",
+"قاعدة بيانات MySQL"
+],
+[
+"PostgreSQL",
+"قاعدة بيانات PostgreSQL"
+],
+[
+"MariaDB",
+"قاعدة بيانات MariaDB"
+],
+[
+"database user",
+"مستخدم قاعدة البيانات"
+],
+[
+"database prefix",
+"بادئة الجداول"
+],
+[
+".htaccess",
+"ملف .htaccess"
+],
+[
+"mod_rewrite",
+"وحدة إعادة الكتابة"
+],
+[
+"error log",
+"سجل الأخطاء"
+],
+[
+"access log",
+"سجل الزيارات"
+],
+[
+"bandwidth",
+"النطاق الترددي المستخدم"
+],
+[
+"disk quota",
+"حصة المساحة"
+],
+[
+"inode limit",
+"حد عدد الملفات"
+],
+[
+"resource limit",
+"حد الموارد"
+],
+[
+"CPU limit",
+"حد المعالج"
+],
+[
+"memory limit",
+"حد الذاكرة"
+],
+[
+"IO limit",
+"حد الإدخال والإخراج"
+],
+[
+"entry process limit",
+"حد العمليات"
+],
+[
+"LVE",
+"عزل الموارد"
+],
+[
+"CloudLinux",
+"نظام CloudLinux"
+],
+[
+"CageFS",
+"عزل الملفات"
+],
+[
+"PHP-FPM",
+"مدير عمليات PHP"
+],
+[
+"opcache",
+"كاش أكواد PHP"
+],
+[
+"max execution time",
+"أقصى زمن تنفيذ"
+],
+[
+"upload max filesize",
+"أقصى حجم ملف للرفع"
+],
+[
+"post max size",
+"أقصى حجم بيانات إرسال"
+],
+[
+"SSL certificate",
+"شهادة SSL"
+],
+[
+"Let's Encrypt",
+"شهادة مجانية من Let's Encrypt"
+],
+[
+"AutoSSL",
+"إصدار تلقائي للشهادة"
+],
+[
+"wildcard certificate",
+"شهادة تغطي النطاقات الفرعية"
+],
+[
+"CSR",
+"طلب توقيع الشهادة"
+],
+[
+"certificate installation",
+"تثبيت الشهادة"
+],
+[
+"HTTPS redirect",
+"تحويل إلى HTTPS"
+],
+[
+"mixed content",
+"محتوى مختلط"
+],
+[
+"DNS zone",
+"منطقة DNS"
+],
+[
+"zone file",
+"ملف المنطقة"
+],
+[
+"glue record",
+"سجل ربط"
+],
+[
+"DNS propagation",
+"انتشار DNS"
+],
+[
+"backup",
+"نسخة احتياطية"
+],
+[
+"restore",
+"استعادة"
+],
+[
+"offsite backup",
+"نسخة خارج الموقع"
+],
+[
+"retention policy",
+"سياسة الاحتفاظ"
+],
+[
+"staging environment",
+"بيئة تجهيز"
+],
+[
+"deployment",
+"نشر"
+],
+[
+"git deploy",
+"نشر من Git"
+],
+[
+"one click installer",
+"تثبيت بضغطة"
+],
+[
+"plugin",
+"إضافة"
+],
+[
+"theme",
+"قالب"
+],
+[
+"cache plugin",
+"إضافة كاش"
+],
+[
+"object cache",
+"كاش الكائنات"
+],
+[
+"Redis",
+"قاعدة Redis"
+],
+[
+"Memcached",
+"ذاكرة Memcached"
+],
+[
+"Varnish",
+"وسيط Varnish"
+],
+[
+"full page cache",
+"كاش الصفحة كاملة"
+],
+[
+"CDN integration",
+"ربط بشبكة توصيل المحتوى"
+],
+[
+"image optimization",
+"تحسين الصور"
+],
+[
+"gzip",
+"ضغط gzip"
+],
+[
+"brotli",
+"ضغط بروتلي"
+],
+[
+"TLS 1.3",
+"تشفير TLS 1.3"
+],
+[
+"OCSP stapling",
+"تثبيت حالة الشهادة"
+],
+[
+"WAF rules",
+"قواعد جدار الحماية"
+],
+[
+"malware scan",
+"فحص برمجيات خبيثة"
+],
+[
+"brute force protection",
+"حماية من التخمين"
+],
+[
+"fail2ban",
+"حظر المحاولات المتكررة"
+],
+[
+"two factor auth",
+"تحقق بخطوتين"
+],
+[
+"IP whitelist",
+"قائمة عناوين مسموحة"
+],
+[
+"hotlink protection",
+"منع سحب الملفات"
+],
+[
+"uptime monitoring",
+"مراقبة زمن التشغيل"
+],
+[
+"status page",
+"صفحة الحالة"
+],
+[
+"maintenance window",
+"نافذة صيانة"
+],
+[
+"migration",
+"نقل الموقع"
+],
+[
+"DNS cutover",
+"تحويل النطاق للسيرفر الجديد"
+],
+[
+"load test",
+"اختبار حمل"
+],
+[
+"stress test",
+"اختبار إجهاد"
+],
+[
+"concurrent users",
+"مستخدمون متزامنون"
+],
+[
+"requests per second",
+"طلبات في الثانية"
+],
+[
+"time to first byte",
+"زمن أول بايت"
+],
+[
+"server response time",
+"زمن استجابة السيرفر"
+],
+[
+"CDN hit ratio",
+"نسبة إصابة الكاش"
+],
+[
+"origin shield",
+"حماية السيرفر الأصلي"
+],
+[
+"anycast",
+"توجيه أي كاست"
+],
+[
+"edge location",
+"موقع طرفي"
+],
+[
+"POP",
+"نقطة حضور"
+],
+[
+"peering",
+"تبادل حركة"
+],
+[
+"cache hit ratio",
+"نسبة إصابة الكاش"
+],
+[
+"purge cache",
+"مسح الكاش"
+],
+[
+"overage billing",
+"فاتورة تجاوز"
+],
+[
+"vCPU",
+"نواة معالج افتراضية"
+],
+[
+"dedicated CPU",
+"معالج مخصص"
+],
+[
+"burstable instance",
+"سيرفر بأداء متغيّر"
+],
+[
+"RAM allocation",
+"تخصيص ذاكرة"
+],
+[
+"swap",
+"ذاكرة تبديل"
+],
+[
+"NVMe storage",
+"تخزين NVMe"
+],
+[
+"SSD storage",
+"تخزين SSD"
+],
+[
+"IOPS",
+"عمليات إدخال وإخراج بالثانية"
+],
+[
+"network throughput",
+"معدّل نقل الشبكة"
+],
+[
+"unmetered bandwidth",
+"نطاق غير محدود"
+],
+[
+"DDoS protection",
+"حماية من هجمات الحجب"
+],
+[
+"dedicated IP",
+"عنوان IP مخصص"
+],
+[
+"reverse DNS",
+"DNS عكسي"
+],
+[
+"PTR record",
+"سجل PTR"
+],
+[
+"mail server",
+"سيرفر بريد"
+],
+[
+"SMTP relay",
+"وسيط إرسال بريد"
+],
+[
+"transactional email",
+"بريد معاملات"
+],
+[
+"email hosting",
+"استضافة بريد"
+],
+[
+"webmail",
+"بريد ويب"
+],
+[
+"catch all",
+"استقبال كل العناوين"
+],
+[
+"forwarder",
+"إعادة توجيه بريد"
+],
+[
+"autoresponder",
+"رد تلقائي"
+],
+[
+"IMAP sync",
+"مزامنة IMAP"
+],
+[
+"spam filtering",
+"فلترة السبام"
+],
+[
+"greylisting",
+"قائمة رمادية"
+],
+[
+"mail queue",
+"طابور البريد"
+],
+[
+"bounce handling",
+"معالجة الارتداد"
+],
+[
+"deliverability",
+"قابلية الوصول للبريد"
+],
+[
+"dedicated mail IP",
+"عنوان بريد مخصص"
+],
+[
+"blacklist",
+"قائمة حظر"
+]
+]

@@ -35,6 +35,7 @@ import { maybeWelcome, wireWelcomeButton } from './welcome.js';
 import { buildMobileNav } from './mnav.js';
 import { initAiKey } from './aikey.js';
 import { initGhKey } from './ghkey.js';
+import { initPack } from './pack.js';
 import { initInstall, initPwaUI } from './appinstall.js';
 import { renderReport } from './report.js';
 import { initTrain } from './train.js';
@@ -640,7 +641,7 @@ function renderBank() {
 }
 
 function sourceLabel(s) {
-  return { translate: 'ترجمة', ai: 'ذكاء اصطناعي', writing: 'كتابة', manual: 'يدوي', import: 'استيراد' }[s] || s || '';
+  return { translate: 'ترجمة', ai: 'ذكاء اصطناعي', writing: 'كتابة', manual: 'يدوي', import: 'استيراد', pack: 'قاموس تقني', github: 'من شغلك' }[s] || s || '';
 }
 
 $('bankList').addEventListener('click', (e) => {
@@ -3032,6 +3033,7 @@ maybeWelcome();
 buildMobileNav();
 initAiKey();
 initGhKey();
+initPack();
 const kbBtn = $('kbBtn');
 if (kbBtn) kbBtn.addEventListener('click', () => toggleKeyboard());
 renderHome();
