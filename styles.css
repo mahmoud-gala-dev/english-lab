@@ -1952,3 +1952,82 @@ body.welcome-open{ overflow:hidden }
 .ws-stats .stat b{ display:block; font-family:Cairo,sans-serif; font-size:1.25rem; color:var(--ac2); line-height:1.5; }
 .ws-stats .stat small{ display:block; font-size:.74rem; color:var(--mu); line-height:1.5; }
 @media (max-width:520px){ .ws-stats{ grid-template-columns:repeat(2,1fr); } }
+
+/* ================= «الكلمة دي أعرفها»: the drawing that answers back ================= */
+.know-head{ align-items:center; }
+.know-fig{ flex:none; width:150px; }
+.know-fig .know-art{ display:block; width:100%; height:auto; overflow:visible; }
+.know-copy{ flex:1 1 320px; min-width:0; }
+@media (max-width:700px){ .know-fig{ width:112px } }
+
+.know-art .ka-shadow{ fill:color-mix(in srgb, var(--tx) 16%, transparent); }
+.know-art .ka-face,
+.know-art .ka-ear,
+.know-art .ka-arm-l,
+.know-art .ka-arm-r{ fill:color-mix(in srgb, #f7cda2 62%, var(--card2)); }
+.know-art .ka-arm-l,
+.know-art .ka-arm-r{ fill:none; stroke:color-mix(in srgb, #f7cda2 62%, var(--card2)); stroke-width:9; stroke-linecap:round; }
+.know-art .ka-hair{ fill:color-mix(in srgb, #2b2436 74%, var(--ac)); }
+.know-art .ka-eye{ fill:#fff; }
+.know-art .ka-pupil{ fill:#20202a; }
+.know-art .ka-cheek{ fill:color-mix(in srgb, #ff8095 42%, transparent); opacity:0; transition:opacity .3s ease; }
+.know-art .ka-brow{ fill:none; stroke:color-mix(in srgb, #2b2436 80%, var(--tx)); stroke-width:2.6; stroke-linecap:round; }
+.know-art .ka-collar{ fill:color-mix(in srgb, #fff 72%, var(--card)); }
+.know-art .ka-card rect{ fill:var(--card); stroke:var(--bd); stroke-width:1.6; }
+.know-art .ka-card line{ stroke:color-mix(in srgb, var(--ac) 60%, var(--bd)); stroke-width:2; stroke-linecap:round; }
+
+/* the state: one mouth, one badge, one set of sparkles at a time */
+.know-art .ka-mouth,
+.know-art .ka-badge,
+.know-art .ka-spark{ opacity:0; transition:opacity .26s ease; }
+.know-art .ka-badge circle{ fill:color-mix(in srgb, var(--ac) 20%, var(--card2)); stroke:color-mix(in srgb, var(--ac) 55%, var(--bd)); stroke-width:1.6; }
+.know-art .ka-badge text{ font-family:Cairo,sans-serif; font-size:19px; font-weight:700; text-anchor:middle; fill:var(--ac); }
+.know-art .ka-badge .ka-tick{ fill:none; stroke:var(--ok); stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+.know-art .ka-badge .ka-x{ fill:none; stroke:var(--bad); stroke-width:3.2; stroke-linecap:round; }
+.know-art[data-mood="think"] .m-think,
+.know-art[data-mood="think"] .b-think,
+.know-art[data-mood="unsure"] .m-unsure,
+.know-art[data-mood="unsure"] .b-unsure,
+.know-art[data-mood="no"] .m-no,
+.know-art[data-mood="no"] .b-no,
+.know-art[data-mood="know"] .m-know,
+.know-art[data-mood="know"] .b-know,
+.know-art[data-mood="know"] .ka-spark{ opacity:1; }
+.know-art[data-mood="know"] .ka-cheek{ opacity:1; }
+.know-art[data-mood="know"] .b-know circle{ fill:color-mix(in srgb, var(--ok) 24%, var(--card2)); stroke:color-mix(in srgb, var(--ok) 60%, var(--bd)); }
+.know-art[data-mood="unsure"] .b-unsure circle{ fill:color-mix(in srgb, var(--warn) 22%, var(--card2)); stroke:color-mix(in srgb, var(--warn) 60%, var(--bd)); }
+.know-art[data-mood="unsure"] .b-unsure text{ fill:var(--warn); }
+.know-art[data-mood="no"] .b-no circle{ fill:color-mix(in srgb, var(--bad) 20%, var(--card2)); stroke:color-mix(in srgb, var(--bad) 58%, var(--bd)); }
+.know-art .ka-spark path{ fill:color-mix(in srgb, var(--ok) 78%, var(--ac)); }
+.know-art[data-mood="no"] .ka-brow-l{ transform:rotate(10deg); }
+.know-art[data-mood="no"] .ka-brow-r{ transform:rotate(-10deg); }
+.know-art .ka-brow{ transform-box:fill-box; transform-origin:center; transition:transform .3s ease; }
+
+/* motion: a slow float that never stops, a blink, a bobbing badge, and one
+   movement per answer so the state change is felt, not just coloured */
+@keyframes kaFloat{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-5px) } }
+@keyframes kaBlink{ 0%,93%,100%{ transform:scaleY(1) } 96%{ transform:scaleY(.1) } }
+@keyframes kaBob{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-3px) } }
+@keyframes kaTwinkle{ 0%,100%{ transform:scale(.7); opacity:.35 } 50%{ transform:scale(1); opacity:1 } }
+@keyframes kaArm{ 0%{ transform:rotate(0) } 55%{ transform:rotate(-11deg) } 100%{ transform:rotate(-4deg) } }
+@keyframes kaTilt{ 0%,100%{ transform:rotate(0) } 50%{ transform:rotate(6deg) } }
+@keyframes kaShake{ 0%,100%{ transform:translateX(0) } 25%{ transform:translateX(-4px) } 75%{ transform:translateX(4px) } }
+
+.know-art .ka-float{ animation:kaFloat 3.8s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 100%; }
+.know-art .ka-eyes{ animation:kaBlink 5.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.know-art .ka-badge{ animation:kaBob 2.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.know-art .ka-spark{ animation:kaTwinkle 2.1s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.know-art .s2{ animation-delay:.5s; }
+.know-art .s3{ animation-delay:1s; }
+.know-art .ka-arm{ transform-box:fill-box; transform-origin:8% 88%; }
+.know-art .ka-head{ transform-box:fill-box; transform-origin:50% 92%; }
+.know-art[data-mood="know"] .ka-arm{ animation:kaArm .62s cubic-bezier(.2,.8,.2,1) both; }
+.know-art[data-mood="unsure"] .ka-head{ animation:kaTilt 1.6s ease-in-out infinite; }
+.know-art[data-mood="no"] .ka-head{ animation:kaShake .5s ease-in-out 2; }
+
+.know-body.answered .know-word{ opacity:.55; transition:opacity .2s ease; }
+.know-actions .btn[disabled]{ opacity:.6; }
+
+@media (prefers-reduced-motion: reduce){
+  .know-art *{ animation:none !important; }
+}

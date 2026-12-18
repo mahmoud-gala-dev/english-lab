@@ -2,6 +2,7 @@
 // stop being a load and start being a queue.
 import { store, esc, toast, speak } from './core.js';
 import { markKnown, stateOf } from './srs.js';
+import { knowArt, setKnowMood } from './knowart.js';
 
 const $ = (id) => document.getElementById(id);
 const map = () => {
@@ -23,7 +24,8 @@ export function initKnow() {
   const known = bank.filter((e) => stateOf(srs, e.id).key === 'known').length;
   host.innerHTML = `
     <div class="know-head">
-      <div>
+      <div class="know-fig" id="knowFig">${knowArt('think')}</div>
+      <div class="know-copy">
         <h2 class="know-title">الكلمة دي أعرفها <em>Do I know it?</em></h2>
         <p class="know-sub">جولة واحدة سريعة: كلمة واحدة في النص وتحت منها تلات أزرار. اللي تعرفه بيبعد شهر، واللي مش عارفه يبدأ من النهاردة.</p>
       </div>
@@ -47,6 +49,7 @@ function paintKnow() {
   const body = $('knowBody');
   if (!body || !run) return;
   if (run.at >= run.list.length) {
+    setKnowMood(document.getElementById('knowFig'), 'know');
     const done = run.know + run.unsure + run.no;
     body.innerHTML = `
       <div class="status ok">خلصت ${done} كلمة: ${run.know} أعرفها · ${run.unsure} مش متأكد · ${run.no} مش عارفها.</div>
@@ -71,16 +74,27 @@ function paintKnow() {
       <button class="btn know-no" data-know="no">مش عارفها</button>
       <button class="btn sm" id="knowSpeak" title="اسمعها">🔊</button>
     </div>`;
+  setKnowMood(document.getElementById('knowFig'), 'think');
   body.querySelectorAll('[data-know]').forEach((b) => {
     b.onclick = () => {
+      if (b.disabled) return;
       const verdict = b.dataset.know;
+      // the drawing answers first: the face and the badge change with his answer,
+      // and the next word waits for that change to land
+      setKnowMood(document.getElementById('knowFig'), verdict);
+      body.querySelectorAll('[data-know]').forEach((x) => { x.disabled = true; });
+      body.classList.add('answered');
       markKnown(map(), e.id, verdict);
       store.save();
       if (verdict === 'know') run.know += 1;
       else if (verdict === 'unsure') run.unsure += 1;
       else run.no += 1;
-      run.at += 1;
-      paintKnow();
+      const mine = run;
+      setTimeout(() => {
+        if (run !== mine) return;
+        run.at += 1;
+        paintKnow();
+      }, 560);
     };
   });
   const sp = $('knowSpeak');
