@@ -2358,5 +2358,205 @@
 [
 "resource usage graph",
 "رسم استخدام الموارد"
+],
+[
+"control panel login",
+"دخول لوحة التحكم"
+],
+[
+"file manager",
+"مدير الملفات"
+],
+[
+"ftp account",
+"حساب FTP"
+],
+[
+"sftp access",
+"دخول SFTP"
+],
+[
+"public html folder",
+"مجلد الويب العام"
+],
+[
+"document root",
+"جذر المستندات"
+],
+[
+"permission mode",
+"وضع الصلاحيات"
+],
+[
+"ownership change",
+"تغيير الملكية"
+],
+[
+"htaccess rule",
+"قاعدة htaccess"
+],
+[
+"redirect chain",
+"سلسلة التحويلات"
+],
+[
+"error log file",
+"ملف سجل الأخطاء"
+],
+[
+"access log entry",
+"مدخل سجل الوصول"
+],
+[
+"php memory limit",
+"حد ذاكرة PHP"
+],
+[
+"upload size limit",
+"حد حجم الرفع"
+],
+[
+"max execution time",
+"أقصى زمن تنفيذ"
+],
+[
+"cron schedule",
+"جدول المهام"
+],
+[
+"mail exchanger record",
+"سجل خادم البريد"
+],
+[
+"webmail client",
+"عميل الويب ميل"
+],
+[
+"spam quarantine",
+"حجر الرسائل المزعجة"
+],
+[
+"catch all address",
+"عنوان شامل"
+],
+[
+"ssl installation",
+"تركيب شهادة SSL"
+],
+[
+"force https",
+"إجبار HTTPS"
+],
+[
+"staging copy",
+"نسخة تجربة"
+],
+[
+"one click staging",
+"تجربة بضغطة"
+],
+[
+"wordpress plugin",
+"إضافة ووردبريس"
+],
+[
+"theme update",
+"تحديث القالب"
+],
+[
+"core update",
+"تحديث النواة"
+],
+[
+"malware scan",
+"فحص البرمجيات الخبيثة"
+],
+[
+"brute force block",
+"حجب محاولات التخمين"
+],
+[
+"ip whitelist",
+"قائمة عناوين مسموحة"
+],
+[
+"ddos protection",
+"حماية من حجب الخدمة"
+],
+[
+"traffic spike",
+"ارتفاع مفاجئ للزيارات"
+],
+[
+"resource throttle",
+"خفض الموارد"
+],
+[
+"cpu seconds",
+"ثواني المعالج"
+],
+[
+"memory ceiling",
+"سقف الذاكرة"
+],
+[
+"process limit",
+"حد العمليات"
+],
+[
+"node location",
+"موقع العقدة"
+],
+[
+"latency test",
+"اختبار التأخير"
+],
+[
+"uptime report",
+"تقرير التشغيل"
+],
+[
+"downtime credit",
+"تعويض التوقف"
+],
+[
+"plan upgrade",
+"ترقية الخطة"
+],
+[
+"prorated refund",
+"استرداد تناسبي"
+],
+[
+"invoice history",
+"سجل الفواتير"
+],
+[
+"payment method",
+"طريقة الدفع"
+],
+[
+"auto renew",
+"تجديد تلقائي"
+],
+[
+"domain transfer",
+"نقل النطاق"
+],
+[
+"nameserver change",
+"تغيير خوادم الأسماء"
+],
+[
+"registrar lock",
+"قفل المسجل"
+],
+[
+"whois privacy",
+"خصوصية بيانات المالك"
+],
+[
+"renewal notice",
+"إشعار التجديد"
 ]
 ]

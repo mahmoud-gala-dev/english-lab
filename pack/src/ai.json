@@ -1986,5 +1986,221 @@
 [
 "rate limit tier",
 "طبقة حد المعدل"
+],
+[
+"speech to text",
+"تحويل الكلام لنص"
+],
+[
+"text to speech",
+"تحويل النص لكلام"
+],
+[
+"speaker diarization",
+"تمييز المتحدثين"
+],
+[
+"wake word",
+"كلمة التنبيه"
+],
+[
+"voice cloning",
+"استنساخ الصوت"
+],
+[
+"accent robustness",
+"تحمل اللهجات"
+],
+[
+"optical character recognition",
+"التعرف الضوئي على الحروف"
+],
+[
+"image segmentation",
+"تقسيم الصورة"
+],
+[
+"object detection",
+"كشف الأجسام"
+],
+[
+"pose estimation",
+"تقدير وضعية الجسم"
+],
+[
+"depth map",
+"خريطة العمق"
+],
+[
+"face embedding",
+"بصمة الوجه"
+],
+[
+"video frame rate",
+"معدل إطارات الفيديو"
+],
+[
+"scene understanding",
+"فهم المشهد"
+],
+[
+"recommendation engine",
+"محرك التوصيات"
+],
+[
+"collaborative filtering",
+"الفلترة التعاونية"
+],
+[
+"user embedding",
+"تضمين المستخدم"
+],
+[
+"item catalog",
+"كتالوج العناصر"
+],
+[
+"cold start problem",
+"مشكلة البداية الباردة"
+],
+[
+"click through rate",
+"نسبة النقر"
+],
+[
+"conversion signal",
+"إشارة التحويل"
+],
+[
+"exploration rate",
+"معدل الاستكشاف"
+],
+[
+"feature store",
+"مخزن الخصائص"
+],
+[
+"training pipeline",
+"خط التدريب"
+],
+[
+"model registry",
+"سجل الموديلات"
+],
+[
+"serving endpoint",
+"نقطة تقديم الخدمة"
+],
+[
+"shadow deployment",
+"نشر ظلي"
+],
+[
+"a/b experiment",
+"تجربة أ/ب"
+],
+[
+"drift detection",
+"كشف الانحراف"
+],
+[
+"data freshness",
+"حداثة البيانات"
+],
+[
+"annotation guideline",
+"دليل التصنيف"
+],
+[
+"labeling queue",
+"طابور التصنيف"
+],
+[
+"inter annotator agreement",
+"اتفاق المصنفين"
+],
+[
+"synthetic data",
+"بيانات مصطنعة"
+],
+[
+"augmentation step",
+"خطوة تكبير البيانات"
+],
+[
+"prompt template",
+"قالب الأوامر"
+],
+[
+"instruction tuning",
+"ضبط التعليمات"
+],
+[
+"context stuffing",
+"حشو السياق"
+],
+[
+"memory retrieval",
+"استرجاع الذاكرة"
+],
+[
+"citation check",
+"فحص الاستشهاد"
+],
+[
+"factuality score",
+"درجة الصحة الواقعية"
+],
+[
+"toxicity filter",
+"فلتر السموم"
+],
+[
+"pii redaction",
+"حجب البيانات الشخصية"
+],
+[
+"audit log entry",
+"مدخل سجل التدقيق"
+],
+[
+"consent record",
+"سجل الموافقة"
+],
+[
+"model explainability",
+"قابلية تفسير الموديل"
+],
+[
+"attention map",
+"خريطة الانتباه"
+],
+[
+"embedding drift",
+"انحراف التضمين"
+],
+[
+"inference server",
+"سيرفر الاستدلال"
+],
+[
+"batch inference",
+"استدلال دفعي"
+],
+[
+"streaming response",
+"استجابة متدفقة"
+],
+[
+"token streaming",
+"تدفق التوكنز"
+],
+[
+"fallback model",
+"موديل بديل"
+],
+[
+"cost ceiling",
+"سقف التكلفة"
 ]
 ]

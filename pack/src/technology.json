@@ -2678,5 +2678,205 @@
 [
 "oscilloscope",
 "راسم الذبذبات"
+],
+[
+"ethernet cable",
+"كابل إيثرنت"
+],
+[
+"patch panel",
+"لوحة توصيل"
+],
+[
+"network switch",
+"مبدل شبكة"
+],
+[
+"router firmware",
+"برنامج الراوتر"
+],
+[
+"access point",
+"نقطة وصول"
+],
+[
+"mesh network",
+"شبكة متداخلة"
+],
+[
+"vlan tag",
+"وسم الشبكة الافتراضية"
+],
+[
+"dhcp lease",
+"إيجار عنوان DHCP"
+],
+[
+"static route",
+"مسار ثابت"
+],
+[
+"packet loss",
+"فقد الحزم"
+],
+[
+"jitter value",
+"تفاوت التأخير"
+],
+[
+"ping time",
+"زمن الاستجابة"
+],
+[
+"upload speed",
+"سرعة الرفع"
+],
+[
+"download speed",
+"سرعة التنزيل"
+],
+[
+"data cap",
+"حد الاستهلاك"
+],
+[
+"sim card slot",
+"فتحة الشريحة"
+],
+[
+"esim profile",
+"ملف الشريحة الإلكترونية"
+],
+[
+"roaming charge",
+"رسم التجوال"
+],
+[
+"signal strength",
+"قوة الإشارة"
+],
+[
+"base station",
+"محطة أساسية"
+],
+[
+"smart watch",
+"ساعة ذكية"
+],
+[
+"fitness tracker",
+"متتبع لياقة"
+],
+[
+"action camera",
+"كاميرا حركة"
+],
+[
+"gimbal stabilizer",
+"مثبت الكاميرا"
+],
+[
+"microphone array",
+"مصفوفة ميكروفونات"
+],
+[
+"studio monitor",
+"سماعة مراقبة"
+],
+[
+"subwoofer",
+"مكبر الصوت العميق"
+],
+[
+"amplifier unit",
+"وحدة تضخيم"
+],
+[
+"audio interface",
+"واجهة صوتية"
+],
+[
+"sample rate",
+"معدل العينات"
+],
+[
+"bit depth",
+"عمق البت"
+],
+[
+"codec format",
+"صيغة الترميز"
+],
+[
+"video bitrate",
+"معدل بت الفيديو"
+],
+[
+"frame drop",
+"إسقاط الإطارات"
+],
+[
+"stream resolution",
+"دقة البث"
+],
+[
+"screen mirroring",
+"عرض الشاشة"
+],
+[
+"casting protocol",
+"بروتوكول البث"
+],
+[
+"input lag",
+"تأخر الإدخال"
+],
+[
+"gpu memory",
+"ذاكرة كرت الشاشة"
+],
+[
+"render farm",
+"مزرعة معالجة"
+],
+[
+"3d printer nozzle",
+"فوهة طابعة ثلاثية"
+],
+[
+"laser cutter",
+"قاطع ليزر"
+],
+[
+"cnc machine",
+"ماكينة CNC"
+],
+[
+"sensor calibration",
+"معايرة الحساس"
+],
+[
+"firmware rollback",
+"التراجع عن البرنامج الثابت"
+],
+[
+"battery health",
+"صحة البطارية"
+],
+[
+"screen burn in",
+"احتراق الشاشة"
+],
+[
+"dust resistance",
+"مقاومة الغبار"
+],
+[
+"water resistance rating",
+"تصنيف مقاومة الماء"
+],
+[
+"drop test",
+"اختبار السقوط"
 ]
 ]

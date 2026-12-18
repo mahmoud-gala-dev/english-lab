@@ -4054,5 +4054,317 @@
 [
 "monorepo layout",
 "تخطيط المستودع الموحد"
+],
+[
+"primary key",
+"المفتاح الأساسي"
+],
+[
+"foreign key",
+"المفتاح الأجنبي"
+],
+[
+"composite index",
+"فهرس مركب"
+],
+[
+"query plan",
+"خطة الاستعلام"
+],
+[
+"full table scan",
+"مسح الجدول بالكامل"
+],
+[
+"covering index",
+"فهرس مغطي"
+],
+[
+"deadlock retry",
+"إعادة محاولة الجمود"
+],
+[
+"transaction isolation",
+"عزل المعاملات"
+],
+[
+"dirty read",
+"قراءة غير مؤكدة"
+],
+[
+"optimistic locking",
+"قفل تفاؤلي"
+],
+[
+"write ahead log",
+"سجل الكتابة المسبق"
+],
+[
+"sharding key",
+"مفتاح التقسيم"
+],
+[
+"replica lag",
+"تأخر النسخة"
+],
+[
+"connection string",
+"نص الاتصال"
+],
+[
+"prepared statement",
+"استعلام مُجهز"
+],
+[
+"stored procedure",
+"إجراء مخزن"
+],
+[
+"trigger function",
+"دالة مُطلقة"
+],
+[
+"soft delete",
+"حذف ناعم"
+],
+[
+"audit column",
+"عمود التدقيق"
+],
+[
+"pagination offset",
+"إزاحة الترقيم"
+],
+[
+"bulk insert",
+"إدخال جماعي"
+],
+[
+"upsert query",
+"استعلام إدراج أو تحديث"
+],
+[
+"aggregate query",
+"استعلام تجميعي"
+],
+[
+"join hint",
+"تلميح الربط"
+],
+[
+"normalization rule",
+"قاعدة التطبيع"
+],
+[
+"denormalized table",
+"جدول غير مطبع"
+],
+[
+"materialized view",
+"عرض مادي"
+],
+[
+"time series table",
+"جدول سلاسل زمنية"
+],
+[
+"document store",
+"مخزن مستندات"
+],
+[
+"graph database",
+"قاعدة بيانات رسومية"
+],
+[
+"key value store",
+"مخزن مفتاح وقيمة"
+],
+[
+"blob column",
+"عمود بيانات ثنائية"
+],
+[
+"json column",
+"عمود JSON"
+],
+[
+"rest endpoint",
+"نقطة REST"
+],
+[
+"graphql query",
+"استعلام GraphQL"
+],
+[
+"grpc service",
+"خدمة gRPC"
+],
+[
+"api versioning",
+"ترقيم إصدارات الواجهة"
+],
+[
+"payload size",
+"حجم الحمولة"
+],
+[
+"authentication flow",
+"مسار المصادقة"
+],
+[
+"authorization rule",
+"قاعدة التصريح"
+],
+[
+"csrf token",
+"رمز الحماية من CSRF"
+],
+[
+"input sanitization",
+"تنقية المدخلات"
+],
+[
+"sql injection",
+"حقن SQL"
+],
+[
+"xss payload",
+"حمولة XSS"
+],
+[
+"secret manager",
+"مدير الأسرار"
+],
+[
+"password hashing",
+"تجزئة كلمة المرور"
+],
+[
+"salt value",
+"قيمة الملح"
+],
+[
+"key rotation",
+"تدوير المفاتيح"
+],
+[
+"unit test case",
+"حالة اختبار وحدة"
+],
+[
+"integration test",
+"اختبار تكامل"
+],
+[
+"end to end test",
+"اختبار شامل"
+],
+[
+"test double",
+"بديل اختباري"
+],
+[
+"mock server",
+"سيرفر وهمي"
+],
+[
+"snapshot test",
+"اختبار لقطة"
+],
+[
+"assertion error",
+"خطأ تحقق"
+],
+[
+"coverage report",
+"تقرير التغطية"
+],
+[
+"design pattern",
+"نمط التصميم"
+],
+[
+"factory function",
+"دالة مصنع"
+],
+[
+"observer pattern",
+"نمط المراقب"
+],
+[
+"singleton instance",
+"نسخة وحيدة"
+],
+[
+"adapter layer",
+"طبقة محول"
+],
+[
+"decorator wrapper",
+"غلاف مزخرف"
+],
+[
+"event driven design",
+"تصميم مدفوع بالأحداث"
+],
+[
+"hexagonal architecture",
+"معمارية سداسية"
+],
+[
+"clean boundary",
+"حد نظيف"
+],
+[
+"domain model",
+"موديل المجال"
+],
+[
+"use case layer",
+"طبقة حالات الاستخدام"
+],
+[
+"repository interface",
+"واجهة المستودع"
+],
+[
+"mobile build",
+"بناء تطبيق الموبايل"
+],
+[
+"app bundle",
+"حزمة التطبيق"
+],
+[
+"deep link",
+"رابط عميق"
+],
+[
+"push token",
+"رمز الإشعار"
+],
+[
+"offline queue",
+"طابور دون اتصال"
+],
+[
+"local database",
+"قاعدة بيانات محلية"
+],
+[
+"permission prompt",
+"طلب الصلاحية"
+],
+[
+"screen reader label",
+"تسمية قارئ الشاشة"
+],
+[
+"accessibility audit",
+"تدقيق الوصولية"
+],
+[
+"keyboard navigation",
+"التنقل بالكيبورد"
 ]
 ]

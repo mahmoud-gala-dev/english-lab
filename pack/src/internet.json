@@ -2526,5 +2526,205 @@
 [
 "status feed",
 "تغذية الحالة"
+],
+[
+"browser engine",
+"محرك المتصفح"
+],
+[
+"rendering pipeline",
+"خط العرض"
+],
+[
+"dom tree",
+"شجرة العناصر"
+],
+[
+"style recalculation",
+"إعادة حساب الأنماط"
+],
+[
+"event listener",
+"مستمع الحدث"
+],
+[
+"script blocking",
+"حجب السكربتات"
+],
+[
+"extension permission",
+"صلاحية الإضافة"
+],
+[
+"private window",
+"نافذة خاصة"
+],
+[
+"browser cache",
+"كاش المتصفح"
+],
+[
+"hard reload",
+"إعادة تحميل كاملة"
+],
+[
+"favicon file",
+"أيقونة الموقع"
+],
+[
+"og image",
+"صورة المشاركة"
+],
+[
+"structured data",
+"بيانات منظمة"
+],
+[
+"search snippet",
+"مقتطف البحث"
+],
+[
+"keyword ranking",
+"ترتيب الكلمة"
+],
+[
+"organic traffic",
+"زيارات مجانية"
+],
+[
+"paid campaign",
+"حملة مدفوعة"
+],
+[
+"ad impression",
+"ظهور الإعلان"
+],
+[
+"tracking pixel",
+"بكسل التتبع"
+],
+[
+"consent banner",
+"لافتة الموافقة"
+],
+[
+"analytics event",
+"حدث تحليلي"
+],
+[
+"session duration",
+"مدة الجلسة"
+],
+[
+"bounce rate",
+"معدل المغادرة"
+],
+[
+"referral source",
+"مصدر الإحالة"
+],
+[
+"link shortener",
+"مختصر الروابط"
+],
+[
+"qr code",
+"رمز QR"
+],
+[
+"app store listing",
+"صفحة المتجر"
+],
+[
+"review score",
+"درجة التقييم"
+],
+[
+"release note",
+"ملاحظات الإصدار"
+],
+[
+"changelog entry",
+"مدخل سجل التغييرات"
+],
+[
+"beta channel",
+"قناة تجريبية"
+],
+[
+"feature rollout",
+"طرح الميزة"
+],
+[
+"telemetry ping",
+"نبضة القياس"
+],
+[
+"crash report",
+"تقرير العطل"
+],
+[
+"error tracking",
+"تتبع الأخطاء"
+],
+[
+"session replay",
+"إعادة تشغيل الجلسة"
+],
+[
+"heatmap view",
+"عرض الخريطة الحرارية"
+],
+[
+"funnel step",
+"خطوة القمع"
+],
+[
+"retention curve",
+"منحنى الاحتفاظ"
+],
+[
+"newsletter issue",
+"عدد النشرة"
+],
+[
+"double opt in",
+"تأكيد الاشتراك مرتين"
+],
+[
+"mailbox quota",
+"حصة صندوق البريد"
+],
+[
+"alias address",
+"عنوان بديل"
+],
+[
+"forwarding rule",
+"قاعدة التحويل"
+],
+[
+"auto responder",
+"رد تلقائي"
+],
+[
+"calendar invite",
+"دعوة تقويم"
+],
+[
+"meeting link",
+"رابط الاجتماع"
+],
+[
+"screen share",
+"مشاركة الشاشة"
+],
+[
+"recording file",
+"ملف التسجيل"
+],
+[
+"notification badge",
+"شارة الإشعار"
 ]
 ]
