@@ -6,10 +6,49 @@ import { store, esc, toast, speak } from './core.js';
 
 const $ = (id) => document.getElementById(id);
 
+/* Written IPA comes from CMUdict only (data/ipa.json, built by scripts/build-ipa.mjs).
+   A word the dictionary does not list gets nothing — never a guessed transcription. */
+let ipaMap = null;
+let ipaLoading = false;
+function ipaOf(word) {
+  if (!ipaMap) return '';
+  const w = String(word || '').toLowerCase().trim();
+  if (!w) return '';
+  if (ipaMap[w]) return ipaMap[w];
+  /* a phrase is only spelled out from the dictionary's own entries — if any word in it
+     is missing, the whole phrase stays without IPA rather than guessing */
+  const rawParts = String(word).trim().split(/[\s\-/]+/).filter(Boolean);
+  if (rawParts.length < 2) return '';
+  const got = rawParts.map((part) => {
+    const low = part.toLowerCase();
+    if (ipaMap[low]) return ipaMap[low];
+    /* an acronym like API or GPU is read letter by letter, and the letter names come
+       from the dictionary too — anything else stays blank */
+    if (/^[A-Z]{2,5}$/.test(part)) {
+      const letters = part.toLowerCase().split('').map((ch) => ipaMap[ch]);
+      if (letters.every(Boolean)) return letters.join('');
+    }
+    return '';
+  });
+  if (got.some((x) => !x)) return '';
+  return got.join(' ');
+}
+async function ensureIpa() {
+  if (ipaMap || ipaLoading) return;
+  ipaLoading = true;
+  try {
+    const res = await fetch('data/ipa.json');
+    if (res.ok) ipaMap = await res.json();
+  } catch (e) { /* offline or blocked: the page still works, just without IPA */ }
+  ipaLoading = false;
+  if (ipaMap) renderPractice();
+}
+
 const DEFAULT = {
   target: 10, minutes: 0, queue: [], done: [], skipped: [],
   startedAt: 0, pausedAt: 0, pausedTotal: 0,
   ok: 0, miss: 0, fastest: null, finished: null, active: false,
+  activeMs: 0, lastKeyAt: 0, lastTick: 0,
 };
 
 function st() {
@@ -47,7 +86,18 @@ function startTicker() {
     const p = st();
     const clock = $('prClock');
     if (clock) clock.textContent = mmss(elapsedMs(p));
-    if (p.active && p.minutes > 0 && elapsedMs(p) >= p.minutes * 60000) finishSession('time');
+    if (p.active && p.minutes > 0 && elapsedMs(p) >= p.minutes * 60000) { finishSession('time'); return; }
+    /* focused time only counts while he is actually typing: 30s without a key is idle */
+    if (p.active && !p.pausedAt) {
+      const now = Date.now();
+      const dt = now - (p.lastTick || now);
+      if (now - (p.lastKeyAt || now) <= 30000) p.activeMs = (p.activeMs || 0) + dt;
+      p.lastTick = now;
+      const fp = $('prFocus');
+      if (fp) fp.textContent = mmss(p.activeMs || 0);
+      /* the focused counter has to survive a reload without writing the whole state every tick */
+      if (!p._saveTick || now - p._saveTick > 5000) { p._saveTick = now; save(); }
+    }
   }, 500);
 }
 function stopTicker() { if (ticker) { clearInterval(ticker); ticker = null; } }
@@ -120,6 +170,9 @@ function begin(target, minutes) {
   p.target = target;
   p.minutes = minutes || 0;
   p.startedAt = Date.now();
+  p.activeMs = 0;
+  p.lastKeyAt = Date.now();
+  p.lastTick = Date.now();
   p.pausedAt = 0;
   p.pausedTotal = 0;
   p.ok = 0;
@@ -144,6 +197,7 @@ function renderSession(card, p) {
         <button class="btn sm" id="prPause">${p.pausedAt ? '▶ كمّل' : '⏸ وقّف الساعة'}</button>
         <span class="pill"><span dir="ltr">${p.done.length}</span> من <span dir="ltr">${total}</span></span>
         ${p.minutes ? `<span class="pill">⏱ <span dir="ltr">${p.minutes}</span> دقيقة</span>` : ''}
+        <span class="pill" title="الوقت المركّز = الوقت اللي كنت بتكتب فيه">مركّز <span dir="ltr" id="prFocus">${mmss(p.activeMs || 0)}</span></span>
       </div>
       <div class="row gap wrap">
         <button class="btn sm" id="prFinish">خلّص الجلسة</button>
@@ -171,7 +225,8 @@ function renderSession(card, p) {
   startTicker();
   const input = $('prInput');
   input.focus();
-  input.onkeydown = (ev) => { if (ev.key === 'Enter') check(); };
+  input.onkeydown = (ev) => { const pp = st(); pp.lastKeyAt = Date.now(); if (ev.key === 'Enter') check(); };
+  input.oninput = () => { const pp = st(); pp.lastKeyAt = Date.now(); };
   $('prCheck').onclick = check;
   $('prSkip').onclick = () => { const q = st().queue; q.push(q.shift()); save(); renderPractice(); };
   $('prPause').onclick = () => {
@@ -239,6 +294,8 @@ function finishSession() {
     words: p.done.length,
     minutes: Math.round(mins * 10) / 10,
     accuracy: p.ok + p.miss ? Math.round((p.ok / (p.ok + p.miss)) * 100) : 100,
+    focused: Math.round(((p.activeMs || 0) / 60000) * 10) / 10,
+    idle: Math.round((Math.max(0, elapsedMs(p) - (p.activeMs || 0)) / 60000) * 10) / 10,
     fastest: p.fastest || null,
   };
   p.active = false;
@@ -255,6 +312,8 @@ function renderSummary(card, p) {
       <span class="pill ok">${f.words} كلمة</span></div>
     <div class="row gap wrap mt">
       <span class="pill">الوقت <b>${f.minutes}</b> دقيقة</span>
+      <span class="pill">مركّز <b>${f.focused != null ? f.focused : f.minutes}</b> دقيقة</span>
+      <span class="pill">ضايع <b>${f.idle != null ? f.idle : 0}</b> دقيقة</span>
       <span class="pill">الدقة <b>${f.accuracy}%</b></span>
       ${f.fastest ? `<span class="pill">أسرع كلمة <b dir="ltr">${esc(f.fastest.w)}</b> في ${(f.fastest.ms / 1000).toFixed(1)} ث</span>` : ''}
     </div>
@@ -350,10 +409,11 @@ function renderList() {
   card.innerHTML = `
     <div class="plan-head"><span class="plan-title">كل الكلمات <em>All words</em></span>
       <span class="pill">${all.length}</span></div>
+    ${ipaMap ? `<div class="row gap wrap mt"><span class="pill">النطق المكتوب متاح لـ <b>${all.filter((e) => ipaOf(e.en)).length}</b> من <b>${all.length}</b> كلمة</span></div>` : ''}
     <p class="muted">دوس على أي كلمة تشوف معناها وتسمع نطقها.</p>
     <input class="input mt" id="prSearch" placeholder="دوّر على كلمة أو معنى…" value="${esc(listQuery)}">
     <div class="pr-list mt" id="prRows">
-      ${rows.map((e) => `<button class="pr-row" data-w="${esc(e.id)}"><b dir="ltr">${esc(e.en)}</b><span>${esc(e.ar)}</span></button>`).join('') || '<div class="muted">مفيش كلمة مطابقة.</div>'}
+      ${rows.map((e) => `<button class="pr-row" data-w="${esc(e.id)}"><b dir="ltr">${esc(e.en)}</b>${ipaOf(e.en) ? `<i class="pr-ipa" dir="ltr">/${esc(ipaOf(e.en))}/</i>` : ''}<span>${esc(e.ar)}</span></button>`).join('') || '<div class="muted">مفيش كلمة مطابقة.</div>'}
     </div>
     <div class="pr-word-panel" id="prWordPanel" hidden></div>`;
   const search = $('prSearch');
@@ -374,7 +434,7 @@ function showWord(id) {
     <div class="pr-panel-in">
       <div class="row between wrap">
         <div>
-          <div class="pr-panel-en" dir="ltr">${esc(e.en)}</div>
+          <div class="pr-panel-en" dir="ltr">${esc(e.en)}${ipaOf(e.en) ? `<i class="pr-ipa" dir="ltr">/${esc(ipaOf(e.en))}/</i>` : ''}</div>
           <div class="pr-panel-ar">${esc(e.ar)}</div>
         </div>
         <div class="row gap">
@@ -398,4 +458,5 @@ function showWord(id) {
 
 export function initPractice() {
   renderPractice();
+  ensureIpa();
 }

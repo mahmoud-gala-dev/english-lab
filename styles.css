@@ -2194,3 +2194,5 @@ body.welcome-open{ overflow:hidden }
 .pr-panel-en{ font-family:Inter,sans-serif; font-size:1.2rem; font-weight:700 }
 .pr-panel-ar{ color:var(--ac) }
 .pr-top{ gap:10px }
+.pr-ipa{ font-family:Inter,sans-serif; font-style:normal; color:var(--mu); font-size:.86rem; direction:ltr; unicode-bidi:isolate }
+.pr-panel-en .pr-ipa{ margin-inline-start:8px; font-size:.95rem }
