@@ -235,6 +235,23 @@ textarea.input{resize:vertical}
 .b-ar{font-size:.92rem; overflow-wrap:anywhere}
 .b-old{color:var(--mu); text-decoration:line-through}
 .b-new{color:var(--ok); font-weight:600}
+/* the correct translation travels in its own badge, so it stands out from the old one */
+.b-arrow{color:var(--mu); margin:0 6px}
+.tr-badge{
+  display:inline-flex; align-items:center; gap:6px; max-width:100%;
+  padding:4px 10px; border-radius:999px; vertical-align:middle;
+  background:color-mix(in srgb, var(--ok) 16%, transparent);
+  border:1px solid color-mix(in srgb, var(--ok) 46%, var(--bd));
+  color:var(--tx);
+}
+.tr-badge svg{width:14px; height:14px; flex:none; fill:none; stroke:var(--ok); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+.tr-badge b{font-weight:700; font-size:.95rem; color:var(--tx)}
+.tr-badge em{font-style:normal; font-size:.68rem; color:var(--ok); opacity:.9; white-space:nowrap}
+.tr-badge.bad{background:color-mix(in srgb, var(--bad) 14%, transparent); border-color:color-mix(in srgb, var(--bad) 45%, var(--bd))}
+.tr-badge.bad svg{stroke:var(--bad)}
+.b-note.bad{color:var(--bad)}
+.bulk-row{animation:bulkRowIn .22s var(--ease) both}
+@keyframes bulkRowIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
 .b-note{font-size:.78rem; color:var(--mu)}
 .b-tag{font-size:.76rem; color:var(--warn)}
 .bulk-fail{font-size:.82rem; color:var(--mu)}

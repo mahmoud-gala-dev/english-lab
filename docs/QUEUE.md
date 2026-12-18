@@ -17,7 +17,7 @@ A later run resumes from this file.
 - [x] 3. Strong screen transition: slide + slight scale ~280ms ease-out, title bar cross-fade, sidebar highlight animates, `prefers-reduced-motion` → plain fade.
 - [x] 4. Right-click context menu on every surface (shell, title bar, dock, cards/rows, inputs), keyboard navigable, edge-aware, both modes.
 - [ ] 5. One shared on-screen keyboard with next-letter guidance in «محادثة» and «اكتب», physical key press highlights the on-screen key.
-- [ ] 6. «بنك المفردات»: select-all with indeterminate, translation word by word, a badge carrying the correct translation on each translated word.
+- [x] 6. «بنك المفردات»: select-all with indeterminate, translation word by word, a badge carrying the correct translation on each translated word.
 - [ ] 7. Redesign the «كلمات من شغلك» panel (and its siblings): wide textarea, footer counter + «حط مثال», real output block with counts, normal primary button, clear states, one accent, RTL, both modes.
 - [ ] 8. The eight improvements in the Arabic inventory report, in order, then re-rate the program out of 10 with before/after.
 

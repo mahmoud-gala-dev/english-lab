@@ -802,6 +802,11 @@ function renderBulkCount() {
     pageAll.indeterminate = picked > 0 && picked < bulkShownIds.length;
     pageAll.disabled = bulkShownIds.length === 0;
   }
+  const gbt = $('gridBulkTranslate');
+  if (gbt) {
+    gbt.disabled = n === 0;
+    gbt.textContent = n ? `ترجمة دفعية (${n})` : 'ترجمة دفعية';
+  }
 }
 
 function bulkProgress(info) {
@@ -832,13 +837,26 @@ function bulkRowHtml(row) {
   const a = row.after;
   const enChanged = !!a.en && a.en !== b.en;
   const arChanged = !!a.ar && a.ar !== b.ar;
+  /* the translation that is going to be written, carried in its own badge so the
+     right meaning stands out from the old one at a glance */
+  const badge = a.ar
+    ? `<span class="tr-badge${row.error ? ' bad' : ''}" title="الترجمة الصحيحة">
+         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg>
+         <b>${esc(a.ar)}</b>
+         <em>الترجمة الصحيحة</em>
+       </span>`
+    : '';
   return `
     <div class="bulk-row ${row.picked ? 'picked' : ''}" data-bid="${esc(row.id)}">
       <label class="pick"><input type="checkbox" data-bulk-pick="${esc(row.id)}" ${row.picked ? 'checked' : ''}></label>
       <div class="bulk-body">
         <div class="b-en">${enChanged ? `<span class="b-old">${esc(b.en)}</span> ← <span class="b-new">${esc(a.en)}</span>` : esc(b.en)}</div>
-        ${(arChanged || a.ar) ? `<div class="b-ar">${arChanged ? `<span class="b-old">${esc(b.ar || '—')}</span> ← <span class="b-new">${esc(a.ar)}</span>` : esc(a.ar)}</div>` : ''}
+        <div class="b-ar">
+          ${arChanged ? `<span class="b-old">${esc(b.ar || '—')}</span><span class="b-arrow" aria-hidden="true">←</span>` : ''}
+          ${badge}
+        </div>
         ${row.note ? `<div class="b-note">${esc(row.note)}</div>` : ''}
+        ${row.error ? `<div class="b-note bad">${esc(String(row.error.message || row.error))}</div>` : ''}
         ${row.edited ? '<div class="b-tag">✍ الكلمة دي معدّلة بإيدك — مش هتتغيّر غير لو علّمت عليها</div>' : ''}
       </div>
     </div>`;
@@ -856,7 +874,8 @@ function renderBulkPreview(meta = bulkMeta) {
   const same = bulkRows.filter((r) => !r.changed && !r.error);
   const failed = bulkRows.filter((r) => r.error);
   const pickedN = changed.filter((r) => r.picked).length;
-  const title = (bulkMeta.mode === 'correct' ? 'تصحيح دفعي' : 'ترجمة دفعية') + ' — معاينة قبل الحفظ';
+  const title = (bulkMeta.mode === 'correct' ? 'تصحيح دفعي' : 'ترجمة دفعية')
+    + ' — معاينة قبل الحفظ' + (bulkMeta.offline ? ' · من قاموس البرنامج (من غير مفتاح)' : '');
   const failList = failed.length
     ? `<details class="bulk-fail"><summary>${failed.length} عنصر فشلوا — التفاصيل</summary><ul>${failed.map((r) => `<li>${esc(r.before.en || r.id)} — ${esc(String((r.error && (r.error.message || r.error)) || ''))}</li>`).join('')}</ul></details>`
     : '';
@@ -896,6 +915,21 @@ function renderBulkPreview(meta = bulkMeta) {
   $('bulkCancel').addEventListener('click', () => { bulkRows = null; renderBulkPreview(); });
 }
 
+/* one item at a time, out of the app's own dictionary — the bulk run works
+   without a key instead of stopping at the door */
+async function offlineOne(item, mode) {
+  if (mode === 'correct') {
+    return { id: item.id, ok: false, error: 'التصحيح الدفعي محتاج مفتاح — الترجمة شغالة من غير مفتاح' };
+  }
+  try {
+    const { ar, engine } = await wordMeaning(item.en);
+    if (ar) return { id: item.id, ok: true, ar, note: engine === 'offline' ? 'من قاموس البرنامج' : 'ترجمة مجانية' };
+  } catch (e) { /* fall through */ }
+  return { id: item.id, ok: false, error: 'مفيش ترجمة محلية للكلمة دي — محتاج مفتاح' };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function startBulk(mode) {
   if (bulkRun.running) return;
   const picked = bulkSelected();
@@ -903,46 +937,64 @@ async function startBulk(mode) {
     toast('اختار كلمات الأول (العلامة جنب كل كلمة)', 'bad');
     return;
   }
-  if (!hasKey()) {
-    toast('الترجمة والتصحيح الدفعي محتاجين مفتاح من الإعدادات', 'bad');
-    showView('settings');
+  const keyed = hasKey();
+  if (!keyed && mode === 'correct') {
+    toast('التصحيح الدفعي محتاج مفتاح من الإعدادات — الترجمة الدفعية شغالة من غير مفتاح', 'bad');
     return;
   }
-  bulkRows = null;
+  /* the preview fills one word at a time, so he follows the run instead of
+     getting a wall of results at the end */
+  bulkRows = [];
   bulkUndo = null;
-  bulkMeta = { mode };
+  bulkMeta = { mode, offline: !keyed };
+  bulkRun.stop = false;
   renderBulkPreview();
   setBulkRunning(true);
-  bulkRun.stop = false;
+  $('bulkProgressText').textContent = keyed ? 'بجهّز الطلب…' : 'بترجم من قاموس البرنامج — من غير مفتاح';
   const items = picked.map((e) => ({ id: e.id, en: e.en, ar: e.ar, kind: e.kind }));
-  try {
-    const { results, stopped } = await runBulk(items, {
-      mode,
-      onProgress: bulkProgress,
-      shouldStop: () => bulkRun.stop,
-    });
-    bulkRows = results.map((r) => {
-      const e = store.state.bank.find((x) => x.id === r.id);
-      if (!e) return null;
-      if (!r.ok) {
-        return { id: r.id, before: { en: e.en, ar: e.ar }, after: { en: '', ar: '' }, changed: false, picked: false, edited: !!e.edited, error: r.error };
-      }
+
+  const pushRow = (r) => {
+    const e = store.state.bank.find((x) => x.id === r.id);
+    if (!e) return;
+    let row;
+    if (!r.ok) {
+      row = { id: r.id, before: { en: e.en, ar: e.ar }, after: { en: '', ar: '' }, changed: false, picked: false, edited: !!e.edited, error: r.error || 'فشلت' };
+    } else {
       const nextEn = mode === 'correct' ? (r.en || e.en) : e.en;
       const nextAr = r.ar || e.ar;
       const changed = nextEn !== e.en || nextAr !== e.ar;
-      return {
-        id: r.id,
-        before: { en: e.en, ar: e.ar },
-        after: { en: nextEn, ar: nextAr },
-        note: r.note || '',
-        changed,
-        edited: !!e.edited,
-        // a word he edited by hand stays unchecked until he ticks it himself
-        picked: changed && !e.edited,
-      };
-    }).filter(Boolean);
-    renderBulkPreview({ mode, stopped });
-    if (!bulkRows.some((r) => r.changed)) toast('مفيش تغييرات مقترحة');
+      row = { id: r.id, before: { en: e.en, ar: e.ar }, after: { en: nextEn, ar: nextAr }, note: r.note || '', changed, edited: !!e.edited, picked: changed && !e.edited };
+    }
+    bulkRows.push(row);
+    renderBulkPreview(bulkMeta);
+    const done = bulkRows.length;
+    $('bulkBar').style.width = Math.round((done / Math.max(1, items.length)) * 100) + '%';
+    const failed = bulkRows.filter((x) => x.error).length;
+    $('bulkProgressText').textContent = `${done} من ${items.length} اتجهزوا` + (failed ? ` · ${failed} محتاجين مفتاح` : '');
+  };
+
+  try {
+    if (keyed) {
+      const { results, stopped } = await runBulk(items, {
+        mode,
+        onProgress: bulkProgress,
+        shouldStop: () => bulkRun.stop,
+      });
+      for (const r of results) {
+        if (bulkRun.stop && bulkRows.length >= 1) break;
+        pushRow(r);
+        await sleep(90);
+      }
+      if (stopped) toast('وقفت — اللي اتجهز قبل الوقفة موجود تحت');
+    } else {
+      for (const item of items) {
+        if (bulkRun.stop) break;
+        pushRow(await offlineOne(item, mode));
+        await sleep(160);   /* one word at a time, so the run is followable */
+      }
+      if (bulkRun.stop) toast('وقفت — اللي اتجهز قبل الوقفة موجود تحت');
+    }
+    if (!bulkRows.some((r) => r.changed)) toast(keyed ? 'مفيش تغييرات مقترحة' : 'مفيش ترجمة جديدة من القاموس — جرّب مفتاح للترجمة الأدق');
   } catch (err) {
     toast(err.message || 'الطلب فشل', 'bad');
   } finally {
@@ -1014,6 +1066,13 @@ $('bankPickAll').addEventListener('change', () => {
   if ($('bankPickAll').checked) bulkShownIds.forEach((id) => bulkSel.add(id));
   else bulkShownIds.forEach((id) => bulkSel.delete(id));
   renderBank();
+});
+$('gridBulkTranslate').addEventListener('click', () => {
+  startBulk('translate');
+  setTimeout(() => {
+    const p = $('bulkPreview');
+    if (p && !p.hidden) p.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, 400);
 });
 $('bankPageSize').addEventListener('change', () => {
   const n = Number($('bankPageSize').value);

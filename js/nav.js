@@ -111,10 +111,10 @@ function applyGroup(view, group) {
     }
     el.hidden = false;
   });
-  // on a list page the bulk tools and the duplicates panel are noise: they
-  // live with import/export instead
+  // the bulk tools belong with the list they act on: he ticks words on «الكلمات»
+  // and translates them right there, and they also live with import/export
   if (view === 'bank') {
-    const toolsPage = !!(group && group.id === 'import');
+    const toolsPage = !!(group && (group.id === 'import' || group.id === 'words'));
     ['bulkCard', 'dupesCard'].forEach((id) => {
       const el = $(id);
       if (el) el.hidden = !toolsPage;
