@@ -49,6 +49,21 @@ export const GROUPS = {
       ],
     },
   ],
+  review: [
+    {
+      id: 'session', name: 'الجلسة', desc: 'اقعد ١٠ دقايق بس: الكلمة اللي تغلط فيها بترجع أقرب، واللي تعرفها بتبعد.',
+      cards: ['tenCard'],
+    },
+    {
+      id: 'flash', name: 'فلاش', desc: 'جولة سريعة على الكلمات المستحقة: تفتكر المعنى قبل ما تقلب الكارت.',
+      cards: ['czCard'],
+    },
+    {
+      id: 'setup', name: 'إعداد المراجعة', desc: 'اختار النوع والتصنيف قبل ما تبدأ، وشوف أرقامك ومستحقك النهاردة.',
+      cards: ['srsSetupCard'],
+    },
+  ],
+
   games: [
     { id: 'quick', name: 'ألعاب سريعة', desc: 'الذاكرة، التهجئة، وستين ثانية — جولات قصيرة.', cards: ['memCard', 'mlCard', 'rfCard'] },
     { id: 'challenge', name: 'تحديات', desc: 'إملاء، فيه غلطة، وسلسلة كلمات.', cards: ['dicCard', 'fteCard', 'wcCard'] },
