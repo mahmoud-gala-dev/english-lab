@@ -4142,5 +4142,237 @@
 [
 "incognito mode",
 "وضع التخفي"
+],
+[
+"web font subset",
+"مجموعة خط فرعية"
+],
+[
+"icon set license",
+"ترخيص الأيقونات"
+],
+[
+"image cdn",
+"شبكة صور"
+],
+[
+"responsive image",
+"صورة متجاوبة"
+],
+[
+"picture element",
+"عنصر الصورة"
+],
+[
+"figure caption text",
+"نص شرح الشكل"
+],
+[
+"video poster",
+"صورة الفيديو"
+],
+[
+"subtitle format",
+"صيغة الترجمة"
+],
+[
+"captions file",
+"ملف التسميات"
+],
+[
+"audio description",
+"وصف صوتي"
+],
+[
+"transcript file",
+"ملف النص"
+],
+[
+"podcast feed",
+"تغذية البودكاست"
+],
+[
+"episode page",
+"صفحة الحلقة"
+],
+[
+"show notes",
+"ملاحظات الحلقة"
+],
+[
+"newsletter template",
+"قالب النشرة"
+],
+[
+"broadcast list",
+"قائمة البث"
+],
+[
+"segment tag",
+"وسم الشريحة"
+],
+[
+"audience tag",
+"وسم الجمهور"
+],
+[
+"custom field",
+"حقل مخصص"
+],
+[
+"merge tag",
+"وسم الدمج"
+],
+[
+"bounce type",
+"نوع الارتداد"
+],
+[
+"unsubscribe reason",
+"سبب إلغاء الاشتراك"
+],
+[
+"preference link",
+"رابط التفضيلات"
+],
+[
+"double confirmation",
+"تأكيد مزدوج"
+],
+[
+"sender reputation",
+"سمعة المرسل"
+],
+[
+"domain warming",
+"تسخين النطاق"
+],
+[
+"spam complaint",
+"شكوى مزعج"
+],
+[
+"delivery report",
+"تقرير التسليم"
+],
+[
+"click map",
+"خريطة النقرات"
+],
+[
+"link tracking",
+"تتبع الروابط"
+],
+[
+"redirect domain",
+"نطاق التحويل"
+],
+[
+"tracking domain",
+"نطاق التتبع"
+],
+[
+"pixel placement",
+"موضع البكسل"
+],
+[
+"consent string",
+"نص الموافقة"
+],
+[
+"privacy policy page",
+"صفحة سياسة الخصوصية"
+],
+[
+"terms page",
+"صفحة الشروط"
+],
+[
+"cookie table",
+"جدول الكوكيز"
+],
+[
+"data request form",
+"نموذج طلب البيانات"
+],
+[
+"account export",
+"تصدير الحساب"
+],
+[
+"delete account link",
+"رابط حذف الحساب"
+],
+[
+"security page",
+"صفحة الأمان"
+],
+[
+"bug bounty",
+"مكافأة الثغرات"
+],
+[
+"responsible disclosure",
+"الإفصاح المسؤول"
+],
+[
+"status webhook",
+"ويب هوك الحالة"
+],
+[
+"incident banner",
+"لافتة الحادث"
+],
+[
+"service notice",
+"إشعار خدمة"
+],
+[
+"planned outage",
+"انقطاع مخطط"
+],
+[
+"degraded performance",
+"أداء منخفض"
+],
+[
+"latency region",
+"منطقة التأخير"
+],
+[
+"speed test",
+"اختبار السرعة"
+],
+[
+"web clip",
+"مقتطف ويب"
+],
+[
+"share preview",
+"معاينة المشاركة"
+],
+[
+"link card",
+"بطاقة الرابط"
+],
+[
+"embed frame",
+"إطار مضمّن"
+],
+[
+"site search",
+"بحث الموقع"
+],
+[
+"saved filter",
+"فلتر محفوظ"
+],
+[
+"view counter",
+"عداد المشاهدات"
+],
+[
+"reaction picker",
+"منتقي التفاعل"
 ]
 ]

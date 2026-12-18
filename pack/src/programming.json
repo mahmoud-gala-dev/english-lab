@@ -5934,5 +5934,309 @@
 [
 "dependency pin",
 "تثبيت الاعتمادية"
+],
+[
+"const declaration",
+"تعريف ثابت"
+],
+[
+"let binding",
+"ربط متغير"
+],
+[
+"arrow function",
+"دالة سهمية"
+],
+[
+"template tag",
+"وسم القالب"
+],
+[
+"proxy object",
+"كائن وسيط"
+],
+[
+"reflect api",
+"واجهة الانعكاس"
+],
+[
+"symbol key",
+"مفتاح رمزي"
+],
+[
+"weak map",
+"خريطة ضعيفة"
+],
+[
+"iterator protocol",
+"بروتوكول التكرار"
+],
+[
+"generator function",
+"دالة مولدة"
+],
+[
+"async generator",
+"مولد غير متزامن"
+],
+[
+"top level await",
+"انتظار أعلى المستوى"
+],
+[
+"module namespace",
+"نطاق الوحدة"
+],
+[
+"default export",
+"تصدير افتراضي"
+],
+[
+"named import",
+"استيراد مسمى"
+],
+[
+"re export",
+"إعادة تصدير"
+],
+[
+"decorator syntax",
+"صيغة المزخرف"
+],
+[
+"metadata field",
+"حقل البيانات الوصفية"
+],
+[
+"interface merge",
+"دمج الواجهات"
+],
+[
+"declaration file",
+"ملف التعريفات"
+],
+[
+"generic default",
+"افتراضي النوع العام"
+],
+[
+"conditional type",
+"نوع شرطي"
+],
+[
+"mapped type",
+"نوع مخطط"
+],
+[
+"literal type",
+"نوع حرفي"
+],
+[
+"tuple type",
+"نوع الصف"
+],
+[
+"never type",
+"نوع never"
+],
+[
+"assertion function",
+"دالة تأكيد"
+],
+[
+"type predicate",
+"محمول النوع"
+],
+[
+"satisfies operator",
+"معامل المطابقة"
+],
+[
+"optional property",
+"خاصية اختيارية"
+],
+[
+"readonly array",
+"مصفوفة للقراءة"
+],
+[
+"index signature",
+"توقيع الفهرس"
+],
+[
+"class field",
+"حقل الفئة"
+],
+[
+"private member",
+"عضو خاص"
+],
+[
+"static method",
+"دالة ثابتة"
+],
+[
+"abstract class",
+"فئة مجردة"
+],
+[
+"constructor param",
+"معامل الباني"
+],
+[
+"getter setter",
+"قارئ وكاتب"
+],
+[
+"method override",
+"تجاوز الدالة"
+],
+[
+"super call",
+"نداء الأعلى"
+],
+[
+"instance check",
+"فحص النسخة"
+],
+[
+"type assertion",
+"تأكيد النوع"
+],
+[
+"nullish coalescing",
+"دمج القيم الفارغة"
+],
+[
+"optional call",
+"نداء اختياري"
+],
+[
+"spread argument",
+"وسيط منشور"
+],
+[
+"rest destructure",
+"تفكيك تجميعي"
+],
+[
+"array method",
+"دالة المصفوفة"
+],
+[
+"map filter reduce",
+"خرائط وفلترة وتجميع"
+],
+[
+"sort comparator",
+"مقارن الترتيب"
+],
+[
+"find predicate",
+"محمول البحث"
+],
+[
+"deep clone",
+"نسخ عميق"
+],
+[
+"shallow copy",
+"نسخ سطحي"
+],
+[
+"structured clone",
+"نسخ منظم"
+],
+[
+"memory copy",
+"نسخ الذاكرة"
+],
+[
+"binary protocol",
+"بروتوكول ثنائي"
+],
+[
+"protobuf message",
+"رسالة protobuf"
+],
+[
+"avro schema",
+"مخطط Avro"
+],
+[
+"parquet file",
+"ملف parquet"
+],
+[
+"columnar store",
+"تخزين عمودي"
+],
+[
+"row store",
+"تخزين صفي"
+],
+[
+"stream processing",
+"معالجة متدفقة"
+],
+[
+"batch job",
+"مهمة دفعية"
+],
+[
+"scheduler cron",
+"مجدول المهام"
+],
+[
+"retry queue",
+"طابور إعادة المحاولة"
+],
+[
+"assert helper",
+"مساعد التحقق"
+],
+[
+"fixture loader",
+"محمل بيانات الاختبار"
+],
+[
+"snapshot file",
+"ملف اللقطة"
+],
+[
+"report artifact",
+"ناتج التقرير"
+],
+[
+"job matrix",
+"مصفوفة المهام"
+],
+[
+"build stage",
+"مرحلة البناء"
+],
+[
+"deploy stage",
+"مرحلة النشر"
+],
+[
+"test stage",
+"مرحلة الاختبار"
+],
+[
+"lint stage",
+"مرحلة التنسيق"
+],
+[
+"env matrix",
+"مصفوفة البيئات"
+],
+[
+"cache restore",
+"استعادة الكاش"
+],
+[
+"cache save",
+"حفظ الكاش"
 ]
 ]

@@ -3822,5 +3822,245 @@
 [
 "bimi record",
 "سجل BIMI"
+],
+[
+"account migration",
+"ترحيل الحساب"
+],
+[
+"site transfer",
+"نقل الموقع"
+],
+[
+"database transfer",
+"نقل القاعدة"
+],
+[
+"email migration",
+"ترحيل البريد"
+],
+[
+"dns handover",
+"تسليم DNS"
+],
+[
+"propagation check",
+"فحص الانتشار"
+],
+[
+"staging push",
+"دفع للتجربة"
+],
+[
+"production push",
+"دفع للإنتاج"
+],
+[
+"rollback point",
+"نقطة التراجع"
+],
+[
+"release checklist",
+"قائمة الإصدار"
+],
+[
+"deploy key",
+"مفتاح النشر"
+],
+[
+"build secret",
+"سر البناء"
+],
+[
+"env file",
+"ملف البيئة"
+],
+[
+"runtime version",
+"إصدار وقت التشغيل"
+],
+[
+"startup command",
+"أمر البدء"
+],
+[
+"worker process type",
+"نوع عملية العامل"
+],
+[
+"queue worker",
+"عامل الطابور"
+],
+[
+"scheduler service",
+"خدمة المجدول"
+],
+[
+"cron expression",
+"تعبير المهام"
+],
+[
+"job failure alert",
+"تنبيه فشل المهمة"
+],
+[
+"log stream",
+"بث السجلات"
+],
+[
+"error digest",
+"ملخص الأخطاء"
+],
+[
+"trace id",
+"معرف التتبع"
+],
+[
+"request id",
+"معرف الطلب"
+],
+[
+"uptime check",
+"فحص التشغيل"
+],
+[
+"downtime log",
+"سجل التوقف"
+],
+[
+"status incident",
+"حادث حالة"
+],
+[
+"resolution note",
+"ملاحظة الحل"
+],
+[
+"capacity alert",
+"تنبيه السعة"
+],
+[
+"scaling trigger",
+"مُشغل التوسع"
+],
+[
+"instance count",
+"عدد النسخ"
+],
+[
+"health threshold",
+"حد الحالة"
+],
+[
+"failover node",
+"عقدة التبديل"
+],
+[
+"standby replica",
+"نسخة احتياطية جاهزة"
+],
+[
+"backup verify",
+"التحقق من النسخة"
+],
+[
+"restore point target",
+"هدف نقطة الاستعادة"
+],
+[
+"snapshot cost",
+"تكلفة اللقطات"
+],
+[
+"storage class",
+"فئة التخزين"
+],
+[
+"cold storage",
+"تخزين بارد"
+],
+[
+"archive tier",
+"طبقة الأرشيف"
+],
+[
+"retention rule",
+"قاعدة الاحتفاظ"
+],
+[
+"lifecycle policy",
+"سياسة دورة الحياة"
+],
+[
+"access log analysis",
+"تحليل سجل الوصول"
+],
+[
+"traffic pattern",
+"نمط الزيارات"
+],
+[
+"bot traffic share",
+"حصة الزيارات الآلية"
+],
+[
+"cache hit report",
+"تقرير إصابة الكاش"
+],
+[
+"bandwidth cap alert",
+"تنبيه سقف النطاق"
+],
+[
+"abuse report host",
+"إبلاغ إساءة"
+],
+[
+"terms of service host",
+"شروط خدمة الاستضافة"
+],
+[
+"refund policy",
+"سياسة الاسترداد"
+],
+[
+"panel user",
+"مستخدم اللوحة"
+],
+[
+"panel role",
+"دور اللوحة"
+],
+[
+"account note",
+"ملاحظة الحساب"
+],
+[
+"support pin",
+"رمز الدعم"
+],
+[
+"service id",
+"معرف الخدمة"
+],
+[
+"plan code",
+"كود الخطة"
+],
+[
+"renewal date",
+"تاريخ التجديد"
+],
+[
+"grace window",
+"نافذة السماح"
+],
+[
+"suspend reason",
+"سبب الإيقاف"
+],
+[
+"reactivate request",
+"طلب إعادة التنشيط"
 ]
 ]

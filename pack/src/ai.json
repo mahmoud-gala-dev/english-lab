@@ -3650,5 +3650,301 @@
 [
 "output watermark",
 "علامة المخرجات"
+],
+[
+"prompt playground",
+"ملعب الأوامر"
+],
+[
+"model playground",
+"ملعب الموديل"
+],
+[
+"sample run",
+"جولة تجريبية"
+],
+[
+"output diff",
+"فرق المخرجات"
+],
+[
+"variant test",
+"اختبار النسخة"
+],
+[
+"win rate",
+"نسبة الفوز"
+],
+[
+"judge agreement",
+"اتفاق الحكام"
+],
+[
+"rubric score",
+"درجة المعيار"
+],
+[
+"human rating",
+"تقييم بشري"
+],
+[
+"auto rating",
+"تقييم آلي"
+],
+[
+"gold answer",
+"الإجابة الذهبية"
+],
+[
+"reference answer",
+"إجابة مرجعية"
+],
+[
+"answer coverage",
+"تغطية الإجابة"
+],
+[
+"missing fact",
+"معلومة ناقصة"
+],
+[
+"extra claim",
+"ادعاء زائد"
+],
+[
+"tone match",
+"مطابقة النبرة"
+],
+[
+"format compliance",
+"التزام التنسيق"
+],
+[
+"length check",
+"فحص الطول"
+],
+[
+"language check",
+"فحص اللغة"
+],
+[
+"spelling check",
+"فحص الإملاء"
+],
+[
+"transliteration",
+"النقل الحرفي"
+],
+[
+"dialect handling",
+"معالجة اللهجة"
+],
+[
+"code switching",
+"التبديل اللغوي"
+],
+[
+"bidi text",
+"النص ثنائي الاتجاه"
+],
+[
+"number formatting",
+"تنسيق الأرقام"
+],
+[
+"date normalization",
+"توحيد التاريخ"
+],
+[
+"unit conversion",
+"تحويل الوحدات"
+],
+[
+"currency conversion",
+"تحويل العملة"
+],
+[
+"table extraction",
+"استخراج الجداول"
+],
+[
+"figure captioning",
+"وصف الأشكال"
+],
+[
+"chart reading",
+"قراءة الرسوم"
+],
+[
+"form parsing",
+"تحليل النماذج"
+],
+[
+"invoice parsing",
+"تحليل الفواتير"
+],
+[
+"receipt parsing",
+"تحليل الإيصالات"
+],
+[
+"id verification",
+"التحقق من الهوية"
+],
+[
+"document classification",
+"تصنيف المستندات"
+],
+[
+"email triage",
+"فرز البريد"
+],
+[
+"ticket routing",
+"توجيه التذاكر"
+],
+[
+"chatbot flow",
+"مسار روبوت المحادثة"
+],
+[
+"fallback intent",
+"نية بديلة"
+],
+[
+"handoff to agent",
+"تسليم لموظف"
+],
+[
+"queue priority",
+"أولوية الطابور"
+],
+[
+"sla timer",
+"مؤقت الاتفاقية"
+],
+[
+"satisfaction score",
+"درجة الرضا"
+],
+[
+"deflection rate",
+"نسبة الحل الذاتي"
+],
+[
+"resolution time",
+"زمن الحل"
+],
+[
+"first contact fix",
+"حل من أول تواصل"
+],
+[
+"reopen rate",
+"نسبة إعادة الفتح"
+],
+[
+"summary card",
+"بطاقة الملخص"
+],
+[
+"key quote",
+"اقتباس أساسي"
+],
+[
+"topic cluster",
+"عنقود الموضوعات"
+],
+[
+"sentiment trend",
+"اتجاه المشاعر"
+],
+[
+"escalation note",
+"ملاحظة التصعيد"
+],
+[
+"policy citation",
+"استشهاد بالسياسة"
+],
+[
+"risk flag",
+"علامة خطر"
+],
+[
+"compliance check",
+"فحص الامتثال"
+],
+[
+"data mapping",
+"ربط البيانات"
+],
+[
+"schema alignment",
+"محاذاة المخطط"
+],
+[
+"field extraction",
+"استخراج الحقول"
+],
+[
+"confidence band",
+"نطاق الثقة"
+],
+[
+"manual override",
+"تجاوز يدوي"
+],
+[
+"audit note",
+"ملاحظة تدقيق"
+],
+[
+"prompt score",
+"درجة الأمر"
+],
+[
+"answer draft",
+"مسودة الإجابة"
+],
+[
+"model note",
+"ملاحظة الموديل"
+],
+[
+"output variant",
+"نسخة المخرجات"
+],
+[
+"sample size eval",
+"حجم عينة التقييم"
+],
+[
+"error tag",
+"وسم الخطأ"
+],
+[
+"fix queue",
+"طابور الإصلاح"
+],
+[
+"review queue",
+"طابور المراجعة"
+],
+[
+"quality bar",
+"معيار الجودة"
+],
+[
+"ship decision",
+"قرار الإطلاق"
+],
+[
+"risk note",
+"ملاحظة المخاطر"
+],
+[
+"audit trail ai",
+"مسار تدقيق الذكاء"
 ]
 ]

@@ -4302,5 +4302,253 @@
 [
 "floor box",
 "علبة أرضية"
+],
+[
+"case fan hub",
+"موزع مراوح"
+],
+[
+"fan header",
+"منفذ المروحة"
+],
+[
+"rgb controller",
+"متحكم الإضاءة"
+],
+[
+"psu cable",
+"كابل التغذية"
+],
+[
+"modular psu",
+"مزود طاقة معياري"
+],
+[
+"eps connector",
+"موصل EPS"
+],
+[
+"pcie slot",
+"فتحة PCIe"
+],
+[
+"m2 screw",
+"مسمار M.2"
+],
+[
+"io shield",
+"لوح المنافذ"
+],
+[
+"front panel header",
+"منفذ اللوحة الأمامية"
+],
+[
+"cmos battery",
+"بطارية CMOS"
+],
+[
+"bios chip",
+"شريحة BIOS"
+],
+[
+"uefi firmware",
+"برنامج UEFI"
+],
+[
+"boot order",
+"ترتيب الإقلاع"
+],
+[
+"secure boot",
+"الإقلاع الآمن"
+],
+[
+"tpm module",
+"وحدة TPM"
+],
+[
+"gpu riser",
+"كابل رافع للكرت"
+],
+[
+"sli bridge",
+"جسر SLI"
+],
+[
+"vram size",
+"حجم ذاكرة الكرت"
+],
+[
+"cooler mount",
+"حامل المبرد"
+],
+[
+"thermal probe",
+"مسبار حراري"
+],
+[
+"fan filter",
+"فلتر المروحة"
+],
+[
+"airflow path",
+"مسار الهواء"
+],
+[
+"positive pressure",
+"ضغط موجب"
+],
+[
+"cable comb",
+"منظم كابلات"
+],
+[
+"grommet hole",
+"فتحة تمرير"
+],
+[
+"standoff screw",
+"مسمار رفع"
+],
+[
+"drive cage",
+"قفص الأقراص"
+],
+[
+"sata cable",
+"كابل SATA"
+],
+[
+"molex adapter",
+"محول موليكس"
+],
+[
+"power splitter",
+"مقسم طاقة"
+],
+[
+"surge strip",
+"مشترك حماية"
+],
+[
+"smart relay",
+"مرحل ذكي"
+],
+[
+"timer switch",
+"مفتاح مؤقت"
+],
+[
+"motion light",
+"إضاءة حركة"
+],
+[
+"door bell chime",
+"جرس الباب"
+],
+[
+"camera mount",
+"حامل الكاميرا"
+],
+[
+"sd card class",
+"فئة كرت الذاكرة"
+],
+[
+"usb speed rating",
+"تصنيف سرعة USB"
+],
+[
+"thunderbolt version",
+"إصدار ثاندربولت"
+],
+[
+"dock display output",
+"مخرج شاشة القاعدة"
+],
+[
+"kvm cable",
+"كابل KVM"
+],
+[
+"label tape",
+"شريط الملصقات"
+],
+[
+"velcro strap",
+"شريط فيلكرو"
+],
+[
+"tool pouch",
+"حقيبة أدوات صغيرة"
+],
+[
+"crimping die",
+"قالب الكبس"
+],
+[
+"wire stripper",
+"قشارة أسلاك"
+],
+[
+"cable lubricant",
+"مزلق الكابلات"
+],
+[
+"fish tape",
+"شريط سحب الأسلاك"
+],
+[
+"stud finder",
+"كاشف العوارض"
+],
+[
+"laser level",
+"ميزان ليزر"
+],
+[
+"measuring tape",
+"شريط قياس"
+],
+[
+"cable spool",
+"بكرة كابل"
+],
+[
+"wall plate screw",
+"مسمار لوح الحائط"
+],
+[
+"rack shelf",
+"رف داخلي"
+],
+[
+"rack blank",
+"لوح رف فارغ"
+],
+[
+"psu tester",
+"فاحص مزود الطاقة"
+],
+[
+"fan splitter",
+"مقسم المراوح"
+],
+[
+"usb extension",
+"وصلة USB"
+],
+[
+"hdmi adapter",
+"محول HDMI"
+],
+[
+"audio adapter",
+"محول صوت"
+],
+[
+"network tap",
+"منفذ مراقبة الشبكة"
 ]
 ]
