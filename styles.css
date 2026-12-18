@@ -1861,3 +1861,38 @@ body.welcome-open{ overflow:hidden }
   .ml-slots{ gap:6px }
   .ml-cell{ min-width:1.8em; height:2.3em; font-size:1.2rem; border-radius:8px }
 }
+
+/* ---------- chat: the composer and the typing help are one unit ---------- */
+.chat-help{
+  border:1px solid var(--bd); border-bottom:0;
+  border-top-left-radius:14px; border-top-right-radius:14px;
+  background:color-mix(in srgb, var(--card2) 70%, transparent);
+  padding:10px 12px 8px; margin-top:8px;
+}
+.chat-help-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px }
+.chat-help-k{ font-size:.8rem; color:var(--mu) }
+.chat-target{
+  font-family:Inter,Tajawal,sans-serif; font-size:1rem; line-height:1.9; color:var(--mu);
+  direction:ltr; text-align:left; word-spacing:.12em;
+}
+.ct-word{ padding:0 1px }
+.ct-word.done{ color:var(--tx); opacity:.55 }
+.ct-word.now{ color:var(--tx); font-weight:700; background:color-mix(in srgb, var(--ac) 16%, transparent); border-radius:6px }
+.chat-word{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:6px; direction:ltr }
+.cw-cell{
+  display:inline-grid; place-items:center; min-width:1.5em; height:1.9em; padding:0 .28em;
+  font-family:Inter,Tajawal,sans-serif; font-size:1rem; font-weight:700; border-radius:7px;
+  border:1px solid var(--bd); background:color-mix(in srgb, var(--card) 80%, transparent);
+}
+.cw-cell.slot{ border-style:dashed; border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)); background:color-mix(in srgb, var(--ac) 8%, transparent) }
+.cw-cell.ok{ border-color:#2f9e6b; background:#2f9e6b22; color:#8ef0c0 }
+.cw-cell.bad{ border-color:#e0575b; background:#e0575b22; color:#ffb0b2 }
+.cw-left{ font-size:.78rem; color:var(--mu); margin-inline-start:6px }
+.cw-done{ font-size:.85rem; color:#7ee2b0 }
+/* the composer sits flush under the help panel */
+.chat-compose .input{ border-top-left-radius:0; border-top-right-radius:0 }
+@media (max-width:700px){
+  .chat-help{ padding:8px 10px 6px }
+  .chat-target{ font-size:.95rem }
+  .cw-cell{ min-width:1.35em; height:1.7em; font-size:.95rem }
+}

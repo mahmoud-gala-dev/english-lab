@@ -6,6 +6,8 @@
 import { store, addToBank, esc, toast, speak, recordResult, recordMistake } from './core.js';
 import { chatText, hasKey, currentConfig, providerLabel, aiErrorReport } from './ai.js';
 import { award } from './game.js';
+import { setNext } from './keyboard.js';
+import * as keysound from './keysound.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -66,6 +68,14 @@ export function renderChatbot() {
           <span class="muted">كل رد بيجيلك بالإنجليزي وتحته معناه بالعربي، ومعاه أهم الكلمات ومعانيها. وانت بترد بالإنجليزي، وبنجيب معنى اللي كتبته كمان.</span>
         </div>
       </div>
+      <div class="chat-help" id="cbHelp" hidden>
+        <div class="chat-help-top">
+          <span class="chat-help-k">الجملة اللي بنساعدك تكتبها</span>
+          <button class="btn sm" id="cbHelpToggle">اكتب براحتي</button>
+        </div>
+        <div class="chat-target" id="cbTarget" dir="ltr"></div>
+        <div class="chat-word" id="cbWord" dir="ltr"></div>
+      </div>
       <div class="chat-compose">
         <input id="cbInput" dir="ltr" data-kb="on" placeholder="اكتب ردك بالإنجليزي…" autocomplete="off" spellcheck="false">
         <button class="btn primary" id="cbSend">ابعت</button>
@@ -82,8 +92,107 @@ export function renderChatbot() {
   const input = $('cbInput');
   const end = $('cbEnd');
   if (send) send.onclick = sendConvo;
-  if (input) input.onkeydown = (e) => { if (e.key === 'Enter') sendConvo(); };
+  if (input) {
+    input.onkeydown = (e) => { if (e.key === 'Enter') sendConvo(); };
+    input.oninput = () => { paintHelp(); noteKeySound(); };
+    input.onblur = () => setNext(null);
+  }
+  const tog = $('cbHelpToggle');
+  if (tog) tog.onclick = () => {
+    chatHelp.free = !chatHelp.free;
+    tog.textContent = chatHelp.free ? 'ساعدني في الكتابة' : 'اكتب براحتي';
+    paintHelp();
+  };
   if (end) end.onclick = endConvo;
+}
+
+
+/* ---------------- typing help: the next letter, and where he stands ---------------- */
+const chatHelp = { target: '', free: false };
+
+/** The sentence he is being helped to write: the partner's last English line. */
+export function setChatTarget(text) {
+  lastTyped = '';
+  chatHelp.target = String(text || '').replace(/\s+/g, ' ').trim();
+  chatHelp.free = false;
+  const tog = $('cbHelpToggle');
+  if (tog) tog.textContent = 'اكتب براحتي';
+  paintHelp();
+}
+
+const isLetter = (c) => /[a-z]/i.test(c);
+
+/* a right letter gets a small rising pair, a wrong one a low buzz — never on a delete */
+let lastTyped = '';
+function noteKeySound() {
+  const input = $('cbInput');
+  if (!input || chatHelp.free || !chatHelp.target) return;
+  const typed = input.value;
+  if (typed.length <= lastTyped.length) { lastTyped = typed; return; }
+  const added = typed[typed.length - 1];
+  lastTyped = typed;
+  if (!isLetter(added)) return;
+  const tw = chatHelp.target.split(' ');
+  const wordIdx = Math.min(typed.split(' ').length - 1, tw.length - 1);
+  const targetWord = tw[wordIdx] || '';
+  const pos = typed.split(' ').pop().length - 1;
+  if (pos < 0 || pos >= targetWord.length) return;
+  if (added.toLowerCase() === targetWord[pos].toLowerCase()) keysound.right();
+  else keysound.wrong();
+}
+
+function paintHelp() {
+  const host = $('cbHelp');
+  const input = $('cbInput');
+  if (!host || !input) return;
+  const target = chatHelp.target;
+  if (!target || chatHelp.free) {
+    host.hidden = true;
+    setNext(null);
+    return;
+  }
+  host.hidden = false;
+  const typed = input.value;
+  const tw = target.split(' ');
+  const meWords = typed.split(' ');
+  const wordIdx = Math.min(meWords.length - 1, tw.length - 1);
+  const meWord = typed.endsWith(' ') ? '' : (meWords[meWords.length - 1] || '');
+  const targetWord = tw[wordIdx] || '';
+
+  // the full sentence: words already written, the word in progress, the rest
+  const tEl = $('cbTarget');
+  if (tEl) {
+    tEl.innerHTML = tw.map((w, i) => {
+      const cls = i < wordIdx ? 'done' : (i === wordIdx ? 'now' : '');
+      return `<span class="ct-word ${cls}">${esc(w)}</span>`;
+    }).join(' ');
+  }
+
+  // the word in progress, spelled out: typed letters coloured, the rest as slots
+  const wEl = $('cbWord');
+  let nextCh = null;
+  if (wEl) {
+    if (!targetWord) {
+      wEl.innerHTML = '<span class="cw-done">كتبت الجملة كلها — ابعت لما تحب</span>';
+    } else {
+      const letters = [...targetWord];
+      wEl.innerHTML = letters.map((ch, i) => {
+        const mine = meWord[i];
+        if (mine == null) {
+          if (nextCh == null && isLetter(ch)) nextCh = ch;
+          return `<span class="cw-cell slot">${isLetter(ch) ? '' : esc(ch)}</span>`;
+        }
+        const ok = mine.toLowerCase() === ch.toLowerCase();
+        return `<span class="cw-cell ${ok ? 'ok' : 'bad'}">${esc(mine)}</span>`;
+      }).join('');
+      const left = letters.length - meWord.length;
+      if (left > 0) wEl.insertAdjacentHTML('beforeend', `<span class="cw-left">فاضل ${left} حرف</span>`);
+    }
+  }
+  // the hotspot follows the word he is on, and never fights him: a divergence just
+  // drops the hint instead of blocking or marking the message
+  const diverged = meWord.length > 0 && !targetWord.toLowerCase().startsWith(meWord.toLowerCase());
+  setNext(diverged ? null : nextCh);
 }
 
 /* ---------------- the conversation ---------------- */
@@ -290,6 +399,7 @@ async function sendConvo() {
     const text0 = inp0.value.trim();
     if (!text0) return;
     inp0.value = '';
+    setNext(null);
     convo.turns.push({ role: 'me', text: text0, ar: '' });
     pushMe({ role: 'me', text: text0, ar: '' });
     convo.busy = true;
@@ -306,6 +416,7 @@ async function sendConvo() {
   const text = inp.value.trim();
   if (!text) return;
   inp.value = '';
+  setNext(null);
   $('cbFb').innerHTML = '';
   const meTurn = { role: 'me', text, ar: '' };
   convo.turns.push(meTurn);
@@ -345,6 +456,7 @@ function addAITurn(parsed, meTurn) {
     recordMistake({ correct: corr.fixed, given: corr.original || meTurn.text, prompt: convo.topic.label, source: 'chat' });
   }
   pushAI(turn, fixHtml);
+  setChatTarget(turn.text);
 }
 
 /* ---------------- the bubbles ---------------- */

@@ -2,6 +2,7 @@
 // It writes into whatever text field has focus, so it works everywhere in the app:
 // the letter-by-letter trainer, the typing screen, cloze, short answers, the level test.
 import { store, toast } from './core.js';
+import * as keysound from './keysound.js';
 
 const ROWS = [
   ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
@@ -58,6 +59,7 @@ function build() {
     if (!btn) return;
     e.preventDefault();
     const k = btn.dataset.key;
+    keysound.click();
     if (btn.dataset.kb === 'hide') { hide(); return; }
     if (btn.dataset.kb === 'shift') { shift = !shift; paintShift(); return; }
     if (btn.dataset.kb === 'back') { typeKey('back'); return; }
@@ -200,9 +202,9 @@ export function initKeyboard() {
     if (e.key === 'Escape') { hide(); return; }
     const el = document.activeElement;
     if (!isText(el) || el.dataset.kb === 'off') return;
-    if (e.key.length === 1) { flash(e.key); if (nextChar && e.key.toLowerCase() === nextChar.toLowerCase()) setNext(null); }
-    else if (e.key === 'Backspace') flashKey('back');
-    else if (e.key === ' ') flash(' ');
+    if (e.key.length === 1) { keysound.click(); flash(e.key); if (nextChar && e.key.toLowerCase() === nextChar.toLowerCase()) setNext(null); }
+    else if (e.key === 'Backspace') { keysound.click(); flashKey('back'); }
+    else if (e.key === ' ') { keysound.click(); flash(' '); }
   });
 }
 
