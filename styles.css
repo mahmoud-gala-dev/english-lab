@@ -2196,3 +2196,13 @@ body.welcome-open{ overflow:hidden }
 .pr-top{ gap:10px }
 .pr-ipa{ font-family:Inter,sans-serif; font-style:normal; color:var(--mu); font-size:.86rem; direction:ltr; unicode-bidi:isolate }
 .pr-panel-en .pr-ipa{ margin-inline-start:8px; font-size:.95rem }
+
+/* the word in a session: hidden on demand, letters light up as he types */
+.pr-wordline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.pr-target{ font-family:Inter,sans-serif; font-size:1.5rem; letter-spacing:.06em; display:flex; gap:2px; padding:8px 12px; border-radius:12px; background:color-mix(in srgb, var(--ac) 8%, var(--card)); border:1px solid var(--bd) }
+.pr-ch{ padding:0 2px; color:var(--tx) }
+.pr-ch.done{ color:#34d399 }
+.pr-ch.miss{ color:#f87171 }
+.pr-ch.next{ background:var(--ac); color:#fff; border-radius:6px; box-shadow:0 0 0 3px color-mix(in srgb, var(--ac) 30%, transparent) }
+.pr-ch.space{ min-width:10px }
+.pr-mask{ letter-spacing:.3em; color:var(--mu) }

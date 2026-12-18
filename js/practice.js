@@ -3,6 +3,7 @@
 // he finishes leaves the queue for good (unless he asks for it back). The clock, the
 // target and the finished words all survive a reload, and a word can never be counted twice.
 import { store, esc, toast, speak } from './core.js';
+import { guide as guideKeyboard } from './keyboard.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -48,7 +49,7 @@ const DEFAULT = {
   target: 10, minutes: 0, queue: [], done: [], skipped: [],
   startedAt: 0, pausedAt: 0, pausedTotal: 0,
   ok: 0, miss: 0, fastest: null, finished: null, active: false,
-  activeMs: 0, lastKeyAt: 0, lastTick: 0,
+  activeMs: 0, lastKeyAt: 0, lastTick: 0, hidden: false,
 };
 
 function st() {
@@ -207,9 +208,14 @@ function renderSession(card, p) {
     <div class="bulk-bar mt"><i id="prBar" style="width:${pct}%"></i></div>
     <div class="pr-card mt">
       <div class="pr-ar" dir="rtl">${esc(cur.ar)}</div>
-      <div class="pr-meta">${cur.category ? `<span class="pill">${esc(cur.category)}</span>` : ''}<span class="pill">${esc(String(cur.en).length)} حرف</span></div>
+      <div class="pr-meta">${cur.category ? `<span class="pill">${esc(cur.category)}</span>` : ''}<span class="pill">${esc(String(cur.en).length)} حرف</span>${ipaOf(cur.en) ? `<span class="pill"><span class="pr-ipa" dir="ltr">/${esc(ipaOf(cur.en))}/</span></span>` : ''}</div>
+      <div class="pr-wordline mt">
+        <div class="pr-target" dir="ltr" id="prChars">${p.hidden ? '<span class="pr-mask">•••</span>' : charSpans(cur.en, '')}</div>
+        <button class="btn sm" id="prToggle" title="اخفي الكلمة عشان تحفظها">${p.hidden ? '👁 أظهر الكلمة' : '🙈 اخفي الكلمة'}</button>
+        <button class="btn sm" id="prHear" title="اسمع الكلمة">🔊</button>
+      </div>
       <div class="row gap wrap mt">
-        <input class="input grow" id="prInput" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة بالإنجليزي…">
+        <input class="input grow" id="prInput" data-kb="on" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة بالإنجليزي…">
         <button class="btn primary" id="prCheck">تحقّق</button>
         <button class="btn sm" id="prSkip">عدّيها</button>
       </div>
@@ -226,7 +232,17 @@ function renderSession(card, p) {
   const input = $('prInput');
   input.focus();
   input.onkeydown = (ev) => { const pp = st(); pp.lastKeyAt = Date.now(); if (ev.key === 'Enter') check(); };
-  input.oninput = () => { const pp = st(); pp.lastKeyAt = Date.now(); };
+  input.oninput = () => {
+    const pp = st(); pp.lastKeyAt = Date.now();
+    paintChars(input.value);
+    guideKeyboard(input, cur.en);
+  };
+  input.onfocus = () => guideKeyboard(input, cur.en);
+  guideKeyboard(input, cur.en);
+  const tg = $('prToggle');
+  if (tg) tg.onclick = () => { const pp = st(); pp.hidden = !pp.hidden; save(); renderPractice(); const i2 = $('prInput'); if (i2) i2.focus(); };
+  const hear = $('prHear');
+  if (hear) hear.onclick = () => speak(cur.en);
   $('prCheck').onclick = check;
   $('prSkip').onclick = () => { const q = st().queue; q.push(q.shift()); save(); renderPractice(); };
   $('prPause').onclick = () => {
@@ -247,6 +263,24 @@ function renderSession(card, p) {
       save(); renderPractice();
     };
   });
+}
+
+
+/** The word as letters: typed ones go green, the next one is the hotspot. */
+function charSpans(word, typed) {
+  const t = String(typed || '').toLowerCase();
+  return String(word || '').split('').map((c, i) => {
+    const cls = i < t.length ? (t[i] === c.toLowerCase() ? 'done' : 'miss') : (i === t.length ? 'next' : '');
+    return `<span class="pr-ch ${cls}${c === ' ' ? ' space' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`;
+  }).join('');
+}
+
+function paintChars(typed) {
+  const host = $('prChars');
+  const p = st();
+  const cur = byId(p.queue[0]);
+  if (!host || !cur || p.hidden) return;
+  host.innerHTML = charSpans(cur.en, typed);
 }
 
 function norm(s) {
