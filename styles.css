@@ -1509,3 +1509,58 @@ body.kb-open{padding-bottom:250px}
 }
 @keyframes kbNext{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb, var(--ac) 40%, transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb, var(--ac) 12%, transparent)}}
 @media (prefers-reduced-motion: reduce){ .kb-key.next{animation:none} }
+
+/* ================= «كلمات من شغلك»: one panel, real hierarchy ================= */
+.wfp{display:flex; flex-direction:column; gap:16px}
+.wfp-head{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap}
+.wfp-title{font-family:Cairo,sans-serif; font-size:1.15rem; margin:0; letter-spacing:-.2px}
+.wfp-title em{font-family:Inter,sans-serif; font-style:normal; font-size:.78rem; color:var(--mu); margin-inline-start:8px}
+.wfp-sub{margin:6px 0 0; color:var(--mu); font-size:.9rem; line-height:1.8; max-width:70ch}
+.wfp-status{
+  margin-inline-start:auto; display:inline-flex; align-items:center; gap:7px; flex:none;
+  font-size:.8rem; padding:6px 12px; border-radius:999px;
+  background:var(--card2); border:1px solid var(--bd); color:var(--mu);
+}
+.wfp-dot{width:8px; height:8px; border-radius:50%; background:var(--mu); flex:none}
+.wfp-status.ok{color:var(--tx); border-color:color-mix(in srgb, var(--ok) 45%, var(--bd))}
+.wfp-status.ok .wfp-dot{background:var(--ok); box-shadow:0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent)}
+.wfp-status.off{color:var(--mu)}
+
+.wfp-field{
+  border:1px solid var(--bd); border-radius:16px; background:var(--card2);
+  transition:border-color .16s var(--ease), box-shadow .16s var(--ease);
+  overflow:hidden;
+}
+.wfp-field.focus{border-color:var(--ac); box-shadow:0 0 0 3px color-mix(in srgb, var(--ac) 22%, transparent)}
+.wfp-field textarea{
+  display:block; width:100%; min-height:220px; resize:vertical; border:0; outline:none;
+  background:transparent; color:var(--tx); padding:16px 18px; font-size:.95rem; line-height:1.8;
+  font-family:Inter,system-ui,sans-serif;
+}
+.wfp-field textarea::placeholder{color:color-mix(in srgb, var(--mu) 85%, transparent)}
+.wfp-foot{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  padding:10px 14px; border-top:1px solid var(--bd);
+  background:color-mix(in srgb, var(--card) 60%, transparent);
+}
+.wfp-count{font-size:.8rem; color:var(--mu); font-variant-numeric:tabular-nums}
+.wfp-new{font-size:.8rem; color:var(--ac)}
+.wfp-foot .btn{margin-inline-start:auto}
+
+.wfp-out{border:1px solid var(--bd); border-radius:16px; padding:14px 16px; background:var(--card)}
+.wfp-out-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px}
+.wfp-out-head b{font-size:.95rem}
+.wfp-out-counts{font-size:.8rem; color:var(--mu); font-variant-numeric:tabular-nums}
+.wfp-out-body{margin:0; color:var(--mu); font-size:.9rem; line-height:1.9}
+
+.wfp-actions{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.wfp-actions .btn{min-width:180px}
+.wfp-note{font-size:.84rem; color:var(--mu)}
+.wfp[data-state="working"] .wfp-out{border-color:color-mix(in srgb, var(--ac) 45%, var(--bd))}
+.wfp[data-state="working"] .wfp-note{color:var(--ac)}
+.wfp[data-state="error"] .wfp-out{border-color:color-mix(in srgb, var(--bad) 50%, var(--bd))}
+.wfp[data-state="error"] .wfp-note{color:var(--bad)}
+@media (max-width:640px){
+  .wfp-field textarea{min-height:170px}
+  .wfp-actions .btn{width:100%}
+}

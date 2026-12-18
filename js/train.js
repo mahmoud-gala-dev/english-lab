@@ -6,6 +6,7 @@ import {
   store, esc, toast, addToBank, normEn, normAr, recordResult, recordMistake, speak, tokenize,
 } from './core.js';
 import { award } from './game.js';
+import { wordMeaning } from './translate.js';
 import { chat, chatText, hasKey } from './ai.js';
 
 const $ = (id) => document.getElementById(id);
@@ -119,24 +120,41 @@ let ww = null;
 export function renderWorkWords() {
   const host = $('wwCard');
   if (!host) return;
+  host.classList.add('wfp-card');
   host.innerHTML = `
-    <div class="plan-head">
-      <span class="plan-title">كلمات من شغلك <em>From your work</em></span>
-      <span class="pill">${hasKey() ? 'الذكاء الاصطناعي جاهز' : 'محتاج مفتاح AI'}</span>
-    </div>
-    <p class="muted">الصق كود أو إيميل أو رسالة، وهطلع منها الكلمات والعبارات الإنجليزية اللي مش عندك في المحصلة.</p>
-    <textarea class="input mt" id="wwText" rows="5" dir="ltr" placeholder="Paste code, an email or a message…"></textarea>
-    <div class="ww-meta mt">
-      <span class="pill" id="wwCount">0 كلمة · 0 حرف</span>
-      <span class="pill" id="wwNew">لسه محددتش نص</span>
-      <button class="btn sm" id="wwSample">حط مثال</button>
-    </div>
-    <div class="ww-what mt"><b>هيطلع إيه:</b> كلمات وعبارات شغل إنجليزي، مع معناها بالمصري، واللي عندك في المحصلة بيتخطى.</div>
-    <div class="row gap wrap mt">
-      <button class="btn primary" id="wwGo" ${hasKey() ? '' : 'disabled'}>استخرج الكلمات</button>
-      <span class="muted" id="wwStatus"></span>
-    </div>
-    <div id="wwOut" class="mt"></div>`;
+    <div class="wfp">
+      <header class="wfp-head">
+        <div>
+          <h2 class="wfp-title">كلمات من شغلك <em>From your work</em></h2>
+          <p class="wfp-sub">الصق كود أو إيميل أو رسالة، وهطلع منها الكلمات والعبارات الإنجليزية اللي مش عندك في المحصلة.</p>
+        </div>
+        <span class="wfp-status ${hasKey() ? 'ok' : 'off'}" id="wwBadge">
+          <i class="wfp-dot" aria-hidden="true"></i>${hasKey() ? 'الذكاء الاصطناعي جاهز' : 'من غير مفتاح — من قاموس البرنامج'}
+        </span>
+      </header>
+
+      <div class="wfp-field" id="wwField">
+        <textarea id="wwText" dir="ltr" rows="8" spellcheck="false"
+          placeholder="Paste code, an email or a message…"></textarea>
+        <footer class="wfp-foot">
+          <span class="wfp-count" id="wwCount">0 كلمة · 0 حرف</span>
+          <span class="wfp-new" id="wwNew">لسه مفيش نص</span>
+          <button class="btn sm" id="wwSample" type="button">حط مثال</button>
+        </footer>
+      </div>
+
+      <div class="wfp-out" id="wwPreview">
+        <div class="wfp-out-head"><b>هيطلع إيه</b><span class="wfp-out-counts" id="wwOutCounts">—</span></div>
+        <p class="wfp-out-body" id="wwOutBody">كلمات وعبارات شغل إنجليزي، مع معناها بالمصري، واللي عندك في المحصلة بيتخطى.</p>
+      </div>
+
+      <div class="wfp-actions">
+        <button class="btn primary" id="wwGo" type="button" disabled>استخرج الكلمات</button>
+        <span class="wfp-note" id="wwStatus" role="status"></span>
+      </div>
+
+      <div id="wwOut"></div>
+    </div>`;
   const go = $('wwGo');
   if (go) go.onclick = extractWorkWords;
   const area = $('wwText');
@@ -144,21 +162,29 @@ export function renderWorkWords() {
     const upd = () => {
       const t = area.value.trim();
       const words = t ? t.split(/\s+/).filter(Boolean).length : 0;
+      const known = new Set((store.state.bank || []).map((e) => String(e.en || '').toLowerCase()));
+      const found = t.toLowerCase().match(/[a-z][a-z'-]{3,}/g) || [];
+      const fresh = [...new Set(found)].filter((w) => !known.has(w));
+      const phrases = [...new Set(t.toLowerCase().match(/[a-z][a-z'-]+(?:\s+[a-z][a-z'-]+){1,3}/g) || [])].filter((ph) => !known.has(ph)).length;
       const c = $('wwCount');
       if (c) c.textContent = words + ' كلمة · ' + t.length + ' حرف';
       const n = $('wwNew');
-      if (n) {
-        const known = new Set((store.state.bank || []).map((e) => String(e.en || '').toLowerCase()));
-        const found = t.toLowerCase().match(/[a-z][a-z'-]{3,}/g) || [];
-        const fresh = [...new Set(found)].filter((w) => !known.has(w));
-        n.textContent = t ? 'حوالي ' + fresh.length + ' كلمة جديدة' : 'لسه محددتش نص';
-      }
+      if (n) n.textContent = t ? fresh.length + ' كلمة جديدة' : 'لسه مفيش نص';
+      const counts = $('wwOutCounts');
+      if (counts) counts.textContent = t ? `${fresh.length} كلمة · ${phrases} عبارة` : '—';
+      const field = $('wwField');
+      if (field) field.classList.toggle('has-text', !!t);
+      const btn = $('wwGo');
+      if (btn) btn.disabled = !t;
     };
     area.addEventListener('input', upd);
+    area.addEventListener('focus', () => $('wwField')?.classList.add('focus'));
+    area.addEventListener('blur', () => $('wwField')?.classList.remove('focus'));
     const sample = $('wwSample');
     if (sample) sample.onclick = () => {
       area.value = 'Thanks for the quick turnaround on the migration. I pushed a hotfix to the release branch and rolled the deploy back, so the error rate is back to normal. Could you review the pull request before the standup tomorrow?';
       upd();
+      area.focus();
     };
     upd();
   }
@@ -166,9 +192,40 @@ export function renderWorkWords() {
 
 export async function extractWorkWords() {
   const text = ($('wwText')?.value || '').trim();
-  if (text.length < 20) { toast('الصق نص أطول شوية', 'bad'); return; }
   const status = $('wwStatus');
-  status.textContent = 'بقرأ النص…';
+  const btn = $('wwGo');
+  const panel = document.querySelector('#wwCard .wfp');
+  if (text.length < 20) { toast('الصق نص أطول شوية', 'bad'); return; }
+  const setState = (state, msg) => {
+    if (panel) { panel.dataset.state = state; }
+    if (status) status.textContent = msg || '';
+    if (btn) { btn.disabled = state === 'working'; btn.textContent = state === 'working' ? 'بستخرج…' : 'استخرج الكلمات'; }
+  };
+
+  /* without a key the words still come out: the text's own vocabulary, minus what
+     he already has, with the dictionary's meaning where it knows one */
+  if (!hasKey()) {
+    setState('working', 'بقرأ النص من قاموس البرنامج…');
+    const known = new Set((store.state.bank || []).map((e) => String(e.en || '').toLowerCase()));
+    const freq = new Map();
+    for (const w of (text.toLowerCase().match(/[a-z][a-z'-]{3,}/g) || [])) {
+      if (known.has(w)) continue;
+      freq.set(w, (freq.get(w) || 0) + 1);
+    }
+    const picks = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([en]) => en);
+    const items = [];
+    for (const en of picks) {
+      let ar = '';
+      try { ar = (await wordMeaning(en)).ar || ''; } catch (e) {}
+      items.push({ en, ar });
+    }
+    ww = items;
+    setState(items.length ? 'result' : 'error', items.length ? `${items.length} كلمة من غير مفتاح` : 'مفيش كلمات جديدة في النص');
+    paintWorkWords();
+    return;
+  }
+
+  setState('working', 'بقرأ النص…');
   const known = (store.state.bank || []).map((e) => e.en).filter(Boolean).slice(0, 300).join(', ');
   try {
     const raw = await chatText(
@@ -182,11 +239,17 @@ export async function extractWorkWords() {
     const end = jsonText.lastIndexOf(']');
     const items = JSON.parse(jsonText.slice(start, end + 1)).filter((x) => x && x.en);
     ww = items;
-    status.textContent = '';
+    setState('result', items.length ? `${items.length} عنصر جاهز` : '');
     paintWorkWords();
   } catch (e) {
-    status.textContent = '';
-    toast('مقدرتش أقرا النص: ' + (e.message || e), 'bad');
+    setState('error', 'مقدرتش أقرا النص');
+    const out = $('wwOut');
+    if (out) {
+      out.innerHTML = `<div class="status bad">الاستخراج فشل: ${esc(String(e.message || e))}</div>
+        <div class="row gap wrap mt"><button class="btn sm primary" id="wwRetry">جرّب تاني</button></div>`;
+      const r = $('wwRetry');
+      if (r) r.onclick = () => extractWorkWords();
+    }
   }
 }
 
