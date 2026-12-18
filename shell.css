@@ -135,8 +135,18 @@ body > .bg-art{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity
 }
 .secbar b{font-family:Cairo,sans-serif; font-size:1.16rem; letter-spacing:-.2px}
 .secbar .btn{
-  background:transparent; border-color:transparent; color:var(--mu); padding:5px 8px; font-size:.8rem;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  background:transparent; border-color:transparent; color:var(--mu);
+  padding:6px 10px; font-size:.8rem; line-height:1; white-space:nowrap; flex:none;
 }
+/* the bar's icons are inline SVG at a fixed size, never emoji: an emoji
+   renders at its own size and baseline and lands on top of the label in RTL */
+.secbar .btn svg{
+  width:16px; height:16px; flex:none; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+}
+.secbar .btn span{line-height:1; display:inline-block}
+.secbar .btn:hover svg{stroke:var(--ac)}
 .secbar .btn:hover{background:var(--card); color:var(--tx); border-color:var(--bd)}
 #secTitle{flex:1}
 #secHome{order:2}
