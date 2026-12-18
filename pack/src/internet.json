@@ -3086,5 +3086,205 @@
 [
 "notification channel",
 "قناة الإشعار"
+],
+[
+"web page title",
+"عنوان الصفحة"
+],
+[
+"meta description",
+"وصف الصفحة"
+],
+[
+"breadcrumb trail",
+"مسار التنقل"
+],
+[
+"sidebar widget",
+"أداة جانبية"
+],
+[
+"footer link",
+"رابط التذييل"
+],
+[
+"anchor text",
+"نص الرابط"
+],
+[
+"internal link",
+"رابط داخلي"
+],
+[
+"backlink profile",
+"ملف الروابط الواردة"
+],
+[
+"domain authority",
+"قوة النطاق"
+],
+[
+"search console",
+"أدوات مشرفي المواقع"
+],
+[
+"index status",
+"حالة الفهرسة"
+],
+[
+"crawl error",
+"خطأ الزحف"
+],
+[
+"redirect map",
+"خريطة التحويلات"
+],
+[
+"broken link",
+"رابط مكسور"
+],
+[
+"image alt text",
+"نص بديل للصورة"
+],
+[
+"page speed score",
+"درجة سرعة الصفحة"
+],
+[
+"core web vital",
+"مؤشر ويب أساسي"
+],
+[
+"mobile friendliness",
+"ملاءمة الموبايل"
+],
+[
+"amp version",
+"نسخة AMP"
+],
+[
+"canonical url",
+"الرابط الأساسي"
+],
+[
+"hreflang tag",
+"وسم اللغة"
+],
+[
+"geo targeting",
+"الاستهداف الجغرافي"
+],
+[
+"ad auction",
+"مزاد الإعلانات"
+],
+[
+"bid strategy",
+"استراتيجية المزايدة"
+],
+[
+"quality score",
+"درجة الجودة"
+],
+[
+"landing page",
+"صفحة الهبوط"
+],
+[
+"conversion funnel",
+"قمع التحويل"
+],
+[
+"abandoned cart",
+"سلة متروكة"
+],
+[
+"discount code",
+"كود خصم"
+],
+[
+"affiliate link",
+"رابط التسويق بالعمولة"
+],
+[
+"email campaign",
+"حملة بريدية"
+],
+[
+"segmentation rule",
+"قاعدة التقسيم"
+],
+[
+"open rate",
+"نسبة الفتح"
+],
+[
+"click rate",
+"نسبة النقر"
+],
+[
+"list hygiene",
+"تنظيف القائمة"
+],
+[
+"preference center",
+"مركز التفضيلات"
+],
+[
+"digest email",
+"بريد ملخص"
+],
+[
+"transactional email",
+"بريد معاملات"
+],
+[
+"marketing email",
+"بريد تسويقي"
+],
+[
+"cold outreach",
+"تواصل بارد"
+],
+[
+"follow up sequence",
+"سلسلة متابعة"
+],
+[
+"lead score",
+"درجة العميل المحتمل"
+],
+[
+"crm record",
+"سجل العميل"
+],
+[
+"webinar link",
+"رابط الندوة"
+],
+[
+"survey form",
+"نموذج استبيان"
+],
+[
+"feedback widget",
+"أداة التقييم"
+],
+[
+"support chat bubble",
+"فقاعة الدعم"
+],
+[
+"knowledge article",
+"مقال معرفي"
+],
+[
+"faq entry",
+"مدخل أسئلة شائعة"
+],
+[
+"ticket status",
+"حالة التذكرة"
 ]
 ]

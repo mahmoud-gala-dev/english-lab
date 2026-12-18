@@ -3246,5 +3246,197 @@
 [
 "energy monitor",
 "مراقب الطاقة"
+],
+[
+"voice recorder",
+"مسجل صوت"
+],
+[
+"noise gate",
+"بوابة الضوضاء"
+],
+[
+"audio mixer",
+"مازج صوت"
+],
+[
+"patch bay",
+"لوحة التوصيلات"
+],
+[
+"xLR cable",
+"كابل XLR"
+],
+[
+"jack adapter",
+"محول جاك"
+],
+[
+"studio light",
+"إضاءة استوديو"
+],
+[
+"softbox unit",
+"صندوق إضاءة"
+],
+[
+"tripod head",
+"رأس الحامل"
+],
+[
+"monopod stand",
+"حامل أحادي"
+],
+[
+"teleprompter",
+"شاشة قراءة النص"
+],
+[
+"green screen",
+"شاشة خضراء"
+],
+[
+"capture card",
+"كرت التقاط"
+],
+[
+"stream deck",
+"لوحة بث"
+],
+[
+"mixer console",
+"منصة مزج"
+],
+[
+"monitor speaker",
+"سماعة مراقبة"
+],
+[
+"reference headphone",
+"سماعة مرجعية"
+],
+[
+"sound card",
+"كرت صوت"
+],
+[
+"midi keyboard",
+"كيبورد MIDI"
+],
+[
+"drum machine",
+"ماكينة إيقاع"
+],
+[
+"synthesizer unit",
+"وحدة توليف"
+],
+[
+"effects pedal",
+"دواسة تأثيرات"
+],
+[
+"guitar pickup",
+"لاقط جيتار"
+],
+[
+"tuner device",
+"جهاز ضبط النغمة"
+],
+[
+"mic stand",
+"حامل ميكروفون"
+],
+[
+"pop filter",
+"فلتر نَفَس"
+],
+[
+"shock mount",
+"حامل ممتص للاهتزاز"
+],
+[
+"boom arm",
+"ذراع معلق"
+],
+[
+"battery grip",
+"مقبض بطارية"
+],
+[
+"lens filter",
+"فلتر عدسة"
+],
+[
+"camera strap",
+"حزام كاميرا"
+],
+[
+"memory card",
+"كرت ذاكرة"
+],
+[
+"card reader",
+"قارئ كروت"
+],
+[
+"ssd enclosure",
+"علبة قرص خارجي"
+],
+[
+"hard drive dock",
+"قاعدة أقراص"
+],
+[
+"backup drive",
+"قرص نسخ احتياطي"
+],
+[
+"thermal printer",
+"طابعة حرارية"
+],
+[
+"barcode scanner",
+"ماسح باركود"
+],
+[
+"receipt roll",
+"بكرة فواتير"
+],
+[
+"cash drawer",
+"درج نقود"
+],
+[
+"pos terminal",
+"جهاز نقاط بيع"
+],
+[
+"card reader terminal",
+"جهاز قراءة بطاقات"
+],
+[
+"biometric scanner",
+"ماسح حيوي"
+],
+[
+"time clock",
+"ساعة حضور"
+],
+[
+"cctv lens",
+"عدسة كاميرا مراقبة"
+],
+[
+"night vision",
+"رؤية ليلية"
+],
+[
+"cable crimper",
+"كماشة كابلات"
+],
+[
+"punch down tool",
+"أداة توصيل"
 ]
 ]

@@ -2854,5 +2854,181 @@
 [
 "capacity headroom",
 "هامش السعة"
+],
+[
+"web hosting plan",
+"خطة استضافة"
+],
+[
+"shared ip",
+"عنوان مشترك"
+],
+[
+"dedicated ip",
+"عنوان مخصص"
+],
+[
+"nameserver pair",
+"زوج خوادم الأسماء"
+],
+[
+"mx priority",
+"أولوية سجل البريد"
+],
+[
+"spf include",
+"تضمين SPF"
+],
+[
+"dkim selector",
+"محدد DKIM"
+],
+[
+"dmarc report",
+"تقرير DMARC"
+],
+[
+"reverse dns",
+"DNS عكسي"
+],
+[
+"ttl cache",
+"كاش الصلاحية"
+],
+[
+"zone file",
+"ملف المنطقة"
+],
+[
+"a record",
+"سجل A"
+],
+[
+"cname record",
+"سجل CNAME"
+],
+[
+"txt record",
+"سجل TXT"
+],
+[
+"srv record",
+"سجل SRV"
+],
+[
+"wildcard dns",
+"DNS شامل"
+],
+[
+"propagation wait",
+"انتظار الانتشار"
+],
+[
+"dns lookup tool",
+"أداة فحص DNS"
+],
+[
+"ping test",
+"اختبار بينج"
+],
+[
+"traceroute hop",
+"قفزة التتبع"
+],
+[
+"bandwidth graph",
+"رسم النطاق"
+],
+[
+"iops limit",
+"حد عمليات القرص"
+],
+[
+"disk usage bar",
+"شريط استخدام القرص"
+],
+[
+"inode usage",
+"استخدام الملفات"
+],
+[
+"memory usage graph",
+"رسم استخدام الذاكرة"
+],
+[
+"cpu steal time",
+"زمن سرقة المعالج"
+],
+[
+"swap usage",
+"استخدام الذاكرة البديلة"
+],
+[
+"load average",
+"متوسط الحمل"
+],
+[
+"process list",
+"قائمة العمليات"
+],
+[
+"service status",
+"حالة الخدمة"
+],
+[
+"restart service",
+"إعادة تشغيل الخدمة"
+],
+[
+"startup script",
+"سكربت الإقلاع"
+],
+[
+"system update",
+"تحديث النظام"
+],
+[
+"kernel version",
+"إصدار النواة"
+],
+[
+"package manager",
+"مدير الحزم"
+],
+[
+"repository list",
+"قائمة المستودعات"
+],
+[
+"ssh session",
+"جلسة SSH"
+],
+[
+"port forwarding",
+"تحويل المنافذ"
+],
+[
+"tunnel rule",
+"قاعدة النفق"
+],
+[
+"fail2ban rule",
+"قاعدة الحجب"
+],
+[
+"login attempt log",
+"سجل محاولات الدخول"
+],
+[
+"geo block",
+"حجب جغرافي"
+],
+[
+"hotlink protection",
+"حماية الروابط المباشرة"
+],
+[
+"bandwidth limit",
+"حد النطاق"
 ]
 ]

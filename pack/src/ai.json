@@ -2546,5 +2546,229 @@
 [
 "source allowlist",
 "قائمة مصادر مسموحة"
+],
+[
+"prompt chaining",
+"تسلسل الأوامر"
+],
+[
+"step verification",
+"تحقق الخطوة"
+],
+[
+"answer grounding",
+"استناد الإجابة"
+],
+[
+"citation required",
+"استشهاد مطلوب"
+],
+[
+"unsupported claim",
+"ادعاء غير مسند"
+],
+[
+"hedged answer",
+"إجابة متحفظة"
+],
+[
+"refusal message",
+"رسالة رفض"
+],
+[
+"safety filter",
+"فلتر السلامة"
+],
+[
+"prompt leak",
+"تسريب الأمر"
+],
+[
+"data exfiltration",
+"تسريب البيانات"
+],
+[
+"instruction hierarchy",
+"ترتيب التعليمات"
+],
+[
+"trust boundary",
+"حد الثقة"
+],
+[
+"content policy",
+"سياسة المحتوى"
+],
+[
+"model watermark",
+"علامة مائية للموديل"
+],
+[
+"generated image",
+"صورة مولدة"
+],
+[
+"image caption",
+"وصف الصورة"
+],
+[
+"video understanding",
+"فهم الفيديو"
+],
+[
+"audio transcript",
+"نص صوتي"
+],
+[
+"speech endpoint",
+"نقطة الكلام"
+],
+[
+"voice activity",
+"نشاط صوتي"
+],
+[
+"turn detection",
+"كشف الدور"
+],
+[
+"barge in",
+"مقاطعة الكلام"
+],
+[
+"dialog state",
+"حالة الحوار"
+],
+[
+"slot filling",
+"تعبئة الخانات"
+],
+[
+"intent slot",
+"خانة النية"
+],
+[
+"entity match",
+"مطابقة الكيان"
+],
+[
+"synonym expansion",
+"توسيع المرادفات"
+],
+[
+"query rewrite",
+"إعادة صياغة الاستعلام"
+],
+[
+"hyde query",
+"استعلام افتراضي"
+],
+[
+"hybrid search",
+"بحث هجين"
+],
+[
+"bm25 score",
+"درجة BM25"
+],
+[
+"lexical match",
+"تطابق لفظي"
+],
+[
+"vector similarity",
+"تشابه المتجهات"
+],
+[
+"cosine distance",
+"مسافة جيب التمام"
+],
+[
+"ann index",
+"فهرس الجيران الأقرب"
+],
+[
+"recall at k",
+"الاستدعاء عند k"
+],
+[
+"precision metric",
+"مقياس الدقة"
+],
+[
+"f1 score",
+"درجة F1"
+],
+[
+"confusion matrix",
+"مصفوفة الالتباس"
+],
+[
+"roc curve",
+"منحنى ROC"
+],
+[
+"threshold tuning",
+"ضبط الحد"
+],
+[
+"holdout set",
+"مجموعة محجوزة"
+],
+[
+"cross validation",
+"التحقق المتقاطع"
+],
+[
+"hyperparameter search",
+"بحث المعاملات"
+],
+[
+"grid search",
+"بحث شبكي"
+],
+[
+"early stopping",
+"إيقاف مبكر"
+],
+[
+"checkpoint save",
+"حفظ نقطة تحقق"
+],
+[
+"resume training",
+"استئناف التدريب"
+],
+[
+"warm start",
+"بداية دافئة"
+],
+[
+"frozen layer",
+"طبقة مجمدة"
+],
+[
+"adapter weight",
+"أوزان المحول"
+],
+[
+"lora rank",
+"رتبة LoRA"
+],
+[
+"token probability",
+"احتمال التوكن"
+],
+[
+"logit value",
+"قيمة اللوجيت"
+],
+[
+"softmax output",
+"مخرجات سوفت ماكس"
+],
+[
+"sampling seed",
+"بذرة العينات"
 ]
 ]

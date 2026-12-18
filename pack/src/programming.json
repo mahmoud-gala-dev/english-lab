@@ -4798,5 +4798,229 @@
 [
 "package manifest",
 "بيان الحزمة"
+],
+[
+"function signature",
+"توقيع الدالة"
+],
+[
+"return contract",
+"عقد الإرجاع"
+],
+[
+"exception type",
+"نوع الاستثناء"
+],
+[
+"stack unwinding",
+"فك المكدس"
+],
+[
+"resource cleanup",
+"تنظيف الموارد"
+],
+[
+"finalizer block",
+"كتلة الإنهاء"
+],
+[
+"scope chain",
+"سلسلة النطاقات"
+],
+[
+"module resolution",
+"حل الوحدات"
+],
+[
+"import alias",
+"اسم مستعار للاستيراد"
+],
+[
+"circular dependency",
+"اعتمادية دائرية"
+],
+[
+"lazy import",
+"استيراد مؤجل"
+],
+[
+"side effect import",
+"استيراد بأثر جانبي"
+],
+[
+"tree structure",
+"بنية شجرية"
+],
+[
+"linked list",
+"قائمة مترابطة"
+],
+[
+"hash table",
+"جدول تجزئة"
+],
+[
+"binary search",
+"بحث ثنائي"
+],
+[
+"sort stability",
+"استقرار الترتيب"
+],
+[
+"time complexity",
+"تعقيد زمني"
+],
+[
+"space complexity",
+"تعقيد مكاني"
+],
+[
+"recursion depth",
+"عمق التكرار"
+],
+[
+"memoization cache",
+"كاش الحفظ"
+],
+[
+"dynamic programming",
+"البرمجة الديناميكية"
+],
+[
+"greedy choice",
+"اختيار جشع"
+],
+[
+"graph traversal",
+"اجتياز الرسم"
+],
+[
+"queue structure",
+"بنية الطابور"
+],
+[
+"heap property",
+"خاصية الكومة"
+],
+[
+"bit mask",
+"قناع بتات"
+],
+[
+"bitwise shift",
+"إزاحة بتية"
+],
+[
+"endianness",
+"ترتيب البايتات"
+],
+[
+"buffer overflow",
+"فيضان المخزن"
+],
+[
+"pointer arithmetic",
+"حساب المؤشرات"
+],
+[
+"null pointer",
+"مؤشر فارغ"
+],
+[
+"memory allocation",
+"حجز الذاكرة"
+],
+[
+"heap fragmentation",
+"تجزؤ الكومة"
+],
+[
+"alignment padding",
+"حشو المحاذاة"
+],
+[
+"serialization cost",
+"تكلفة التسلسل"
+],
+[
+"compression ratio",
+"نسبة الضغط"
+],
+[
+"checksum value",
+"قيمة التحقق"
+],
+[
+"hash digest",
+"ملخص التجزئة"
+],
+[
+"digital signature",
+"توقيع رقمي"
+],
+[
+"public key",
+"المفتاح العام"
+],
+[
+"private key",
+"المفتاح الخاص"
+],
+[
+"certificate chain",
+"سلسلة الشهادات"
+],
+[
+"tls handshake",
+"مصافحة TLS"
+],
+[
+"cipher suite",
+"حزمة التشفير"
+],
+[
+"nonce value",
+"قيمة النونس"
+],
+[
+"cors preflight",
+"طلب التحقق المسبق"
+],
+[
+"origin check",
+"فحص الأصل"
+],
+[
+"session fixation",
+"تثبيت الجلسة"
+],
+[
+"privilege escalation",
+"تصعيد الصلاحيات"
+],
+[
+"input boundary",
+"حد المدخلات"
+],
+[
+"output encoding",
+"ترميز المخرجات"
+],
+[
+"path traversal",
+"التنقل في المسارات"
+],
+[
+"file inclusion",
+"إدراج الملفات"
+],
+[
+"command injection",
+"حقن الأوامر"
+],
+[
+"deserialization risk",
+"خطر إلغاء التسلسل"
 ]
 ]
