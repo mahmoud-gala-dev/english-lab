@@ -942,12 +942,12 @@ async function startBulk(mode) {
   if (bulkRun.running) return;
   const picked = bulkSelected();
   if (!picked.length) {
-    toast('اختار كلمات الأول (العلامة جنب كل كلمة)', 'bad');
+    toast('علّم الكلمات اللي عايزها الأول — المربع اللي جنب كل كلمة', 'bad');
     return;
   }
   const keyed = hasKey();
   if (!keyed && mode === 'correct') {
-    toast('التصحيح الدفعي محتاج مفتاح من الإعدادات — الترجمة الدفعية شغالة من غير مفتاح', 'bad');
+    toast('التصحيح الدفعي محتاج مفتاح من الإعدادات. الترجمة الدفعية شغالة من غيره — جرّبها دلوقتي.', 'bad');
     return;
   }
   /* the preview fills one word at a time, so he follows the run instead of
