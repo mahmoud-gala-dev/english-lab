@@ -3870,5 +3870,229 @@
 [
 "document camera",
 "كاميرا مستندات"
+],
+[
+"usb drive",
+"فلاشة USB"
+],
+[
+"sd card",
+"كرت SD"
+],
+[
+"card slot",
+"فتحة الكرت"
+],
+[
+"adapter cable",
+"كابل محول"
+],
+[
+"video adapter",
+"محول فيديو"
+],
+[
+"audio splitter",
+"مقسم صوت"
+],
+[
+"power strip",
+"مشترك كهرباء"
+],
+[
+"extension reel",
+"بكرة تمديد"
+],
+[
+"voltage tester",
+"فاحص جهد"
+],
+[
+"circuit breaker",
+"قاطع دائرة"
+],
+[
+"fuse rating",
+"تصنيف الفيوز"
+],
+[
+"ground wire",
+"سلك أرضي"
+],
+[
+"wiring diagram",
+"مخطط التوصيل"
+],
+[
+"junction box",
+"علبة توصيل"
+],
+[
+"conduit pipe",
+"أنبوب كابلات"
+],
+[
+"trunking channel",
+"مجرى بلاستيك"
+],
+[
+"wall socket",
+"مقبس حائط"
+],
+[
+"plug type",
+"نوع القابس"
+],
+[
+"device label",
+"ملصق الجهاز"
+],
+[
+"asset tag",
+"وسم الأصل"
+],
+[
+"inventory sheet",
+"ورقة الجرد"
+],
+[
+"maintenance log",
+"سجل الصيانة"
+],
+[
+"fault report",
+"تقرير عطل"
+],
+[
+"replacement part",
+"قطعة بديلة"
+],
+[
+"calibration date",
+"تاريخ المعايرة"
+],
+[
+"safety check",
+"فحص السلامة"
+],
+[
+"earth leakage",
+"تسرب أرضي"
+],
+[
+"surge event",
+"حدث تذبذب"
+],
+[
+"load capacity",
+"سعة الحمل"
+],
+[
+"duty cycle",
+"دورة التشغيل"
+],
+[
+"noise level",
+"مستوى الضوضاء"
+],
+[
+"airflow rate",
+"معدل تدفق الهواء"
+],
+[
+"filter change",
+"تغيير الفلتر"
+],
+[
+"coolant level",
+"مستوى التبريد"
+],
+[
+"humidity range",
+"نطاق الرطوبة"
+],
+[
+"operating temperature",
+"حرارة التشغيل"
+],
+[
+"storage temperature",
+"حرارة التخزين"
+],
+[
+"ip rating",
+"تصنيف IP"
+],
+[
+"mount height",
+"ارتفاع التركيب"
+],
+[
+"cable run",
+"مسار الكابل"
+],
+[
+"tie wrap",
+"رباط بلاستيك"
+],
+[
+"cable trunk",
+"ممر كابلات"
+],
+[
+"patch panel port",
+"منفذ لوحة التوصيل"
+],
+[
+"port label",
+"ملصق المنفذ"
+],
+[
+"switch port",
+"منفذ المبدل"
+],
+[
+"uplink port",
+"منفذ الرفع"
+],
+[
+"poe budget",
+"ميزانية POE"
+],
+[
+"loop protection",
+"حماية من الحلقات"
+],
+[
+"spanning tree",
+"شجرة الامتداد"
+],
+[
+"link aggregation",
+"تجميع الوصلات"
+],
+[
+"bandwidth cap",
+"سقف النطاق"
+],
+[
+"qos rule",
+"قاعدة جودة الخدمة"
+],
+[
+"vlan id",
+"معرف الشبكة الافتراضية"
+],
+[
+"subnet mask",
+"قناع الشبكة"
+],
+[
+"gateway address",
+"عنوان البوابة"
+],
+[
+"dns server address",
+"عنوان خادم الأسماء"
 ]
 ]

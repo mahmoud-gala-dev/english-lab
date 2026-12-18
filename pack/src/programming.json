@@ -5470,5 +5470,229 @@
 [
 "fuzzy match",
 "مطابقة تقريبية"
+],
+[
+"commit message",
+"رسالة الالتزام"
+],
+[
+"commit hash",
+"بصمة الالتزام"
+],
+[
+"branch name",
+"اسم الفرع"
+],
+[
+"remote origin",
+"المصدر البعيد"
+],
+[
+"fetch step",
+"خطوة الجلب"
+],
+[
+"cherry pick",
+"انتقاء الالتزام"
+],
+[
+"stash entry",
+"مدخل التخزين المؤقت"
+],
+[
+"diff hunk",
+"كتلة الفروق"
+],
+[
+"patch file",
+"ملف الترقيع"
+],
+[
+"blame view",
+"عرض المسؤولية"
+],
+[
+"tag release",
+"إصدار موسوم"
+],
+[
+"submodule link",
+"رابط وحدة فرعية"
+],
+[
+"worktree copy",
+"نسخة عمل"
+],
+[
+"bisect run",
+"جولة البحث الثنائي"
+],
+[
+"reflog entry",
+"مدخل سجل المراجع"
+],
+[
+"hook script",
+"سكربت الخطاف"
+],
+[
+"ci workflow",
+"سير عمل التكامل"
+],
+[
+"matrix build",
+"بناء مصفوفي"
+],
+[
+"job runner",
+"منفذ المهام"
+],
+[
+"cache key",
+"مفتاح الكاش"
+],
+[
+"artifact retention",
+"احتفاظ النواتج"
+],
+[
+"secret variable",
+"متغير سري"
+],
+[
+"environment protection",
+"حماية البيئة"
+],
+[
+"approval rule",
+"قاعدة الموافقة"
+],
+[
+"shell script",
+"سكربت الشل"
+],
+[
+"exit code",
+"كود الخروج"
+],
+[
+"argument parser",
+"محلل المعاملات"
+],
+[
+"pipe operator",
+"معامل الأنبوب"
+],
+[
+"redirect output",
+"تحويل المخرجات"
+],
+[
+"environment path",
+"مسار البيئة"
+],
+[
+"file glob",
+"نمط الملفات"
+],
+[
+"regex pattern",
+"نمط التعبير النمطي"
+],
+[
+"capture group",
+"مجموعة الالتقاط"
+],
+[
+"backreference",
+"مرجع خلفي"
+],
+[
+"text encoding",
+"ترميز النص"
+],
+[
+"line ending",
+"نهاية السطر"
+],
+[
+"csv delimiter",
+"فاصل CSV"
+],
+[
+"json schema",
+"مخطط JSON"
+],
+[
+"yaml indentation",
+"مسافة YAML"
+],
+[
+"xml namespace",
+"نطاق XML"
+],
+[
+"markdown heading",
+"عنوان ماركداون"
+],
+[
+"template literal",
+"نص قالب"
+],
+[
+"mutex lock",
+"قفل متبادل"
+],
+[
+"semaphore count",
+"عدد الإشارات"
+],
+[
+"atomic operation",
+"عملية ذرية"
+],
+[
+"volatile read",
+"قراءة متقلبة"
+],
+[
+"memory barrier",
+"حاجز الذاكرة"
+],
+[
+"thread safety",
+"أمان الخيوط"
+],
+[
+"async await",
+"انتظار غير متزامن"
+],
+[
+"cancellation token",
+"رمز الإلغاء"
+],
+[
+"worker queue",
+"طابور العمال"
+],
+[
+"scheduler tick",
+"نبضة المجدول"
+],
+[
+"benchmark run",
+"جولة قياس"
+],
+[
+"flame graph",
+"رسم اللهب"
+],
+[
+"memory profile",
+"ملف الذاكرة"
+],
+[
+"allocation trace",
+"تتبع الحجز"
 ]
 ]

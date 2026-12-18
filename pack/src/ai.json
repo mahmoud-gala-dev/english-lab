@@ -3194,5 +3194,229 @@
 [
 "monitoring alert",
 "تنبيه المراقبة"
+],
+[
+"retrieval pipeline",
+"خط الاسترجاع"
+],
+[
+"document loader",
+"محمل المستندات"
+],
+[
+"text splitter",
+"مقسم النصوص"
+],
+[
+"chunk boundary",
+"حد الجزء"
+],
+[
+"metadata filter",
+"فلتر البيانات الوصفية"
+],
+[
+"hybrid ranker",
+"مرتب هجين"
+],
+[
+"cross encoder",
+"مشفر متقاطع"
+],
+[
+"bi encoder",
+"مشفر مزدوج"
+],
+[
+"query expansion",
+"توسيع الاستعلام"
+],
+[
+"context assembly",
+"تجميع السياق"
+],
+[
+"answer synthesis",
+"تركيب الإجابة"
+],
+[
+"citation formatter",
+"منسق الاستشهاد"
+],
+[
+"agent tool registry",
+"سجل أدوات الوكيل"
+],
+[
+"tool call log",
+"سجل نداء الأدوات"
+],
+[
+"agent scratchpad",
+"مسودة الوكيل"
+],
+[
+"plan decomposition",
+"تفكيك الخطة"
+],
+[
+"task graph",
+"رسم المهام"
+],
+[
+"dependency step",
+"خطوة الاعتمادية"
+],
+[
+"state machine agent",
+"وكيل آلة حالة"
+],
+[
+"handoff protocol",
+"بروتوكول التسليم"
+],
+[
+"guardrail check",
+"فحص الحماية"
+],
+[
+"policy violation",
+"مخالفة السياسة"
+],
+[
+"content filter level",
+"مستوى فلتر المحتوى"
+],
+[
+"blocked response",
+"استجابة محجوبة"
+],
+[
+"provider quota",
+"حصة المزود"
+],
+[
+"api rate ceiling",
+"سقف معدل الواجهة"
+],
+[
+"token price",
+"سعر التوكن"
+],
+[
+"cost estimate",
+"تقدير التكلفة"
+],
+[
+"usage breakdown",
+"تفصيل الاستخدام"
+],
+[
+"billing alert",
+"تنبيه الفوترة"
+],
+[
+"model comparison",
+"مقارنة الموديلات"
+],
+[
+"capability matrix",
+"مصفوفة القدرات"
+],
+[
+"context limit",
+"حد السياق"
+],
+[
+"output length rule",
+"قاعدة طول المخرجات"
+],
+[
+"latency percentile",
+"النسبة المئوية للزمن"
+],
+[
+"throughput test",
+"اختبار المعالجة"
+],
+[
+"cold path",
+"المسار البطيء"
+],
+[
+"warm cache",
+"كاش جاهز"
+],
+[
+"prompt version",
+"إصدار الأمر"
+],
+[
+"prompt diff",
+"فرق الأوامر"
+],
+[
+"regression check",
+"فحص الانحدار"
+],
+[
+"eval run",
+"جولة تقييم"
+],
+[
+"score sheet",
+"ورقة الدرجات"
+],
+[
+"error bucket",
+"تصنيف الأخطاء"
+],
+[
+"failure sample",
+"عينة فشل"
+],
+[
+"fix verification",
+"تحقق الإصلاح"
+],
+[
+"data consent",
+"موافقة البيانات"
+],
+[
+"retention window",
+"نافذة الاحتفاظ"
+],
+[
+"anonymization step",
+"خطوة إخفاء الهوية"
+],
+[
+"access review",
+"مراجعة الوصول"
+],
+[
+"model disclosure",
+"إفصاح الموديل"
+],
+[
+"bias audit",
+"تدقيق التحيز"
+],
+[
+"harm assessment",
+"تقييم الضرر"
+],
+[
+"risk register",
+"سجل المخاطر"
+],
+[
+"governance policy",
+"سياسة الحوكمة"
+],
+[
+"audit finding",
+"ملاحظة تدقيق"
 ]
 ]

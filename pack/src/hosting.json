@@ -3406,5 +3406,221 @@
 [
 "port scan result",
 "نتيجة فحص المنافذ"
+],
+[
+"cloud region",
+"منطقة سحابية"
+],
+[
+"availability zone",
+"منطقة توفر"
+],
+[
+"instance type",
+"نوع النسخة"
+],
+[
+"machine image",
+"صورة الآلة"
+],
+[
+"block volume",
+"وحدة تخزين كتلية"
+],
+[
+"object key",
+"مفتاح الكائن"
+],
+[
+"bucket policy",
+"سياسة الحاوية"
+],
+[
+"signed url",
+"رابط موقّع"
+],
+[
+"cdn invalidation",
+"إبطال الكاش"
+],
+[
+"edge cache rule",
+"قاعدة كاش الحافة"
+],
+[
+"cache vary header",
+"ترويسة تنويع الكاش"
+],
+[
+"stale while revalidate",
+"قديم مع إعادة تحقق"
+],
+[
+"rate limit bucket",
+"دلو حد المعدل"
+],
+[
+"burst allowance",
+"سماح الانفجار"
+],
+[
+"waf rule set",
+"مجموعة قواعد الجدار"
+],
+[
+"bot score",
+"درجة الآلية"
+],
+[
+"ddos mitigation",
+"تخفيف حجب الخدمة"
+],
+[
+"scrubbing center",
+"مركز التنقية"
+],
+[
+"origin pull",
+"سحب من الأصل"
+],
+[
+"shield pop",
+"نقطة حماية"
+],
+[
+"failover dns",
+"DNS تبديل"
+],
+[
+"health check interval",
+"فترة فحص الحالة"
+],
+[
+"ttl lower bound",
+"الحد الأدنى للصلاحية"
+],
+[
+"geo routing",
+"توجيه جغرافي"
+],
+[
+"load balancer pool",
+"مجموعة موازن الحمل"
+],
+[
+"sticky session",
+"جلسة ملتصقة"
+],
+[
+"connection draining",
+"تصريف الاتصالات"
+],
+[
+"keep alive timeout",
+"مهلة الإبقاء"
+],
+[
+"mtls certificate",
+"شهادة mTLS"
+],
+[
+"client certificate",
+"شهادة العميل"
+],
+[
+"secrets rotation policy",
+"سياسة تدوير الأسرار"
+],
+[
+"kms key",
+"مفتاح KMS"
+],
+[
+"encryption in transit",
+"تشفير أثناء النقل"
+],
+[
+"key escrow",
+"حفظ المفتاح"
+],
+[
+"backup vault",
+"خزنة النسخ"
+],
+[
+"restore drill",
+"تمرين استعادة"
+],
+[
+"rpo target",
+"هدف نقطة الاستعادة"
+],
+[
+"rto target",
+"هدف زمن الاستعادة"
+],
+[
+"compliance report",
+"تقرير الامتثال"
+],
+[
+"data residency",
+"إقامة البيانات"
+],
+[
+"audit request",
+"طلب تدقيق"
+],
+[
+"sub processor list",
+"قائمة المعالجين الفرعيين"
+],
+[
+"sla credit claim",
+"مطالبة تعويض الاتفاقية"
+],
+[
+"support tier",
+"طبقة الدعم"
+],
+[
+"response sla",
+"اتفاقية زمن الرد"
+],
+[
+"escalation matrix",
+"مصفوفة التصعيد"
+],
+[
+"status subscription",
+"اشتراك الحالة"
+],
+[
+"incident timeline",
+"خط زمني للحادث"
+],
+[
+"postmortem doc",
+"مستند ما بعد الحادث"
+],
+[
+"action item owner",
+"مسؤول بند العمل"
+],
+[
+"change freeze",
+"تجميد التغييرات"
+],
+[
+"release window",
+"نافذة الإصدار"
+],
+[
+"blueprint template",
+"قالب المخطط"
+],
+[
+"stack template",
+"قالب الحزمة"
 ]
 ]

@@ -3718,5 +3718,221 @@
 [
 "referral credit",
 "رصيد الإحالة"
+],
+[
+"cookie consent",
+"موافقة الكوكيز"
+],
+[
+"third party script",
+"سكربت خارجي"
+],
+[
+"tag manager",
+"مدير الوسوم"
+],
+[
+"event parameter",
+"معامل الحدث"
+],
+[
+"conversion tracking",
+"تتبع التحويل"
+],
+[
+"attribution model",
+"موديل الإسناد"
+],
+[
+"utm source",
+"مصدر UTM"
+],
+[
+"campaign name",
+"اسم الحملة"
+],
+[
+"landing url",
+"رابط الهبوط"
+],
+[
+"ab test variant",
+"نسخة الاختبار"
+],
+[
+"heatmap click",
+"نقرة الخريطة الحرارية"
+],
+[
+"scroll depth",
+"عمق التمرير"
+],
+[
+"form abandonment",
+"ترك النموذج"
+],
+[
+"exit page",
+"صفحة الخروج"
+],
+[
+"entry page",
+"صفحة الدخول"
+],
+[
+"time on page",
+"الوقت في الصفحة"
+],
+[
+"pages per session",
+"صفحات لكل جلسة"
+],
+[
+"new user count",
+"عدد المستخدمين الجدد"
+],
+[
+"returning visitor",
+"زائر عائد"
+],
+[
+"device category",
+"فئة الجهاز"
+],
+[
+"browser share",
+"حصة المتصفح"
+],
+[
+"screen resolution",
+"دقة الشاشة"
+],
+[
+"language setting",
+"إعداد اللغة"
+],
+[
+"time zone setting",
+"إعداد المنطقة الزمنية"
+],
+[
+"currency display",
+"عرض العملة"
+],
+[
+"unit format",
+"صيغة الوحدة"
+],
+[
+"date format",
+"صيغة التاريخ"
+],
+[
+"number format",
+"صيغة الأرقام"
+],
+[
+"direction rtl",
+"اتجاه من اليمين"
+],
+[
+"font fallback",
+"خط بديل"
+],
+[
+"icon font",
+"خط أيقونات"
+],
+[
+"web font load",
+"تحميل خط الويب"
+],
+[
+"image format webp",
+"صيغة WebP"
+],
+[
+"vector graphic",
+"رسم متجه"
+],
+[
+"canvas element",
+"عنصر الكانفس"
+],
+[
+"svg path",
+"مسار SVG"
+],
+[
+"animation frame",
+"إطار الحركة"
+],
+[
+"transition timing",
+"توقيت الانتقال"
+],
+[
+"scroll snap",
+"التقاط التمرير"
+],
+[
+"sticky header",
+"ترويسة ثابتة"
+],
+[
+"modal trap",
+"حبس النافذة"
+],
+[
+"focus outline",
+"حد التركيز"
+],
+[
+"skip link",
+"رابط التخطي"
+],
+[
+"landmark region",
+"منطقة دلالية"
+],
+[
+"heading level",
+"مستوى العنوان"
+],
+[
+"list semantics",
+"دلالة القوائم"
+],
+[
+"table caption",
+"عنوان الجدول"
+],
+[
+"form label",
+"تسمية النموذج"
+],
+[
+"error hint",
+"تلميح الخطأ"
+],
+[
+"helper text",
+"نص مساعد"
+],
+[
+"aria expanded",
+"حالة التوسيع"
+],
+[
+"aria pressed",
+"حالة الضغط"
+],
+[
+"live announcement",
+"إعلان حي"
+],
+[
+"screen reader output",
+"مخرجات قارئ الشاشة"
 ]
 ]
