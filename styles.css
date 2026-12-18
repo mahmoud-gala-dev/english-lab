@@ -1754,3 +1754,46 @@ body.kb-open{padding-bottom:250px}
 .welcome-choice:focus-visible{ outline:2px solid var(--ac); outline-offset:2px }
 .welcome-foot{ font-size:.85rem; margin-top:6px }
 body.welcome-open{ overflow:hidden }
+
+/* ---------- phone: a real bottom navigation instead of the desktop dock ---------- */
+.mnav{ display:none }
+@media (max-width: 700px){
+  .mnav{
+    display:grid; grid-template-columns:repeat(5,1fr); align-items:end;
+    position:fixed; inset-inline:0; bottom:0; z-index:70;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb, var(--bg2) 96%, transparent);
+    border-top:1px solid var(--bd); backdrop-filter:blur(14px);
+  }
+  .mnav-item{
+    display:grid; justify-items:center; gap:3px; padding:6px 2px; border:0; background:none;
+    color:var(--mu); font-size:.72rem; cursor:pointer; border-radius:12px;
+  }
+  .mnav-item .mnav-art{
+    width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:color-mix(in srgb, var(--card2) 80%, transparent);
+  }
+  .mnav-item .mnav-art svg{ width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+  .mnav-item.on{ color:var(--tx) }
+  .mnav-item.on .mnav-art{ background:color-mix(in srgb, var(--ac) 26%, transparent); color:var(--tx); box-shadow:0 0 0 1px color-mix(in srgb, var(--ac) 45%, transparent) }
+  .mnav-item.on .mnav-name{ font-weight:700 }
+  .mnav-more{ font-size:1.1rem; line-height:1 }
+  .dock{ display:none !important }
+  main{ padding-bottom:96px }
+  body.welcome-open .mnav{ display:none }
+
+  .msheet{ position:fixed; inset:0; z-index:75; background:#0009; display:grid; align-items:end }
+  .msheet[hidden]{ display:none }
+  .msheet-card{
+    background:var(--card); border-top-left-radius:20px; border-top-right-radius:20px;
+    border:1px solid var(--bd); padding:14px 14px calc(16px + env(safe-area-inset-bottom));
+    max-height:80vh; overflow:auto;
+  }
+  .msheet-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px }
+  .msheet-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px }
+  .msheet-item{
+    padding:12px; border-radius:12px; border:1px solid var(--bd); color:inherit; text-align:start;
+    background:color-mix(in srgb, var(--card2) 70%, transparent); font-size:.95rem;
+  }
+  .msheet-item.on{ border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)); background:color-mix(in srgb, var(--ac) 14%, transparent); font-weight:700 }
+}
