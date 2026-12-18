@@ -1896,3 +1896,20 @@ body.welcome-open{ overflow:hidden }
   .chat-target{ font-size:.95rem }
   .cw-cell{ min-width:1.35em; height:1.7em; font-size:.95rem }
 }
+
+/* ---------- اكتب: a word chip that opens its meaning ---------- */
+.ty-word{
+  cursor:pointer; font:inherit; font-size:.95rem; padding:6px 12px; border-radius:999px;
+  border:1px solid var(--bd); background:color-mix(in srgb, var(--card2) 75%, transparent); color:var(--tx);
+}
+.ty-word:hover{ border-color:color-mix(in srgb, var(--ac) 50%, var(--bd)) }
+.ty-word.ok{ border-color:#2f9e6b; background:#2f9e6b1f; color:#8ef0c0 }
+.ty-word.bad{ border-color:#e0575b; background:#e0575b1f; color:#ffb0b2 }
+.ty-word-panel{
+  margin-top:10px; padding:12px; border-radius:14px;
+  border:1px solid color-mix(in srgb, var(--ac) 35%, var(--bd));
+  background:color-mix(in srgb, var(--ac) 7%, transparent);
+}
+.twp-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px }
+.twp-head b{ font-family:Inter,Tajawal,sans-serif; font-size:1.15rem }
+.twp-meaning{ font-size:1.05rem; line-height:1.8; min-height:1.6em }

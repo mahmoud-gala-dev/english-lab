@@ -5,6 +5,9 @@ import { store, esc, toast, recordResult } from './core.js';
 import { brokenReason } from './bankfix.js';
 import { isKeyLike, looksLikeSentence } from './textcheck.js';
 import { guide as guideKeyboard } from './keyboard.js';
+import { translateFree, wordMeaning } from './translate.js';
+import { translateAI, hasKey } from './ai.js';
+import { addToBank } from './core.js';
 
 let run = null;
 let lastMsg = '';
@@ -89,6 +92,100 @@ export function wpmOf(words, ms) {
   return Math.round((words / (ms / 60000)));
 }
 
+
+/* ---------------- a word's meaning, on demand ---------------- */
+const normW = (w) => String(w || '').toLowerCase().replace(/[^a-z0-9' -]/g, '').trim();
+
+/** the Arabic meaning he already has for this word, from the bank */
+function knownMeaning(word) {
+  const k = normW(word);
+  if (!k) return '';
+  const hit = (store.state.bank || []).find((e) => normW(e.en) === k && String(e.ar || '').trim());
+  return hit ? String(hit.ar).trim() : '';
+}
+
+function showWordPanel(idx) {
+  const panel = document.getElementById('tyWordPanel');
+  const word = run && run.words ? run.words[Number(idx)] : '';
+  if (!panel || !word) return;
+  const known = knownMeaning(word);
+  const free = known || (wordMeaning(word) || '');
+  const hasAi = hasKey();
+  panel.hidden = false;
+  panel.innerHTML = `
+    <div class="twp-head"><b dir="ltr">${esc(word)}</b>
+      <button class="btn sm" id="twpClose">قفل</button>
+    </div>
+    <div class="twp-meaning" id="twpMeaning" dir="rtl">${free ? esc(free) : 'مفيش معنى محفوظ للكلمة دي'}</div>
+    <div class="row gap wrap mt">
+      <button class="btn sm primary" id="twpTranslate">${hasAi ? 'ترجمها بالذكاء الاصطناعي' : 'ترجمها مجانًا (بدون مفتاح)'}</button>
+      <button class="btn sm" id="twpEdit">عدّل المعنى</button>
+      <span class="muted" id="twpNote" style="font-size:.82rem"></span>
+    </div>
+    <div class="row gap wrap mt" id="twpEditRow" hidden>
+      <input class="input grow" id="twpAr" dir="rtl" placeholder="اكتب المعنى العربي الصح">
+      <button class="btn sm" id="twpSave">حفظ</button>
+    </div>`;
+  const note = (t, bad) => { const n = document.getElementById('twpNote'); if (n) { n.textContent = t; n.className = 'muted'; n.style.color = bad ? '#e0575b' : ''; } };
+  document.getElementById('twpClose').onclick = () => { panel.hidden = true; };
+  document.getElementById('twpTranslate').onclick = async (ev) => {
+    const btn = ev.currentTarget;
+    btn.disabled = true;
+    const out = document.getElementById('twpMeaning');
+    out.textContent = 'بترجم…';
+    try {
+      let ar = '';
+      if (hasAi) {
+        const r = await translateAI(word, 'en', 'ar');
+        ar = String(r.text || '').trim();
+        note('بالذكاء الاصطناعي — اتحفظت في المحصلة');
+      } else {
+        const r = await translateFree(word, 'en', 'ar');
+        ar = String(r.text || '').trim();
+        note('ترجمة مجانية (مفيش مفتاح) — اتحفظت في المحصلة');
+      }
+      if (!ar) { out.textContent = 'الترجمة رجعت فاضية — اكتب المعنى بنفسك'; note('مقدرتش أترجم', true); return; }
+      out.textContent = ar;
+      saveMeaning(word, ar, hasAi ? 'ai' : 'translate');
+    } catch (e) {
+      out.textContent = 'الترجمة فشلت — اكتب المعنى بنفسك';
+      note('مش قادر أترجم دلوقتي', true);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+  document.getElementById('twpEdit').onclick = () => {
+    const row = document.getElementById('twpEditRow');
+    row.hidden = false;
+    const inp = document.getElementById('twpAr');
+    inp.value = (document.getElementById('twpMeaning').textContent || '').trim();
+    inp.focus();
+  };
+  document.getElementById('twpSave').onclick = () => {
+    const v = (document.getElementById('twpAr').value || '').trim();
+    if (!v) { note('اكتب المعنى الأول', true); return; }
+    document.getElementById('twpMeaning').textContent = v;
+    saveMeaning(word, v, 'manual');
+    note('اتحفظ في المحصلة');
+  };
+}
+
+/** one place to write the meaning: the bank, so the word is never translated twice */
+function saveMeaning(word, ar, source) {
+  const k = normW(word);
+  const hit = (store.state.bank || []).find((e) => normW(e.en) === k);
+  if (hit) {
+    hit.ar = ar;
+    if (source && source !== 'manual') hit.source = source;
+    store.save();
+    if (window.__refreshBank) window.__refreshBank();
+    return hit;
+  }
+  const row = addToBank({ en: word, ar, kind: 'word', category: 'من التمرين', source: source || 'manual' });
+  if (window.__refreshBank) window.__refreshBank();
+  return row;
+}
+
 export function renderTyping() {
   const host = document.getElementById('typingCard');
   if (!host) return;
@@ -144,7 +241,8 @@ function startTyping() {
       ${e.ar ? `<span class="pill">${esc(e.ar)}</span>` : ''}
     </div>
     <div class="ty-target" dir="ltr" id="tyChars">${target.split('').map((c, i) => `<span class="ty-ch" data-c="${i}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</div>
-    <div class="ty-words mt" id="tyWords" dir="ltr">${run.words.map((w, i) => `<span class="ty-word" data-w="${i}">${esc(w)}</span>`).join(' ')}</div>
+    <div class="ty-words mt" id="tyWords" dir="ltr">${run.words.map((w, i) => `<button class="ty-word" data-w="${i}" title="${esc(knownMeaning(w) || 'دوس تشوف المعنى')}">${esc(w)}</button>`).join(' ')}</div>
+    <div class="ty-word-panel" id="tyWordPanel" hidden></div>
     <textarea class="input ty-input mt" id="tyInput" data-kb="on" dir="ltr" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا…"></textarea>
     <div class="row gap wrap mt">
       <span class="pill" id="tyWpm"><span dir="ltr">0</span> كلمة/دقيقة</span>
@@ -153,6 +251,9 @@ function startTyping() {
       <span class="pill" id="tyScore"><span dir="ltr">0</span> من <span dir="ltr">${run.words.length}</span> كلمة</span>
     </div>
     <div class="row gap wrap mt"><button class="btn sm" id="tyRestart">من الأول</button><button class="btn sm primary" id="tyFinish">خلّص</button></div>`;
+  document.querySelectorAll('#tyWords [data-w]').forEach((b) => {
+    b.onclick = (ev) => { ev.preventDefault(); showWordPanel(b.dataset.w); };
+  });
   const input = document.getElementById('tyInput');
   const restart = document.getElementById('tyRestart');
   const finish = document.getElementById('tyFinish');
