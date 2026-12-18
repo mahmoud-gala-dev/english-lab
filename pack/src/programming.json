@@ -4366,5 +4366,237 @@
 [
 "keyboard navigation",
 "التنقل بالكيبورد"
+],
+[
+"feature toggle cleanup",
+"تنظيف مفاتيح الميزات"
+],
+[
+"dead code removal",
+"إزالة الكود الميت"
+],
+[
+"import cycle",
+"دورة الاستيراد"
+],
+[
+"module boundary",
+"حد الوحدة"
+],
+[
+"barrel file",
+"ملف تجميع الصادرات"
+],
+[
+"tree shaking",
+"تقليم الشجرة"
+],
+[
+"bundle size",
+"حجم الحزمة"
+],
+[
+"source map",
+"خريطة المصدر"
+],
+[
+"hot reload",
+"إعادة تحميل فورية"
+],
+[
+"watch mode",
+"وضع المراقبة"
+],
+[
+"build cache",
+"كاش البناء"
+],
+[
+"artifact upload",
+"رفع النواتج"
+],
+[
+"environment variable",
+"متغير البيئة"
+],
+[
+"config precedence",
+"أولوية الإعدادات"
+],
+[
+"default fallback",
+"قيمة افتراضية بديلة"
+],
+[
+"validation schema",
+"مخطط التحقق"
+],
+[
+"error boundary",
+"حد الأخطاء"
+],
+[
+"loading state",
+"حالة التحميل"
+],
+[
+"optimistic update",
+"تحديث تفاؤلي"
+],
+[
+"debounce delay",
+"تأخير التهدئة"
+],
+[
+"throttle window",
+"نافذة التحديد"
+],
+[
+"race guard",
+"حماية من التسابق"
+],
+[
+"abort controller",
+"وحدة الإلغاء"
+],
+[
+"polling interval",
+"فترة الاستقصاء"
+],
+[
+"websocket reconnect",
+"إعادة اتصال الويب سوكت"
+],
+[
+"offline detection",
+"كشف انقطاع الشبكة"
+],
+[
+"form dirty check",
+"فحص تعديل النموذج"
+],
+[
+"autosave trigger",
+"مُشغل الحفظ التلقائي"
+],
+[
+"undo stack",
+"مكدس التراجع"
+],
+[
+"clipboard fallback",
+"بديل النسخ"
+],
+[
+"file upload chunk",
+"جزء رفع الملف"
+],
+[
+"progress event",
+"حدث التقدم"
+],
+[
+"drag and drop zone",
+"منطقة السحب والإفلات"
+],
+[
+"focus trap",
+"حبس التركيز"
+],
+[
+"aria live region",
+"منطقة القراءة الحية"
+],
+[
+"tab order",
+"ترتيب التنقل"
+],
+[
+"color contrast ratio",
+"نسبة تباين اللون"
+],
+[
+"reduced motion check",
+"فحص تقليل الحركة"
+],
+[
+"responsive breakpoint",
+"نقطة الانكسار"
+],
+[
+"container query",
+"استعلام الحاوية"
+],
+[
+"fluid type scale",
+"مقياس خط مرن"
+],
+[
+"spacing token",
+"توكن المسافات"
+],
+[
+"design token",
+"توكن التصميم"
+],
+[
+"theme variable",
+"متغير الثيم"
+],
+[
+"icon sprite",
+"مجموعة الأيقونات"
+],
+[
+"font subset",
+"مجموعة فرعية من الخط"
+],
+[
+"image srcset",
+"بدائل الصورة"
+],
+[
+"lazy iframe",
+"إطار مؤجل"
+],
+[
+"micro frontend",
+"واجهة مجزأة"
+],
+[
+"monitoring hook",
+"خطاف المراقبة"
+],
+[
+"metric counter",
+"عداد القياس"
+],
+[
+"trace span",
+"مقطع التتبع"
+],
+[
+"alert rule",
+"قاعدة التنبيه"
+],
+[
+"dashboard panel",
+"لوحة العرض"
+],
+[
+"rollout percentage",
+"نسبة الطرح"
+],
+[
+"kill switch",
+"مفتاح الإيقاف"
+],
+[
+"rate limit header",
+"ترويسة حد المعدل"
+],
+[
+"pagination link",
+"رابط الصفحة التالية"
 ]
 ]

@@ -2726,5 +2726,205 @@
 [
 "notification badge",
 "شارة الإشعار"
+],
+[
+"secure cookie",
+"كوكي آمن"
+],
+[
+"same site rule",
+"قاعدة نفس الموقع"
+],
+[
+"clickjacking guard",
+"حماية من اختطاف النقر"
+],
+[
+"iframe sandbox",
+"عزل الإطار"
+],
+[
+"subresource integrity",
+"سلامة الموارد الفرعية"
+],
+[
+"preload directive",
+"توجيه التحميل المسبق"
+],
+[
+"dns over https",
+"DNS عبر HTTPS"
+],
+[
+"ipv6 address",
+"عنوان IPv6"
+],
+[
+"nat traversal",
+"اختراق ترجمة العناوين"
+],
+[
+"proxy setting",
+"إعداد الوسيط"
+],
+[
+"vpn tunnel",
+"نفق VPN"
+],
+[
+"firewall prompt",
+"طلب جدار الحماية"
+],
+[
+"captive portal",
+"بوابة شبكة الفندق"
+],
+[
+"bandwidth test",
+"اختبار النطاق"
+],
+[
+"data usage meter",
+"عداد الاستهلاك"
+],
+[
+"throttling notice",
+"إشعار خفض السرعة"
+],
+[
+"offline page",
+"صفحة بدون اتصال"
+],
+[
+"sync conflict",
+"تعارض المزامنة"
+],
+[
+"device sync",
+"مزامنة الأجهزة"
+],
+[
+"account recovery",
+"استعادة الحساب"
+],
+[
+"login alert",
+"تنبيه دخول"
+],
+[
+"active session",
+"جلسة نشطة"
+],
+[
+"connected app",
+"تطبيق مرتبط"
+],
+[
+"access token revoke",
+"إلغاء رمز الوصول"
+],
+[
+"privacy setting",
+"إعداد الخصوصية"
+],
+[
+"data export request",
+"طلب تصدير البيانات"
+],
+[
+"account deletion",
+"حذف الحساب"
+],
+[
+"terms update",
+"تحديث الشروط"
+],
+[
+"cookie policy",
+"سياسة الكوكيز"
+],
+[
+"ad consent",
+"موافقة الإعلانات"
+],
+[
+"content moderation",
+"مراجعة المحتوى"
+],
+[
+"report button",
+"زر الإبلاغ"
+],
+[
+"blocked user",
+"مستخدم محجوب"
+],
+[
+"muted thread",
+"موضوع مكتوم"
+],
+[
+"direct message",
+"رسالة مباشرة"
+],
+[
+"group invite",
+"دعوة مجموعة"
+],
+[
+"profile handle",
+"اسم المستخدم"
+],
+[
+"verified badge",
+"شارة التوثيق"
+],
+[
+"two step login",
+"دخول بخطوتين"
+],
+[
+"backup code",
+"رمز احتياطي"
+],
+[
+"recovery email",
+"بريد الاستعادة"
+],
+[
+"security key",
+"مفتاح أمان"
+],
+[
+"suspicious login",
+"دخول مريب"
+],
+[
+"breach notice",
+"إشعار تسريب"
+],
+[
+"password breach check",
+"فحص تسريب كلمة المرور"
+],
+[
+"spam folder",
+"مجلد المزعج"
+],
+[
+"phishing warning",
+"تحذير تصيد"
+],
+[
+"link preview",
+"معاينة الرابط"
+],
+[
+"file sharing link",
+"رابط مشاركة ملف"
+],
+[
+"expiring link",
+"رابط منتهي الصلاحية"
 ]
 ]

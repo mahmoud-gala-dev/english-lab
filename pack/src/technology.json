@@ -2878,5 +2878,213 @@
 [
 "drop test",
 "اختبار السقوط"
+],
+[
+"solar charger",
+"شاحن شمسي"
+],
+[
+"power bank",
+"بطارية متنقلة"
+],
+[
+"usb c port",
+"منفذ USB-C"
+],
+[
+"thunderbolt dock",
+"قاعدة ثاندربولت"
+],
+[
+"docking station",
+"محطة توصيل"
+],
+[
+"external gpu",
+"كرت شاشة خارجي"
+],
+[
+"ram upgrade",
+"ترقية الذاكرة"
+],
+[
+"storage expansion",
+"توسيع التخزين"
+],
+[
+"raid array",
+"مصفوفة أقراص"
+],
+[
+"nas drive",
+"قرص تخزين شبكي"
+],
+[
+"ups battery",
+"بطارية احتياطية"
+],
+[
+"surge protector",
+"واقي من التذبذب"
+],
+[
+"smart plug",
+"قابس ذكي"
+],
+[
+"home hub",
+"مركز المنزل الذكي"
+],
+[
+"door sensor",
+"حساس الباب"
+],
+[
+"motion sensor",
+"حساس الحركة"
+],
+[
+"thermostat unit",
+"منظم حرارة"
+],
+[
+"security camera",
+"كاميرا مراقبة"
+],
+[
+"video doorbell",
+"جرس بكاميرا"
+],
+[
+"smart lock",
+"قفل ذكي"
+],
+[
+"robot vacuum",
+"مكنسة آلية"
+],
+[
+"air purifier",
+"منقي هواء"
+],
+[
+"power inverter",
+"عاكس طاقة"
+],
+[
+"generator set",
+"مجموعة مولد"
+],
+[
+"voltage stabilizer",
+"مثبت جهد"
+],
+[
+"cable tester",
+"فاحص كابلات"
+],
+[
+"soldering iron",
+"مكواة لحام"
+],
+[
+"multimeter",
+"ملتيميتر"
+],
+[
+"thermal paste",
+"معجون حراري"
+],
+[
+"case fan",
+"مروحة صندوق"
+],
+[
+"liquid cooling",
+"تبريد سائل"
+],
+[
+"rgb strip",
+"شريط إضاءة"
+],
+[
+"keyboard switch",
+"مفتاح كيبورد"
+],
+[
+"mechanical keyboard",
+"كيبورد ميكانيكي"
+],
+[
+"ergonomic mouse",
+"ماوس مريح"
+],
+[
+"graphics tablet",
+"لوح رسم"
+],
+[
+"scanner bed",
+"سطح الماسح"
+],
+[
+"label printer",
+"طابعة ملصقات"
+],
+[
+"ink cartridge",
+"خرطوشة حبر"
+],
+[
+"toner refill",
+"إعادة تعبئة الحبر"
+],
+[
+"projector lamp",
+"مصباح البروجكتور"
+],
+[
+"screen protector",
+"واقي شاشة"
+],
+[
+"phone case",
+"جراب موبايل"
+],
+[
+"laptop stand",
+"حامل لابتوب"
+],
+[
+"desk mat",
+"لبد المكتب"
+],
+[
+"monitor arm",
+"ذراع الشاشة"
+],
+[
+"cable organizer",
+"منظم كابلات"
+],
+[
+"travel adapter",
+"محول سفر"
+],
+[
+"device warranty",
+"ضمان الجهاز"
+],
+[
+"serial number",
+"الرقم التسلسلي"
+],
+[
+"model number",
+"رقم الطراز"
+],
+[
+"firmware version",
+"إصدار البرنامج الثابت"
 ]
 ]

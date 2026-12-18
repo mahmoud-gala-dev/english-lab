@@ -2202,5 +2202,205 @@
 [
 "cost ceiling",
 "سقف التكلفة"
+],
+[
+"agent memory",
+"ذاكرة الوكيل"
+],
+[
+"task planner",
+"مخطط المهام"
+],
+[
+"step budget",
+"ميزانية الخطوات"
+],
+[
+"reflection loop",
+"حلقة المراجعة الذاتية"
+],
+[
+"critic model",
+"موديل الناقد"
+],
+[
+"judge model",
+"موديل الحكم"
+],
+[
+"evaluation harness",
+"منظومة التقييم"
+],
+[
+"golden set",
+"مجموعة الاختبار الذهبية"
+],
+[
+"regression prompt",
+"أمر اختبار الانحدار"
+],
+[
+"latency budget",
+"ميزانية الزمن"
+],
+[
+"context compression",
+"ضغط السياق"
+],
+[
+"summary memory",
+"ذاكرة الملخص"
+],
+[
+"entity extraction",
+"استخراج الكيانات"
+],
+[
+"relation extraction",
+"استخراج العلاقات"
+],
+[
+"intent classification",
+"تصنيف النية"
+],
+[
+"sentiment score",
+"درجة المشاعر"
+],
+[
+"named entity",
+"كيان مسمى"
+],
+[
+"knowledge graph link",
+"ربط الرسم المعرفي"
+],
+[
+"document chunking",
+"تقسيم المستند"
+],
+[
+"citation span",
+"مقطع الاستشهاد"
+],
+[
+"answer relevance",
+"ملاءمة الإجابة"
+],
+[
+"faithfulness metric",
+"مقياس الأمانة"
+],
+[
+"multimodal input",
+"مدخل متعدد الوسائط"
+],
+[
+"vision language model",
+"موديل رؤية ولغة"
+],
+[
+"audio embedding",
+"تضمين صوتي"
+],
+[
+"document layout model",
+"موديل تخطيط المستند"
+],
+[
+"table parsing",
+"تحليل الجداول"
+],
+[
+"handwriting recognition",
+"التعرف على الخط"
+],
+[
+"speech synthesis voice",
+"صوت توليد الكلام"
+],
+[
+"prosody control",
+"التحكم في نبرة الكلام"
+],
+[
+"language detection",
+"كشف اللغة"
+],
+[
+"translation memory",
+"ذاكرة الترجمة"
+],
+[
+"glossary term",
+"مصطلح القاموس"
+],
+[
+"style guide rule",
+"قاعدة دليل الأسلوب"
+],
+[
+"tone instruction",
+"تعليمات النبرة"
+],
+[
+"length constraint",
+"قيد الطول"
+],
+[
+"format contract",
+"عقد التنسيق"
+],
+[
+"json mode",
+"وضع JSON"
+],
+[
+"tool result parse",
+"تحليل نتيجة الأداة"
+],
+[
+"retry on parse error",
+"إعادة المحاولة عند خطأ التحليل"
+],
+[
+"human in the loop",
+"إنسان في الحلقة"
+],
+[
+"approval gate",
+"بوابة الموافقة"
+],
+[
+"audit sample",
+"عينة تدقيق"
+],
+[
+"bias check",
+"فحص التحيز"
+],
+[
+"fairness metric",
+"مقياس العدالة"
+],
+[
+"privacy budget",
+"ميزانية الخصوصية"
+],
+[
+"differential privacy",
+"الخصوصية التفاضلية"
+],
+[
+"data retention policy",
+"سياسة الاحتفاظ بالبيانات"
+],
+[
+"consent gate",
+"بوابة الموافقة"
+],
+[
+"usage policy check",
+"فحص سياسة الاستخدام"
 ]
 ]

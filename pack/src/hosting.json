@@ -2558,5 +2558,173 @@
 [
 "renewal notice",
 "إشعار التجديد"
+],
+[
+"server location map",
+"خريطة موقع السيرفر"
+],
+[
+"edge node",
+"عقدة حافة"
+],
+[
+"origin server",
+"سيرفر الأصل"
+],
+[
+"cache hit ratio",
+"نسبة إصابة الكاش"
+],
+[
+"purge cache",
+"تفريغ الكاش"
+],
+[
+"cdn zone",
+"منطقة الشبكة"
+],
+[
+"ssl renewal",
+"تجديد الشهادة"
+],
+[
+"mixed content fix",
+"إصلاح المحتوى المختلط"
+],
+[
+"hsts header",
+"ترويسة HSTS"
+],
+[
+"security header",
+"ترويسة أمان"
+],
+[
+"web application firewall",
+"جدار حماية التطبيقات"
+],
+[
+"bot mitigation",
+"تخفيف الزيارات الآلية"
+],
+[
+"load test result",
+"نتيجة اختبار الحمل"
+],
+[
+"stress test",
+"اختبار الضغط"
+],
+[
+"capacity plan",
+"خطة السعة"
+],
+[
+"scaling policy",
+"سياسة التوسع"
+],
+[
+"cold start latency",
+"زمن البداية الباردة"
+],
+[
+"warm pool",
+"مجموعة جاهزة"
+],
+[
+"container registry",
+"سجل الحاويات"
+],
+[
+"image tag",
+"وسم الصورة"
+],
+[
+"deployment log",
+"سجل النشر"
+],
+[
+"release rollback",
+"تراجع الإصدار"
+],
+[
+"blue green switch",
+"تحويل أزرق أخضر"
+],
+[
+"maintenance page",
+"صفحة الصيانة"
+],
+[
+"status page update",
+"تحديث صفحة الحالة"
+],
+[
+"incident severity",
+"درجة خطورة الحادث"
+],
+[
+"root cause note",
+"ملاحظة السبب الجذري"
+],
+[
+"support escalation",
+"تصعيد الدعم"
+],
+[
+"ticket priority",
+"أولوية التذكرة"
+],
+[
+"chat support",
+"دعم بالمحادثة"
+],
+[
+"knowledge base article",
+"مقال قاعدة المعرفة"
+],
+[
+"setup guide",
+"دليل الإعداد"
+],
+[
+"onboarding call",
+"مكالمة تأهيل"
+],
+[
+"trial period",
+"فترة تجربة"
+],
+[
+"free tier limit",
+"حد الخطة المجانية"
+],
+[
+"paid tier feature",
+"ميزة الخطة المدفوعة"
+],
+[
+"usage alert",
+"تنبيه الاستخدام"
+],
+[
+"budget cap",
+"سقف الميزانية"
+],
+[
+"invoice dispute",
+"اعتراض على فاتورة"
+],
+[
+"tax id field",
+"خانة الرقم الضريبي"
+],
+[
+"currency setting",
+"إعداد العملة"
+],
+[
+"billing contact",
+"جهة الفوترة"
 ]
 ]
