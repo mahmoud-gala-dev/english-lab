@@ -19,7 +19,7 @@ A later run resumes from this file.
 - [ ] 5. One shared on-screen keyboard with next-letter guidance in «محادثة» and «اكتب», physical key press highlights the on-screen key.
 - [x] 6. «بنك المفردات»: select-all with indeterminate, translation word by word, a badge carrying the correct translation on each translated word.
 - [x] 7. Redesign the «كلمات من شغلك» panel (and its siblings): wide textarea, footer counter + «حط مثال», real output block with counts, normal primary button, clear states, one accent, RTL, both modes.
-- [ ] 8. The eight improvements in the Arabic inventory report, in order, then re-rate the program out of 10 with before/after.
+- [ ] 8. The eight improvements (in progress: 1+2 done) in the Arabic inventory report, in order, then re-rate the program out of 10 with before/after.
 
 ## Notes for the next run
 

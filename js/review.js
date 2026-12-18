@@ -30,17 +30,38 @@ export function renderReview() {
   }
   const start = $('srsStart');
   if (start) {
-    const q = queue(bank, map());
+    const q = queue(filteredBank(), map());
     start.textContent = q.length ? `ابدأ المراجعة (${q.length})` : 'مفيش حاجة للمراجعة النهاردة';
     start.disabled = !q.length;
   }
+  const catSel = $('srsCat');
+  if (catSel) {
+    const keep = catSel.value;
+    const cats = [...new Set((bank || []).map((e) => e.category).filter(Boolean))].sort();
+    catSel.innerHTML = '<option value="">كل التصنيفات</option>' + cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    catSel.value = cats.includes(keep) ? keep : '';
+  }
+  ['srsCat', 'srsKind'].forEach((id) => {
+    const el = $(id);
+    if (el && !el.dataset.wired) {
+      el.dataset.wired = '1';
+      el.addEventListener('change', () => renderReview());
+    }
+  });
   $('srsCard').hidden = true;
   $('srsDone').hidden = true;
 }
 
+/** The bank, narrowed by the two filters above the start button. */
+function filteredBank() {
+  const cat = ($('srsCat') || {}).value || '';
+  const kind = ($('srsKind') || {}).value || '';
+  return (store.state.bank || []).filter((e) => (!cat || e.category === cat) && (!kind || e.kind === kind));
+}
+
 /** Build the queue and show the first card. */
 export function startReview() {
-  cards = queue(store.state.bank || [], map());
+  cards = queue(filteredBank(), map());
   at = 0;
   graded = 0;
   xp = 0;

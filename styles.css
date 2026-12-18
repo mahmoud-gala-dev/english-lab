@@ -1564,3 +1564,30 @@ body.kb-open{padding-bottom:250px}
   .wfp-field textarea{min-height:170px}
   .wfp-actions .btn{width:100%}
 }
+
+/* ================= «الكلمة دي أعرفها»: one word, three verdicts ================= */
+.know-head{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:14px}
+.know-title{font-family:Cairo,sans-serif; font-size:1.15rem; margin:0; letter-spacing:-.2px}
+.know-title em{font-family:Inter,sans-serif; font-style:normal; font-size:.78rem; color:var(--mu); margin-inline-start:8px}
+.know-sub{margin:6px 0 0; color:var(--mu); font-size:.9rem; line-height:1.8; max-width:70ch}
+.know-stat{
+  margin-inline-start:auto; flex:none; font-size:.8rem; padding:6px 12px; border-radius:999px;
+  background:var(--card2); border:1px solid var(--bd); color:var(--mu); font-variant-numeric:tabular-nums;
+}
+.know-progress{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+.know-pos{font-size:.82rem; color:var(--mu); font-variant-numeric:tabular-nums; flex:none}
+.know-bar{flex:1; height:6px; border-radius:99px; background:var(--card2); overflow:hidden; border:1px solid var(--bd)}
+.know-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--ac),var(--ac2)); border-radius:99px; transition:width .25s var(--ease)}
+.know-word{
+  font-family:Inter,sans-serif; font-size:2rem; font-weight:600; text-align:center;
+  padding:26px 10px 6px; letter-spacing:-.5px; overflow-wrap:anywhere;
+}
+.know-ar{text-align:center; color:var(--mu); font-size:1rem; margin-bottom:20px}
+.know-actions{display:flex; align-items:center; gap:10px; justify-content:center; flex-wrap:wrap}
+.know-actions .btn{min-width:130px}
+.know-yes{border-color:color-mix(in srgb, var(--ok) 55%, var(--bd)); color:var(--ok)}
+.know-yes:hover{background:color-mix(in srgb, var(--ok) 14%, transparent)}
+.know-mid{border-color:color-mix(in srgb, var(--warn) 50%, var(--bd)); color:var(--warn)}
+.know-mid:hover{background:color-mix(in srgb, var(--warn) 12%, transparent)}
+.know-no{border-color:color-mix(in srgb, var(--bad) 50%, var(--bd)); color:var(--bad)}
+.know-no:hover{background:color-mix(in srgb, var(--bad) 12%, transparent)}

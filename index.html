@@ -287,6 +287,20 @@
     <h2>مراجعة النهاردة <em>Review</em></h2>
     <p class="muted">كل عنصر في المحصلة له جدول: جديد، بيتعلم، ومراجعة. الشاشة دي بترجّعلك كل كلمة قبل ما تتنسي، وانت اللي بتقول حفظتها إزاي.</p>
     <div id="srsStats" class="row gap wrap mt"></div>
+    <div class="row gap wrap mt">
+      <label class="field"><span>التصنيف</span>
+        <select class="input" id="srsCat"><option value="">كل التصنيفات</option></select>
+      </label>
+      <label class="field"><span>النوع</span>
+        <select class="input" id="srsKind">
+          <option value="">كل الأنواع</option>
+          <option value="word">كلمات</option>
+          <option value="phrase">عبارات</option>
+          <option value="sentence">جمل</option>
+          <option value="story">قصص</option>
+        </select>
+      </label>
+    </div>
     <div class="row gap mt">
       <button class="btn primary" id="srsStart">ابدأ المراجعة</button>
     </div>
@@ -319,6 +333,8 @@
       </div>
       <div class="hero-stats" id="bankStats"></div>
     </div>
+
+  <div class="card" id="knowCard"></div>
 
   <div class="card bank-tools" id="bankTools">
       <div class="row wrap gap">
@@ -621,6 +637,18 @@
       <label class="switch"><input type="checkbox" id="soundToggle" checked><span></span>مؤثرات صوتية</label>
       <button class="btn" id="refillBtn">رجّع القلوب كاملة</button>
       <span class="pill" id="gameInfo">—</span>
+    </div>
+    <div class="row wrap gap mt">
+      <label class="field"><span>جديد في اليوم</span>
+        <select class="input" id="newPerDaySel">
+          <option value="8">8 كلمات (الافتراضي)</option>
+          <option value="5">5 كلمات</option>
+          <option value="10">10 كلمات</option>
+          <option value="20">20 كلمة</option>
+          <option value="30">30 كلمة</option>
+        </select>
+      </label>
+      <span class="muted">قد إيه كلمة جديدة تدخل المراجعة كل يوم. الأقل أهدى، والأكتر أسرع.</span>
     </div>
     <p class="muted mt">المؤثرات بتتولد من المتصفح نفسه (من غير ملفات صوت)، وبتشتغل أوفلاين.</p>
   </div>

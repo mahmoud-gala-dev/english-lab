@@ -52,6 +52,7 @@ import { initKeyboard, toggle as toggleKeyboard, highlight as highlightKey, guid
 import { initNav, renderSubTabs, startTour, maybeTour, setGroup } from './nav.js';
 import { renderLauncher, SECTIONS, GLYPH } from './launcher.js';
 import { initCsv } from './csvimport.js';
+import { initKnow } from './know.js';
 import { initChatbot } from './chatbot.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
@@ -139,7 +140,7 @@ function showView(name, opts = {}) {
   /* the module name in the window bar cross-fades to the new screen */
   const titleEl = $('secTitle');
   if (titleEl) { titleEl.classList.remove('swap'); void titleEl.offsetWidth; titleEl.classList.add('swap'); }
-  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); renderGen(); }
+  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); renderGen(); initKnow(); }
   if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();
   if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); initWorkWriter(); initShadow(); initPlacement(); initListenReal(); initListenLib(); }
@@ -3000,6 +3001,7 @@ if (kbBtn) kbBtn.addEventListener('click', () => toggleKeyboard());
 renderHome();
 renderWriteBar();
 if ($('soundToggle')) $('soundToggle').checked = settings().sound !== false;
+if ($('newPerDaySel')) $('newPerDaySel').value = String(settings().newPerDay || 8);
 
 /* guide: every card's "افتح الشاشة" jumps to that screen */
 document.addEventListener('click', (e) => {

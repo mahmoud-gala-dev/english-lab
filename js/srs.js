@@ -1,5 +1,6 @@
 // srs.js — spaced repetition for bank entries (pure, no DOM)
 import { todayKey } from './game.js';
+import { store } from './core.js';
 
 export const GRADES = {
   again: { label: 'تاني', en: 'Again', xp: 1 },
@@ -9,6 +10,11 @@ export const GRADES = {
 };
 
 const NEW_PER_DAY = 8;
+/** How many brand-new words a day: his setting, with 8 as the old default. */
+export function newPerDay() {
+  const n = Number((store.state.settings || {}).newPerDay);
+  return [5, 10, 20, 30, 8].includes(n) ? n : NEW_PER_DAY;
+}
 
 /** Day key offset by n days, as the app already keys its streak. */
 export function dayPlus(n = 0) {
@@ -31,29 +37,55 @@ export function scheduleOf(map, id) {
 
 /** Everything the review screen needs to know about the whole bank. */
 export function overview(bank, map, today = todayKey()) {
-  let due = 0; let fresh = 0; let learning = 0; let review = 0;
+  let due = 0; let fresh = 0; let learning = 0; let review = 0; let known = 0;
   for (const e of bank || []) {
     const s = map[e.id] || freshSchedule();
     if (s.stage === 'new') fresh += 1;
+    else if (s.stage === 'known') known += 1;
     else if (s.stage === 'learning') learning += 1;
     else review += 1;
-    if (s.stage !== 'new' && s.due <= today) due += 1;
+    if (s.stage !== 'new' && s.stage !== 'known' && s.due <= today) due += 1;
   }
-  return { due, fresh, learning, review, total: (bank || []).length };
+  return { due, fresh, learning, review, known, total: (bank || []).length };
+}
+
+/** «الكلمة دي أعرفها»: a long interval, out of the new queue. */
+export function markKnown(map, id, verdict, today = todayKey()) {
+  if (verdict === 'know') {
+    map[id] = { stage: 'known', due: dayPlus(30), interval: 30, ease: 2.6, reps: 0, lapses: 0, last: today, knownAt: today };
+  } else if (verdict === 'unsure') {
+    map[id] = { stage: 'learning', due: dayPlus(1), interval: 1, ease: 2.4, reps: 0, lapses: 0, last: today };
+  } else {
+    map[id] = { stage: 'new', due: today, interval: 0, ease: 2.5, reps: 0, lapses: 0, last: '' };
+  }
+  return map[id];
+}
+
+/** The state of one word, for the badge on every card. */
+export function stateOf(map, id, today = todayKey()) {
+  const s = map[id];
+  if (!s) return { key: 'new', label: 'جديدة' };
+  if (s.stage === 'known') return { key: 'known', label: 'متقنة' };
+  if (s.stage === 'new') return { key: 'new', label: 'جديدة' };
+  if (s.stage === 'learning') return { key: 'learning', label: 'بتتعلم' };
+  if (s.due <= today) return { key: 'due', label: 'مستنية مراجعة' };
+  return { key: 'review', label: 'مراجعة' };
 }
 
 /** The cards to show now: everything already due, then a few new ones. */
-export function queue(bank, map, today = todayKey(), newLimit = NEW_PER_DAY) {
+export function queue(bank, map, today = todayKey(), newLimit = null) {
+  const limit = newLimit == null ? newPerDay() : newLimit;
   const dueCards = [];
   const newCards = [];
   for (const e of bank || []) {
     const s = map[e.id] || freshSchedule();
+    if (s.stage === 'known') continue;              /* he already said he knows it */
     if (s.stage === 'new') newCards.push(e);
     else if (s.due <= today) dueCards.push(e);
   }
   // the ones that have slipped furthest come first
   dueCards.sort((a, b) => String((map[a.id] || {}).due || '').localeCompare(String((map[b.id] || {}).due || '')));
-  return dueCards.concat(newCards.slice(0, Math.max(0, newLimit)));
+  return dueCards.concat(newCards.slice(0, Math.max(0, limit)));
 }
 
 /** Grade one card and return its next schedule. */
