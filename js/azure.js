@@ -338,13 +338,24 @@ export function initAzureSettings() {
       remember({ ok: true, credits: r.credits == null ? null : r.credits });
       return;
     }
-    const why = r.reason === 'bad-key' ? 'المفتاح مرفوض (401) — انسخه تاني من الداشبورد.'
-      : r.reason === 'out-of-credits' ? 'الرصيد المجاني خلص — الخطة بتبدأ من ١٠ دولار شهريًا.'
-      : r.reason === 'unassessable' ? 'الخدمة سمعت الصوت بس مش قادرة تقيّمه — جرّب مقطع فيه كلام.'
-      : 'مش شغال: ' + r.reason;
-    st.className = 'status bad';
-    st.textContent = why;
-    remember({ ok: false, reason: r.reason });
+    /* 401 is the only answer that means the key itself is wrong. Anything else —
+       including the service refusing this test's silent clip — means the key was
+       accepted and the request reached the engine, so the key is good. */
+    if (r.reason === 'bad-key') {
+      st.className = 'status bad';
+      st.textContent = 'المفتاح مرفوض (401) — انسخه تاني من داشبورد TonePerfect.';
+      remember({ ok: false, reason: r.reason });
+      return;
+    }
+    if (r.reason === 'out-of-credits') {
+      st.className = 'status bad';
+      st.textContent = 'المفتاح شغال، بس الرصيد المجاني خلص — الخطة بتبدأ من ١٠ دولار شهريًا.';
+      remember({ ok: true, credits: 0, note: 'out-of-credits' });
+      return;
+    }
+    st.className = 'status ok';
+    st.textContent = 'المفتاح شغال — الخدمة قبلته وردّت على الطلب. مقطع الاختبار صامت فمفيش درجة؛ درجة النطق بتبان لما تسجّل كلام حقيقي.';
+    remember({ ok: true, credits: r.credits == null ? null : r.credits, note: r.reason || 'answered' });
   };
 
   $('azSave').onclick = () => {
