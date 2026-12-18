@@ -11,6 +11,14 @@ const STOP = new Set(('the a an and or but if then than that this these those fo
 
 let state = null;
 
+/** His own examples: kept in his state, renameable and deletable, never mixed with the built-in. */
+const exStore = () => {
+  const st = store.state;
+  if (!Array.isArray(st.rdExamples)) st.rdExamples = [];
+  return st.rdExamples;
+};
+const BUILTIN_SAMPLE = 'A pull request is a way to propose changes to a codebase. Before you open one, make sure the tests pass and the branch is up to date. Reviewers leave comments on the lines they want changed, and the author replies to each comment. Once the review is approved, the branch is merged into the main branch and the change is deployed.';
+
 const known = () => {
   const set = new Set();
   for (const e of store.state.bank || []) {
@@ -42,10 +50,22 @@ export function renderReading() {
     <div class="rd-actions">
       <button class="btn primary" id="readGo">حلّل النص</button>
       <button class="btn" id="readSample">حط مثال</button>
+      <button class="btn" id="readAddOwn">أضف مثالك</button>
       <button class="btn" id="readPaste">الصق من الحافظة</button>
       <button class="btn" id="readClear">مسح</button>
       <span class="status" id="readStatus"></span>
     </div>
+    <div class="rd-exadd" id="rdExAdd" hidden>
+      <div class="rd-exadd-head">مثالك الخاص <em>Your example</em></div>
+      <input class="input" id="rdExName" placeholder="اسم المثال — مثلاً: وصف PR بتاعي" maxlength="60">
+      <textarea class="rd-input" id="rdExText" dir="ltr" spellcheck="false" placeholder="الصق أو اكتب النص الإنجليزي هنا…"></textarea>
+      <div class="row gap wrap">
+        <button class="btn primary sm" id="rdExSave">احفظ المثال وجرّبه</button>
+        <button class="btn sm" id="rdExCancel">إلغاء</button>
+        <span class="status" id="rdExStatus"></span>
+      </div>
+    </div>
+    <div class="rd-exlist" id="rdExList"></div>
     <div id="readOut" class="rd-result"></div>`;
 
   const text = $('readText');
@@ -58,10 +78,39 @@ export function renderReading() {
   text.addEventListener('paste', () => setTimeout(count, 0));
   $('readGo').onclick = analyze;
   $('readSample').onclick = () => {
-    text.value = 'A pull request is a way to propose changes to a codebase. Before you open one, make sure the tests pass and the branch is up to date. Reviewers leave comments on the lines they want changed, and the author replies to each comment. Once the review is approved, the branch is merged into the main branch and the change is deployed.';
+    text.value = BUILTIN_SAMPLE;
     count();
     analyze();
   };
+  $('readAddOwn').onclick = () => {
+    const panel = $('rdExAdd');
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) { $('rdExName').focus(); $('rdExStatus').textContent = ''; }
+  };
+  $('rdExCancel').onclick = () => {
+    $('rdExAdd').hidden = true;
+    $('rdExName').value = '';
+    $('rdExText').value = '';
+  };
+  $('rdExSave').onclick = () => {
+    const name = ($('rdExName').value || '').trim();
+    const body = ($('rdExText').value || '').trim();
+    const st = $('rdExStatus');
+    if (body.length < 40) { st.className = 'status bad'; st.textContent = 'النص قصير — محتاج ٤٠ حرف على الأقل'; $('rdExText').focus(); return; }
+    const row = { id: 'ex' + Date.now().toString(36), name: name || 'مثالي', text: body, createdAt: new Date().toISOString() };
+    exStore().push(row);
+    store.save();
+    $('rdExAdd').hidden = true;
+    $('rdExName').value = '';
+    $('rdExText').value = '';
+    renderExList();
+    text.value = body;
+    count();
+    analyze();
+    toast('اتحفظ المثال — وجرّبناه على طول', 'ok');
+  };
+  renderExList();
   $('readPaste').onclick = async () => {
     try {
       const t = await navigator.clipboard.readText();
@@ -82,6 +131,73 @@ export function renderReading() {
     $('readStatus').textContent = '';
     text.focus();
   };
+}
+
+/** The examples strip: the built-in one stays as it is, his own live beside it. */
+function renderExList() {
+  const host = $('rdExList');
+  if (!host) return;
+  const custom = exStore();
+  host.innerHTML = `
+    <span class="rd-ex-label">أمثلة <em>Examples</em></span>
+    <button class="rd-ex-chip builtin" data-load="builtin">مثال جاهز — pull request</button>
+    ${custom.map((x) => `
+      <span class="rd-ex-chip own" data-chip="${esc(x.id)}">
+        <button class="rd-ex-name" data-load="${esc(x.id)}" title="حمّل المثال ده وحلّله">${esc(x.name)}</button>
+        <button class="rd-ex-mini" data-ren="${esc(x.id)}" title="غيّر الاسم" aria-label="غيّر الاسم">✏️</button>
+        <button class="rd-ex-mini" data-del="${esc(x.id)}" title="امسح المثال" aria-label="امسح المثال">🗑</button>
+      </span>`).join('')}`;
+  host.querySelectorAll('[data-load]').forEach((b) => { b.onclick = () => loadExample(b.dataset.load); });
+  host.querySelectorAll('[data-ren]').forEach((b) => { b.onclick = () => renameExample(b.dataset.ren); });
+  host.querySelectorAll('[data-del]').forEach((b) => { b.onclick = () => deleteExample(b.dataset.del, b); });
+}
+
+function loadExample(id) {
+  const text = $('readText');
+  if (!text) return;
+  if (id === 'builtin') {
+    text.value = BUILTIN_SAMPLE;
+  } else {
+    const row = exStore().find((x) => x.id === id);
+    if (!row) return;
+    text.value = row.text;
+  }
+  text.dispatchEvent(new Event('input', { bubbles: true }));
+  analyze();
+}
+
+function renameExample(id) {
+  const chip = document.querySelector(`[data-chip="${id}"]`);
+  const row = exStore().find((x) => x.id === id);
+  if (!chip || !row) return;
+  chip.innerHTML = `<input class="input rd-ex-rename" value="${esc(row.name)}" maxlength="60" aria-label="اسم المثال">
+    <button class="rd-ex-mini" data-ok="1" title="احفظ الاسم">✔</button>`;
+  const input = chip.querySelector('input');
+  const commit = () => {
+    const v = (input.value || '').trim();
+    if (v) { row.name = v; store.save(); }
+    renderExList();
+  };
+  input.onkeydown = (e) => { if (e.key === 'Enter') commit(); if (e.key === 'Escape') renderExList(); };
+  chip.querySelector('[data-ok]').onclick = commit;
+  input.focus();
+  input.select();
+}
+
+function deleteExample(id, btn) {
+  // two taps: the first one asks, the second one deletes — no browser confirm dialog
+  if (!btn.dataset.armed) {
+    btn.dataset.armed = '1';
+    btn.textContent = 'متأكد؟';
+    btn.classList.add('armed');
+    setTimeout(() => { if (btn && btn.isConnected) { delete btn.dataset.armed; btn.textContent = '🗑'; btn.classList.remove('armed'); } }, 4000);
+    return;
+  }
+  const list = exStore();
+  const i = list.findIndex((x) => x.id === id);
+  if (i >= 0) { list.splice(i, 1); store.save(); }
+  renderExList();
+  toast('اتمسح المثال', 'ok');
 }
 
 function analyze() {
