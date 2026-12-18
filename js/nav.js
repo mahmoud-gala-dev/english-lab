@@ -14,10 +14,40 @@ export const GROUPS = {
     { id: 'reports', name: 'تقارير', desc: 'تقرير الشهر جاهز للتنزيل PDF أو الطباعة.', cards: ['pdfCard'] },
   ],
   train: [
-    { id: 'gen', name: 'توليد', desc: 'توليد جمل وعبارات جديدة بالـAI من كلمة أو موضوع.', cards: ['mqCard', 'sbCard', 'wwCard', 'lgCard'] },
-    { id: 'tests', name: 'اختبارات', desc: 'اختبار كامل، تحديد مستوى مستقل، وسؤال قصير.', cards: ['pcCard', 'placeCard', 'ltCard', 'curCard'] },
-    { id: 'skills', name: 'مهارات', desc: 'قواعد، أرقام وتواريخ، إصلاح إيميلات، وتدريب على الكلمات.', cards: ['efCard', 'dictCard', 'numCard', 'gramCard'] },
-    { id: 'work', name: 'شغلك', desc: 'كلماتك من GitHub، كاتب الشغل، ظلّ الكلام، وتعلّم من صورة.', cards: ['cmCard', 'ghCard', 'ww2Card', 'shadowCard', 'lrealCard', 'llibCard', 'llongCard', 'photoCard', 'saCard', 'lsCard'] },
+    {
+      id: 'gen', name: 'توليد', desc: 'توليد جمل وعبارات جديدة بالـAI من كلمة أو موضوع.',
+      cards: ['mqCard', 'sbCard', 'wwCard', 'lgCard'],
+      sets: [
+        { id: 'gen-ai', name: 'من كلمة أو سؤال', cards: ['mqCard', 'sbCard'] },
+        { id: 'gen-build', name: 'بناء جملة', cards: ['wwCard', 'lgCard'] },
+      ],
+    },
+    {
+      id: 'tests', name: 'اختبارات', desc: 'اختبار كامل، تحديد مستوى مستقل، وسؤال قصير.',
+      cards: ['pcCard', 'placeCard', 'ltCard', 'curCard'],
+      sets: [
+        { id: 'tests-full', name: 'اختبار ومستوى', cards: ['pcCard', 'placeCard'] },
+        { id: 'tests-short', name: 'أسئلة قصيرة', cards: ['ltCard', 'curCard'] },
+      ],
+    },
+    {
+      id: 'skills', name: 'مهارات', desc: 'قواعد، أرقام وتواريخ، إصلاح إيميلات، وتدريب على الكلمات.',
+      cards: ['efCard', 'dictCard', 'numCard', 'gramCard'],
+      sets: [
+        { id: 'skills-gram', name: 'قواعد وإيميلات', cards: ['efCard', 'gramCard'] },
+        { id: 'skills-words', name: 'كلمات وأرقام', cards: ['dictCard', 'numCard'] },
+      ],
+    },
+    {
+      id: 'work', name: 'شغلك', desc: 'كلماتك من GitHub، كاتب الشغل، ظلّ الكلام، وتعلّم من صورة.',
+      cards: ['cmCard', 'ghCard', 'ww2Card', 'shadowCard', 'lrealCard', 'llibCard', 'llongCard', 'photoCard', 'saCard', 'lsCard'],
+      sets: [
+        { id: 'work-github', name: 'من GitHub', cards: ['cmCard', 'ghCard'] },
+        { id: 'work-sound', name: 'صوتك وكلامك', cards: ['shadowCard', 'lrealCard', 'llongCard'] },
+        { id: 'work-listen', name: 'استماع وصور', cards: ['llibCard', 'photoCard'] },
+        { id: 'work-write', name: 'كتابة وسير ذاتية', cards: ['ww2Card', 'saCard', 'lsCard'] },
+      ],
+    },
   ],
   games: [
     { id: 'quick', name: 'ألعاب سريعة', desc: 'الذاكرة، التهجئة، وستين ثانية — جولات قصيرة.', cards: ['memCard', 'mlCard', 'rfCard'] },
@@ -42,6 +72,7 @@ const state = () => {
   const s = store.state.settings;
   if (!s.ui || typeof s.ui !== 'object') s.ui = { groups: {}, tours: {} };
   if (!s.ui.groups) s.ui.groups = {};
+  if (!s.ui.sets) s.ui.sets = {};
   if (!s.ui.tours) s.ui.tours = {};
   return s.ui;
 };
@@ -55,6 +86,13 @@ function activeGroup(view) {
   return gs.find((g) => g.id === chosen) || gs[0];
 }
 
+/** The small set of tools inside a group, or null for «كل الأدوات». */
+function activeSet(view, group) {
+  if (!group || !group.sets || !group.sets.length) return null;
+  const chosen = state().sets[view];
+  return group.sets.find((s) => s.id === chosen) || null;
+}
+
 export function renderSubTabs(view) {
   const host = $('subTabs');
   if (!host) return;
@@ -63,32 +101,49 @@ export function renderSubTabs(view) {
   if (!gs || gs.length < 2 || !cards.length) { host.hidden = true; host.innerHTML = ''; return; }
   const cur = activeGroup(view);
   host.hidden = false;
+  const set = activeSet(view, cur);
   host.innerHTML = `
     <div class="sub-tabs">
       ${gs.map((g) => `<button class="sub-tab ${g.id === cur.id ? 'on' : ''}" data-group="${esc(g.id)}">${esc(g.name)}</button>`).join('')}
     </div>
+    ${cur.sets ? `<div class="sub-sets">
+      <button class="sub-set ${set ? '' : 'on'}" data-set="all">كل الأدوات (${cur.cards.length})</button>
+      ${cur.sets.map((s) => `<button class="sub-set ${set && set.id === s.id ? 'on' : ''}" data-set="${esc(s.id)}">${esc(s.name)} <b>${s.cards.length}</b></button>`).join('')}
+    </div>` : ''}
     <div class="sub-desc">${esc(cur.desc)}</div>`;
   host.querySelectorAll('[data-group]').forEach((b) => {
     b.onclick = () => {
       state().groups[view] = b.dataset.group;
+      // a new tab starts on its first set, so the screen is never the full shelf
+      const g = (GROUPS[view] || []).find((x) => x.id === b.dataset.group);
+      state().sets[view] = g && g.sets && g.sets.length ? g.sets[0].id : '';
       store.save();
       renderSubTabs(view);
     };
   });
-  applyGroup(view, cur);
+  host.querySelectorAll('[data-set]').forEach((b) => {
+    b.onclick = () => {
+      state().sets[view] = b.dataset.set === 'all' ? '' : b.dataset.set;
+      store.save();
+      renderSubTabs(view);
+    };
+  });
+  applyGroup(view, cur, set);
 }
 
 /** Jump to one group of a section (used by the in-card shortcuts). */
 export function setGroup(view, id) {
   state().groups[view] = id;
+  // a shortcut wants a specific card: show the whole tab, not one set
+  state().sets[view] = '';
   store.save();
   renderSubTabs(view);
 }
 
-function applyGroup(view, group) {
+function applyGroup(view, group, set) {
   const listed = new Set();
   for (const g of GROUPS[view] || []) for (const c of g.cards) listed.add(c);
-  const keep = new Set(group ? group.cards : []);
+  const keep = new Set(set ? set.cards : (group ? group.cards : []));
   for (const card of cardsOf(view)) {
     if (!listed.has(card.id)) { card.hidden = false; continue; }
     const keepIt = keep.has(card.id);
@@ -163,6 +218,7 @@ const TOUR_STEPS = {
 };
 
 export function startTour(view) {
+  if (GROUPS[view]) { state().sets[view] = ''; renderSubTabs(view); }
   const steps = (TOUR_STEPS[view] || []).filter((s) => document.querySelector(s.sel));
   if (!steps.length) { toast('مفيش جولة للقسم ده'); return; }
   tour = { view, i: 0, steps };

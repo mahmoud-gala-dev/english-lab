@@ -1716,3 +1716,15 @@ body.kb-open{padding-bottom:250px}
 @media (max-width: 700px){
   .btn, .btn.sm, .dock-app, .sub-tab{ min-height:44px; }
 }
+
+/* ---------- train: a second, smaller row of sets under the tabs ---------- */
+.sub-sets{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 2px; }
+.sub-set{
+  display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+  padding:7px 13px; border-radius:999px; font-size:.92rem;
+  border:1px solid var(--bd); background:color-mix(in srgb, var(--card2) 70%, transparent); color:inherit;
+}
+.sub-set b{ font-weight:700; opacity:.65; font-size:.85rem }
+.sub-set:hover{ border-color:color-mix(in srgb, var(--ac) 45%, var(--bd)) }
+.sub-set.on{ background:color-mix(in srgb, var(--ac) 16%, transparent); border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)); font-weight:700 }
+@media (max-width:700px){ .sub-set{ padding:9px 12px; font-size:.9rem } }
