@@ -143,9 +143,9 @@ function startTyping() {
       <span class="pill">${fromBank ? 'من محصلتك' : 'من المكتبة الجاهزة'}</span>
       ${e.ar ? `<span class="pill">${esc(e.ar)}</span>` : ''}
     </div>
-    <div class="ty-target" dir="ltr">${esc(target)}</div>
+    <div class="ty-target" dir="ltr" id="tyChars">${target.split('').map((c, i) => `<span class="ty-ch" data-c="${i}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</div>
     <div class="ty-words mt" id="tyWords" dir="ltr">${run.words.map((w, i) => `<span class="ty-word" data-w="${i}">${esc(w)}</span>`).join(' ')}</div>
-    <input class="input mt" id="tyInput" data-kb="on" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا…">
+    <textarea class="input ty-input mt" id="tyInput" data-kb="on" dir="ltr" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا…"></textarea>
     <div class="row gap wrap mt">
       <span class="pill" id="tyWpm">0 كلمة/دقيقة</span>
       <span class="pill" id="tyAcc">100%</span>
@@ -166,6 +166,7 @@ function startTyping() {
   input.oninput = () => {
     if (!run || run.done) return;
     paintTyping();
+    guideKeyboard(input, run.target);
     const typed = input.value;
     if (typed.length >= run.target.length) finishTyping(typed);
   };
@@ -196,12 +197,27 @@ function paintTyping() {
       el.classList.add('cur');
     }
   });
+  paintChars(typed);
   const score = document.getElementById('tyScore');
   if (score) score.textContent = `${right} / ${run.words.length} كلمة`;
   const acc = document.getElementById('tyAcc');
   // accuracy of what he has typed so far, not of the whole sentence he has not reached yet
   if (acc) acc.textContent = accuracyOf(run.target.slice(0, typed.length), typed) + '%';
   paintClock();
+}
+
+/** The letter he has to type next, lit up inside the sentence itself. */
+function paintChars(typed) {
+  const host = document.getElementById('tyChars');
+  if (!host || !run) return;
+  const t = run.target;
+  const n = Math.min(typed.length, t.length);
+  host.querySelectorAll('.ty-ch').forEach((el, i) => {
+    const done = i < n;
+    el.classList.toggle('ok', done && typed[i] === t[i]);
+    el.classList.toggle('bad', done && typed[i] !== t[i]);
+    el.classList.toggle('next', i === typed.length && typed.length < t.length);
+  });
 }
 
 function paintClock() {

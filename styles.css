@@ -1658,3 +1658,32 @@ body.kb-open{padding-bottom:250px}
 .ty-word.cur{ border-color:#3aa8ff; box-shadow:0 0 0 2px rgba(58,168,255,.25); }
 .ty-word.ok{ border-color:#2fbf63; color:#2fbf63; }
 .ty-word.bad{ border-color:#ff6363; color:#ff6363; text-decoration:line-through; }
+
+/* ---------- typing speed: full-width field + the next-letter spotlight ---------- */
+@media (min-width: 1024px){
+  #view-write.on > #typingCard{ column-span:all; -webkit-column-span:all; display:block; width:100%; }
+}
+#view-write.on > #typingCard{ grid-column:1 / -1; }
+#typingCard .ty-target{
+  display:block; white-space:normal; word-break:break-word;
+  font-size:1.5rem; line-height:2.2; padding:22px 24px;
+}
+.ty-ch{ border-radius:5px; padding:1px 2px; transition:background .1s ease, color .1s ease; }
+.ty-ch.ok{ color:#2fbf63; }
+.ty-ch.bad{ color:#ff6363; text-decoration:underline wavy #ff6363; text-underline-offset:4px; }
+.ty-ch.next{
+  background:#1f7ae0; color:#fff; box-shadow:0 0 0 2px rgba(31,122,224,.30);
+  font-weight:800; animation:tyNextPulse 1.1s ease-in-out infinite;
+}
+@keyframes tyNextPulse{ 0%,100%{ box-shadow:0 0 0 2px rgba(31,122,224,.34) } 50%{ box-shadow:0 0 0 6px rgba(31,122,224,.12) } }
+@media (prefers-reduced-motion: reduce){ .ty-ch.next{ animation:none } }
+.ty-input{
+  display:block; width:100%; box-sizing:border-box;
+  min-height:132px; padding:18px 20px; border-radius:16px;
+  font-size:1.45rem; line-height:1.8; letter-spacing:.2px;
+  resize:vertical;
+}
+@media (max-width: 700px){
+  #typingCard .ty-target{ font-size:1.2rem; line-height:2; padding:16px 14px }
+  .ty-input{ min-height:120px; font-size:1.2rem; padding:14px }
+}
