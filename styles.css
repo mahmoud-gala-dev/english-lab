@@ -1955,10 +1955,10 @@ body.welcome-open{ overflow:hidden }
 
 /* ================= «الكلمة دي أعرفها»: the drawing that answers back ================= */
 .know-head{ align-items:center; }
-.know-fig{ flex:none; width:150px; }
+.know-fig{ flex:none; width:168px; }
 .know-fig .know-art{ display:block; width:100%; height:auto; overflow:visible; }
 .know-copy{ flex:1 1 320px; min-width:0; }
-@media (max-width:700px){ .know-fig{ width:112px } }
+@media (max-width:700px){ .know-fig{ width:118px } }
 
 .know-art .ka-shadow{ fill:color-mix(in srgb, var(--tx) 16%, transparent); }
 .know-art .ka-face,
@@ -1977,6 +1977,8 @@ body.welcome-open{ overflow:hidden }
 .know-art .ka-card line{ stroke:color-mix(in srgb, var(--ac) 60%, var(--bd)); stroke-width:2; stroke-linecap:round; }
 
 /* the state: one mouth, one badge, one set of sparkles at a time */
+.know-art .ka-mouth{ fill:none; stroke:color-mix(in srgb, #4a2f22 84%, var(--tx)); stroke-width:2.8; stroke-linecap:round; }
+.know-art[data-mood="know"] .m-know{ fill:color-mix(in srgb, #4a2f22 84%, var(--tx)); stroke-width:2; }
 .know-art .ka-mouth,
 .know-art .ka-badge,
 .know-art .ka-spark{ opacity:0; transition:opacity .26s ease; }
@@ -2016,7 +2018,7 @@ body.welcome-open{ overflow:hidden }
 .know-art .ka-float{ animation:kaFloat 3.8s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 100%; }
 .know-art .ka-eyes{ animation:kaBlink 5.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
 .know-art .ka-badge{ animation:kaBob 2.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
-.know-art .ka-spark{ animation:kaTwinkle 2.1s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.know-art[data-mood="know"] .ka-spark{ animation:kaTwinkle 2.1s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
 .know-art .s2{ animation-delay:.5s; }
 .know-art .s3{ animation-delay:1s; }
 .know-art .ka-arm{ transform-box:fill-box; transform-origin:8% 88%; }
