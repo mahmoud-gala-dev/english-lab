@@ -3286,5 +3286,213 @@
 [
 "ticket status",
 "حالة التذكرة"
+],
+[
+"social feed",
+"تغذية التواصل"
+],
+[
+"post engagement",
+"تفاعل المنشور"
+],
+[
+"story view",
+"مشاهدة القصة"
+],
+[
+"reel clip",
+"مقطع قصير"
+],
+[
+"live stream",
+"بث مباشر"
+],
+[
+"chat moderation",
+"إشراف المحادثة"
+],
+[
+"comment thread",
+"سلسلة التعليقات"
+],
+[
+"reply chain",
+"سلسلة الردود"
+],
+[
+"mention tag",
+"وسم الإشارة"
+],
+[
+"hashtag trend",
+"وسم شائع"
+],
+[
+"trending topic",
+"موضوع رائج"
+],
+[
+"creator account",
+"حساب منشئ محتوى"
+],
+[
+"brand page",
+"صفحة العلامة"
+],
+[
+"business profile",
+"ملف الأعمال"
+],
+[
+"insights panel",
+"لوحة الإحصاءات"
+],
+[
+"audience segment",
+"شريحة الجمهور"
+],
+[
+"reach estimate",
+"تقدير الوصول"
+],
+[
+"impression count",
+"عدد الظهور"
+],
+[
+"content calendar",
+"تقويم المحتوى"
+],
+[
+"publishing schedule",
+"جدول النشر"
+],
+[
+"draft post",
+"منشور مسودة"
+],
+[
+"scheduled post",
+"منشور مجدول"
+],
+[
+"pinned post",
+"منشور مثبت"
+],
+[
+"archived thread",
+"موضوع مؤرشف"
+],
+[
+"blocked domain",
+"نطاق محجوب"
+],
+[
+"safe search",
+"بحث آمن"
+],
+[
+"parental control",
+"تحكم أبوي"
+],
+[
+"screen time limit",
+"حد وقت الشاشة"
+],
+[
+"content warning",
+"تحذير محتوى"
+],
+[
+"age gate",
+"بوابة العمر"
+],
+[
+"caption text",
+"نص التسمية"
+],
+[
+"subtitle track",
+"مسار الترجمة"
+],
+[
+"transcript view",
+"عرض النص"
+],
+[
+"playback speed",
+"سرعة التشغيل"
+],
+[
+"video chapter",
+"فصل الفيديو"
+],
+[
+"thumbnail image",
+"صورة مصغرة"
+],
+[
+"playlist item",
+"عنصر قائمة تشغيل"
+],
+[
+"embed code",
+"كود التضمين"
+],
+[
+"player controls",
+"أدوات المشغل"
+],
+[
+"quality setting",
+"إعداد الجودة"
+],
+[
+"buffering state",
+"حالة التخزين المؤقت"
+],
+[
+"autoplay rule",
+"قاعدة التشغيل التلقائي"
+],
+[
+"ad break",
+"فاصل إعلاني"
+],
+[
+"skip button",
+"زر التخطي"
+],
+[
+"paywall page",
+"صفحة الاشتراك المدفوع"
+],
+[
+"trial signup",
+"تسجيل التجربة"
+],
+[
+"subscription tier",
+"طبقة الاشتراك"
+],
+[
+"cancel flow",
+"مسار الإلغاء"
+],
+[
+"refund request",
+"طلب استرداد"
+],
+[
+"receipt email",
+"بريد الإيصال"
+],
+[
+"download link",
+"رابط التنزيل"
+],
+[
+"mirror server",
+"سيرفر بديل"
 ]
 ]

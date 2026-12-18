@@ -5022,5 +5022,221 @@
 [
 "deserialization risk",
 "خطر إلغاء التسلسل"
+],
+[
+"hexagonal port",
+"منفذ سداسي"
+],
+[
+"adapter implementation",
+"تنفيذ المحول"
+],
+[
+"command handler",
+"معالج الأمر"
+],
+[
+"query handler",
+"معالج الاستعلام"
+],
+[
+"event handler",
+"معالج الحدث"
+],
+[
+"saga step",
+"خطوة الساجا"
+],
+[
+"compensating action",
+"إجراء تعويضي"
+],
+[
+"outbox pattern",
+"نمط صندوق الصادر"
+],
+[
+"message broker",
+"وسيط الرسائل"
+],
+[
+"topic partition",
+"تقسيم الموضوع"
+],
+[
+"consumer group",
+"مجموعة المستهلكين"
+],
+[
+"offset commit",
+"تثبيت الإزاحة"
+],
+[
+"delivery guarantee",
+"ضمان التسليم"
+],
+[
+"at least once",
+"مرة على الأقل"
+],
+[
+"exactly once",
+"مرة واحدة بالضبط"
+],
+[
+"poison message",
+"رسالة سامة"
+],
+[
+"backpressure signal",
+"إشارة الضغط العكسي"
+],
+[
+"bulkhead isolation",
+"عزل الحواجز"
+],
+[
+"timeout budget",
+"ميزانية المهلة"
+],
+[
+"retry storm",
+"عاصفة إعادة المحاولة"
+],
+[
+"health probe path",
+"مسار فحص الحالة"
+],
+[
+"readiness check",
+"فحص الجاهزية"
+],
+[
+"liveness check",
+"فحص الحياة"
+],
+[
+"grace period",
+"فترة السماح"
+],
+[
+"config map",
+"خريطة الإعدادات"
+],
+[
+"secret volume",
+"وحدة الأسرار"
+],
+[
+"resource request",
+"طلب الموارد"
+],
+[
+"resource limit",
+"حد الموارد"
+],
+[
+"horizontal scale",
+"توسع أفقي"
+],
+[
+"vertical scale",
+"توسع رأسي"
+],
+[
+"node affinity",
+"تقارب العقد"
+],
+[
+"pod disruption",
+"تعطل الوحدة"
+],
+[
+"rolling update",
+"تحديث متدرج"
+],
+[
+"recreate strategy",
+"استراتيجية الإعادة"
+],
+[
+"ingress rule",
+"قاعدة الدخول"
+],
+[
+"service mesh",
+"شبكة الخدمات"
+],
+[
+"sidecar proxy",
+"وسيط مرافق"
+],
+[
+"mtls handshake",
+"مصافحة mTLS"
+],
+[
+"secrets store",
+"مخزن الأسرار"
+],
+[
+"policy engine",
+"محرك السياسات"
+],
+[
+"admission control",
+"التحكم في القبول"
+],
+[
+"quota policy",
+"سياسة الحصص"
+],
+[
+"cost allocation tag",
+"وسم توزيع التكلفة"
+],
+[
+"infrastructure as code",
+"البنية ككود"
+],
+[
+"state file",
+"ملف الحالة"
+],
+[
+"plan output",
+"مخرجات الخطة"
+],
+[
+"drift report",
+"تقرير الانحراف"
+],
+[
+"module registry",
+"سجل الوحدات"
+],
+[
+"workspace isolation",
+"عزل مساحة العمل"
+],
+[
+"apply approval",
+"موافقة التطبيق"
+],
+[
+"quality gate",
+"بوابة الجودة"
+],
+[
+"static analysis",
+"تحليل ساكن"
+],
+[
+"type check pass",
+"جولة فحص الأنواع"
+],
+[
+"format check",
+"فحص التنسيق"
 ]
 ]

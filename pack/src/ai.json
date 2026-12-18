@@ -2770,5 +2770,205 @@
 [
 "sampling seed",
 "بذرة العينات"
+],
+[
+"supervised learning",
+"تعلم بإشراف"
+],
+[
+"unsupervised learning",
+"تعلم بدون إشراف"
+],
+[
+"reinforcement signal",
+"إشارة التعزيز"
+],
+[
+"reward function",
+"دالة المكافأة"
+],
+[
+"policy network",
+"شبكة السياسة"
+],
+[
+"value estimate",
+"تقدير القيمة"
+],
+[
+"q learning",
+"تعلم Q"
+],
+[
+"exploration noise",
+"ضوضاء الاستكشاف"
+],
+[
+"decision tree",
+"شجرة القرار"
+],
+[
+"random forest",
+"غابة عشوائية"
+],
+[
+"gradient boosting",
+"تعزيز التدرج"
+],
+[
+"support vector machine",
+"آلة المتجهات الداعمة"
+],
+[
+"k nearest neighbors",
+"أقرب الجيران"
+],
+[
+"naive bayes",
+"بايز الساذج"
+],
+[
+"clustering step",
+"خطوة التجميع"
+],
+[
+"centroid update",
+"تحديث المركز"
+],
+[
+"dimensionality reduction",
+"تقليل الأبعاد"
+],
+[
+"principal component",
+"المكون الأساسي"
+],
+[
+"feature scaling",
+"تحجيم الخصائص"
+],
+[
+"one hot encoding",
+"ترميز واحد ساخن"
+],
+[
+"missing value imputation",
+"تعويض القيم الناقصة"
+],
+[
+"outlier removal",
+"إزالة الشواذ"
+],
+[
+"correlation matrix",
+"مصفوفة الارتباط"
+],
+[
+"p value",
+"قيمة الاحتمال"
+],
+[
+"confidence interval",
+"فترة الثقة"
+],
+[
+"sample size",
+"حجم العينة"
+],
+[
+"selection bias",
+"تحيز الاختيار"
+],
+[
+"distribution shift",
+"تغير التوزيع"
+],
+[
+"variance tradeoff",
+"مقايضة التباين"
+],
+[
+"regularization term",
+"حد التنظيم"
+],
+[
+"dropout rate",
+"نسبة الإسقاط"
+],
+[
+"batch norm",
+"تطبيع الدفعة"
+],
+[
+"weight decay",
+"تحلل الأوزان"
+],
+[
+"activation function",
+"دالة التنشيط"
+],
+[
+"convolution kernel",
+"نواة الالتفاف"
+],
+[
+"pooling layer",
+"طبقة التجميع"
+],
+[
+"recurrent unit",
+"وحدة تكرارية"
+],
+[
+"sequence model",
+"موديل تسلسلي"
+],
+[
+"time series forecast",
+"تنبؤ سلاسل زمنية"
+],
+[
+"seasonality pattern",
+"نمط الموسمية"
+],
+[
+"anomaly detection",
+"كشف الشواذ"
+],
+[
+"fraud score",
+"درجة الاشتباه"
+],
+[
+"churn prediction",
+"توقع التسرب"
+],
+[
+"lead scoring model",
+"موديل تقييم العملاء"
+],
+[
+"recommendation slate",
+"قائمة التوصيات"
+],
+[
+"ranking model",
+"موديل الترتيب"
+],
+[
+"embedding index",
+"فهرس التضمينات"
+],
+[
+"nearest neighbor search",
+"بحث أقرب الجيران"
+],
+[
+"sparse vector",
+"متجه متناثر"
+],
+[
+"dense retrieval",
+"استرجاع كثيف"
 ]
 ]

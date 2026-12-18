@@ -3438,5 +3438,205 @@
 [
 "punch down tool",
 "أداة توصيل"
+],
+[
+"mobile os",
+"نظام الموبايل"
+],
+[
+"app store account",
+"حساب المتجر"
+],
+[
+"screen density",
+"كثافة الشاشة"
+],
+[
+"touch sampling",
+"معدل لمس الشاشة"
+],
+[
+"haptic motor",
+"محرك الاهتزاز"
+],
+[
+"speaker grille",
+"شبكة السماعة"
+],
+[
+"charging port",
+"منفذ الشحن"
+],
+[
+"sim tray",
+"درج الشريحة"
+],
+[
+"notification led",
+"ليد الإشعارات"
+],
+[
+"fingerprint reader",
+"قارئ البصمة"
+],
+[
+"face unlock",
+"فتح بالوجه"
+],
+[
+"nfc chip",
+"شريحة NFC"
+],
+[
+"gps module",
+"وحدة GPS"
+],
+[
+"gyroscope sensor",
+"حساس الدوران"
+],
+[
+"accelerometer",
+"مقياس التسارع"
+],
+[
+"barometer",
+"مقياس الضغط الجوي"
+],
+[
+"ambient sensor",
+"حساس الإضاءة"
+],
+[
+"proximity sensor",
+"حساس القرب"
+],
+[
+"infrared blaster",
+"مرسل أشعة تحت حمراء"
+],
+[
+"wireless earbud",
+"سماعة لاسلكية"
+],
+[
+"charging case",
+"علبة الشحن"
+],
+[
+"audio codec chip",
+"شريحة ترميز الصوت"
+],
+[
+"bluetooth profile",
+"ملف البلوتوث"
+],
+[
+"pairing mode",
+"وضع الاقتران"
+],
+[
+"firmware flasher",
+"مُبرمج ثابت"
+],
+[
+"boot menu",
+"قائمة الإقلاع"
+],
+[
+"recovery mode",
+"وضع الاستعادة"
+],
+[
+"factory reset",
+"إعادة ضبط المصنع"
+],
+[
+"storage partition",
+"قسم التخزين"
+],
+[
+"file system format",
+"صيغة نظام الملفات"
+],
+[
+"disk health",
+"صحة القرص"
+],
+[
+"bad sector",
+"قطاع تالف"
+],
+[
+"ram test",
+"اختبار الذاكرة"
+],
+[
+"benchmark score",
+"درجة القياس"
+],
+[
+"power profile",
+"ملف الطاقة"
+],
+[
+"sleep mode",
+"وضع السكون"
+],
+[
+"wake timer",
+"مؤقت الإيقاظ"
+],
+[
+"thermal limit",
+"حد الحرارة"
+],
+[
+"fan curve",
+"منحنى المروحة"
+],
+[
+"dust filter",
+"فلتر غبار"
+],
+[
+"rack mount kit",
+"طقم تثبيت رف"
+],
+[
+"wall mount bracket",
+"حامل حائط"
+],
+[
+"cable gland",
+"مدخل كابل"
+],
+[
+"patch cord",
+"كابل ربط"
+],
+[
+"label maker",
+"صانع الملصقات"
+],
+[
+"cable label",
+"ملصق كابل"
+],
+[
+"tool kit",
+"حقيبة أدوات"
+],
+[
+"torque screwdriver",
+"مفك عزم"
+],
+[
+"anti static mat",
+"سجادة مضادة للكهرباء"
+],
+[
+"thermal pad",
+"وسادة حرارية"
 ]
 ]

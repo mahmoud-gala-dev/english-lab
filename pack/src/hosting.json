@@ -3030,5 +3030,165 @@
 [
 "bandwidth limit",
 "حد النطاق"
+],
+[
+"addon package",
+"حزمة إضافية"
+],
+[
+"feature list",
+"قائمة الميزات"
+],
+[
+"resource allocation",
+"تخصيص الموارد"
+],
+[
+"plan comparison",
+"مقارنة الخطط"
+],
+[
+"migration window",
+"نافذة الترحيل"
+],
+[
+"zero downtime move",
+"نقل بدون توقف"
+],
+[
+"staging url",
+"رابط التجربة"
+],
+[
+"preview domain",
+"نطاق معاينة"
+],
+[
+"password protect folder",
+"حماية مجلد بكلمة مرور"
+],
+[
+"hotlink block",
+"حجب الربط المباشر"
+],
+[
+"index manager",
+"مدير الفهارس"
+],
+[
+"error page template",
+"قالب صفحة الخطأ"
+],
+[
+"redirect rule set",
+"مجموعة قواعد التحويل"
+],
+[
+"rewrite rule",
+"قاعدة إعادة الكتابة"
+],
+[
+"cron log",
+"سجل المهام"
+],
+[
+"scheduled backup",
+"نسخ مجدول"
+],
+[
+"manual backup",
+"نسخ يدوي"
+],
+[
+"download backup",
+"تنزيل النسخة"
+],
+[
+"restore wizard",
+"معالج الاستعادة"
+],
+[
+"file checksum",
+"بصمة الملف"
+],
+[
+"upload limit",
+"حد الرفع"
+],
+[
+"temp folder",
+"مجلد مؤقت"
+],
+[
+"session save path",
+"مسار حفظ الجلسات"
+],
+[
+"php extension",
+"امتداد PHP"
+],
+[
+"opcache status",
+"حالة OPcache"
+],
+[
+"memory peak",
+"ذروة الذاكرة"
+],
+[
+"slow query log",
+"سجل الاستعلامات البطيئة"
+],
+[
+"database size",
+"حجم القاعدة"
+],
+[
+"table optimize",
+"تحسين الجداول"
+],
+[
+"database export",
+"تصدير القاعدة"
+],
+[
+"import dump",
+"استيراد نسخة"
+],
+[
+"charset setting",
+"إعداد الترميز"
+],
+[
+"collation rule",
+"قاعدة المقارنة"
+],
+[
+"user grant",
+"منح المستخدم"
+],
+[
+"remote access",
+"وصول عن بعد"
+],
+[
+"host allowlist",
+"قائمة مضيفين مسموحين"
+],
+[
+"ssl wildcard",
+"شهادة شاملة"
+],
+[
+"lets encrypt renew",
+"تجديد ليتس إنكريبت"
+],
+[
+"certificate pinning",
+"تثبيت الشهادة"
+],
+[
+"hsts preload",
+"تحميل HSTS المسبق"
 ]
 ]
