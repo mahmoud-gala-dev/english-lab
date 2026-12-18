@@ -424,7 +424,7 @@ $('dstSave').addEventListener('click', () => {
   toast('الجملة اتحفظت في المحصلة');
 });
 $('sendToWrite').addEventListener('click', () => {
-  if (!tr.out) { toast('ترجم جملة الأول', 'bad'); return; }
+  if (!tr.out) { toast('لسه مفيش ترجمة — اكتب جملة واضغط «ترجم» الأول', 'bad'); return; }
   const en = tr.to === 'en' ? tr.out : tr.src;
   const ar = tr.to === 'en' ? tr.src : tr.out;
   showView('write');
@@ -1191,7 +1191,7 @@ function openEditEntry(entry) {
     } else {
       const dup = findDuplicate(v.en, v.ar);
       if (dup) {
-        toast('الكلمة دي موجودة بالفعل في المحصلة — هفتحهالك تعدّلها', 'bad');
+        toast('الكلمة دي عندك بالفعل — فتحتهالك تعدّلها بدل ما تتكرر', 'bad');
         openEditEntry(dup);
         return;
       }
