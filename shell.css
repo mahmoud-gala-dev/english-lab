@@ -8,7 +8,7 @@
   --tx:#e7ecf7; --mu:#8e9ab2; --ac:#6d8cff; --ac2:#2ed3c6; --ok:#3ddc97; --bad:#ff6b7f;
   --warn:#ffb454; --shadow:0 16px 40px #00000059;
   --panel:#0e131e; --panel2:#131a28; --line:#1e2738; --line2:#2a3549;
-  --rail:272px; --topbar:58px; --tabbar:64px;
+  --rail:288px; --topbar:58px; --tabbar:64px;
   --r-xl:22px; --r-lg:16px; --r-md:11px; --r-sm:8px;
   --fs-ui:13.5px; --fs-body:15px;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -51,18 +51,18 @@ body > .bg-art{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity
   font-family:Cairo,sans-serif; font-weight:800; font-size:.82rem;
   box-shadow:0 8px 20px color-mix(in srgb,var(--ac) 45%, transparent);
 }
-.rail-brand b{display:block; font-family:Cairo,sans-serif; font-size:.98rem; line-height:1.2}
-.rail-brand small{display:block; color:var(--mu); font-size:.7rem; margin-top:2px}
+.rail-brand b{display:block; font-family:Cairo,sans-serif; font-size:1.04rem; line-height:1.2}
+.rail-brand small{display:block; color:var(--mu); font-size:.76rem; margin-top:2px}
 .rail-scroll{flex:1; overflow-y:auto; overflow-x:hidden; padding-inline-end:2px; scrollbar-width:thin}
-.rail-group{margin-bottom:14px}
+.rail-group{margin-bottom:16px}
 .rail-group > span{
-  display:block; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
+  display:block; font-size:.73rem; letter-spacing:.06em; text-transform:uppercase;
   color:color-mix(in srgb,var(--mu) 85%, transparent); padding:6px 10px 4px; font-family:Inter,sans-serif;
 }
 .rail-item{
   display:flex; align-items:center; gap:10px; width:100%; text-align:start;
   background:transparent; border:1px solid transparent; color:var(--mu);
-  font:inherit; font-size:.9rem; padding:9px 10px; border-radius:10px; cursor:pointer;
+  font:inherit; font-size:1rem; padding:10px 11px; border-radius:11px; cursor:pointer;
   transition:background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease);
   position:relative;
 }
@@ -72,7 +72,7 @@ body > .bg-art{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity
   content:""; position:absolute; inset-inline-start:-12px; top:50%; transform:translateY(-50%);
   width:3px; height:20px; border-radius:0 3px 3px 0; background:var(--ac);
 }
-.rail-item svg{width:19px; height:19px; flex:none; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.rail-item svg{width:21px; height:21px; flex:none; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
 .rail-item .rl{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .rail-item .rn{
   font-family:Inter,sans-serif; font-size:.68rem; color:var(--mu); background:var(--card2);
@@ -84,8 +84,8 @@ body > .bg-art{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity
   width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-family:Cairo,sans-serif;
   font-size:.78rem; background:linear-gradient(140deg,var(--ac),var(--ac2)); color:#fff; font-weight:700;
 }
-.rail-user b{display:block; font-size:.82rem}
-.rail-user small{display:block; color:var(--mu); font-size:.7rem}
+.rail-user b{display:block; font-size:.9rem}
+.rail-user small{display:block; color:var(--mu); font-size:.76rem}
 
 /* the window is the sidebar plus everything else; there is no wrapper element,
    so each top-level piece is offset instead */
@@ -887,24 +887,24 @@ html[data-theme="dark"] body{
 .dock-scrim{display:none}
 .dock{
   display:none; position:fixed; inset-inline:0; bottom:14px; z-index:45;
-  width:max-content; max-width:calc(100vw - 40px); margin-inline:auto; padding:9px 12px;
-  gap:8px; align-items:center; border-radius:22px;
+  width:max-content; max-width:calc(100vw - 40px); margin-inline:auto; padding:11px 14px;
+  gap:10px; align-items:center; border-radius:24px;
   background:color-mix(in srgb, var(--card) 74%, transparent);
   border:1px solid #ffffff1f; box-shadow:0 24px 60px #000a, inset 0 1px 0 #ffffff2e;
   backdrop-filter:blur(20px) saturate(1.2);
 }
-.dock-sep{width:1px; height:34px; background:#ffffff1f; margin-inline:4px}
+.dock-sep{width:1px; height:40px; background:#ffffff1f; margin-inline:4px}
 .dock-app{
-  position:relative; display:grid; place-items:center; width:46px; height:46px; border:0; cursor:pointer;
+  position:relative; display:grid; place-items:center; width:56px; height:56px; border:0; cursor:pointer;
   background:transparent; border-radius:14px; transition:transform .15s ease, background .15s ease;
 }
 .dock-app:hover{transform:translateY(-6px) scale(1.06); background:#ffffff12}
 .dock-art{
-  width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:#fff;
+  width:46px; height:46px; border-radius:13px; display:grid; place-items:center; color:#fff;
   background:linear-gradient(150deg,#4b6cf7,#22306b);
   box-shadow:0 8px 18px #0008, inset 0 1px 0 #ffffff40;
 }
-.dock-art svg{width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.dock-art svg{width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
 .dock-app[data-g="dashboard"] .dock-art{background:linear-gradient(150deg,#6aa6ff,#2646a8)}
 .dock-app[data-g="translate"] .dock-art{background:linear-gradient(150deg,#4fd1c5,#166f7a)}
 .dock-app[data-g="train"] .dock-art{background:linear-gradient(150deg,#ffb15c,#b2561b)}
@@ -926,6 +926,14 @@ html[data-theme="dark"] body{
 .dock-app.on::after{
   content:""; position:absolute; bottom:-4px; inset-inline:50%; transform:translateX(50%);
   width:5px; height:5px; border-radius:50%; background:var(--ac);
+}
+
+/* a narrower desktop keeps the dock big but not half the screen */
+@media (min-width:1024px) and (max-width:1220px){
+  .dock{gap:8px; padding:9px 11px}
+  .dock-app{width:50px; height:50px}
+  .dock-art{width:42px; height:42px; border-radius:12px}
+  .dock-art svg{width:23px; height:23px}
 }
 
 /* an opened module reads as a window: rounded, lifted, animated in */

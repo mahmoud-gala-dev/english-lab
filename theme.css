@@ -126,10 +126,14 @@ html[data-theme="light"] .theme-seg button.on{background:var(--ac); color:#fff; 
     border:1px solid var(--os-panel-line); border-inline-end:1px solid var(--os-panel-line);
     box-shadow:var(--os-win-shadow2); padding:12px;
   }
-  .secbar, #subTabs, main{margin-inline-start:calc(var(--rail) + 32px) !important; margin-inline-end:32px !important}
+  main{margin-inline-start:calc(var(--rail) + 28px) !important; margin-inline-end:28px !important}
+  /* the title bar and the sub-tabs live inside the window now: no second offset */
+  main > .secbar, main > #subTabs{margin-inline:0 !important; width:auto}
+  body > .secbar, body > #subTabs{margin-inline-start:calc(var(--rail) + 28px) !important; margin-inline-end:28px !important}
   .top{margin-inline:0; padding-inline:16px}
-  main{max-width:none}
-  .secbar, #subTabs{max-width:none}
+  /* the work area is the screen: no view keeps a narrow centred column */
+  main{max-width:none !important}
+  .secbar, #subTabs{max-width:none !important}
   #subTabs{width:auto}
 }
 .rail{
