@@ -53,6 +53,9 @@ import { initNav, renderSubTabs, startTour, maybeTour, setGroup } from './nav.js
 import { renderLauncher, SECTIONS, GLYPH } from './launcher.js';
 import { initCsv } from './csvimport.js';
 import { initKnow } from './know.js';
+import { stateOf } from './srs.js';
+import { renderPhrases } from './phrases.js';
+import { renderCoverage } from './coverage.js';
 import { initChatbot } from './chatbot.js';
 import { heroScene, emptyDoodle, setMascotMood, moodFor, mapPathSvg, bgArtSvg, enablePointerParallax } from './art.js';
 import { createLetterDrill, syncFromText, hintAt as letterHint, letterScore, progressOf as letterProgress, nextExpected } from './letters.js';
@@ -140,7 +143,7 @@ function showView(name, opts = {}) {
   /* the module name in the window bar cross-fades to the new screen */
   const titleEl = $('secTitle');
   if (titleEl) { titleEl.classList.remove('swap'); void titleEl.offsetWidth; titleEl.classList.add('swap'); }
-  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); renderGen(); initKnow(); }
+  if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); renderGen(); initKnow(); renderPhrases(); renderCoverage(); }
   if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();
   if (name === 'train') { initTrain(); initListen(); initLevelTest(); initLearn(); initWork(); renderListenSpeeds(); initGrammar(); initMore(); initWorkWriter(); initShadow(); initPlacement(); initListenReal(); initListenLib(); }
@@ -537,6 +540,8 @@ function renderBank() {
   const kind = $('bankKind').value;
   const cat = $('bankCat').value;
   const starOnly = $('bankStar').checked;
+  const masteredOnly = !!($('bankMastered') || {}).checked;
+  const srsMap = store.state.srs || {};
   const sizeSel = $('bankPageSize');
   if (sizeSel && sizeSel.value !== String(bankPageSize)) sizeSel.value = String(bankPageSize);
 
@@ -551,6 +556,7 @@ function renderBank() {
     if (kind && e.kind !== kind) return false;
     if (cat && e.category !== cat) return false;
     if (starOnly && !e.starred) return false;
+    if (masteredOnly && stateOf(srsMap, e.id).key !== 'known') return false;
     if (!q) return true;
     const hay = [e.en, e.ar, e.example_en, e.example_ar, e.category].join(' \n ');
     return (qa && normAr(hay).includes(qa)) || (qe && normEn(hay).includes(qe));
@@ -619,6 +625,7 @@ function renderBank() {
         ${lines}
         ${example}
         <div class="entry-foot">
+          <span class="chip state-${stateOf(srsMap, e.id).key}">${esc(stateOf(srsMap, e.id).label)}</span>
           <span class="chip kind-${e.kind}">${esc(kindText)}</span>
           ${e.category ? `<span class="chip">${esc(e.category)}</span>` : ''}
           <span class="chip">${esc(sourceLabel(e.source))}</span>
@@ -657,7 +664,7 @@ $('bankList').addEventListener('click', (e) => {
   if (act === 'edit') openEditEntry(entry);
 });
 
-['bankSearch', 'bankKind', 'bankCat', 'bankStar'].forEach((id) => {
+['bankSearch', 'bankKind', 'bankCat', 'bankStar', 'bankMastered'].forEach((id) => {
   $(id).addEventListener('input', renderBank);
   $(id).addEventListener('change', renderBank);
 });
@@ -2966,6 +2973,26 @@ if ($('tabs')) $('tabs').dataset.ready = '1';
 document.body.dataset.ready = '1';
 trackMinutes();
 window.__showView = showView;
+
+/* ================= weekly backup ================= */
+/* every seven days the app saves a copy to his downloads by itself, and if it has
+   been more than fourteen days since the last one it says so out loud */
+function maybeAutoBackup() {
+  try {
+    const st = settings();
+    const last = Number(st.lastBackupAt || 0);
+    const days = last ? Math.floor((Date.now() - last) / 864e5) : 999;
+    if (days >= 14) {
+      setTimeout(() => toast(`آخر نسخة احتياطية كانت من ${days} يوم — نزّلت واحدة دلوقتي`, 'bad'), 2600);
+    }
+    if (days < 7) return;
+    exportJSON();
+    st.lastBackupAt = Date.now();
+    store.save();
+    setTimeout(() => toast('نسخة احتياطية أسبوعية نزلت على جهازك', 'ok'), 1800);
+  } catch (e) { /* a blocked download must never stop the app */ }
+}
+maybeAutoBackup();
 
 /* ================= the dock: the OS taskbar under every screen ================= */
 /* the dock, in the design's order: the twelve sections, nothing else */

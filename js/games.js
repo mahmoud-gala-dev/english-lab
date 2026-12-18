@@ -1,9 +1,11 @@
 // games.js — the game shelf: memory flip, missing letters, rapid fire
+import { dueFirst } from './srs.js';
 import { store, esc, toast, speak, normEn, normAr, recordResult, recordMistake } from './core.js';
 import { award } from './game.js';
 
 const $ = (id) => document.getElementById(id);
-const pool = () => (store.state.bank || []).filter((e) => String(e.en || '').trim() && String(e.ar || '').trim());
+/* the games draw from what is due first, not from the whole bank at random */
+const pool = () => dueFirst(store.state.bank || [], store.state.srs || {});
 const shuffle = (a) => {
   const x = a.slice();
   for (let i = x.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; }

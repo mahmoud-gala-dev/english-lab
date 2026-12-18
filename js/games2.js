@@ -1,4 +1,5 @@
 // games2.js — the AI-flavoured shelf: work roleplay, bot match, idioms, word of the day
+import { dueFirst } from './srs.js';
 import { store, esc, toast, speak, normEn, recordResult, recordMistake } from './core.js';
 import { award } from './game.js';
 import { chat, chatText, hasKey } from './ai.js';
@@ -21,7 +22,8 @@ function hearOnce(onDone, lang = 'en-US') {
   rec.onend = () => fin({ text: '' });
   try { rec.start(); } catch (e) { fin({ error: 'مش عارف أبدأ التسجيل' }); }
 }
-const pool = () => (store.state.bank || []).filter((e) => String(e.en || '').trim() && String(e.ar || '').trim());
+/* the games draw from what is due first, not from the whole bank at random */
+const pool = () => dueFirst(store.state.bank || [], store.state.srs || {});
 const dayKey = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 
 /* ==================== 7) work roleplay ==================== */

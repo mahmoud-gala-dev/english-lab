@@ -27,6 +27,55 @@ function rows() {
   return LIB;
 }
 
+/* ---------------- offline: the tales on this device ---------------- */
+const TALE_CACHE = 'el-tales-v1';
+
+async function cacheInfo() {
+  try {
+    if (!('caches' in window)) return { count: 0, bytes: 0 };
+    const c = await caches.open(TALE_CACHE);
+    const keys = await c.keys();
+    let bytes = 0;
+    for (const k of keys) {
+      const r = await c.match(k);
+      if (!r) continue;
+      const b = await r.clone().blob();
+      bytes += b.size;
+    }
+    return { count: keys.length, bytes };
+  } catch (e) { return { count: 0, bytes: 0 }; }
+}
+
+const fmtBytes = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' ميجا' : Math.max(1, Math.round(n / 1024)) + ' كيلو');
+
+async function downloadTales(onStep) {
+  if (!('caches' in window)) { toast('المتصفح ده مش بيدعم التخزين أوفلاين', 'bad'); return { count: 0, bytes: 0 }; }
+  const c = await caches.open(TALE_CACHE);
+  let done = 0;
+  for (const item of LIB) {
+    try {
+      if (!(await c.match(item.url))) {
+        const res = await fetch(item.url, { mode: 'cors' });
+        if (res.ok) await c.put(item.url, res.clone());
+      }
+    } catch (e) { /* one bad file must not stop the rest */ }
+    done += 1;
+    if (onStep) onStep(done, LIB.length);
+  }
+  return cacheInfo();
+}
+
+async function srcFor(url) {
+  try {
+    if (!('caches' in window)) return url;
+    const c = await caches.open(TALE_CACHE);
+    const hit = await c.match(url);
+    if (!hit) return url;
+    const blob = await hit.blob();
+    return URL.createObjectURL(blob);
+  } catch (e) { return url; }
+}
+
 export function renderListenLib() {
   const host = $('llibCard');
   if (!host) return;
@@ -42,6 +91,11 @@ export function renderListenLib() {
       <button class="btn sm" data-f="long">أطول (١:٣٠+)</button>
       <button class="btn sm" data-f="new">لسه ما سمعتهاش</button>
       <span class="pill" id="llProg"></span>
+    </div>
+    <div class="ll-offline mt">
+      <button class="btn sm" id="llDl">نزّل الحكايات للاستماع أوفلاين</button>
+      <span class="pill" id="llCacheInfo">بحسب…</span>
+      <span class="muted">الملفات تتخزن على الجهاز وتفضل بعد ما تقفل الصفحة.</span>
     </div>
     <div class="ll-player mt">
       <audio id="llAudio" controls preload="metadata" style="width:100%"></audio>
@@ -61,6 +115,24 @@ export function renderListenLib() {
       filter = b.dataset.f;
       host.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('primary', x === b));
       paintList();
+  const dl = $('llDl');
+  const info = $('llCacheInfo');
+  const paintCache = async () => {
+    const c = await cacheInfo();
+    if (info) info.textContent = c.count ? `${c.count} من ${LIB.length} متخزنة · ${fmtBytes(c.bytes)}` : 'مفيش حكايات متخزنة';
+  };
+  if (dl) {
+    dl.onclick = async () => {
+      dl.disabled = true;
+      dl.textContent = 'بنزّل…';
+      const c = await downloadTales((n, total) => { dl.textContent = `بنزّل ${n} من ${total}`; });
+      dl.disabled = false;
+      dl.textContent = 'نزّل الحكايات للاستماع أوفلاين';
+      if (info) info.textContent = `${c.count} من ${LIB.length} متخزنة · ${fmtBytes(c.bytes)}`;
+      toast(c.count ? `اتخزن ${c.count} حكاية · ${fmtBytes(c.bytes)}` : 'مقدرتش أنزّل — جرّب تاني', c.count ? 'ok' : 'bad');
+    };
+  }
+  paintCache();
     };
   });
   host.querySelectorAll('[data-lrate]').forEach((b) => {
@@ -110,8 +182,10 @@ function open(id, play) {
   const now = $('llNow');
   if (now) now.textContent = `${c.ar} · ${fmt(c.secs)}`;
   if (llAudio && play) {
-    llAudio.src = c.url;
-    llAudio.play().catch(() => toast('المتصفح منع التشغيل — دوس ▶ على المشغّل', 'bad'));
+    srcFor(c.url).then((src) => {
+      llAudio.src = src;
+      llAudio.play().catch(() => toast('المتصفح منع التشغيل — دوس ▶ على المشغّل', 'bad'));
+    });
   }
   paintPanel(c);
 }

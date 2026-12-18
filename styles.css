@@ -1416,6 +1416,7 @@ body.kb-open{padding-bottom:250px}
   #view-bank.on > #bankListCard, #view-bank.on > .bank-tools, #view-bank.on > #genCard,
   #view-bank.on > #bankList, #view-bank.on > #bankEmpty,
   #view-bank.on > #bankGridBar, #view-bank.on > #bankPager,
+  #view-bank.on > #knowCard, #view-bank.on > #coverageCard, #view-bank.on > #phraseCard,
   #view-bank.on > #bulkCard, #view-bank.on > #dupesCard{grid-column:1 / -1}
   #view-bank.on > .import-card, #view-bank.on > #starterCard, #view-bank.on > #packsCard,
   #view-bank.on > #csvCard, #view-bank.on > #exportCard, #view-bank.on > #speechCard,
@@ -1591,3 +1592,56 @@ body.kb-open{padding-bottom:250px}
 .know-mid:hover{background:color-mix(in srgb, var(--warn) 12%, transparent)}
 .know-no{border-color:color-mix(in srgb, var(--bad) 50%, var(--bd)); color:var(--bad)}
 .know-no:hover{background:color-mix(in srgb, var(--bad) 12%, transparent)}
+
+/* ================= مكتبة العبارات ================= */
+.phr-head{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:14px}
+.phr-title{font-family:Cairo,sans-serif; font-size:1.15rem; margin:0; letter-spacing:-.2px}
+.phr-title em{font-family:Inter,sans-serif; font-style:normal; font-size:.78rem; color:var(--mu); margin-inline-start:8px}
+.phr-sub{margin:6px 0 0; color:var(--mu); font-size:.9rem; line-height:1.8; max-width:76ch}
+.phr-stat{
+  margin-inline-start:auto; flex:none; font-size:.8rem; padding:6px 12px; border-radius:999px;
+  background:var(--card2); border:1px solid var(--bd); color:var(--mu); font-variant-numeric:tabular-nums;
+}
+.phr-cats{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+.phr-cat{
+  font:inherit; font-size:.84rem; padding:7px 12px; border-radius:999px; cursor:pointer;
+  background:var(--card2); border:1px solid var(--bd); color:var(--mu);
+  display:inline-flex; align-items:center; gap:6px; transition:background .15s, color .15s, border-color .15s;
+}
+.phr-cat em{font-style:normal; font-size:.7rem; opacity:.7; font-family:Inter,sans-serif}
+.phr-cat:hover{border-color:color-mix(in srgb, var(--ac) 45%, var(--bd)); color:var(--tx)}
+.phr-cat.on{background:color-mix(in srgb, var(--ac) 16%, transparent); border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)); color:var(--tx)}
+.phr-list{display:flex; flex-direction:column; gap:8px; max-height:520px; overflow-y:auto; padding-inline-end:4px}
+.phr-row{
+  display:flex; align-items:flex-start; gap:12px; padding:12px 14px;
+  border:1px solid var(--bd); border-radius:14px; background:var(--card2);
+}
+.phr-main{flex:1; min-width:0}
+.phr-en{font-family:Inter,sans-serif; font-size:1rem; font-weight:600; letter-spacing:-.1px}
+.phr-ar{font-size:.92rem; color:var(--tx); opacity:.9; margin-top:3px}
+.phr-when{font-size:.78rem; color:var(--mu); margin-top:6px; line-height:1.7}
+.phr-acts{display:flex; gap:4px; flex:none}
+.phr-acts .icon-btn[disabled]{opacity:.5; cursor:default; color:var(--ok)}
+/* ================= تغطيتك ================= */
+.cov-head{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:12px}
+.cov-title{font-family:Cairo,sans-serif; font-size:1.15rem; margin:0; letter-spacing:-.2px}
+.cov-title em{font-family:Inter,sans-serif; font-style:normal; font-size:.78rem; color:var(--mu); margin-inline-start:8px}
+.cov-sub{margin:6px 0 0; color:var(--mu); font-size:.9rem; line-height:1.8; max-width:74ch}
+.cov-stat{margin-inline-start:auto; flex:none; font-size:.8rem; padding:6px 12px; border-radius:999px; background:var(--card2); border:1px solid var(--bd); color:var(--mu)}
+.cov-levels{font-size:.8rem; color:var(--mu); margin-bottom:12px; font-family:Inter,sans-serif}
+.cov-table{display:flex; flex-direction:column; gap:8px}
+.cov-row{display:grid; grid-template-columns:minmax(120px,180px) minmax(80px,1fr) auto auto; align-items:center; gap:12px; padding:9px 12px; border:1px solid var(--bd); border-radius:12px; background:var(--card2)}
+.cov-row.done{border-color:color-mix(in srgb, var(--ok) 45%, var(--bd))}
+.cov-cat{font-size:.9rem; display:flex; align-items:center; gap:8px}
+.cov-cat em{font-style:normal; font-size:.68rem; color:var(--ok); border:1px solid color-mix(in srgb, var(--ok) 45%, var(--bd)); border-radius:999px; padding:1px 7px}
+.cov-bar{height:7px; border-radius:99px; background:var(--card); border:1px solid var(--bd); overflow:hidden}
+.cov-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--ac),var(--ok)); border-radius:99px}
+.cov-nums{font-size:.78rem; color:var(--mu); white-space:nowrap}
+.cov-tags{display:flex; gap:6px; font-size:.7rem; white-space:nowrap}
+.cov-tags .t-learn{color:var(--ac)}
+.cov-tags .t-new{color:var(--mu)}
+@media (max-width:760px){.cov-row{grid-template-columns:1fr auto; row-gap:6px}}
+.chip.state-learning{color:var(--ac); border-color:color-mix(in srgb, var(--ac) 40%, var(--bd))}
+.chip.state-review{color:var(--ac2); border-color:color-mix(in srgb, var(--ac2) 40%, var(--bd))}
+.chip.state-due{color:var(--warn); border-color:color-mix(in srgb, var(--warn) 45%, var(--bd))}
+.chip.state-known{color:var(--ok); border-color:color-mix(in srgb, var(--ok) 45%, var(--bd))}

@@ -129,3 +129,20 @@ export function scheduleLine(s) {
   if (d <= todayKey()) return 'مستنية مراجعة النهاردة';
   return 'المراجعة الجاية ' + d;
 }
+
+/** The pool a game should draw from: what is due today, then what is being learned,
+    then new words — instead of the whole bank at random. */
+export function dueFirst(bank, map, today = todayKey()) {
+  const due = []; const learning = []; const fresh = []; const rest = [];
+  for (const e of bank || []) {
+    if (!String(e.en || '').trim() || !String(e.ar || '').trim()) continue;
+    const s = map[e.id];
+    if (s && s.stage === 'known') continue;
+    if (!s || s.stage === 'new') fresh.push(e);
+    else if (s.due <= today) due.push(e);
+    else if (s.stage === 'learning') learning.push(e);
+    else rest.push(e);
+  }
+  const out = due.concat(learning, fresh.slice(0, newPerDay()), rest);
+  return out.length ? out : (bank || []);
+}
