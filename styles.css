@@ -1687,3 +1687,19 @@ body.kb-open{padding-bottom:250px}
   #typingCard .ty-target{ font-size:1.2rem; line-height:2; padding:16px 14px }
   .ty-input{ min-height:120px; font-size:1.2rem; padding:14px }
 }
+
+/* ---------- UX pass: the one-line guide at the top of every screen ---------- */
+.ux-note{
+  display:flex; align-items:flex-start; gap:10px;
+  margin:0 0 14px; padding:11px 14px; border-radius:14px;
+  background:color-mix(in srgb, var(--ac) 8%, transparent);
+  border:1px solid color-mix(in srgb, var(--ac) 26%, var(--bd));
+  font-size:.98rem; line-height:1.65;
+  column-span:all; grid-column:1 / -1;
+}
+.ux-note .ux-k{
+  flex:none; padding:3px 10px; border-radius:999px; font-weight:700; font-size:.85rem;
+  background:color-mix(in srgb, var(--ac) 18%, transparent); color:inherit; white-space:nowrap;
+}
+.ux-note .ux-t{ min-width:0; }
+@media (max-width:700px){ .ux-note{ font-size:.92rem; padding:10px 12px } .ux-note .ux-k{ font-size:.8rem } }
