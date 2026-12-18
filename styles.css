@@ -2033,3 +2033,76 @@ body.welcome-open{ overflow:hidden }
 @media (prefers-reduced-motion: reduce){
   .know-art *{ animation:none !important; }
 }
+
+/* ================= typing practice: the next letter is the whole job ================= */
+.ty-target .ty-ch{ color:var(--mu); transition:color .12s ease, background .12s ease, transform .12s ease; }
+.ty-target .ty-ch.ok{ color:#2fbf63; }
+.ty-target .ty-ch.bad{ color:#ff6363; text-decoration:underline wavy #ff6363; text-underline-offset:4px; }
+.ty-target .ty-ch.next{
+  display:inline-block; font-size:1.6em; font-weight:800; color:#fff;
+  background:#1f7ae0; border-radius:9px; padding:0 9px; margin:0 3px;
+  transform:translateY(-2px);
+  box-shadow:0 0 0 3px rgba(31,122,224,.26), 0 6px 16px rgba(31,122,224,.28);
+  animation:tyNextPulse 1.15s ease-in-out infinite;
+}
+.ty-target .ty-ch.next.space{ padding:0 14px; }
+
+/* the figure and the sentence are one block */
+.ty-top{ display:flex; align-items:center; gap:14px; }
+.ty-fig{ flex:none; width:132px; }
+.ty-fig .ty-art{ display:block; width:100%; height:auto; overflow:visible; }
+.ty-top .ty-target{ flex:1 1 auto; min-width:0; }
+@media (max-width:700px){
+  .ty-top{ flex-direction:column-reverse; align-items:stretch; gap:10px; }
+  .ty-fig{ width:104px; align-self:flex-end; }
+}
+
+.ty-art .ty-shadow{ fill:color-mix(in srgb, var(--tx) 15%, transparent); }
+.ty-art .ty-desk{ fill:color-mix(in srgb, var(--ac) 22%, var(--card2)); }
+.ty-art .ty-keys rect{ fill:color-mix(in srgb, var(--card2) 70%, var(--bg2)); stroke:var(--bd); stroke-width:1; }
+.ty-art .ty-keys line{ stroke:color-mix(in srgb, var(--mu) 55%, transparent); stroke-width:1.2; stroke-linecap:round; }
+.ty-art .ty-face, .ty-art .ty-ear{ fill:color-mix(in srgb, #f7cda2 62%, var(--card2)); }
+.ty-art .ty-hair{ fill:color-mix(in srgb, #2b2436 74%, var(--ac)); }
+.ty-art .ty-eye{ fill:#fff; }
+.ty-art .ty-pupil{ fill:#20202a; }
+.ty-art .ty-brow{ fill:none; stroke:color-mix(in srgb, #2b2436 80%, var(--tx)); stroke-width:2.2; stroke-linecap:round; }
+.ty-art .ty-collar{ fill:color-mix(in srgb, #fff 70%, var(--card)); }
+.ty-art .ty-arm{ fill:none; stroke:color-mix(in srgb, #f7cda2 62%, var(--card2)); stroke-width:7; stroke-linecap:round; }
+.ty-art .ty-mouth{ fill:none; stroke:color-mix(in srgb, #4a2f22 84%, var(--tx)); stroke-width:2.4; stroke-linecap:round; }
+.ty-art[data-mood="clean"] .m-clean{ fill:color-mix(in srgb, #4a2f22 84%, var(--tx)); }
+
+.ty-art .ty-mouth, .ty-art .ty-badge{ opacity:0; transition:opacity .22s ease; }
+.ty-art[data-mood="lean"] .m-lean, .ty-art[data-mood="lean"] .b-lean,
+.ty-art[data-mood="clean"] .m-clean, .ty-art[data-mood="clean"] .b-clean,
+.ty-art[data-mood="miss"] .m-miss, .ty-art[data-mood="miss"] .b-miss{ opacity:1; }
+.ty-art .ty-badge circle{ fill:color-mix(in srgb, var(--ac) 20%, var(--card2)); stroke:color-mix(in srgb, var(--ac) 55%, var(--bd)); stroke-width:1.4; }
+.ty-art .ty-badge text{ font-family:Cairo,sans-serif; font-size:10px; font-weight:700; text-anchor:middle; fill:var(--ac); }
+.ty-art[data-mood="clean"] .b-clean circle{ fill:color-mix(in srgb, var(--ok) 24%, var(--card2)); stroke:color-mix(in srgb, var(--ok) 60%, var(--bd)); }
+.ty-art[data-mood="clean"] .b-clean text{ fill:var(--ok); }
+.ty-art[data-mood="miss"] .b-miss circle{ fill:color-mix(in srgb, var(--bad) 22%, var(--card2)); stroke:color-mix(in srgb, var(--bad) 58%, var(--bd)); }
+.ty-art[data-mood="miss"] .b-miss text{ fill:var(--bad); }
+.ty-art[data-mood="miss"] .ty-brow-l{ transform:rotate(12deg); }
+.ty-art[data-mood="miss"] .ty-brow-r{ transform:rotate(-12deg); }
+.ty-art .ty-brow{ transform-box:fill-box; transform-origin:center; transition:transform .25s ease; }
+
+@keyframes tyFloat{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-3px) } }
+@keyframes tyBlink{ 0%,93%,100%{ transform:scaleY(1) } 96%{ transform:scaleY(.12) } }
+@keyframes tyLeanIn{ 0%,100%{ transform:rotate(0) } 50%{ transform:rotate(5deg) } }
+@keyframes tyShake{ 0%,100%{ transform:translateX(0) } 25%{ transform:translateX(-3px) } 75%{ transform:translateX(3px) } }
+@keyframes tyPop{ 0%{ transform:scale(.7) } 100%{ transform:scale(1) } }
+
+.ty-art .ty-float{ animation:tyFloat 4s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 100%; }
+.ty-art .ty-eyes{ animation:tyBlink 5.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.ty-art .ty-head{ transform-box:fill-box; transform-origin:50% 90%; }
+.ty-art[data-mood="lean"] .ty-head{ animation:tyLeanIn 2.6s ease-in-out infinite; }
+.ty-art[data-mood="clean"] .b-clean{ animation:tyPop .3s ease both; transform-box:fill-box; transform-origin:center; }
+.ty-art[data-mood="miss"] .ty-head{ animation:tyShake .42s ease-in-out 2; }
+
+/* focus mode: the sentence, the cue and the input, nothing else */
+#view-write.focus-on > *:not(#typingCard){ opacity:.1; pointer-events:none; }
+#view-write.focus-on #typingCard .ty-dim{ opacity:.1; pointer-events:none; }
+#view-write.focus-on #typingCard{ border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)); }
+#view-write.focus-on .ty-target{ font-size:1.35rem; }
+#view-write.focus-on .ty-top{ gap:20px; }
+#tyFocus.on{ color:var(--ac); border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)); }
+@media (prefers-reduced-motion: reduce){ .ty-art *{ animation:none !important; } }

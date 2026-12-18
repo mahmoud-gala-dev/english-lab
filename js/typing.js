@@ -8,6 +8,7 @@ import { guide as guideKeyboard } from './keyboard.js';
 import { translateFree, wordMeaning } from './translate.js';
 import { translateAI, hasKey } from './ai.js';
 import { addToBank } from './core.js';
+import { typingArt, setTypingMood } from './tyart.js';
 
 let run = null;
 let lastMsg = '';
@@ -212,9 +213,13 @@ export function renderTyping() {
     <div class="row gap wrap mt">
       <button class="btn primary" id="typingStart">ابدأ جملة</button>
       ${pool.length > 1 ? '<button class="btn" id="typingSkip">جملة تانية</button>' : ''}
+      <button class="btn sm ${focusOn() ? 'on' : ''}" id="tyFocus" title="سيب على الشاشة الجملة والحرف اللي بعده بس">وضع التركيز</button>
     </div>
     <div id="typingArea" class="mt" hidden></div>`;
+  applyFocusClass(focusOn());
   document.getElementById('typingStart').onclick = startTyping;
+  const fbtn = document.getElementById('tyFocus');
+  if (fbtn) fbtn.onclick = () => { setFocus(!focusOn()); fbtn.classList.toggle('on', focusOn()); };
   const skip = document.getElementById('typingSkip');
   if (skip) skip.onclick = startTyping;
 }
@@ -234,26 +239,33 @@ function startTyping() {
   run = { target, startedAt: Date.now(), done: false, words: target.split(/\s+/).filter(Boolean) };
   const area = document.getElementById('typingArea');
   if (!area) { renderTyping(); return; }
+  applyFocusClass(focusOn());
   area.hidden = false;
   area.innerHTML = `
-    <div class="row gap wrap">
+    <div class="row gap wrap ty-dim">
       <span class="pill">${fromBank ? 'من محصلتك' : 'من المكتبة الجاهزة'}</span>
       ${e.ar ? `<span class="pill">${esc(e.ar)}</span>` : ''}
+      <button class="btn sm ${focusOn() ? 'on' : ''}" id="tyFocus2">وضع التركيز</button>
     </div>
-    <div class="ty-target" dir="ltr" id="tyChars">${target.split('').map((c, i) => `<span class="ty-ch" data-c="${i}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</div>
-    <div class="ty-words mt" id="tyWords" dir="ltr">${run.words.map((w, i) => `<button class="ty-word" data-w="${i}" title="${esc(knownMeaning(w) || 'دوس تشوف المعنى')}">${esc(w)}</button>`).join(' ')}</div>
-    <div class="ty-word-panel" id="tyWordPanel" hidden></div>
+    <div class="ty-top mt">
+      <div class="ty-fig" id="tyFig">${typingArt('lean')}</div>
+      <div class="ty-target" dir="ltr" id="tyChars">${target.split('').map((c, i) => `<span class="ty-ch${c === ' ' ? ' space' : ''}" data-c="${i}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</div>
+    </div>
+    <div class="ty-words mt ty-dim" id="tyWords" dir="ltr">${run.words.map((w, i) => `<button class="ty-word" data-w="${i}" title="${esc(knownMeaning(w) || 'دوس تشوف المعنى')}">${esc(w)}</button>`).join(' ')}</div>
+    <div class="ty-word-panel ty-dim" id="tyWordPanel" hidden></div>
     <textarea class="input ty-input mt" id="tyInput" data-kb="on" dir="ltr" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا…"></textarea>
-    <div class="row gap wrap mt">
+    <div class="row gap wrap mt ty-dim">
       <span class="pill" id="tyWpm"><span dir="ltr">0</span> كلمة/دقيقة</span>
       <span class="pill" id="tyAcc"><span dir="ltr">100%</span></span>
       <span class="pill" id="tyTime"><span dir="ltr">0.0</span> ث</span>
       <span class="pill" id="tyScore"><span dir="ltr">0</span> من <span dir="ltr">${run.words.length}</span> كلمة</span>
     </div>
-    <div class="row gap wrap mt"><button class="btn sm" id="tyRestart">من الأول</button><button class="btn sm primary" id="tyFinish">خلّص</button></div>`;
+    <div class="row gap wrap mt ty-dim"><button class="btn sm" id="tyRestart">من الأول</button><button class="btn sm primary" id="tyFinish">خلّص</button></div>`;
   document.querySelectorAll('#tyWords [data-w]').forEach((b) => {
     b.onclick = (ev) => { ev.preventDefault(); showWordPanel(b.dataset.w); };
   });
+  const f2 = document.getElementById('tyFocus2');
+  if (f2) f2.onclick = () => { setFocus(!focusOn()); f2.classList.toggle('on', focusOn()); const f1 = document.getElementById('tyFocus'); if (f1) f1.classList.toggle('on', focusOn()); };
   const input = document.getElementById('tyInput');
   const restart = document.getElementById('tyRestart');
   const finish = document.getElementById('tyFinish');
@@ -266,6 +278,7 @@ function startTyping() {
   guideKeyboard(input, target);
   input.oninput = () => {
     if (!run || run.done) return;
+    reactToTyping(input.value);
     paintTyping();
     guideKeyboard(input, run.target);
     const typed = input.value;
@@ -273,6 +286,52 @@ function startTyping() {
   };
   input.onfocus = () => guideKeyboard(input, run ? run.target : '');
   input.onkeydown = (ev) => { if (ev.key === 'Enter') finishTyping(input.value); };
+}
+
+/** Focus mode: one thing on screen. Remembered in settings, so it survives a reload. */
+function focusOn() {
+  return !!(store.state.settings && store.state.settings.tyFocus);
+}
+function applyFocusClass(on) {
+  const view = document.getElementById('view-write');
+  if (view) view.classList.toggle('focus-on', !!on);
+}
+function setFocus(on) {
+  if (!store.state.settings) store.state.settings = {};
+  store.state.settings.tyFocus = !!on;
+  store.save();
+  applyFocusClass(on);
+}
+
+let moodTimer = null;
+/** The drawing answers each keystroke: a clean word, a miss, or leaning in for the next letter. */
+function reactToTyping(typed) {
+  if (!run) return;
+  const prev = run.prevTyped || '';
+  run.prevTyped = typed;
+  let mood = 'lean';
+  if (typed.length > prev.length) {
+    const i = typed.length - 1;
+    const ch = typed[i];
+    if (ch === ' ') {
+      const words = typed.slice(0, i).trim().split(/\s+/).filter(Boolean);
+      const idx = words.length - 1;
+      const got = (words[idx] || '').toLowerCase();
+      const want = (run.words[idx] || '').toLowerCase();
+      mood = got && got === want ? 'clean' : 'miss';
+    } else if (ch !== run.target[i]) {
+      mood = 'miss';
+    }
+  }
+  const fig = document.getElementById('tyFig');
+  setTypingMood(fig, mood);
+  if (moodTimer) clearTimeout(moodTimer);
+  if (mood !== 'lean') {
+    moodTimer = setTimeout(() => {
+      const f = document.getElementById('tyFig');
+      if (f) setTypingMood(f, 'lean');
+    }, 900);
+  }
 }
 
 /** Words already typed: green when the word matches, red when it does not. */
