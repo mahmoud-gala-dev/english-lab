@@ -67,7 +67,7 @@ export function renderChatbot() {
         </div>
       </div>
       <div class="chat-compose">
-        <input id="cbInput" dir="ltr" placeholder="اكتب ردك بالإنجليزي…" autocomplete="off" disabled>
+        <input id="cbInput" dir="ltr" data-kb="on" placeholder="اكتب ردك بالإنجليزي…" autocomplete="off" spellcheck="false" disabled>
         <button class="btn primary" id="cbSend" disabled>ابعت</button>
       </div>
     </div>

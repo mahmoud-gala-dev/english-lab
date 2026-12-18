@@ -48,7 +48,7 @@ import { renderStarter } from './starter.js';
 import { renderGen } from './gen.js';
 import { initGrammar, renderGrammar } from './grammar.js';
 import { initMore, trackMinutes } from './more.js';
-import { initKeyboard, toggle as toggleKeyboard, highlight as highlightKey } from './keyboard.js';
+import { initKeyboard, toggle as toggleKeyboard, highlight as highlightKey, guide as guideKeyboard, show as showKeyboard } from './keyboard.js';
 import { initNav, renderSubTabs, startTour, maybeTour, setGroup } from './nav.js';
 import { renderLauncher, SECTIONS, GLYPH } from './launcher.js';
 import { initCsv } from './csvimport.js';
@@ -1343,7 +1343,15 @@ $('drillInput').addEventListener('input', () => {
   const len = String($('drillInput').value || '').length;
   // only move on by itself when he is typing forward, never when he is deleting
   syncLetters({ advance: len > lastTypedLen });
+  /* the shared keyboard knows the next letter before he does */
+  guideKeyboard($('drillInput'), drill.en);
 });
+$('drillInput').addEventListener('focus', () => {
+  if (!drill) return;
+  showKeyboard();
+  guideKeyboard($('drillInput'), drill.en);
+});
+$('drillInput').addEventListener('blur', () => guideKeyboard(null));
 $('drillInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); checkDrill(); }
 });
@@ -1397,6 +1405,7 @@ function startLetterDrill(text) {
   lastTypedLen = String($('drillInput').value || '').length;
   applyDrillMode();
   syncLetters();
+  guideKeyboard($('drillInput'), text);
 }
 
 /** The textarea is the only place he types: the strip is its live mirror. */

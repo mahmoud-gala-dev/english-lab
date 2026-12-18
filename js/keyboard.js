@@ -19,6 +19,7 @@ let panel = null;
 let target = null;
 let shift = false;
 let auto = true;
+let nextChar = null;
 
 const isText = (el) => {
   if (!el) return false;
@@ -36,6 +37,7 @@ function build() {
   panel.innerHTML = `
     <div class="kb-head">
       <b>كيبورد على الشاشة — دوس على الحرف</b>
+      <span class="kb-next" id="kbNext" aria-live="polite"></span>
       <div class="row gap">
         <button class="btn sm" data-kb="hide">إخفاء</button>
       </div>
@@ -146,6 +148,30 @@ export function highlight(ch) {
   flash(ch);
 }
 
+/** The next letter he has to type: it pulses on the keyboard and is named above it.
+    Pass null (or nothing) to clear it — a field with no target just types freely. */
+export function setNext(ch) {
+  nextChar = ch == null || ch === '' ? null : String(ch);
+  if (!panel) return;
+  panel.querySelectorAll('.kb-key.next').forEach((k) => k.classList.remove('next'));
+  const label = panel.querySelector('#kbNext');
+  if (!nextChar) { if (label) { label.textContent = ''; label.hidden = true; } return; }
+  const sel = nextChar === ' ' ? '[data-key=" "]' : `[data-key="${nextChar.toLowerCase()}"]`;
+  const btn = panel.querySelector(sel);
+  if (btn) btn.classList.add('next');
+  if (label) {
+    label.hidden = false;
+    label.innerHTML = `الجاي: <b dir="ltr">${nextChar === ' ' ? 'مسافة' : nextChar}</b>`;
+  }
+}
+
+/** Guide a field through a target text: call on every input, it works out the next letter. */
+export function guide(el, text) {
+  if (!el) { setNext(null); return; }
+  const at = String(el.value || '').length;
+  setNext(String(text || '')[at] || null);
+}
+
 export function initKeyboard() {
   build();
   if (store.state.settings.kbAuto === undefined) store.state.settings.kbAuto = true;
@@ -174,7 +200,7 @@ export function initKeyboard() {
     if (e.key === 'Escape') { hide(); return; }
     const el = document.activeElement;
     if (!isText(el) || el.dataset.kb === 'off') return;
-    if (e.key.length === 1) flash(e.key);
+    if (e.key.length === 1) { flash(e.key); if (nextChar && e.key.toLowerCase() === nextChar.toLowerCase()) setNext(null); }
     else if (e.key === 'Backspace') flashKey('back');
     else if (e.key === ' ') flash(' ');
   });
