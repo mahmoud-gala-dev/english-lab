@@ -6,6 +6,47 @@ import { award } from './game.js';
 const $ = (id) => document.getElementById(id);
 const pool = () => (store.state.bank || []).filter((e) => String(e.en || '').trim());
 
+/* a short, realistic stand-up: two decisions and three action items with owners and dates,
+   so the summary proves all three sections without him typing anything */
+const MEETING_SAMPLE = `Sprint stand-up — Tuesday, 10:00
+Nadia: The login bug is fixed and it is already on staging.
+Omar: I will finish the password reset flow by Thursday.
+Nadia: We agreed to ship the release on Monday and freeze changes on Friday.
+Yara: The dashboard charts are ready for review.
+Omar: We decided to drop the dark-mode toggle from this release to protect the date.
+Yara: I will send the release notes draft by Friday.
+Samir: I will update the status page and tell support by Monday morning.
+Nadia: Any blockers? None. Meeting closed at 10:15.`;
+
+/* no key: read the transcript itself — decisions, action items with owner and date */
+function localSummary(text) {
+  const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  const decisions = [];
+  const actions = [];
+  for (const line of lines) {
+    const body = line.replace(/^[^:]{2,24}:\s*/, '');
+    const who = (line.match(/^([A-Z][a-zA-Z]{1,20}):/) || [])[1] || '';
+    if (/\b(we (agreed|decided|concluded)|final decision|we'll go with|we will go with|settled on)\b/i.test(body)) {
+      decisions.push(body.replace(/\s+/g, ' ').trim());
+      continue;
+    }
+    const due = (body.match(/\bby\s+((mon|tues|wednes|thurs|fri|satur|sun)day|tomorrow|today|next week|\d{1,2}(st|nd|rd|th)?(\s+[a-z]+)?)/i) || [])[0] || '';
+    if (/\b(i will|i'll|will|should|needs to|to do)\b/i.test(body) && due) {
+      const task = body.split(/\bby\b/i)[0].replace(/^(i will|i'll)\s+/i, '').replace(/\s+/g, ' ').trim();
+      actions.push({ task, owner: who || 'Unassigned', due: due.replace(/^by\s+/i, '') });
+    }
+  }
+  const firstLine = lines[0] || 'Meeting';
+  const title = firstLine.length > 6 && firstLine.length < 80 ? firstLine : 'Meeting notes';
+  const said = lines.slice(1, 4).map((l) => l.replace(/^[^:]{2,24}:\s*/, '')).filter(Boolean);
+  const summary = [
+    said.length ? said.join(' ') : '',
+    decisions.length ? `Decisions: ${decisions.length}.` : '',
+    actions.length ? `Action items: ${actions.length}, each with an owner and a date.` : '',
+  ].filter(Boolean).join(' ');
+  return { title, summary, actions, decisions, local: true };
+}
+
 /* ==================== 6) meeting summary ==================== */
 export function renderMeeting() {
   const host = $('mtgCard');
@@ -18,17 +59,28 @@ export function renderMeeting() {
     </div>
     <p class="muted">الصق نص الاجتماع (نص مكتوب أو تفريغ)، وهترجع ملخص إنجليزي ونقاط تنفيذ بمسؤول كل واحدة.</p>
     <div class="mtg-input">
-      <div class="mtg-bar"><span>نص الاجتماع <em>Meeting text</em></span><span class="mtg-count" id="mtgCount">0 كلمة</span></div>
+      <div class="mtg-bar"><span>نص الاجتماع <em>Meeting text</em></span>
+        <span class="row gap" style="align-items:center"><span class="mtg-count" id="mtgCount">0 كلمة</span><button class="btn sm" id="mtgExample">جرّب مثال</button></span>
+      </div>
       <textarea class="mtg-text" id="mtgText" dir="auto" spellcheck="false" placeholder="Paste the meeting transcript or notes…"></textarea>
     </div>
     <div class="row gap wrap mt">
-      <button class="btn primary mtg-go" id="mtgGo" ${hasKey() ? '' : 'disabled'}>لخّص الاجتماع</button>
-      <span class="muted" id="mtgStatus">${hasKey() ? '' : 'محتاج مفتاح AI'}</span>
+      <button class="btn primary mtg-go" id="mtgGo">لخّص الاجتماع</button>
+      <span class="muted" id="mtgStatus">${hasKey() ? '' : 'بدون مفتاح: ملخص محلي من النص نفسه'}</span>
     </div>
     <div id="mtgOut" class="mtg-out"></div>
     ${saved.length ? `<div class="mt"><b>آخر الملخصات:</b>${saved.slice(0, 3).map((m) => `<div class="nb-row"><div class="nb-head"><span class="nb-word">${esc(m.title)}</span><span class="pill">${esc(String(m.at || '').slice(0, 10))}</span></div></div>`).join('')}</div>` : ''}`;
   const b = $('mtgGo');
   if (b) b.onclick = summarizeMeeting;
+  const ex = $('mtgExample');
+  if (ex) ex.onclick = () => {
+    const box2 = $('mtgText');
+    if (!box2) return;
+    box2.value = MEETING_SAMPLE;
+    box2.dispatchEvent(new Event('input', { bubbles: true }));
+    box2.focus();
+    toast('مثال جاهز — عدّله أو دوس «لخّص الاجتماع»', 'ok');
+  };
   const box = $('mtgText');
   const count = () => {
     const t = (box && box.value.trim()) || '';
@@ -38,11 +90,34 @@ export function renderMeeting() {
   if (box) { box.addEventListener('input', count); count(); }
 }
 
+function paintSummary(data, local) {
+  const out = $('mtgOut');
+  if (!out) return;
+  const decisions = data.decisions || [];
+  out.innerHTML = `
+    <div class="status ok">${esc(data.title || '')}${local ? ' <span class="pill">ملخص محلي</span>' : ''}</div>
+    <div class="mt" dir="ltr">${esc(data.summary || '')}</div>
+    ${decisions.length ? `<div class="mt"><b>القرارات:</b><ul class="plan-list">${decisions.map((d) => `<li><span class="plan-ico">✓</span><span class="plan-txt"><b dir="ltr">${esc(d)}</b></span></li>`).join('')}</ul></div>` : ''}
+    ${(data.actions || []).length ? `<div class="mt"><b>نقاط التنفيذ:</b><ul class="plan-list">${data.actions.map((a) => `<li><span class="plan-ico">•</span><span class="plan-txt"><b dir="ltr">${esc(a.task || '')}</b><small>${esc(a.owner || 'Unassigned')}${a.due ? ' · ' + esc(a.due) : ''}</small></span></li>`).join('')}</ul></div>` : ''}
+    ${(data.words || []).length ? `<div class="mt"><b>كلمات من الاجتماع:</b> ${data.words.map((w) => `<span class="chip">${esc(w.en)}</span>`).join(' ')}</div>` : ''}`;
+}
+
 async function summarizeMeeting() {
   const text = ($('mtgText')?.value || '').trim();
   if (text.length < 40) { toast('الصق نص أطول شوية', 'bad'); return; }
   const st = $('mtgStatus');
   st.textContent = 'بلخص…';
+  if (!hasKey()) {
+    const data = localSummary(text);
+    st.textContent = 'ملخص محلي — من غير مفتاح';
+    const meetings0 = Array.isArray(store.state.meetings) ? store.state.meetings : [];
+    meetings0.unshift({ at: new Date().toISOString(), title: data.title, summary: data.summary, actions: data.actions });
+    store.state.meetings = meetings0.slice(0, 20);
+    store.save();
+    award(3, 'meeting');
+    paintSummary(data, true);
+    return;
+  }
   try {
     const raw = await chatText(
       'Summarise this meeting for an Egyptian Arabic speaker who works in English. Reply with JSON only: '
@@ -60,11 +135,7 @@ async function summarizeMeeting() {
     store.state.meetings = meetings.slice(0, 20);
     store.save();
     award(5, 'meeting');
-    $('mtgOut').innerHTML = `
-      <div class="status ok">${esc(data.title || '')}</div>
-      <div class="mt" dir="ltr">${esc(data.summary || '')}</div>
-      ${(data.actions || []).length ? `<div class="mt"><b>نقاط التنفيذ:</b><ul class="plan-list">${data.actions.map((a) => `<li><span class="plan-ico">•</span><span class="plan-txt"><b dir="ltr">${esc(a.task || '')}</b><small>${esc(a.owner || 'Unassigned')}${a.due ? ' · ' + esc(a.due) : ''}</small></span></li>`).join('')}</ul></div>` : ''}
-      ${(data.words || []).length ? `<div class="mt"><b>كلمات من الاجتماع:</b> ${data.words.map((w) => `<span class="chip">${esc(w.en)}</span>`).join(' ')}</div>` : ''}`;
+    paintSummary(data, false);
     renderMeeting();
   } catch (e) {
     st.textContent = '';
