@@ -1703,3 +1703,16 @@ body.kb-open{padding-bottom:250px}
 }
 .ux-note .ux-t{ min-width:0; }
 @media (max-width:700px){ .ux-note{ font-size:.92rem; padding:10px 12px } .ux-note .ux-k{ font-size:.8rem } }
+
+/* ---------- UX pass: shared accessibility and readability ---------- */
+/* every control shows where the keyboard is */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible{
+  outline:2px solid color-mix(in srgb, var(--ac) 80%, #fff);
+  outline-offset:2px; border-radius:10px;
+}
+/* a long paragraph stops at a comfortable measure instead of the full shelf width */
+.hero p, .plan-card p{ max-width:74ch; }
+/* on a phone every control is at least a thumb high */
+@media (max-width: 700px){
+  .btn, .btn.sm, .dock-app, .sub-tab{ min-height:44px; }
+}
