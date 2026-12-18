@@ -14,7 +14,7 @@ A later run resumes from this file.
 
 - [x] 1. «المحصلة» grid: pagination (30/60/100, page numbers, «1–30 من N», back to page 1 on filter change, select-all per page), the black rectangle over the «percent» card, uneven card heights.
 - [x] 2. Shell fills the whole viewport width, bigger dock icons, bigger sidebar font (1280 + 1024, light + dark).
-- [ ] 3. Strong screen transition: slide + slight scale ~280ms ease-out, title bar cross-fade, sidebar highlight animates, `prefers-reduced-motion` → plain fade.
+- [x] 3. Strong screen transition: slide + slight scale ~280ms ease-out, title bar cross-fade, sidebar highlight animates, `prefers-reduced-motion` → plain fade.
 - [ ] 4. Right-click context menu on every surface (shell, title bar, dock, cards/rows, inputs), keyboard navigable, edge-aware, both modes.
 - [ ] 5. One shared on-screen keyboard with next-letter guidance in «محادثة» and «اكتب», physical key press highlights the on-screen key.
 - [ ] 6. «بنك المفردات»: select-all with indeterminate, translation word by word, a badge carrying the correct translation on each translated word.

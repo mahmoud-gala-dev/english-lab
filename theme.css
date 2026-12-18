@@ -188,7 +188,7 @@ html[data-theme="light"] .rail{box-shadow:1px 0 26px rgba(23,34,66,.07)}
   #subTabs .sub-tabs{padding-bottom:0}
   main > .view.on{
     background:transparent; border:0; box-shadow:none; border-radius:0;
-    padding:18px 18px 6px; margin:0; animation:none;
+    padding:18px 18px 6px; margin:0;
   }
   main > .view.on:not(#view-launcher){min-height:0}
   /* the window ends where its content ends; the dock keeps its own space */
@@ -507,3 +507,55 @@ html[data-theme="light"][data-wall="wall-3"] body{background-image:
   radial-gradient(760px circle at 18% 20%, rgba(14,154,154,.12), transparent 64%),
   radial-gradient(620px circle at 86% 78%, rgba(59,91,253,.10), transparent 62%),
   linear-gradient(160deg, #F1FAFA 0%, #F8FBFD 60%, #FFFFFF 100%)}
+
+/* ===================== moving between screens =====================
+   A screen change is a real move, not a swap: the old screen lifts and
+   fades, the new one slides up with a slight scale, the title in the
+   window bar cross-fades, and the sidebar's highlight slides to the new
+   item. Reduced motion gets a plain fade and nothing else. */
+@keyframes screenIn{
+  from{opacity:0; transform:translateY(20px) scale(.986)}
+  60%{opacity:1}
+  to{opacity:1; transform:none}
+}
+@keyframes screenOut{
+  from{opacity:1; transform:none}
+  to{opacity:0; transform:translateY(-14px) scale(.994)}
+}
+@keyframes titleIn{
+  from{opacity:0; transform:translateY(-8px)}
+  to{opacity:1; transform:none}
+}
+@keyframes screenFade{from{opacity:0} to{opacity:1}}
+
+.view.on{animation:screenIn .3s cubic-bezier(.22,.61,.36,1) both}
+/* the copy of the screen on its way out */
+.view-ghost{
+  position:fixed; inset:0; z-index:30; overflow:hidden; pointer-events:none;
+  animation:screenOut .2s cubic-bezier(.4,0,1,1) both;
+}
+.view-ghost > *{position:absolute}
+#secTitle.swap{animation:titleIn .3s cubic-bezier(.22,.61,.36,1) both}
+.rail-item{transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease)}
+
+@media (prefers-reduced-motion: reduce){
+  /* styles.css turns every animation off for reduced motion; a plain fade is
+     still allowed, and it is all this switch should ever do */
+  .view.on{animation:screenFade .18s ease both !important}
+  .view-ghost{display:none}
+  #secTitle.swap{animation:screenFade .18s ease both !important}
+  .rail-ind{transition:none !important}
+}
+
+/* the sidebar highlight is one pill that travels to the item you opened */
+.rail-scroll{position:relative}
+.rail-item{position:relative; z-index:1}
+.rail-item.on{background:transparent; border-color:transparent}
+.rail-ind{
+  position:absolute; inset-inline:0; top:0; height:0; border-radius:11px; z-index:0;
+  background:color-mix(in srgb, var(--ac) 15%, transparent);
+  border:1px solid color-mix(in srgb, var(--ac) 32%, transparent);
+  box-shadow:0 6px 18px color-mix(in srgb, var(--ac) 16%, transparent);
+  opacity:0; pointer-events:none;
+  transition:transform .28s var(--ease), height .28s var(--ease), opacity .2s var(--ease);
+}

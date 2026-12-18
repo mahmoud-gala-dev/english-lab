@@ -94,16 +94,37 @@ function paintSecbar(name) {
   if (title) title.textContent = SEC_TITLES[name] || name;
 }
 
+/* the screen you are leaving, copied over the viewport for 200ms so it can
+   actually leave instead of vanishing under the new one */
+function ghostOut(el) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  if (!r.height) return;
+  const ghost = document.createElement('div');
+  ghost.className = 'view-ghost';
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.setAttribute('inert', '');
+  const copy = el.cloneNode(true);
+  copy.style.cssText = `left:${r.left}px; top:${r.top}px; width:${r.width}px; margin:0; animation:none`;
+  ghost.appendChild(copy);
+  document.body.appendChild(ghost);
+  setTimeout(() => ghost.remove(), 230);
+}
+
 function showView(name, opts = {}) {
   if (!name) return;
   if (opts.stack !== false && name !== currentView) {
     viewStack.push(currentView);
     if (viewStack.length > 30) viewStack.shift();
   }
+  const leaving = document.querySelector('.view.on');
   currentView = name;
   if (location.hash.slice(1) !== name) {
     history.pushState({ view: name }, '', '#' + name);
   }
+  /* the old screen leaves with the same motion the new one enters with */
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (leaving && !reduce && leaving.id !== 'view-' + name) ghostOut(leaving);
   paintSecbar(name);
   renderSubTabs(name);
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
@@ -115,6 +136,9 @@ function showView(name, opts = {}) {
   document.querySelectorAll('[data-dock]').forEach((b) => b.classList.toggle('on', b.dataset.dock === name));
   const opened = document.getElementById('view-' + name);
   if (opened) { opened.style.animation = 'none'; void opened.offsetWidth; opened.style.animation = ''; }
+  /* the module name in the window bar cross-fades to the new screen */
+  const titleEl = $('secTitle');
+  if (titleEl) { titleEl.classList.remove('swap'); void titleEl.offsetWidth; titleEl.classList.add('swap'); }
   if (name === 'bank') { renderBank(); renderPacks(); renderSpeech(); renderExport(); initCsv(); renderStarter(); renderBankFixCard(); renderGen(); }
   if (name === 'review') { renderReview(); renderCloze(); initTenMin(); }
   if (name === 'notebook') renderNotebook();
@@ -128,7 +152,7 @@ function showView(name, opts = {}) {
   if (name === 'read') initReading();
   if (name === 'play') { renderHome(); initMore(); }
   if (name === 'launcher') renderLauncher();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'auto' });
   maybeTour(name);
 }
 

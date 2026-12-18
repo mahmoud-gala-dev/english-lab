@@ -223,10 +223,32 @@ let current = 'launcher';
 
 document.addEventListener('el:view', (e) => paintActive(e.detail));
 
+/* one pill, moved to the item you opened, instead of the highlight jumping */
+function moveRailIndicator(view) {
+  const scroll = $('railScroll');
+  if (!scroll) return;
+  let ind = $('railInd');
+  if (!ind) {
+    ind = document.createElement('span');
+    ind.id = 'railInd';
+    ind.className = 'rail-ind';
+    ind.setAttribute('aria-hidden', 'true');
+    scroll.appendChild(ind);
+  }
+  const active = scroll.querySelector(`[data-go="${view}"]`);
+  if (!active) { ind.style.opacity = '0'; return; }
+  const r = active.getBoundingClientRect();
+  const sr = scroll.getBoundingClientRect();
+  ind.style.height = r.height + 'px';
+  ind.style.transform = `translateY(${Math.round(r.top - sr.top + scroll.scrollTop)}px)`;
+  ind.style.opacity = '1';
+}
+
 function paintActive(view) {
   current = view;
   document.querySelectorAll('#rail [data-go]').forEach((b) => b.classList.toggle('on', b.dataset.go === view));
   document.querySelectorAll('#mnav [data-mgo]').forEach((b) => b.classList.toggle('on', b.dataset.mgo === view));
+  moveRailIndicator(view);
   const sec = sectionOf(view);
   document.title = view === 'launcher' ? 'English Lab | معمل الإنجليزي' : `${sec.name} · English Lab`;
   const meta = $('railMeta');
@@ -238,8 +260,7 @@ function paintActive(view) {
   try { localStorage.setItem('el.lastView', view); } catch (e) {}
 }
 
-function wrapShowView() {
-  const fn = window.__showView;
+function wrapShowView() {  const fn = window.__showView;
   if (typeof fn !== 'function' || fn.__wrapped) return;
   const wrapped = function (name, opts) {
     const r = fn(name, opts);
@@ -300,6 +321,11 @@ function boot() {
   // app.js already picked the first view before this module ran
   paintActive(location.hash.slice(1) || 'launcher');
   document.addEventListener('keydown', onKey);
+  /* the pill follows the layout when the rail scrolls or the window changes size */
+  const scroll = $('railScroll');
+  if (scroll) scroll.addEventListener('scroll', () => moveRailIndicator(current), { passive: true });
+  addEventListener('resize', () => moveRailIndicator(current));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveRailIndicator(current)).catch(() => {});
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
