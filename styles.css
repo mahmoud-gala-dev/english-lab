@@ -1415,7 +1415,7 @@ body.kb-open{padding-bottom:250px}
   }
   #view-bank.on > #bankListCard, #view-bank.on > .bank-tools, #view-bank.on > #genCard,
   #view-bank.on > #bankList, #view-bank.on > #bankEmpty,
-  #view-bank.on > #bankGridBar, #view-bank.on > #bankPager,
+  #view-bank.on > #bankGridBar, #view-bank.on > #bankBulkStrip, #view-bank.on > #bankPager,
   #view-bank.on > #knowCard, #view-bank.on > #coverageCard, #view-bank.on > #phraseCard,
   #view-bank.on > #bulkCard, #view-bank.on > #dupesCard{grid-column:1 / -1}
   #view-bank.on > .import-card, #view-bank.on > #starterCard, #view-bank.on > #packsCard,
@@ -2144,3 +2144,28 @@ body.welcome-open{ overflow:hidden }
 }
 .rd-exadd-head{ font-weight:700; font-size:.95rem; }
 .rd-exadd textarea{ min-height:110px; }
+
+/* bulk strip under the grid bar: select all, then move / star / delete the whole pick */
+.bank-bulk-strip{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  margin:-2px 0 10px; padding:8px 12px;
+  border:1px solid color-mix(in srgb, var(--ac) 40%, var(--bd)); border-radius:14px;
+  background:color-mix(in srgb, var(--ac) 9%, var(--card));
+}
+.bank-bulk-strip[hidden]{display:none}
+.bank-bulk-strip .pill{font-size:.82rem}
+.bank-move{display:inline-flex; align-items:center; gap:7px}
+.bank-move-lbl{font-size:.82rem; color:var(--mu); white-space:nowrap}
+.bank-move select{
+  font:inherit; font-size:.84rem; color:var(--tx); background:var(--card);
+  border:1px solid var(--bd); border-radius:10px; padding:6px 9px; cursor:pointer;
+  max-width:190px; text-align:right; direction:rtl;
+}
+.bank-move select:focus-visible{outline:2px solid color-mix(in srgb, var(--ac) 70%, transparent); outline-offset:2px}
+.bank-bulk-strip .btn{white-space:nowrap}
+@media (max-width:480px){
+  .bank-bulk-strip{gap:7px}
+  .bank-bulk-strip .bank-move{flex:1 1 100%}
+  .bank-move select{flex:1; max-width:none; min-width:0}
+  .bank-bulk-strip .btn{flex:0 1 auto}
+}

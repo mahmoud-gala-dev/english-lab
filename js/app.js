@@ -579,6 +579,8 @@ function renderBank() {
   if (pager) pager.dataset.pages = String(pages);
 
   bulkShownIds = pageRows.map((e) => e.id);
+  bulkFilteredIds = rows.map((e) => e.id);
+  fillMoveCats(cats);
   renderBulkCount();
   renderDupes();
   $('bankStatus').textContent = rows.length ? `${rows.length} عنصر` : '';
@@ -797,7 +799,9 @@ const bulkRun = { running: false, stop: false };
 let bulkRows = null;
 let bulkUndo = null;
 let bulkShownIds = [];
+let bulkFilteredIds = [];
 let bulkMeta = {};
+let bankBulkUndo = null;
 
 function bulkSelected() {
   return store.state.bank.filter((e) => bulkSel.has(e.id));
@@ -820,6 +824,115 @@ function renderBulkCount() {
     gbt.disabled = n === 0;
     gbt.textContent = n ? `ترجمة دفعية (${n})` : 'ترجمة دفعية';
   }
+  /* the strip only shows up when he actually has something picked, so the grid
+     stays quiet the rest of the time */
+  const strip = $('bankBulkStrip');
+  if (strip) strip.hidden = n === 0;
+  const stripCount = $('bankBulkCount');
+  if (stripCount) stripCount.textContent = n ? `${n} محدّد` : 'مفيش تحديد';
+  const every = $('bankPickEvery');
+  if (every) {
+    const allFiltered = bulkFilteredIds.length > 0 && bulkFilteredIds.every((id) => bulkSel.has(id));
+    every.textContent = allFiltered ? 'إلغاء تحديد الكل' : 'تحديد الكل';
+    every.disabled = bulkFilteredIds.length === 0;
+  }
+  const undoBtn = $('bankBulkUndo');
+  if (undoBtn) undoBtn.hidden = !bankBulkUndo;
+}
+
+/* ---------- bulk move / star / delete: one action over the whole pick ---------- */
+
+function fillMoveCats(cats) {
+  const sel = $('bankMoveCat');
+  if (!sel) return;
+  const keep = sel.value;
+  const list = cats || bankCategories();
+  sel.innerHTML = list.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')
+    + '<option value="__new">تصنيف جديد…</option>';
+  sel.value = list.includes(keep) ? keep : (list[0] || '__new');
+}
+
+function bankBulkSnapshot(kind) {
+  const picked = bulkSelected();
+  if (!picked.length) {
+    toast('علّم العناصر اللي عايزها الأول — المربع اللي جنب كل عنصر', 'bad');
+    return null;
+  }
+  return {
+    kind,
+    rows: picked.map((e) => ({ id: e.id, category: e.category, starred: !!e.starred })),
+  };
+}
+
+function doBulkMove(cat) {
+  const name = String(cat || '').trim();
+  if (!name) { toast('اكتب اسم التصنيف', 'bad'); return; }
+  const snap = bankBulkSnapshot('move');
+  if (!snap) return;
+  let moved = 0;
+  snap.rows.forEach((r) => {
+    const e = store.state.bank.find((x) => x.id === r.id);
+    if (!e || e.category === name) return;
+    e.category = name;
+    moved += 1;
+  });
+  if (!moved) { toast('كله كان في نفس التصنيف'); return; }
+  bankBulkUndo = snap;
+  store.save();
+  renderBank();
+  renderStats();
+  toast(`اتنقل ${moved} لتصنيف «${name}» — فيه تراجع`);
+}
+
+function doBulkStar() {
+  const snap = bankBulkSnapshot('star');
+  if (!snap) return;
+  const allStarred = snap.rows.every((r) => r.starred);
+  snap.rows.forEach((r) => {
+    const e = store.state.bank.find((x) => x.id === r.id);
+    if (e) e.starred = !allStarred;
+  });
+  bankBulkUndo = snap;
+  store.save();
+  renderBank();
+  toast(allStarred ? `شيلت النجمة من ${snap.rows.length}` : `${snap.rows.length} بقوا في المفضلة`);
+}
+
+function doBulkDelete() {
+  const snap = bankBulkSnapshot('delete');
+  if (!snap) return;
+  if (!confirm(`تمسح ${snap.rows.length} عنصر من المحصلة؟`)) return;
+  const ids = new Set(snap.rows.map((r) => r.id));
+  /* keep the whole entry, not just the id, so undo puts the word back exactly as it was */
+  const kept = store.state.bank.filter((e) => ids.has(e.id)).map((e) => JSON.parse(JSON.stringify(e)));
+  bankBulkUndo = { kind: 'delete', rows: snap.rows, entries: kept };
+  store.state.bank = store.state.bank.filter((e) => !ids.has(e.id));
+  ids.forEach((id) => bulkSel.delete(id));
+  store.save();
+  renderBank();
+  renderStats();
+  toast(`اتمسح ${kept.length} — فيه تراجع`);
+}
+
+function undoBankBulk() {
+  const u = bankBulkUndo;
+  if (!u) return;
+  if (u.kind === 'delete') {
+    (u.entries || []).forEach((e) => store.state.bank.push(e));
+    (u.rows || []).forEach((r) => bulkSel.add(r.id));
+  } else {
+    (u.rows || []).forEach((r) => {
+      const e = store.state.bank.find((x) => x.id === r.id);
+      if (!e) return;
+      if (u.kind === 'star') e.starred = r.starred;
+      else e.category = r.category;
+    });
+  }
+  bankBulkUndo = null;
+  store.save();
+  renderBank();
+  renderStats();
+  toast('رجّعت زي ما كان');
 }
 
 function bulkProgress(info) {
@@ -1080,6 +1193,28 @@ $('bankPickAll').addEventListener('change', () => {
   else bulkShownIds.forEach((id) => bulkSel.delete(id));
   renderBank();
 });
+/* select-all over the whole filtered list, not just the page in front of him */
+$('bankPickEvery').addEventListener('click', () => {
+  const ids = bulkFilteredIds.length ? bulkFilteredIds : store.state.bank.map((e) => e.id);
+  const all = ids.length > 0 && ids.every((id) => bulkSel.has(id));
+  if (all) ids.forEach((id) => bulkSel.delete(id));
+  else ids.forEach((id) => bulkSel.add(id));
+  renderBank();
+  toast(all ? 'اتشال التحديد' : `${bulkSel.size} عنصر محدّد`);
+});
+$('bankBulkClear').addEventListener('click', () => { bulkSel.clear(); renderBank(); });
+$('bankMoveGo').addEventListener('click', () => {
+  const sel = $('bankMoveCat');
+  if (!sel) return;
+  if (sel.value === '__new') {
+    openModal({ title: 'تصنيف جديد', fields: [{ key: 'cat', label: 'اسم التصنيف', value: '' }], okText: 'انقل' }, (v) => doBulkMove(v.cat));
+    return;
+  }
+  doBulkMove(sel.value);
+});
+$('bankStarGo').addEventListener('click', doBulkStar);
+$('bankDeleteGo').addEventListener('click', doBulkDelete);
+$('bankBulkUndo').addEventListener('click', undoBankBulk);
 $('gridBulkTranslate').addEventListener('click', () => {
   startBulk('translate');
   setTimeout(() => {

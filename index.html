@@ -409,6 +409,7 @@
 
   <div class="bank-grid-bar" id="bankGridBar">
       <label class="bank-checkall"><input type="checkbox" id="bankPickAll"><span>تحديد الصفحة</span></label>
+      <button class="btn sm" id="bankPickEvery" type="button" title="تحديد كل العناصر في الفلتر الحالي">تحديد الكل</button>
       <span class="bank-range" id="bankRange"></span>
       <div class="bank-grid-right">
         <button class="btn sm" id="gridBulkTranslate" type="button" title="ترجمة المحدد كلمة كلمة">ترجمة دفعية</button>
@@ -420,6 +421,19 @@
           </select>
         </label>
       </div>
+    </div>
+
+  <div class="bank-bulk-strip" id="bankBulkStrip" hidden>
+      <span class="pill" id="bankBulkCount">مفيش تحديد</span>
+      <label class="bank-move">
+        <span class="bank-move-lbl">التصنيف</span>
+        <select id="bankMoveCat" aria-label="التصنيف الجديد"></select>
+      </label>
+      <button class="btn sm primary" id="bankMoveGo" type="button">نقل للتصنيف</button>
+      <button class="btn sm" id="bankStarGo" type="button">★ مفضلة</button>
+      <button class="btn sm danger" id="bankDeleteGo" type="button">🗑 مسح</button>
+      <button class="btn sm" id="bankBulkUndo" type="button" hidden>↩ تراجع</button>
+      <button class="btn sm" id="bankBulkClear" type="button">إلغاء التحديد</button>
     </div>
 
   <div id="bankList" class="bank-list"></div>
