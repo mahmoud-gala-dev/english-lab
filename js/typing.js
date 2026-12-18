@@ -227,5 +227,21 @@ function finishTyping(typed) {
   recordResult({ type: 'typing', score: acc, total: words, correct: Math.round((acc / 100) * words), weak: [], wpm, ms, label: 'سرعة الكتابة' });
   lastMsg = `خلصت في ${(ms / 1000).toFixed(1)} ثانية — <b>${wpm}</b> كلمة/دقيقة بدقة <b>${acc}%</b>. `
     + (acc < 95 ? 'راجع الحروف اللي اختلفت وجربها تاني.' : 'سرعة ودقة حلوين 👌');
-  renderTyping();
+  // the sentence stays on screen with its result, so he can see what he typed
+  const area = document.getElementById('typingArea');
+  const input = document.getElementById('tyInput');
+  if (input) { input.readOnly = true; input.blur(); }
+  guideKeyboard(null);
+  paintClock();
+  if (area) {
+    const old = document.getElementById('tyResult');
+    if (old) old.remove();
+    const box = document.createElement('div');
+    box.className = 'status mt';
+    box.id = 'tyResult';
+    box.innerHTML = lastMsg;
+    area.appendChild(box);
+  }
+  const top = document.querySelector('#typingCard .pill.ok');
+  if (top) top.textContent = `آخر نتيجة: ${wpm} كلمة/دقيقة · ${acc}%`;
 }
