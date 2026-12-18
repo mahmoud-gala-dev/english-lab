@@ -111,12 +111,35 @@ export async function startRecorder() {
 }
 
 /* ---------- TonePerfect (free credits, browser CORS open) ---------- */
+/** A real spoken clip from the app's own library. The key test used to send
+    silence, which TonePerfect answers with no_audio, so a working key could
+    never show a score. One library clip is one credit, and it proves the whole
+    path: key, upload, scoring. */
+let tpSampleCache = null;
+async function tpSample() {
+  if (tpSampleCache) return tpSampleCache;
+  try {
+    const man = await (await fetch('audio/manifest.json', { cache: 'force-cache' })).json();
+    const items = Object.entries(man.items || {});
+    const pick = items.find(([, v]) => v && v.f && /\.mp3$/.test(v.f) && v.t && v.t.length <= 24 && !/\s/.test(v.t))
+      || items.find(([, v]) => v && v.f && v.t);
+    if (!pick) return null;
+    const [, v] = pick;
+    const res = await fetch('audio/' + v.f);
+    if (!res.ok) return null;
+    const raw = await res.blob();
+    const blob = new File([raw], v.f.split('/').pop(), { type: raw.type || 'audio/mpeg' });
+    tpSampleCache = { blob, text: v.t };
+    return tpSampleCache;
+  } catch (e) { return null; }
+}
+
 export async function tpAssess(blob, referenceText, keyOverride) {
   const key = keyOverride || azCfg().tpKey;
   if (!key) return { ok: false, reason: 'no-key' };
   if (!referenceText) return { ok: false, reason: 'no-text' };
   const form = new FormData();
-  form.append('audio', blob, 'answer.wav');
+  form.append('audio', blob, blob.__name || 'answer.wav');
   form.append('text', referenceText);
   form.append('language', 'en-US');
   const idem = (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
@@ -323,8 +346,10 @@ export function initAzureSettings() {
     $('tpKey').value = '';
     st.className = 'status';
     st.textContent = 'بجرّب…';
-    const silence = encodeWav([new Float32Array(4800)], 16000);
-    const r = await tpAssess(silence, 'hello there');
+    const sample = await tpSample();
+    const clip = sample ? sample.blob : encodeWav([new Float32Array(4800)], 16000);
+    const refText = sample ? sample.text : 'hello there';
+    const r = await tpAssess(clip, refText);
     const remember = (state) => {
       const tp = (store.state.settings.keys || {}).toneperfect || {};
       tp.state = Object.assign({ at: new Date().toISOString() }, state);
