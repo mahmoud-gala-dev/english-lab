@@ -1797,3 +1797,30 @@ body.welcome-open{ overflow:hidden }
   }
   .msheet-item.on{ border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)); background:color-mix(in srgb, var(--ac) 14%, transparent); font-weight:700 }
 }
+
+/* ---------- one search box: grouped hits + a flash on the thing it opens ---------- */
+#palList .p-group{
+  list-style:none; margin:8px 0 2px; padding:6px 10px 2px;
+  font-size:.76rem; letter-spacing:.2px; color:var(--mu); font-weight:700;
+}
+.us-flash{ animation:usflash 1.6s ease-out }
+@keyframes usflash{
+  0%,100%{ box-shadow:0 0 0 0 transparent }
+  15%,60%{ box-shadow:0 0 0 3px color-mix(in srgb, var(--ac) 55%, transparent) }
+}
+
+/* ---------- the key card: two steps and a state that stays visible ---------- */
+.key-steps{ display:grid; gap:8px; margin:0 0 14px }
+.key-step{ display:flex; gap:10px; align-items:flex-start; font-size:.92rem; line-height:1.65 }
+.key-step b{
+  flex:0 0 24px; height:24px; border-radius:50%; display:grid; place-items:center;
+  background:color-mix(in srgb, var(--ac) 22%, transparent); font-size:.85rem;
+}
+.key-state{
+  display:inline-block; padding:7px 12px; border-radius:999px; font-size:.86rem;
+  border:1px solid var(--bd); background:color-mix(in srgb, var(--card2) 70%, transparent); color:var(--mu);
+}
+.key-state.ok{ border-color:#2f9e6b55; background:#2f9e6b1f; color:#7ee2b0 }
+.key-state.bad{ border-color:#e0575b55; background:#e0575b1a; color:#ff9a9d }
+.key-state.warn{ border-color:#e0a80055; background:#e0a8001a; color:#ffd27a }
+.key-state.idle{ opacity:.85 }

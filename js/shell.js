@@ -3,6 +3,7 @@
 // It never re-renders a view; it only decides where you can go and keeps the chrome in sync.
 import { esc } from './core.js';
 import { SECTIONS, GROUPS } from './launcher.js';
+import { searchAll } from './usearch.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -174,7 +175,7 @@ function ensurePalette() {
   wrap.id = 'paletteWrap';
   wrap.innerHTML = `
     <div class="palette" role="dialog" aria-modal="true" aria-label="أوامر سريعة">
-      <input id="palInput" type="text" placeholder="اكتب اسم قسم أو أمر…" autocomplete="off" spellcheck="false">
+      <input id="palInput" type="text" placeholder="دوّر على كلمة، جملة، قصة، ملاحظة، أو إعداد…" autocomplete="off" spellcheck="false">
       <ul id="palList"></ul>
     </div>`;
   wrap.addEventListener('click', (e) => { if (e.target === wrap) closePalette(); });
@@ -192,13 +193,20 @@ function ensurePalette() {
 
 function paintPalette(q) {
   const query = String(q || '').trim().toLowerCase();
-  palItems = query
+  const cmds = query
     ? COMMANDS.filter((c) => c.keys.toLowerCase().includes(query) || c.label.toLowerCase().includes(query))
     : COMMANDS.slice(0, 12);
+  const hits = query ? searchAll(q) : [];
+  palItems = [...cmds, ...hits];
   const list = $('palList');
   if (!palItems.length) { list.innerHTML = '<li class="p-empty">مفيش حاجة بالاسم ده</li>'; return; }
   palIdx = Math.min(palIdx, palItems.length - 1);
-  list.innerHTML = palItems.map((c, i) => `<li role="option" aria-selected="${i === palIdx}" data-i="${i}">${esc(c.label)}<small>${esc(c.hint)}</small></li>`).join('');
+  let lastGroup = '';
+  list.innerHTML = palItems.map((c, i) => {
+    const head = c.group && c.group !== lastGroup ? `<li class="p-group">${esc(c.group)}</li>` : '';
+    lastGroup = c.group || lastGroup;
+    return head + `<li role="option" aria-selected="${i === palIdx}" data-i="${i}">${esc(c.label)}<small>${esc(c.hint)}</small></li>`;
+  }).join('');
   list.querySelectorAll('[data-i]').forEach((li) => {
     li.onclick = () => { palItems[Number(li.dataset.i)]?.run(); closePalette(); };
   });
