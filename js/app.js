@@ -109,6 +109,9 @@ function showView(name, opts = {}) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
   document.documentElement.dataset.view = name;
+  /* one source of truth for the sidebar highlight: every route change announces
+     itself, so the rail can never keep an old item lit */
+  document.dispatchEvent(new CustomEvent('el:view', { detail: name }));
   document.querySelectorAll('[data-dock]').forEach((b) => b.classList.toggle('on', b.dataset.dock === name));
   const opened = document.getElementById('view-' + name);
   if (opened) { opened.style.animation = 'none'; void opened.offsetWidth; opened.style.animation = ''; }

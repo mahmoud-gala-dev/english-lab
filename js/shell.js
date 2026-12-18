@@ -221,6 +221,8 @@ export function closePalette() {
 /* ================= sync with the app ================= */
 let current = 'launcher';
 
+document.addEventListener('el:view', (e) => paintActive(e.detail));
+
 function paintActive(view) {
   current = view;
   document.querySelectorAll('#rail [data-go]').forEach((b) => b.classList.toggle('on', b.dataset.go === view));
