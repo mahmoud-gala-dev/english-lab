@@ -127,13 +127,19 @@ export function startMissing() {
   const hideIdx = new Set();
   const n = Math.max(1, Math.min(4, Math.floor(word.length / 3)));
   while (hideIdx.size < n) hideIdx.add(Math.floor(Math.random() * word.length));
-  const shown = [...word].map((ch, i) => (hideIdx.has(i) && /[a-z]/i.test(ch) ? '▢' : ch)).join('');
-  ml = { entry: e, word, tries: 0 };
+  const letters = [...word];
+  const gaps = letters.map((ch, i) => hideIdx.has(i) && /[a-z]/i.test(ch));
+  ml = { entry: e, word, tries: 0, letters, gaps };
   const area = $('mlArea');
   area.hidden = false;
   area.innerHTML = `
     <div class="muted" dir="rtl">${esc(e.ar || '')}</div>
-    <div class="srs-front" dir="ltr">${esc(shown)}</div>
+    <div class="ml-slots" dir="ltr" id="mlSlots" aria-label="خانات حروف الكلمة">
+      ${letters.map((ch, i) => (gaps[i]
+        ? `<span class="ml-cell gap" data-i="${i}" aria-label="حرف ناقص"></span>`
+        : `<span class="ml-cell clue" data-i="${i}">${esc(ch === ' ' ? '␣' : ch)}</span>`)).join('')}
+    </div>
+    <div class="ml-meaning" id="mlMeaning"></div>
     <div class="row gap wrap">
       <input class="input grow" id="mlInput" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة كاملة…">
       <button class="btn primary" id="mlOk">تحقق</button>
@@ -142,7 +148,38 @@ export function startMissing() {
   const inp = $('mlInput');
   inp.focus();
   inp.onkeydown = (ev) => { if (ev.key === 'Enter') checkMissing(); };
+  inp.oninput = () => paintSlots();
   $('mlOk').onclick = checkMissing;
+  paintSlots();
+}
+
+/* the slots follow the keyboard: every gap fills with the letter he typed in that place,
+   green when it is right, red when it is not — the word takes its shape live */
+function paintSlots(final) {
+  if (!ml) return;
+  const host = $('mlSlots');
+  if (!host) return;
+  const typed = final ? ml.word : String(($('mlInput') || {}).value || '');
+  const cells = [...host.children];
+  ml.letters.forEach((target, i) => {
+    const cell = cells[i];
+    if (!cell) return;
+    cell.className = 'ml-cell' + (ml.gaps[i] ? ' gap' : ' clue');
+    if (final) {
+      cell.textContent = target === ' ' ? '␣' : target;
+      cell.classList.add('done');
+      return;
+    }
+    const ch = typed[i];
+    if (ml.gaps[i]) {
+      if (ch == null) { cell.textContent = ''; return; }
+      cell.textContent = ch === ' ' ? '␣' : ch;
+      cell.classList.add(ch.toLowerCase() === target.toLowerCase() ? 'ok' : 'bad');
+      return;
+    }
+    cell.textContent = target === ' ' ? '␣' : target;
+    if (ch != null && ch.toLowerCase() === target.toLowerCase()) cell.classList.add('match');
+  });
 }
 
 function checkMissing() {
@@ -156,12 +193,24 @@ function checkMissing() {
     const xp = ml.tries === 1 ? 6 : 3;
     award(xp, 'spelling');
     recordResult({ type: 'spelling', score: ml.tries === 1 ? 100 : 70, total: 1, correct: 1, weak: [], label: 'التهجئة' });
+    paintSlots(true);
+    const slots = $('mlSlots');
+    if (slots) slots.classList.add('finished');
+    const meaning = $('mlMeaning');
+    if (meaning) meaning.textContent = ml.entry.ar || '';
+    const inp2 = $('mlInput');
+    if (inp2) inp2.disabled = true;
     fb.innerHTML = `<div class="status ok">صح ✅ +${xp} نقطة</div>`;
-    setTimeout(startMissing, 900);
+    setTimeout(startMissing, 1500);
   } else {
     recordMistake({ correct: ml.word, given, prompt: 'حروف ناقصة', source: 'spelling' });
+    paintSlots(true);
+    const slots2 = $('mlSlots');
+    if (slots2) slots2.classList.add('finished', 'wrong');
+    const inp3 = $('mlInput');
+    if (inp3) inp3.disabled = true;
     fb.innerHTML = `<div class="status bad">لأ — الصح: <b dir="ltr">${esc(ml.word)}</b></div>`;
-    setTimeout(startMissing, 1400);
+    setTimeout(startMissing, 2000);
   }
 }
 

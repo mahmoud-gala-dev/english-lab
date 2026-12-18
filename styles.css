@@ -1828,3 +1828,36 @@ body.welcome-open{ overflow:hidden }
 /* ---------- the technical pack card ---------- */
 #packCard .key-state b{ font-weight:700 }
 #packCats .chip b{ font-weight:700; opacity:.8 }
+
+/* ---------- حروف ناقصة: real letter slots, one cell per letter ---------- */
+.ml-slots{
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  margin:14px 0 10px; direction:ltr;
+}
+.ml-cell{
+  display:grid; place-items:center;
+  min-width:2.1em; height:2.6em; padding:0 .35em;
+  font-family:Inter,Tajawal,sans-serif; font-size:1.5rem; font-weight:700; line-height:1;
+  border-radius:10px; border:1px solid var(--bd);
+  background:color-mix(in srgb, var(--card2) 85%, transparent);
+  color:var(--tx);
+}
+/* a missing letter reads as a gap, never as a character */
+.ml-cell.gap{
+  border:2px dashed color-mix(in srgb, var(--ac) 55%, var(--bd));
+  background:color-mix(in srgb, var(--ac) 8%, transparent);
+  box-shadow:inset 0 -2px 0 color-mix(in srgb, var(--ac) 35%, transparent);
+  color:var(--ac2);
+}
+.ml-cell.gap::after{ content:''; }
+.ml-cell.ok{ border-style:solid; border-color:#2f9e6b; background:#2f9e6b22; color:#8ef0c0 }
+.ml-cell.bad{ border-style:solid; border-color:#e0575b; background:#e0575b22; color:#ffb0b2 }
+.ml-cell.match{ border-color:color-mix(in srgb, var(--ac) 45%, var(--bd)) }
+.ml-slots.finished .ml-cell{ border-style:solid; border-color:#2f9e6b; background:#2f9e6b1f; color:#a9f5cf }
+.ml-slots.finished.wrong .ml-cell{ border-color:#e0575b; background:#e0575b1a; color:#ffc2c4 }
+.ml-meaning{ text-align:center; font-size:1.05rem; color:var(--mu); min-height:1.4em; margin-bottom:6px }
+.ml-slots.finished + .ml-meaning{ color:var(--tx); font-weight:700 }
+@media (max-width:520px){
+  .ml-slots{ gap:6px }
+  .ml-cell{ min-width:1.8em; height:2.3em; font-size:1.2rem; border-radius:8px }
+}
