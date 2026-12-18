@@ -147,10 +147,10 @@ function startTyping() {
     <div class="ty-words mt" id="tyWords" dir="ltr">${run.words.map((w, i) => `<span class="ty-word" data-w="${i}">${esc(w)}</span>`).join(' ')}</div>
     <textarea class="input ty-input mt" id="tyInput" data-kb="on" dir="ltr" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا…"></textarea>
     <div class="row gap wrap mt">
-      <span class="pill" id="tyWpm">0 كلمة/دقيقة</span>
-      <span class="pill" id="tyAcc">100%</span>
-      <span class="pill" id="tyTime">0.0 ث</span>
-      <span class="pill" id="tyScore">0 / ${run.words.length} كلمة</span>
+      <span class="pill" id="tyWpm"><span dir="ltr">0</span> كلمة/دقيقة</span>
+      <span class="pill" id="tyAcc"><span dir="ltr">100%</span></span>
+      <span class="pill" id="tyTime"><span dir="ltr">0.0</span> ث</span>
+      <span class="pill" id="tyScore"><span dir="ltr">0</span> من <span dir="ltr">${run.words.length}</span> كلمة</span>
     </div>
     <div class="row gap wrap mt"><button class="btn sm" id="tyRestart">من الأول</button><button class="btn sm primary" id="tyFinish">خلّص</button></div>`;
   const input = document.getElementById('tyInput');
@@ -199,10 +199,11 @@ function paintTyping() {
   });
   paintChars(typed);
   const score = document.getElementById('tyScore');
-  if (score) score.textContent = `${right} / ${run.words.length} كلمة`;
+  // «2 من 5 كلمة», with the digits isolated so bidi cannot flip the order
+  if (score) score.innerHTML = `<span dir="ltr">${right}</span> من <span dir="ltr">${run.words.length}</span> كلمة`;
   const acc = document.getElementById('tyAcc');
   // accuracy of what he has typed so far, not of the whole sentence he has not reached yet
-  if (acc) acc.textContent = accuracyOf(run.target.slice(0, typed.length), typed) + '%';
+  if (acc) acc.innerHTML = `<span dir="ltr">${accuracyOf(run.target.slice(0, typed.length), typed)}%</span>`;
   paintClock();
 }
 
@@ -228,8 +229,8 @@ function paintClock() {
   const typedWords = input ? String(input.value || '').split(/\s+/).filter(Boolean).length : 0;
   const wpm = document.getElementById('tyWpm');
   const time = document.getElementById('tyTime');
-  if (wpm) wpm.textContent = wpmOf(typedWords, ms) + ' كلمة/دقيقة';
-  if (time) time.textContent = (ms / 1000).toFixed(1) + ' ث';
+  if (wpm) wpm.innerHTML = `<span dir="ltr">${wpmOf(typedWords, ms)}</span> كلمة/دقيقة`;
+  if (time) time.innerHTML = `<span dir="ltr">${(ms / 1000).toFixed(1)}</span> ث`;
 }
 
 function finishTyping(typed) {
