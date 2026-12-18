@@ -249,11 +249,11 @@ function renderWriteStatsCard() {
       <span class="plan-title">نتايجك في الكتابة <em>Your writing</em></span>
       <span class="pill">${drills} جملة كاملة</span>
     </div>
-    <div class="hero-stats">
-      <div class="st"><b>${best}%</b><small>أفضل نتيجة</small></div>
-      <div class="st"><b>${combo}</b><small>أطول كومبو</small></div>
-      <div class="st"><b>${drills}</b><small>جمل كاملة كتبتها</small></div>
-      <div class="st"><b>${written}</b><small>جملة اتحفظت من الكتابة</small></div>
+    <div class="ws-stats">
+      <div class="stat"><b>${best}%</b><small>أفضل نتيجة</small></div>
+      <div class="stat"><b>${combo}</b><small>أطول كومبو</small></div>
+      <div class="stat"><b>${drills}</b><small>جمل كاملة كتبتها</small></div>
+      <div class="stat"><b>${written}</b><small>جملة اتحفظت من الكتابة</small></div>
     </div>
     <p class="muted mt">الأرقام دي من شغلك الفعلي على الشاشة دي — بتتحسب مع كل تحقق، مش من عدد الدخول.</p>
     <div class="row gap wrap mt">

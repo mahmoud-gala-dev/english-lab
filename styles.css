@@ -1913,3 +1913,42 @@ body.welcome-open{ overflow:hidden }
 .twp-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px }
 .twp-head b{ font-family:Inter,Tajawal,sans-serif; font-size:1.15rem }
 .twp-meaning{ font-size:1.05rem; line-height:1.8; min-height:1.6em }
+
+/* ================= Write screen: one grid, one gutter, nothing overlaps ================= */
+/* The newspaper columns were the cause of the overlap on this screen: cards became
+   inline-block fragments inside a multi-column box, so a tall card ran under the one
+   beside it. This screen is one column, top to bottom, with a single 16px gutter. */
+#view-write.on{ display:flex; flex-direction:column; gap:16px; }
+#view-write.on > *{ margin:0; }
+#view-write.on > [hidden]{ display:none !important; }
+
+@media (min-width:1024px){
+  #view-write.on{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    column-count:auto; column-gap:0;
+    gap:16px; align-items:start;
+  }
+  #view-write.on > *:not(#drillBox){
+    grid-column:1 / -1; column-span:none; -webkit-column-span:none;
+    display:block; width:100%; margin:0;
+  }
+  #view-write.on > #drillBox{ grid-column:1 / -1; width:100%; margin:0; }
+}
+
+/* hierarchy: the trainer is the screen, the picker and the numbers are secondary */
+#view-write.on > #typingCard{ border-color:color-mix(in srgb, var(--ac) 34%, var(--bd)); }
+#view-write.on > #writeBarCard,
+#view-write.on > #writeStatsCard{
+  background:color-mix(in srgb, var(--card2) 55%, var(--card));
+  padding:18px 20px;
+}
+#view-write.on > #writeBarCard .plan-title,
+#view-write.on > #writeStatsCard .plan-title{ font-size:.98rem; color:var(--mu); }
+
+/* the numbers get a card of their own: equal cells, aligned to the same edges */
+.ws-stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(130px,1fr)); gap:10px; }
+.ws-stats .stat{ background:var(--card2); border:1px solid var(--bd); border-radius:14px; padding:12px 10px; text-align:center; }
+.ws-stats .stat b{ display:block; font-family:Cairo,sans-serif; font-size:1.25rem; color:var(--ac2); line-height:1.5; }
+.ws-stats .stat small{ display:block; font-size:.74rem; color:var(--mu); line-height:1.5; }
+@media (max-width:520px){ .ws-stats{ grid-template-columns:repeat(2,1fr); } }
