@@ -7,7 +7,7 @@ import { store, esc, toast, speak } from './core.js';
 const $ = (id) => document.getElementById(id);
 
 const DEFAULT = {
-  target: 10, queue: [], done: [], skipped: [],
+  target: 10, minutes: 0, queue: [], done: [], skipped: [],
   startedAt: 0, pausedAt: 0, pausedTotal: 0,
   ok: 0, miss: 0, fastest: null, finished: null, active: false,
 };
@@ -47,6 +47,7 @@ function startTicker() {
     const p = st();
     const clock = $('prClock');
     if (clock) clock.textContent = mmss(elapsedMs(p));
+    if (p.active && p.minutes > 0 && elapsedMs(p) >= p.minutes * 60000) finishSession('time');
   }, 500);
 }
 function stopTicker() { if (ticker) { clearInterval(ticker); ticker = null; } }
@@ -88,16 +89,24 @@ function renderSetup(card, p) {
           <option value="0" ${p.target === 0 ? 'selected' : ''}>كل الكلمات (${words.length})</option>
         </select>
       </label>
+      <label class="field"><span>الوقت <em>time</em></span>
+        <select class="input" id="prMinutes">
+          <option value="0" ${!p.minutes ? 'selected' : ''}>من غير وقت</option>
+          <option value="5" ${p.minutes === 5 ? 'selected' : ''}>٥ دقايق</option>
+          <option value="10" ${p.minutes === 10 ? 'selected' : ''}>١٠ دقايق</option>
+          <option value="15" ${p.minutes === 15 ? 'selected' : ''}>١٥ دقيقة</option>
+        </select>
+      </label>
       <button class="btn primary" id="prStart">ابدأ الجلسة</button>
       <button class="btn" id="prPickSome">جرّب ٥ كلمات بس</button>
     </div>`;
-  $('prStart').onclick = () => begin(Number($('prTarget').value));
-  $('prPickSome').onclick = () => begin(5);
+  $('prStart').onclick = () => begin(Number($('prTarget').value), Number(($('prMinutes') || {}).value || 0));
+  $('prPickSome').onclick = () => begin(5, 0);
   const old = $('prResumeOld');
   if (old) old.onclick = () => { p.finished = null; p.active = true; save(); renderPractice(); };
 }
 
-function begin(target) {
+function begin(target, minutes) {
   const p = st();
   const pool = bankWords();
   if (!pool.length) { toast('مفيش كلمات في المحصلة — احفظ كام كلمة الأول', 'bad'); return; }
@@ -109,6 +118,7 @@ function begin(target) {
   p.done = [];
   p.skipped = [];
   p.target = target;
+  p.minutes = minutes || 0;
   p.startedAt = Date.now();
   p.pausedAt = 0;
   p.pausedTotal = 0;
@@ -133,6 +143,7 @@ function renderSession(card, p) {
         <span class="pill" id="prClock">${mmss(elapsedMs(p))}</span>
         <button class="btn sm" id="prPause">${p.pausedAt ? '▶ كمّل' : '⏸ وقّف الساعة'}</button>
         <span class="pill"><span dir="ltr">${p.done.length}</span> من <span dir="ltr">${total}</span></span>
+        ${p.minutes ? `<span class="pill">⏱ <span dir="ltr">${p.minutes}</span> دقيقة</span>` : ''}
       </div>
       <div class="row gap wrap">
         <button class="btn sm" id="prFinish">خلّص الجلسة</button>
@@ -250,11 +261,82 @@ function renderSummary(card, p) {
     <p class="muted mt">الكلمات اللي خلصتها بقت محفوظة ومش هترجع في الجلسة الجاية غير لو رجّعتها بنفسك.</p>
     <div class="row gap wrap mt">
       <button class="btn primary" id="prAgain">جلسة جديدة</button>
+      <button class="btn" id="prQuiz">اختبر نفسك على اللي خلصته</button>
       <button class="btn" id="prReview">راجع اللي خلصته</button>
     </div>
     ${(p.done || []).length ? `<div class="row gap wrap mt">${p.done.map((d) => { const e = byId(d.id); return e ? `<span class="chip">${esc(e.en)}</span>` : ''; }).join('')}</div>` : ''}`;
   $('prAgain').onclick = () => { const s = st(); s.finished = null; s.done = []; save(); renderPractice(); };
   $('prReview').onclick = () => { const s = st(); s.finished = null; s.active = true; save(); renderPractice(); };
+  const qz = $('prQuiz');
+  if (qz) qz.onclick = () => startQuiz();
+}
+
+
+/* ---------- a short quiz over the words the session finished ---------- */
+let quiz = null;
+
+function startQuiz() {
+  const p = st();
+  const pool = bankWords();
+  const doneIds = (p.done || []).map((d) => d.id);
+  const items = doneIds.map((id) => byId(id)).filter(Boolean).slice(0, 10).map((e) => {
+    const others = pool.filter((x) => x.id !== e.id && x.ar && x.ar !== e.ar);
+    const opts = [e.ar];
+    while (opts.length < 4 && others.length) {
+      const pick = others.splice(Math.floor(Math.random() * others.length), 1)[0];
+      if (!opts.includes(pick.ar)) opts.push(pick.ar);
+    }
+    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+    return { id: e.id, en: e.en, ar: e.ar, opts };
+  });
+  if (!items.length) { toast('لسه مخلصتش كلمات في الجلسة دي', 'bad'); return; }
+  quiz = { items, i: 0, score: 0, done: false };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const card = $('practiceCard');
+  if (!card || !quiz) return;
+  stopTicker();
+  if (quiz.done) {
+    const pct = Math.round((quiz.score / quiz.items.length) * 100);
+    card.innerHTML = `
+      <div class="plan-head"><span class="plan-title">نتيجة الاختبار <em>Quiz</em></span>
+        <span class="pill ${pct >= 70 ? 'ok' : 'bad'}">${quiz.score} من ${quiz.items.length}</span></div>
+      <p class="muted mt">${pct >= 70 ? 'مستواك في اللي خلصته كويس — كمّل على نفس الطريقة.' : 'فيه كلمات محتاجة مراجعة تاني — ارجعها للجلسة وكرر عليها.'}</p>
+      <div class="row gap wrap mt"><button class="btn primary" id="prQuizAgain">اختبار تاني</button><button class="btn" id="prBackSum">رجوع للملخص</button></div>`;
+    $('prQuizAgain').onclick = () => startQuiz();
+    $('prBackSum').onclick = () => { quiz = null; renderPractice(); };
+    return;
+  }
+  const q = quiz.items[quiz.i];
+  card.innerHTML = `
+    <div class="row between wrap">
+      <span class="pill">سؤال <span dir="ltr">${quiz.i + 1}</span> من <span dir="ltr">${quiz.items.length}</span></span>
+      <span class="pill ok">${quiz.score} صح</span>
+    </div>
+    <div class="pr-card mt">
+      <div class="pr-panel-en" dir="ltr">${esc(q.en)}</div>
+      <div class="muted">إيه معناها؟</div>
+      <div class="row gap wrap mt" id="prOpts">
+        ${q.opts.map((o, i) => `<button class="btn" data-opt="${i}">${esc(o)}</button>`).join('')}
+      </div>
+      <div class="status mt" id="prQuizFb"></div>
+    </div>`;
+  card.querySelectorAll('[data-opt]').forEach((b) => {
+    b.onclick = () => {
+      const picked = q.opts[Number(b.dataset.opt)];
+      const fb = $('prQuizFb');
+      if (picked === q.ar) { quiz.score += 1; if (fb) { fb.className = 'status ok'; fb.textContent = 'صح ✓'; } }
+      else if (fb) { fb.className = 'status bad'; fb.textContent = 'الصح: ' + q.ar; }
+      card.querySelectorAll('[data-opt]').forEach((x) => { x.disabled = true; if (x.textContent === q.ar) x.classList.add('primary'); });
+      setTimeout(() => {
+        quiz.i += 1;
+        if (quiz.i >= quiz.items.length) quiz.done = true;
+        renderQuiz();
+      }, 700);
+    };
+  });
 }
 
 /* ---------- every word, with its meaning and its pronunciation ---------- */
