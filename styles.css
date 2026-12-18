@@ -1645,3 +1645,16 @@ body.kb-open{padding-bottom:250px}
 .chip.state-review{color:var(--ac2); border-color:color-mix(in srgb, var(--ac2) 40%, var(--bd))}
 .chip.state-due{color:var(--warn); border-color:color-mix(in srgb, var(--warn) 45%, var(--bd))}
 .chip.state-known{color:var(--ok); border-color:color-mix(in srgb, var(--ok) 45%, var(--bd))}
+
+/* ---------- typing speed: the sentence, word by word ---------- */
+.ty-words{
+  display:flex; flex-wrap:wrap; gap:8px; direction:ltr; padding:10px 2px;
+  font-family:Inter,Tajawal,sans-serif; font-size:1.15rem; font-weight:600;
+}
+.ty-word{
+  padding:5px 10px; border-radius:10px; border:1px solid var(--bd);
+  background:color-mix(in srgb, var(--card2) 88%, transparent); color:inherit;
+}
+.ty-word.cur{ border-color:#3aa8ff; box-shadow:0 0 0 2px rgba(58,168,255,.25); }
+.ty-word.ok{ border-color:#2fbf63; color:#2fbf63; }
+.ty-word.bad{ border-color:#ff6363; color:#ff6363; text-decoration:line-through; }

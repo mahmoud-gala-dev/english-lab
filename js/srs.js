@@ -1,6 +1,7 @@
 // srs.js — spaced repetition for bank entries (pure, no DOM)
 import { todayKey } from './game.js';
 import { store } from './core.js';
+import { isJunkEntry } from './textcheck.js';
 
 export const GRADES = {
   again: { label: 'تاني', en: 'Again', xp: 1 },
@@ -78,6 +79,7 @@ export function queue(bank, map, today = todayKey(), newLimit = null) {
   const dueCards = [];
   const newCards = [];
   for (const e of bank || []) {
+    if (isJunkEntry(e)) continue;                   /* a placeholder key is not a card */
     const s = map[e.id] || freshSchedule();
     if (s.stage === 'known') continue;              /* he already said he knows it */
     if (s.stage === 'new') newCards.push(e);
@@ -136,6 +138,8 @@ export function dueFirst(bank, map, today = todayKey()) {
   const due = []; const learning = []; const fresh = []; const rest = [];
   for (const e of bank || []) {
     if (!String(e.en || '').trim() || !String(e.ar || '').trim()) continue;
+    // a placeholder key (original_word, TODO…) is not a word to play with
+    if (isJunkEntry(e)) continue;
     const s = map[e.id];
     if (s && s.stage === 'known') continue;
     if (!s || s.stage === 'new') fresh.push(e);
@@ -144,5 +148,5 @@ export function dueFirst(bank, map, today = todayKey()) {
     else rest.push(e);
   }
   const out = due.concat(learning, fresh.slice(0, newPerDay()), rest);
-  return out.length ? out : (bank || []);
+  return out.length ? out : (bank || []).filter((e) => !isJunkEntry(e));
 }

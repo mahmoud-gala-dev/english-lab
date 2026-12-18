@@ -1,14 +1,77 @@
 // typing.js — typing speed on the sentences he is actually learning (WPM + accuracy)
+// The sentence always comes from a real one: his own bank first, the built-in library
+// next. A placeholder key (original_word, translated_word…) can never reach the screen.
 import { store, esc, toast, recordResult } from './core.js';
+import { brokenReason } from './bankfix.js';
+import { isKeyLike, looksLikeSentence } from './textcheck.js';
+import { guide as guideKeyboard } from './keyboard.js';
 
 let run = null;
 let lastMsg = '';
+let ticker = null;
 
-const sentences = () => {
+/** Real sentences with an Arabic meaning, so the drill works on a fresh install too. */
+const BUILTIN = [
+  { en: 'I am picking up the next ticket today.', ar: 'هستلم التذكرة اللي بعدها النهاردة.' },
+  { en: 'There are no blockers on my side.', ar: 'مفيش حاجة واقفة معايا.' },
+  { en: 'I will send the report before the meeting.', ar: 'هبعت التقرير قبل الاجتماع.' },
+  { en: 'Could you review my pull request please?', ar: 'تقدر تراجع الـ pull request بتاعي؟' },
+  { en: 'The delivery date moved to next week.', ar: 'ميعاد التسليم اتحرك للأسبوع الجاي.' },
+  { en: 'We need to test this on staging first.', ar: 'لازم نجرّبه على الستيجنغ الأول.' },
+  { en: 'I finished the first part of the task.', ar: 'خلصت الجزء الأول من المهمة.' },
+  { en: 'Can we move the call to three o clock?', ar: 'نقدر نأجل المكالمة للساعة تلاتة؟' },
+  { en: 'The customer wants a smaller invoice.', ar: 'العميل عايز فاتورة أصغر.' },
+  { en: 'I will follow up with the supplier tomorrow.', ar: 'هتابع مع المورد بكرة.' },
+  { en: 'This bug happens only on the old version.', ar: 'الباج ده بيحصل في النسخة القديمة بس.' },
+  { en: 'Please make sure the numbers match the sheet.', ar: 'اتأكد إن الأرقام مطابقة للشيت.' },
+  { en: 'I sent the files to the whole team.', ar: 'بعتت الملفات للفريق كله.' },
+  { en: 'The meeting starts at nine in the morning.', ar: 'الاجتماع بيبدأ تسعة الصبح.' },
+  { en: 'We agreed on a discount of ten percent.', ar: 'اتفقنا على خصم عشرة في المية.' },
+  { en: 'I am still waiting for the final price.', ar: 'لسه مستني السعر النهائي.' },
+  { en: 'He asked for a copy of the contract.', ar: 'طلب نسخة من العقد.' },
+  { en: 'The package arrived at the warehouse today.', ar: 'الشحنة وصلت المخزن النهاردة.' },
+  { en: 'I need your feedback before Thursday.', ar: 'محتاج رأيك قبل الخميس.' },
+  { en: 'Let me know if anything changes.', ar: 'قوللي لو أي حاجة اتغيرت.' },
+  { en: 'The client approved the new design.', ar: 'العميل وافق على التصميم الجديد.' },
+  { en: 'We should write the steps down for next time.', ar: 'الأحسن نكتب الخطوات للمرة الجاية.' },
+  { en: 'I am working from home today.', ar: 'أنا شغال من البيت النهاردة.' },
+  { en: 'The payment went through this morning.', ar: 'الدفع عدّى الصبح.' },
+  { en: 'She handles the shipping for our orders.', ar: 'هي مسؤولة عن شحن الأوردرات.' },
+  { en: 'Our team has grown by two people.', ar: 'فريقنا كبر بفردين.' },
+  { en: 'I will be offline for an hour.', ar: 'هكون أوفلاين لمدة ساعة.' },
+  { en: 'Do you have the latest version of the file?', ar: 'معاك آخر نسخة من الملف؟' },
+  { en: 'The price includes shipping and taxes.', ar: 'السعر شامل الشحن والضرايب.' },
+  { en: 'We closed the deal yesterday afternoon.', ar: 'قفلنا الاتفاق امبارح بعد الضهر.' },
+  { en: 'Please confirm the quantity before we order.', ar: 'أكد الكمية قبل ما نطلب.' },
+  { en: 'The server was down for ten minutes.', ar: 'السيرفر وقع عشر دقايق.' },
+  { en: 'I will explain the plan in the standup.', ar: 'هشرح الخطة في الاستانداب.' },
+  { en: 'Thank you for sending it so quickly.', ar: 'شكرًا إنك بعتها بسرعة كده.' },
+  { en: 'The invoice number is on the top right.', ar: 'رقم الفاتورة فوق على اليمين.' },
+  { en: 'He is on leave until Sunday.', ar: 'هو في أجازة لحد الأحد.' },
+  { en: 'We need two more days to finish this.', ar: 'محتاجين يومين كمان نخلص ده.' },
+  { en: 'I fixed the issue and pushed the change.', ar: 'صلّحت المشكلة ورفعت التعديل.' },
+  { en: 'Can you share the link with me again?', ar: 'تقدر تبعتلي اللينك تاني؟' },
+  { en: 'The report shows a small drop in sales.', ar: 'التقرير بيوري نزلة صغيرة في البيع.' },
+];
+
+/** Entries in his bank that are real sentences he can type. */
+export function usableSentences(bank = store.state.bank || []) {
+  return (bank || []).filter((e) => {
+    if (brokenReason(e)) return false;
+    if (isKeyLike(e.en)) return false;
+    return looksLikeSentence(e.en);
+  });
+}
+
+/** What the drill can draw from, and how many entries were thrown out as junk. */
+export function sentenceSources() {
   const bank = store.state.bank || [];
-  const picked = bank.filter((e) => String(e.en || '').trim().length > 12);
-  return picked.length ? picked : [];
-};
+  const usable = usableSentences(bank);
+  const skipped = bank.filter((e) => !usable.includes(e)).length;
+  return { usable, builtin: BUILTIN, skipped, total: bank.length };
+}
+
+const sentences = () => sentenceSources().usable;
 
 /** Characters in the right place, divided by the longer of the two strings. */
 export function accuracyOf(target, typed) {
@@ -29,61 +92,136 @@ export function wpmOf(words, ms) {
 export function renderTyping() {
   const host = document.getElementById('typingCard');
   if (!host) return;
-  const list = sentences();
+  stopTicker();
+  const src = sentenceSources();
+  const fromBank = src.usable.length > 0;
+  const pool = fromBank ? src.usable : src.builtin;
   const best = (store.state.results || []).filter((r) => r.type === 'typing').slice(0, 1)[0];
+  const label = fromBank
+    ? `${src.usable.length} جملة جاهزة في محصلتك`
+    : `${src.builtin.length} جملة من المكتبة الجاهزة`;
+  const note = fromBank ? '' : (src.skipped
+    ? `في محصلتك ${src.skipped} عنصر مش جمل كاملة (كلمات أو مفاتيح) — التمرين بياخد من مكتبة جاهزة لحد ما تضيف جمل.`
+    : 'محصلتك لسه فاضية — التمرين بياخد من مكتبة جاهزة، وأي جملة تضيفها بتدخل التمرين تلقائي.');
   host.innerHTML = `
     <div class="plan-head">
       <span class="plan-title">سرعة الكتابة <em>Typing speed</em></span>
-      <span class="pill">${list.length} جملة في محصلتك</span>
+      <span class="pill">${label}</span>
     </div>
     <p class="muted">اكتب الجملة اللي بتتعلمها بالظبط زي ما هي. العدّاد بيبدأ مع أول حرف، والنتيجة بتتحسب كلمة/دقيقة مع نسبة الدقة.</p>
+    ${note ? `<p class="muted">${esc(note)}</p>` : ''}
     ${best ? `<div class="row gap wrap"><span class="pill ok">آخر نتيجة: ${best.wpm || 0} كلمة/دقيقة · ${best.score || 0}%</span></div>` : ''}
     ${lastMsg ? `<div class="status mt">${lastMsg}</div>` : ''}
     <div class="row gap wrap mt">
-      <button class="btn primary" id="typingStart" ${list.length ? '' : 'disabled'}>${list.length ? 'ابدأ جملة' : 'محتاج جملة إنجليزي في المحصلة'}</button>
+      <button class="btn primary" id="typingStart">ابدأ جملة</button>
+      ${pool.length > 1 ? '<button class="btn" id="typingSkip">جملة تانية</button>' : ''}
     </div>
     <div id="typingArea" class="mt" hidden></div>`;
-  const start = document.getElementById('typingStart');
-  if (start) start.onclick = startTyping;
+  document.getElementById('typingStart').onclick = startTyping;
+  const skip = document.getElementById('typingSkip');
+  if (skip) skip.onclick = startTyping;
+}
+
+function stopTicker() {
+  if (ticker) { clearInterval(ticker); ticker = null; }
 }
 
 function startTyping() {
-  const list = sentences();
-  if (!list.length) { toast('محتاج جملة إنجليزية في المحصلة الأول', 'bad'); return; }
-  const e = list[Math.floor(Math.random() * list.length)];
+  const src = sentenceSources();
+  const fromBank = src.usable.length > 0;
+  const pool = fromBank ? src.usable : src.builtin;
+  if (!pool.length) { toast('مفيش جملة جاهزة — جرّب تحدّث الصفحة', 'bad'); return; }
+  const e = pool[Math.floor(Math.random() * pool.length)];
   const target = String(e.en).trim();
-  run = { target, startedAt: 0, done: false };
+  if (isKeyLike(target) || !looksLikeSentence(target)) { toast('الجملة دي مش صالحة — بندوّر على غيرها', 'bad'); startTyping(); return; }
+  run = { target, startedAt: Date.now(), done: false, words: target.split(/\s+/).filter(Boolean) };
   const area = document.getElementById('typingArea');
+  if (!area) { renderTyping(); return; }
   area.hidden = false;
   area.innerHTML = `
+    <div class="row gap wrap">
+      <span class="pill">${fromBank ? 'من محصلتك' : 'من المكتبة الجاهزة'}</span>
+      ${e.ar ? `<span class="pill">${esc(e.ar)}</span>` : ''}
+    </div>
     <div class="ty-target" dir="ltr">${esc(target)}</div>
+    <div class="ty-words mt" id="tyWords" dir="ltr">${run.words.map((w, i) => `<span class="ty-word" data-w="${i}">${esc(w)}</span>`).join(' ')}</div>
     <input class="input mt" id="tyInput" data-kb="on" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا…">
     <div class="row gap wrap mt">
       <span class="pill" id="tyWpm">0 كلمة/دقيقة</span>
       <span class="pill" id="tyAcc">100%</span>
       <span class="pill" id="tyTime">0.0 ث</span>
-    </div>`;
+      <span class="pill" id="tyScore">0 / ${run.words.length} كلمة</span>
+    </div>
+    <div class="row gap wrap mt"><button class="btn sm" id="tyRestart">من الأول</button><button class="btn sm primary" id="tyFinish">خلّص</button></div>`;
   const input = document.getElementById('tyInput');
+  const restart = document.getElementById('tyRestart');
+  const finish = document.getElementById('tyFinish');
+  if (restart) restart.onclick = () => { input.value = ''; startTyping(); };
+  if (finish) finish.onclick = () => finishTyping(input.value);
+  paintTyping();
+  // the timer runs from the moment the session starts, not from the first letter
+  ticker = setInterval(() => { if (run && !run.done) paintClock(); }, 200);
   input.focus();
+  guideKeyboard(input, target);
   input.oninput = () => {
     if (!run || run.done) return;
-    if (!run.startedAt) run.startedAt = Date.now();
+    paintTyping();
     const typed = input.value;
-    const ms = Date.now() - run.startedAt;
-    const words = run.target.split(/\s+/).filter(Boolean).length;
-    document.getElementById('tyWpm').textContent = wpmOf(words, ms) + ' كلمة/دقيقة';
-    document.getElementById('tyAcc').textContent = accuracyOf(run.target, typed) + '%';
-    document.getElementById('tyTime').textContent = (ms / 1000).toFixed(1) + ' ث';
     if (typed.length >= run.target.length) finishTyping(typed);
   };
+  input.onfocus = () => guideKeyboard(input, run ? run.target : '');
   input.onkeydown = (ev) => { if (ev.key === 'Enter') finishTyping(input.value); };
+}
+
+/** Words already typed: green when the word matches, red when it does not. */
+function paintTyping() {
+  const input = document.getElementById('tyInput');
+  const host = document.getElementById('tyWords');
+  if (!run || !input || !host) return;
+  const typed = String(input.value || '');
+  const typedWords = typed.split(/\s+/);
+  const doneCount = typed.endsWith(' ') ? typedWords.length - 1 : Math.max(0, typedWords.length - 1);
+  let right = 0;
+  run.words.forEach((w, i) => {
+    const el = host.querySelector(`[data-w="${i}"]`);
+    if (!el) return;
+    el.className = 'ty-word';
+    if (i < doneCount) {
+      const got = (typedWords[i] || '').replace(/[^A-Za-z']/g, '');
+      const want = w.replace(/[^A-Za-z']/g, '');
+      const ok = got.toLowerCase() === want.toLowerCase();
+      el.classList.add(ok ? 'ok' : 'bad');
+      if (ok) right += 1;
+    } else if (i === doneCount) {
+      el.classList.add('cur');
+    }
+  });
+  const score = document.getElementById('tyScore');
+  if (score) score.textContent = `${right} / ${run.words.length} كلمة`;
+  const acc = document.getElementById('tyAcc');
+  // accuracy of what he has typed so far, not of the whole sentence he has not reached yet
+  if (acc) acc.textContent = accuracyOf(run.target.slice(0, typed.length), typed) + '%';
+  paintClock();
+}
+
+function paintClock() {
+  if (!run) return;
+  const ms = Math.max(1, Date.now() - run.startedAt);
+  const input = document.getElementById('tyInput');
+  // speed counts the words he actually typed, so an idle timer reads 0, not the sentence length
+  const typedWords = input ? String(input.value || '').split(/\s+/).filter(Boolean).length : 0;
+  const wpm = document.getElementById('tyWpm');
+  const time = document.getElementById('tyTime');
+  if (wpm) wpm.textContent = wpmOf(typedWords, ms) + ' كلمة/دقيقة';
+  if (time) time.textContent = (ms / 1000).toFixed(1) + ' ث';
 }
 
 function finishTyping(typed) {
   if (!run || run.done) return;
   run.done = true;
+  stopTicker();
   const ms = Math.max(1, Date.now() - run.startedAt);
-  const words = run.target.split(/\s+/).filter(Boolean).length;
+  const words = run.words.length;
   const wpm = wpmOf(words, ms);
   const acc = accuracyOf(run.target, typed);
   recordResult({ type: 'typing', score: acc, total: words, correct: Math.round((acc / 100) * words), weak: [], wpm, ms, label: 'سرعة الكتابة' });

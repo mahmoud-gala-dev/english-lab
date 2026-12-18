@@ -1442,7 +1442,7 @@ $('drillRestart').addEventListener('click', () => {
   $('drillInput').focus();
 });
 $('drillNext').addEventListener('click', () => {
-  const pool = store.state.bank.filter((e) => e.kind === 'sentence' && e.en);
+  const pool = store.state.bank.filter((e) => e.kind === 'sentence' && e.en && !brokenReason(e));
   if (!pool.length) { showReady('sentence'); }
   const pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : randomSentence();
   startDrill({ en: pick.en, ar: pick.ar });

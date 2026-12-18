@@ -1,5 +1,6 @@
 // quiz.js — full test mode: questions built from his own bank (pure, no DOM)
 import { normAr, normEn } from './core.js';
+import { isJunkEntry } from './textcheck.js';
 
 export const TYPES = ['en2ar', 'ar2en', 'spell', 'short'];
 
@@ -33,7 +34,7 @@ function same(a, b, kind) {
 
 /** What the bank can actually supply, per kind. */
 export function availability(bank) {
-  const pool = (bank || []).filter((e) => e && e.en && e.ar);
+  const pool = (bank || []).filter((e) => e && e.en && e.ar && !isJunkEntry(e));
   const by = { word: 0, phrase: 0, sentence: 0, story: 0 };
   for (const e of pool) {
     const k = e.kind || 'word';
@@ -82,7 +83,7 @@ function makeQuestion(entry, type, pool, index) {
  */
 export function buildQuestions(bank, opts = {}) {
   const types = Array.isArray(opts.types) && opts.types.length ? opts.types : TYPES;
-  const pool = (bank || []).filter((e) => e && e.en && e.ar);
+  const pool = (bank || []).filter((e) => e && e.en && e.ar && !isJunkEntry(e));
   if (!pool.length) return [];
 
   const plan = Array.isArray(opts.plan) && opts.plan.length

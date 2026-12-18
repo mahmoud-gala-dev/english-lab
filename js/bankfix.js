@@ -3,6 +3,7 @@
 // verified so the drill never shows "translated_word" as if it were a sentence.
 import { store, esc, toast } from './core.js';
 import { hasKey, chat } from './ai.js';
+import { isKeyLike } from './textcheck.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -16,6 +17,7 @@ export function brokenReason(e) {
   if (!en && !ar) return 'فاضي';
   if (!en) return 'مفيش إنجليزي';
   if (PLACEHOLDER.test(en)) return 'نص مكانه (placeholder)';
+  if (isKeyLike(en)) return 'مفتاح برمجي مش جملة';
   if (/^[a-z0-9]+(_[a-z0-9]+)+$/i.test(en)) return 'مفتاح برمجي مش جملة';
   if (ARABIC.test(en) && !/[A-Za-z]/.test(en)) return 'عربي في خانة الإنجليزي';
   if (!ar) return 'مفيش ترجمة عربية';

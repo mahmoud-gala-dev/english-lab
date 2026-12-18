@@ -21,6 +21,16 @@ A later run resumes from this file.
 - [x] 7. Redesign the «كلمات من شغلك» panel (and its siblings): wide textarea, footer counter + «حط مثال», real output block with counts, normal primary button, clear states, one accent, RTL, both modes.
 - [x] 8. The eight improvements (all eight, re-rated in the final report) in the Arabic inventory report, in order, then re-rate the program out of 10 with before/after.
 
+## After delivery
+
+- [x] «سرعة الكتابة» was dead on the live site: the drill took its sentence from any bank
+      entry longer than 12 characters, so a placeholder key (`original_word`) became the
+      sentence, the counter read 0, and the box never moved. The drill now takes only real
+      sentences (his own first, a built-in library next), starts its timer on start, marks
+      words green/red as he types, and says where the sentence came from. One shared test
+      (`js/textcheck.js`) now keeps placeholder keys out of the games, the review queue,
+      the full test and the letter drill too.
+
 ## Notes for the next run
 
 - Push straight to `main` (his standing instruction for this repo), one commit per item.
