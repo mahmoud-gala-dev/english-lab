@@ -152,6 +152,19 @@ function toggleTheme() {
   toast(pref === 'system' ? 'الوضع: حسب النظام' : pref === 'light' ? 'الوضع النهاري' : 'الوضع الليلي');
 }
 $('themeBtn')?.addEventListener('click', toggleTheme);
+/* the search pill in the top bar opens the same command palette as ⌘K */
+const topSearch = $('topSearch');
+if (topSearch) {
+  const openCmd = () => { const b = $('cmdBtn'); if (b) b.click(); };
+  topSearch.addEventListener('click', openCmd);
+  topSearch.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCmd(); } });
+  const ti = $('topSearchInput');
+  if (ti) {
+    ti.addEventListener('focus', openCmd);
+    ti.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); openCmd(); } });
+  }
+}
+$('hudAvatar')?.addEventListener('click', () => { const go = window.__showView; if (go) go('settings'); });
 /* the three-state switch in the top bar and in the settings card */
 document.querySelectorAll('[data-theme-set]').forEach((b) => {
   b.addEventListener('click', () => { setTheme(b.dataset.themeSet); });
@@ -2773,16 +2786,12 @@ trackMinutes();
 window.__showView = showView;
 
 /* ================= the dock: the OS taskbar under every screen ================= */
-const DOCK_ITEMS = ['play', 'translate', 'bank', 'train', 'read', 'write', 'chat', 'games', 'ai', 'settings'];
+/* the dock, in the design's order: the twelve sections, nothing else */
+const DOCK_ITEMS = ['play', 'translate', 'train', 'read', 'write', 'chat', 'ai', 'review', 'notebook', 'bank', 'games', 'settings'];
 function renderDock() {
   const host = $('dock');
   if (!host || host.dataset.wired) return;
   host.innerHTML = `
-    <button class="dock-app home" data-dock="launcher" title="سطح المكتب">
-      <span class="dock-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg></span>
-      <span class="dock-tip">سطح المكتب</span>
-    </button>
-    <span class="dock-sep"></span>
     ${DOCK_ITEMS.map((id) => {
       const s = SECTIONS.find((x) => x.id === id);
       if (!s) return '';

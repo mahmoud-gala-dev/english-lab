@@ -64,21 +64,25 @@ html[data-theme="light"]{
 
 /* ===================== the wallpaper ===================== */
 html[data-theme="dark"] body{
-  background:
-    radial-gradient(920px 540px at 92% -12%, var(--os-glow-1), transparent 62%),
-    radial-gradient(820px 500px at 2% 104%, var(--os-glow-2), transparent 64%),
-    repeating-linear-gradient(0deg, var(--os-grid) 0 1px, transparent 1px 34px),
-    repeating-linear-gradient(90deg, var(--os-grid) 0 1px, transparent 1px 34px),
-    linear-gradient(168deg, var(--os-wall-1) 0%, var(--os-wall-2) 46%, var(--os-wall-3) 100%) fixed;
+  background-color:#0B0E14;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px),
+    radial-gradient(680px circle at 10% 12%, rgba(108,140,255,.22), transparent 62%),
+    radial-gradient(640px circle at 90% 88%, rgba(46,211,198,.18), transparent 62%),
+    linear-gradient(145deg, #0E1528 0%, #0B0E14 55%, #080A0F 100%);
+  background-size:32px 32px, 32px 32px, 100% 100%, 100% 100%, 100% 100%;
   background-attachment:fixed;
 }
 html[data-theme="light"] body{
-  background:
-    radial-gradient(880px 520px at 94% -14%, var(--os-glow-1), transparent 62%),
-    radial-gradient(760px 480px at 0% 106%, var(--os-glow-2), transparent 64%),
-    repeating-linear-gradient(0deg, var(--os-grid) 0 1px, transparent 1px 34px),
-    repeating-linear-gradient(90deg, var(--os-grid) 0 1px, transparent 1px 34px),
-    linear-gradient(160deg, var(--os-wall-1) 0%, var(--os-wall-2) 48%, var(--os-wall-3) 100%) fixed;
+  background-color:#F4F6FB;
+  background-image:
+    linear-gradient(to right, rgba(17,24,39,.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17,24,39,.03) 1px, transparent 1px),
+    radial-gradient(720px circle at 12% 10%, rgba(59,91,253,.08), transparent 62%),
+    radial-gradient(640px circle at 88% 90%, rgba(14,154,154,.06), transparent 62%),
+    linear-gradient(155deg, #F4F6FB 0%, #FAFBFD 55%, #FFFFFF 100%);
+  background-size:32px 32px, 32px 32px, 100% 100%, 100% 100%, 100% 100%;
   background-attachment:fixed;
 }
 /* the old painted backdrop art is replaced by the wallpaper above */
@@ -87,8 +91,8 @@ html[data-theme="light"] body > .bg-art{opacity:.12}
 
 /* ===================== top bar ===================== */
 .top{
-  background:var(--os-top);
-  border-bottom:1px solid var(--os-rail-line);
+  background:var(--os-panel-bg);
+  border-bottom:1px solid var(--os-panel-line);
   box-shadow:0 1px 0 rgba(255,255,255,.04) inset;
   backdrop-filter:blur(20px) saturate(1.15);
   -webkit-backdrop-filter:blur(20px) saturate(1.15);
@@ -116,10 +120,22 @@ html[data-theme="light"] .top{box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 8
 html[data-theme="light"] .theme-seg button.on{background:var(--ac); color:#fff; box-shadow:0 2px 8px rgba(59,91,253,.28)}
 
 /* ===================== the sidebar ===================== */
+@media (min-width:1024px){
+  .rail{
+    inset-block:56px 88px; inset-inline-start:16px; border-radius:12px;
+    border:1px solid var(--os-panel-line); border-inline-end:1px solid var(--os-panel-line);
+    box-shadow:var(--os-win-shadow2); padding:12px;
+  }
+  .secbar, #subTabs, main{margin-inline-start:calc(var(--rail) + 32px) !important; margin-inline-end:32px !important}
+  .top{margin-inline:0; padding-inline:16px}
+  main{max-width:none}
+  .secbar, #subTabs{max-width:none}
+  #subTabs{width:auto}
+}
 .rail{
-  background:var(--os-rail);
-  border-inline-end:1px solid var(--os-rail-line);
-  box-shadow:1px 0 24px rgba(0,0,0,.18);
+  background:var(--os-panel-bg);
+  border-inline-end:1px solid var(--os-panel-line);
+  box-shadow:none;
   backdrop-filter:blur(22px) saturate(1.1);
   -webkit-backdrop-filter:blur(22px) saturate(1.1);
 }
@@ -140,8 +156,8 @@ html[data-theme="light"] .rail{box-shadow:1px 0 26px rgba(23,34,66,.07)}
      the frame instead of being three loose panels */
   main{
     margin-top:16px; padding:0; overflow:hidden;
-    background:var(--os-win); border:1px solid var(--os-win-line);
-    border-radius:var(--r-xl); box-shadow:var(--os-win-shadow);
+    background:var(--os-panel-bg); border:1px solid var(--os-panel-line);
+    border-radius:12px; box-shadow:var(--os-win-shadow2);
     backdrop-filter:blur(18px);
     -webkit-backdrop-filter:blur(18px);
   }
@@ -157,11 +173,11 @@ html[data-theme="light"] .rail{box-shadow:1px 0 26px rgba(23,34,66,.07)}
     margin-inline:0; margin-block:0; width:auto; max-width:none;
   }
   .secbar{
-    background:transparent; border:0; border-bottom:1px solid var(--os-win-line);
-    box-shadow:none; border-radius:0; padding:11px 16px;
+    background:var(--os-titlebar-bg); border:0; border-bottom:1px solid var(--os-panel-line);
+    box-shadow:none; border-radius:0; padding:9px 16px; min-height:44px;
   }
   #subTabs{
-    background:color-mix(in srgb, var(--card2) 85%, transparent);
+    background:color-mix(in srgb, var(--os-surface-subtle) 92%, transparent);
     border:0; border-bottom:1px solid var(--os-win-line); padding:9px 16px;
     width:auto; max-width:none; margin-inline:0; align-self:stretch;
   }
@@ -178,9 +194,9 @@ html[data-theme="light"] .rail{box-shadow:1px 0 26px rgba(23,34,66,.07)}
 
 /* ===================== the dock ===================== */
 .dock{
-  background:var(--os-glass);
-  border:1px solid var(--os-glass-line);
-  box-shadow:var(--os-glass-shadow);
+  background:var(--os-panel-bg);
+  border:1px solid var(--os-panel-line);
+  box-shadow:var(--os-dock-shadow2);
   backdrop-filter:blur(24px) saturate(1.25);
   -webkit-backdrop-filter:blur(24px) saturate(1.25);
 }
@@ -248,4 +264,174 @@ html[data-theme="light"] .input, html[data-theme="light"] input, html[data-theme
   body{padding-bottom:0}
   .top{background:var(--os-top)}
   .mnav, .tabbar{background:var(--os-glass); border-color:var(--os-glass-line)}
+}
+
+/* ==========================================================================
+   The Stitch screen, element for element: one window on the desktop home,
+   with the same title bar, greeting card, stat tiles, ten-minute card and
+   saved list the design shows. Values are the design's own.
+   ========================================================================== */
+html[data-theme="light"]{
+  --os-panel-bg:rgba(255,255,255,.92);
+  --os-panel-line:#E4E8F0;
+  --os-titlebar-bg:#F7F9FC;
+  --os-surface-bg:#FFFFFF;
+  --os-surface-subtle:#F7F9FC;
+  --os-muted2:#6B7280;
+  --os-win-shadow2:0 18px 44px rgba(17,24,39,.07), 0 4px 12px rgba(17,24,39,.04);
+  --os-dock-shadow2:0 16px 36px rgba(17,24,39,.10), 0 4px 12px rgba(17,24,39,.05);
+}
+html[data-theme="dark"]{
+  --os-panel-bg:rgba(17,21,31,.78);
+  --os-panel-line:rgba(255,255,255,.08);
+  --os-titlebar-bg:rgba(255,255,255,.035);
+  --os-surface-bg:rgba(255,255,255,.035);
+  --os-surface-subtle:rgba(255,255,255,.05);
+  --os-muted2:#9AA3B6;
+  --os-win-shadow2:0 28px 70px rgba(0,0,0,.58), 0 8px 24px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.06);
+  --os-dock-shadow2:0 20px 50px rgba(0,0,0,.65), 0 4px 16px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+/* phone keeps the icon grid; the window is the desktop home */
+.phone-only{display:block}
+@media (min-width:1024px){ .phone-only{display:none !important} }
+@media (max-width:1023px){ .oswin{display:none !important} }
+
+.oswin{
+  display:flex; flex-direction:column; min-height:0;
+  background:var(--os-panel-bg); border:1px solid var(--os-panel-line);
+  border-radius:12px; box-shadow:var(--os-win-shadow2);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  overflow:hidden;
+}
+.oswin-bar{
+  height:44px; flex:none; display:flex; align-items:center; justify-content:space-between;
+  gap:16px; padding:0 16px; background:var(--os-titlebar-bg);
+  border-bottom:1px solid var(--os-panel-line);
+}
+.oswin-side{display:flex; align-items:center; gap:12px; min-width:0}
+.oswin-back{
+  display:inline-flex; align-items:center; gap:4px; padding:5px 12px; cursor:pointer;
+  border-radius:999px; border:1px solid var(--os-panel-line); background:var(--os-surface-bg);
+  color:var(--tx); font:inherit; font-size:12.5px; line-height:1;
+}
+.oswin-back svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.oswin-back:hover{border-color:var(--ac); color:var(--ac)}
+.oswin-name{display:flex; align-items:center; gap:8px}
+.oswin-name svg{width:18px; height:18px; fill:none; stroke:var(--ac); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.oswin-name b{font-family:Cairo,sans-serif; font-size:15px; font-weight:700}
+.oswin-lights{display:flex; align-items:center; gap:8px}
+.oswin-lights i{width:12px; height:12px; border-radius:50%; display:block}
+.oswin-lights .g{background:#28C840} .oswin-lights .y{background:#FEBC2E} .oswin-lights .r{background:#FF5F57}
+
+.oswin-body{padding:24px; display:flex; flex-direction:column; gap:16px}
+.greet-card{
+  background:var(--os-surface-bg); border:1px solid var(--os-panel-line);
+  border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:16px;
+}
+.greet-head{display:flex; align-items:center; justify-content:space-between; gap:16px}
+.greet-head h2{margin:0 0 4px; font-family:Cairo,sans-serif; font-size:24px; font-weight:800; letter-spacing:-.2px}
+.greet-head p{margin:0; color:var(--mu); font-size:14.5px}
+.goal-chip{
+  flex:none; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:600;
+  background:color-mix(in srgb, var(--ac2) 14%, transparent); color:var(--ac2);
+}
+html[data-theme="light"] .goal-chip{background:#E6F7F7; color:#0E7C7C}
+.stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.stat-tile{
+  background:var(--os-surface-subtle); border:1px solid var(--os-panel-line);
+  border-radius:8px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:8px;
+}
+.stat-tile header{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.stat-tile h3{margin:0; font-size:12.5px; font-weight:600; color:var(--mu)}
+.stat-tile p{margin:0; font-family:Inter,sans-serif; font-size:24px; font-weight:700; letter-spacing:-.4px}
+.st-ico{display:inline-flex; width:18px; height:18px}
+.st-ico svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.ten-ico svg{width:24px; height:24px; fill:none; stroke:#fff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.ten-play svg{width:18px; height:18px; fill:#fff; stroke:none}
+.st-ico.hot{color:#E11D48} .st-ico.acc{color:var(--ac)} .st-ico.sec{color:var(--ac2)}
+
+.ten-card{
+  display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%;
+  padding:16px; border-radius:12px; cursor:pointer; text-align:start;
+  border:1px solid color-mix(in srgb, var(--ac) 26%, var(--os-panel-line));
+  background:linear-gradient(120deg, color-mix(in srgb, var(--ac) 12%, transparent), color-mix(in srgb, var(--ac2) 12%, transparent));
+  color:var(--tx); font:inherit;
+}
+html[data-theme="light"] .ten-card{background:linear-gradient(120deg,#EEF2FF 0%,#E6F7F7 100%); border-color:#D6DFFE}
+.ten-card:hover{border-color:var(--ac)}
+.ten-main{display:flex; align-items:center; gap:16px; min-width:0}
+.ten-ico{
+  width:48px; height:48px; flex:none; border-radius:10px; display:grid; place-items:center;
+  background:var(--ac); color:#fff; font-size:22px;
+}
+.ten-txt b{display:block; font-family:Cairo,sans-serif; font-size:17px; font-weight:700}
+.ten-txt small{display:block; color:var(--mu); font-size:14px; margin-top:2px}
+.ten-go{display:flex; align-items:center; gap:12px; flex:none}
+.ten-go>span:first-child{font-size:13.5px; font-weight:600}
+.ten-play{
+  width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+  background:var(--ac); color:#fff; font-size:16px; box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 35%, transparent);
+}
+.saved-block{display:flex; flex-direction:column; gap:12px}
+.saved-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.saved-head h3{margin:0; font-family:Cairo,sans-serif; font-size:15px; font-weight:700}
+.saved-head span{color:var(--mu); font-size:12.5px}
+.saved-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.saved-list li{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:var(--os-surface-bg); border:1px solid var(--os-panel-line);
+  border-radius:8px; padding:12px 16px;
+}
+.sv-txt{display:flex; flex-direction:column; gap:4px; min-width:0}
+.sv-line{display:flex; align-items:baseline; gap:8px; min-width:0}
+.sv-line b{font-family:Inter,sans-serif; font-size:15px; font-weight:600}
+.sv-line i{font-family:Inter,sans-serif; font-style:normal; font-size:12px; color:var(--mu); white-space:nowrap}
+.sv-ar{color:var(--mu); font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sv-say{
+  width:36px; height:36px; flex:none; border-radius:50%; cursor:pointer; display:grid; place-items:center;
+  background:var(--os-surface-subtle); border:1px solid var(--os-panel-line); color:var(--ac);
+}
+.sv-say svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.sv-say:hover{background:color-mix(in srgb, var(--ac) 14%, transparent)}
+.saved-empty{padding:16px; border-radius:12px; background:var(--os-surface-subtle); border:1px dashed var(--os-panel-line); color:var(--mu); font-size:14px}
+
+/* the desktop home sits where the modules sit: same margins, same dock room */
+@media (min-width:1024px){
+  #view-launcher.on{display:flex; flex-direction:column}
+  #view-launcher.on .oswin{flex:1}
+}
+
+/* ---- the top bar, in the design's order: brand · search · switch · hearts · level · avatar ---- */
+.top{gap:12px}
+.top-search{
+  flex:1; max-width:420px; display:flex; align-items:center; gap:8px;
+  padding:6px 14px; border-radius:999px; background:var(--os-surface-subtle);
+  border:1px solid var(--os-panel-line); color:var(--mu);
+}
+.top-search input{
+  flex:1; min-width:0; border:0; background:transparent; color:var(--tx);
+  font:inherit; font-size:14px; outline:none; padding:2px 0;
+}
+.top-search input::placeholder{color:var(--mu)}
+.top-search kbd{
+  font-family:Inter,monospace; font-size:11px; padding:2px 6px; border-radius:5px;
+  background:var(--os-surface-bg); border:1px solid var(--os-panel-line); color:var(--mu); white-space:nowrap;
+}
+.top-search .s-ico{font-size:15px; line-height:1}
+.hud{display:flex; align-items:center; gap:10px}
+.hud-avatar{
+  width:32px; height:32px; flex:none; border-radius:50%; display:grid; place-items:center;
+  background:color-mix(in srgb, var(--ac) 14%, transparent); color:var(--ac);
+  border:1px solid color-mix(in srgb, var(--ac) 30%, transparent); font-size:12.5px; font-weight:700; cursor:pointer;
+}
+.hud-level{width:32px; height:32px}
+.hud-level svg{width:32px; height:32px}
+.hud-level b{font-size:10.5px}
+@media (min-width:1024px){
+  /* the design's bar carries the switch, the streak, the level and the avatar;
+     the font / sound / keyboard buttons stay reachable from ⌘K and settings */
+  .top .hud > .btn.icon{display:none}
+  .hud .hud-mid{display:none}
+  .hud .hud-chip{background:var(--os-surface-subtle); border:1px solid var(--os-panel-line); border-radius:999px; padding:4px 12px}
 }

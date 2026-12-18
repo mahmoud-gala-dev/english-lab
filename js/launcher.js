@@ -69,9 +69,10 @@ export function renderLauncher() {
   const g = st.game || {};
   const streak = g.streak || 0;
   const level = g.level || 1;
-  const recent = bank.slice(0, 6);
-  const last = (() => { try { return localStorage.getItem('el.lastView') || ''; } catch (e) { return ''; } })();
-  const lastSec = SECTIONS.find((x) => x.id === last && x.id !== 'launcher');
+  const levelName = ['A1', 'A2', 'B1', 'B1+', 'B2', 'C1', 'C2', 'C2'][Math.min(7, Math.max(0, level - 1))];
+  const daily = st.daily && st.daily.date === today ? (st.daily.done || 0) : 0;
+  const goalPct = Math.min(100, Math.round((daily / 3) * 100));
+  const recent = bank.slice(0, 4);
   const clock = (() => {
     try {
       const d = new Date();
@@ -81,13 +82,85 @@ export function renderLauncher() {
     } catch (e) { return { t: '', day: '' }; }
   })();
 
+  /* the same data, drawn as the Stitch screen: one window, a title bar, the
+     greeting card with its four tiles, the ten-minute card, the last saved list.
+     The phone keeps the icon grid below, because the Stitch project has no
+     phone screen and the grid is how a phone gets around. */
   host.innerHTML = `
-    <div class="desk">
+    <div class="oswin">
+      <header class="oswin-bar">
+        <div class="oswin-side">
+          <button class="oswin-back" id="homeBack" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+            <span>رجوع</span>
+          </button>
+          <span class="oswin-name">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>
+            <b>الرئيسية</b>
+          </span>
+        </div>
+        <div class="oswin-lights" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></div>
+      </header>
+
+      <div class="oswin-body">
+        <article class="greet-card">
+          <header class="greet-head">
+            <div>
+              <h2>أهلاً يا محمود</h2>
+              <p>جاهز تكمل رحلتك اليوم؟ مستواك في تقدم مستمر.</p>
+            </div>
+            <span class="goal-chip">هدف اليوم: ${goalPct}%</span>
+          </header>
+          <div class="stat-grid">
+            <article class="stat-tile">
+              <header><h3>يوم متتالي</h3><span class="st-ico hot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 3 4 5 4 8a4 4 0 01-8 0c0-1 .3-2 .9-3C9.6 9.4 10.6 11 12 11c0-3 .5-5 0-8z"/></svg></span></header>
+              <p>${streak}</p>
+            </article>
+            <article class="stat-tile">
+              <header><h3>مستواك</h3><span class="st-ico sec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="5"/><path d="M9 14l-1 7 4-2 4 2-1-7"/></svg></span></header>
+              <p dir="ltr">${esc(levelName)}</p>
+            </article>
+            <article class="stat-tile">
+              <header><h3>مستحق مراجعة</h3><span class="st-ico acc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></span></header>
+              <p>${due}</p>
+            </article>
+            <article class="stat-tile">
+              <header><h3>في المحصلة</h3><span class="st-ico sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span></header>
+              <p>${bank.length}</p>
+            </article>
+          </div>
+        </article>
+
+        <button class="ten-card" id="homeTen" type="button">
+          <span class="ten-main">
+            <span class="ten-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>
+            <span class="ten-txt"><b>١٠ دقايق</b><small>جلسة مركّزة للمراجعة السريعة وتثبيت النطق</small></span>
+          </span>
+          <span class="ten-go"><span>ابدأ الآن</span><span class="ten-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+        </button>
+
+        ${recent.length ? `<section class="saved-block">
+          <div class="saved-head"><h3>آخر اللي حفظته</h3><span>${recent.length} كلمات</span></div>
+          <ul class="saved-list">
+            ${recent.map((e) => `<li>
+              <span class="sv-txt">
+                <span class="sv-line"><b dir="ltr">${esc(e.en)}</b>${e.phonetic ? `<i dir="ltr">${esc(e.phonetic)}</i>` : ''}</span>
+                <span class="sv-ar">${esc(e.ar || '')}</span>
+              </span>
+              <button class="sv-say" data-say="${esc(e.en)}" type="button" aria-label="نطق ${esc(e.en)}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3V7l-4 3H5z"/><path d="M16 9a4 4 0 010 6"/></svg>
+              </button>
+            </li>`).join('')}
+          </ul>
+        </section>` : `<div class="saved-empty">المحصلة فاضية — ابدأ بمحتوى جاهز أو ترجم كلمة.</div>`}
+      </div>
+    </div>
+
+    <div class="desk phone-only">
       <div class="desk-bar">
         <span class="desk-brand"><i>EL</i> English Lab</span>
         <span class="desk-clock">${esc(clock.day)}${clock.day && clock.t ? ' · ' : ''}${esc(clock.t)}</span>
       </div>
-
       <div class="desk-body">
         <div class="desk-icons">
           ${SECTIONS.map((s) => `
@@ -96,7 +169,6 @@ export function renderLauncher() {
               <span class="dico-name">${esc(s.name)}</span>
             </button>`).join('')}
         </div>
-
         <aside class="desk-widgets">
           <div class="dw dw-hello">
             <b>أهلاً يا محمود</b>
@@ -108,23 +180,15 @@ export function renderLauncher() {
               ${statChip('في المحصلة', bank.length, 'عنصر')}
             </div>
           </div>
-
-          <button class="home-ten" id="homeTen">
+          <button class="home-ten" id="homeTenM" type="button">
             <span class="hc-ico">⏱</span>
             <span class="hc-txt"><b>١٠ دقايق</b><small>جلسة جاهزة: مراجعة بإجابة مكتوبة، مهمة إنتاج، واستماع</small></span>
             <span class="hc-go">ابدأ ←</span>
           </button>
-
-          ${lastSec ? `<button class="home-cont" data-open="${esc(lastSec.id)}">
-            <span class="hc-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[lastSec.glyph] || GLYPH.dashboard}</svg></span>
-            <span class="hc-txt"><b>كمّل من حيث وقفت</b><small>${esc(lastSec.name)} — ${esc(lastSec.desc)}</small></span>
-            <span class="hc-go">افتح ←</span>
-          </button>` : ''}
-
           ${recent.length ? `<div class="dw dw-recent">
             <div class="dw-head"><b>آخر اللي حفظته</b><span>من محصلتك</span></div>
             <div class="home-recent">
-              ${recent.map((e) => `<div class="home-word" data-say="${esc(e.en)}">
+              ${bank.slice(0, 6).map((e) => `<div class="home-word" data-say="${esc(e.en)}">
                 <b dir="ltr">${esc(e.en)}</b><span>${esc(e.ar || '')}</span><i>🔊</i>
               </div>`).join('')}
             </div>
@@ -140,17 +204,17 @@ export function renderLauncher() {
       else location.hash = b.dataset.open;
     };
   });
-  const ten = host.querySelector('#homeTen');
-  if (ten) {
-    ten.onclick = () => {
-      const go = window.__showView;
-      if (go) go('review');
-      setTimeout(() => { const b = document.getElementById('tenStart'); if (b) b.click(); }, 120);
-    };
-  }
+  const startTen = () => {
+    const go = window.__showView;
+    if (go) go('review');
+    setTimeout(() => { const b = document.getElementById('tenStart'); if (b) b.click(); }, 120);
+  };
+  ['homeTen', 'homeTenM'].forEach((id) => { const b = host.querySelector('#' + id); if (b) b.onclick = startTen; });
+  const back = host.querySelector('#homeBack');
+  if (back) back.onclick = () => { try { history.back(); } catch (e) { /* first screen */ } };
   // the same speak() the rest of the app uses: the app's own clip wins, the
   // browser voice is only the fallback for text that has no clip
   host.querySelectorAll('[data-say]').forEach((b) => {
-    b.onclick = () => speak(b.dataset.say);
+    b.onclick = (ev) => { ev.stopPropagation(); speak(b.dataset.say); };
   });
 }
