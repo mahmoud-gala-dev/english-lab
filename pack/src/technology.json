@@ -4094,5 +4094,213 @@
 [
 "dns server address",
 "عنوان خادم الأسماء"
+],
+[
+"wireless router",
+"راوتر لاسلكي"
+],
+[
+"modem unit",
+"وحدة مودم"
+],
+[
+"fibre terminal",
+"طرفية ألياف"
+],
+[
+"ont device",
+"جهاز ONT"
+],
+[
+"splitter box",
+"علبة مقسم"
+],
+[
+"signal attenuator",
+"مخفض إشارة"
+],
+[
+"cable modem",
+"مودم كابل"
+],
+[
+"line filter",
+"فلتر الخط"
+],
+[
+"phone socket",
+"مقبس الهاتف"
+],
+[
+"rj45 connector",
+"موصل RJ45"
+],
+[
+"keystone jack",
+"مقبس كيستون"
+],
+[
+"face plate",
+"لوح الوجه"
+],
+[
+"cable run length",
+"طول مسار الكابل"
+],
+[
+"cable test report",
+"تقرير فحص الكابل"
+],
+[
+"tone generator",
+"مولد النغمة"
+],
+[
+"cable tracer",
+"متتبع الكابل"
+],
+[
+"powerline adapter",
+"محول الشبكة الكهربائية"
+],
+[
+"mesh node",
+"عقدة الشبكة المتداخلة"
+],
+[
+"wifi band",
+"نطاق الواي فاي"
+],
+[
+"channel width",
+"عرض القناة"
+],
+[
+"ssid name",
+"اسم الشبكة"
+],
+[
+"guest network",
+"شبكة الزوار"
+],
+[
+"mac filter",
+"فلتر العناوين"
+],
+[
+"port trigger",
+"مُشغل المنفذ"
+],
+[
+"upnp setting",
+"إعداد UPnP"
+],
+[
+"qos priority",
+"أولوية جودة الخدمة"
+],
+[
+"firmware update check",
+"فحص تحديث البرنامج"
+],
+[
+"reset button",
+"زر إعادة الضبط"
+],
+[
+"status light",
+"ضوء الحالة"
+],
+[
+"wps button",
+"زر WPS"
+],
+[
+"antenna gain",
+"كسب الهوائي"
+],
+[
+"signal coverage",
+"تغطية الإشارة"
+],
+[
+"dead zone",
+"منطقة ميتة"
+],
+[
+"interference channel",
+"قناة التشويش"
+],
+[
+"laptop battery",
+"بطارية اللابتوب"
+],
+[
+"ac adapter",
+"محول التيار"
+],
+[
+"laptop hinge",
+"مفصلة اللابتوب"
+],
+[
+"cooling pad",
+"قاعدة تبريد"
+],
+[
+"screen bezel",
+"إطار الشاشة"
+],
+[
+"trackpad surface",
+"سطح اللوح"
+],
+[
+"keyboard backlight",
+"إضاءة الكيبورد"
+],
+[
+"port replicator",
+"مكرر المنافذ"
+],
+[
+"usb hub powered",
+"موزع USB بمصدر"
+],
+[
+"card reader hub",
+"موزع قارئ كروت"
+],
+[
+"hdmi switcher",
+"مبدل HDMI"
+],
+[
+"av receiver",
+"مستقبل صوت وصورة"
+],
+[
+"soundbar unit",
+"وحدة ساوندبار"
+],
+[
+"subwoofer cable",
+"كابل الصب ووفر"
+],
+[
+"wall bracket",
+"حامل حائط للتلفاز"
+],
+[
+"ceiling mount",
+"حامل سقفي"
+],
+[
+"cable raceway",
+"مجرى كابلات حائطي"
+],
+[
+"floor box",
+"علبة أرضية"
 ]
 ]

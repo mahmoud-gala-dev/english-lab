@@ -5694,5 +5694,245 @@
 [
 "allocation trace",
 "تتبع الحجز"
+],
+[
+"column constraint",
+"قيد العمود"
+],
+[
+"unique index",
+"فهرس فريد"
+],
+[
+"partial index",
+"فهرس جزئي"
+],
+[
+"index bloat",
+"تضخم الفهرس"
+],
+[
+"vacuum job",
+"مهمة التنظيف"
+],
+[
+"analyze step",
+"خطوة التحليل"
+],
+[
+"partition key",
+"مفتاح التقسيم"
+],
+[
+"hot partition",
+"قسم ساخن"
+],
+[
+"read replica",
+"نسخة قراءة"
+],
+[
+"write primary",
+"أساسي للكتابة"
+],
+[
+"failover switch",
+"تحويل التبديل"
+],
+[
+"connection leak",
+"تسريب الاتصالات"
+],
+[
+"pool size",
+"حجم المجمع"
+],
+[
+"idle timeout",
+"مهلة الخمول"
+],
+[
+"query cache",
+"كاش الاستعلام"
+],
+[
+"prepared plan",
+"خطة جاهزة"
+],
+[
+"row lock",
+"قفل الصف"
+],
+[
+"table lock",
+"قفل الجدول"
+],
+[
+"isolation level",
+"مستوى العزل"
+],
+[
+"savepoint",
+"نقطة حفظ"
+],
+[
+"rollback segment",
+"مقطع التراجع"
+],
+[
+"checkpoint flush",
+"تصريف نقطة التحقق"
+],
+[
+"wal size",
+"حجم سجل الكتابة"
+],
+[
+"autovacuum setting",
+"إعداد التنظيف التلقائي"
+],
+[
+"slow query",
+"استعلام بطيء"
+],
+[
+"explain plan",
+"خطة التنفيذ"
+],
+[
+"index hint",
+"تلميح الفهرس"
+],
+[
+"cardinality estimate",
+"تقدير التمييز"
+],
+[
+"stale statistics",
+"إحصاءات قديمة"
+],
+[
+"table bloat",
+"تضخم الجدول"
+],
+[
+"connection pooler mode",
+"وضع مجمع الاتصالات"
+],
+[
+"statement cache",
+"كاش الاستعلامات"
+],
+[
+"migration rollback",
+"تراجع الترحيل"
+],
+[
+"seed script",
+"سكربت البيانات الأولية"
+],
+[
+"fixture data",
+"بيانات الاختبار"
+],
+[
+"factory builder",
+"باني الكائنات"
+],
+[
+"test runner",
+"منفذ الاختبارات"
+],
+[
+"assertion library",
+"مكتبة التحقق"
+],
+[
+"coverage threshold",
+"حد التغطية"
+],
+[
+"snapshot update",
+"تحديث اللقطة"
+],
+[
+"mock function",
+"دالة وهمية"
+],
+[
+"spy call",
+"تسجيل النداء"
+],
+[
+"stub return",
+"قيمة بديلة"
+],
+[
+"fake timer",
+"مؤقت وهمي"
+],
+[
+"flaky retry",
+"إعادة المحاولة الهشة"
+],
+[
+"parallel test",
+"اختبار متوازي"
+],
+[
+"shard split",
+"تقسيم الشظايا"
+],
+[
+"worker count",
+"عدد العمال"
+],
+[
+"lint rule set",
+"مجموعة قواعد التنسيق"
+],
+[
+"formatter config",
+"إعداد المنسق"
+],
+[
+"editor config",
+"إعداد المحرر"
+],
+[
+"precommit hook",
+"خطاف ما قبل الالتزام"
+],
+[
+"commit template",
+"قالب الالتزام"
+],
+[
+"changelog generator",
+"مولد سجل التغييرات"
+],
+[
+"semantic release",
+"إصدار دلالي"
+],
+[
+"version bump",
+"رفع الإصدار"
+],
+[
+"package publish",
+"نشر الحزمة"
+],
+[
+"registry token",
+"رمز السجل"
+],
+[
+"lockfile diff",
+"فرق ملف التثبيت"
+],
+[
+"dependency pin",
+"تثبيت الاعتمادية"
 ]
 ]

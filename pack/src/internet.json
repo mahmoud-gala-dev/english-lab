@@ -3934,5 +3934,213 @@
 [
 "screen reader output",
 "مخرجات قارئ الشاشة"
+],
+[
+"web standards",
+"معايير الويب"
+],
+[
+"doctype declaration",
+"تعريف نوع المستند"
+],
+[
+"meta viewport",
+"وسم العرض"
+],
+[
+"preconnect hint",
+"تلميح الاتصال المسبق"
+],
+[
+"dns prefetch",
+"جلب DNS مسبق"
+],
+[
+"resource hint",
+"تلميح الموارد"
+],
+[
+"critical css",
+"الأنماط الحرجة"
+],
+[
+"render blocking",
+"حجب العرض"
+],
+[
+"code splitting",
+"تقسيم الكود"
+],
+[
+"tree shaking build",
+"تقليم البناء"
+],
+[
+"service worker scope",
+"نطاق عامل الخدمة"
+],
+[
+"cache storage",
+"مخزن الكاش"
+],
+[
+"background sync",
+"مزامنة خلفية"
+],
+[
+"periodic sync",
+"مزامنة دورية"
+],
+[
+"web push",
+"إشعار ويب"
+],
+[
+"notification action",
+"إجراء الإشعار"
+],
+[
+"install banner",
+"لافتة التثبيت"
+],
+[
+"standalone mode",
+"وضع مستقل"
+],
+[
+"theme color",
+"لون الثيم"
+],
+[
+"app shortcut",
+"اختصار التطبيق"
+],
+[
+"share target",
+"هدف المشاركة"
+],
+[
+"file handler",
+"معالج الملفات"
+],
+[
+"protocol handler",
+"معالج البروتوكول"
+],
+[
+"clipboard write",
+"كتابة الحافظة"
+],
+[
+"web share api",
+"واجهة المشاركة"
+],
+[
+"payment request api",
+"واجهة الدفع"
+],
+[
+"credential manager",
+"مدير بيانات الدخول"
+],
+[
+"passkey login",
+"دخول بمفتاح"
+],
+[
+"biometric prompt",
+"طلب التحقق الحيوي"
+],
+[
+"webauthn",
+"معيار WebAuthn"
+],
+[
+"captcha widget",
+"أداة التحقق البشري"
+],
+[
+"rate limiting page",
+"صفحة تحديد المعدل"
+],
+[
+"maintenance notice",
+"إشعار صيانة"
+],
+[
+"error page design",
+"تصميم صفحة الخطأ"
+],
+[
+"404 page",
+"صفحة غير موجودة"
+],
+[
+"500 page",
+"صفحة خطأ السيرفر"
+],
+[
+"offline shell",
+"هيكل بدون اتصال"
+],
+[
+"sync conflict ui",
+"واجهة تعارض المزامنة"
+],
+[
+"draft autosave",
+"حفظ تلقائي للمسودة"
+],
+[
+"unsaved warning",
+"تحذير تغييرات غير محفوظة"
+],
+[
+"form autofill",
+"تعبئة تلقائية"
+],
+[
+"address book",
+"دفتر العناوين"
+],
+[
+"contact card",
+"بطاقة جهة اتصال"
+],
+[
+"calendar feed",
+"تغذية التقويم"
+],
+[
+"ics file",
+"ملف ICS"
+],
+[
+"rss feed",
+"تغذية RSS"
+],
+[
+"feed reader",
+"قارئ التغذيات"
+],
+[
+"bookmark sync",
+"مزامنة الإشارات"
+],
+[
+"reading list",
+"قائمة القراءة"
+],
+[
+"browser profile",
+"ملف المتصفح"
+],
+[
+"extension store",
+"متجر الإضافات"
+],
+[
+"incognito mode",
+"وضع التخفي"
 ]
 ]

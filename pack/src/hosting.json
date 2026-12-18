@@ -3622,5 +3622,205 @@
 [
 "stack template",
 "قالب الحزمة"
+],
+[
+"vps plan",
+"خطة VPS"
+],
+[
+"cpu core count",
+"عدد أنوية المعالج"
+],
+[
+"ram allocation",
+"تخصيص الذاكرة"
+],
+[
+"disk type",
+"نوع القرص"
+],
+[
+"iops guarantee",
+"ضمان عمليات القرص"
+],
+[
+"network tier",
+"طبقة الشبكة"
+],
+[
+"traffic allowance",
+"حصة الترافيك"
+],
+[
+"port speed",
+"سرعة المنفذ"
+],
+[
+"ddos tier",
+"طبقة الحماية"
+],
+[
+"backup slot",
+"خانة النسخ"
+],
+[
+"snapshot limit",
+"حد اللقطات"
+],
+[
+"ipv4 address",
+"عنوان IPv4"
+],
+[
+"ipv6 block",
+"كتلة IPv6"
+],
+[
+"reverse proxy config",
+"إعداد الوسيط العكسي"
+],
+[
+"web server type",
+"نوع سيرفر الويب"
+],
+[
+"nginx rule",
+"قاعدة nginx"
+],
+[
+"apache module",
+"وحدة أباتشي"
+],
+[
+"php handler",
+"معالج PHP"
+],
+[
+"worker process",
+"عملية العامل"
+],
+[
+"max children",
+"أقصى عدد عمليات"
+],
+[
+"keepalive setting",
+"إعداد الإبقاء"
+],
+[
+"gzip compression",
+"ضغط gzip"
+],
+[
+"brotli setting",
+"إعداد brotli"
+],
+[
+"http2 toggle",
+"مفتاح HTTP/2"
+],
+[
+"http3 support",
+"دعم HTTP/3"
+],
+[
+"quic protocol",
+"بروتوكول QUIC"
+],
+[
+"tls version",
+"إصدار TLS"
+],
+[
+"cipher list",
+"قائمة الشفرات"
+],
+[
+"ocsp stapling",
+"تدبيس OCSP"
+],
+[
+"hsts max age",
+"عمر HSTS"
+],
+[
+"redirect www",
+"تحويل www"
+],
+[
+"trailing slash",
+"الشرطة الأخيرة"
+],
+[
+"error log level",
+"مستوى سجل الأخطاء"
+],
+[
+"access log format",
+"صيغة سجل الوصول"
+],
+[
+"log retention",
+"احتفاظ السجلات"
+],
+[
+"log rotate size",
+"حجم تدوير السجل"
+],
+[
+"cron interval",
+"فاصل المهام"
+],
+[
+"timezone setting",
+"إعداد المنطقة الزمنية"
+],
+[
+"locale setting",
+"إعداد اللغة"
+],
+[
+"ssh port change",
+"تغيير منفذ SSH"
+],
+[
+"key only login",
+"دخول بالمفتاح فقط"
+],
+[
+"fail2ban jail",
+"سجن الحجب"
+],
+[
+"firewall profile",
+"ملف جدار الحماية"
+],
+[
+"allowlist ip",
+"قائمة عناوين مسموحة"
+],
+[
+"mail relay limit",
+"حد تمرير البريد"
+],
+[
+"smtp authentication",
+"مصادقة SMTP"
+],
+[
+"mx backup",
+"بريد احتياطي"
+],
+[
+"spf flattening",
+"تسطيح SPF"
+],
+[
+"dmarc alignment",
+"محاذاة DMARC"
+],
+[
+"bimi record",
+"سجل BIMI"
 ]
 ]

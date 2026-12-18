@@ -3418,5 +3418,237 @@
 [
 "audit finding",
 "ملاحظة تدقيق"
+],
+[
+"prompt optimizer",
+"محسن الأوامر"
+],
+[
+"output parser",
+"محلل المخرجات"
+],
+[
+"retry prompt",
+"أمر إعادة المحاولة"
+],
+[
+"few shot sample",
+"عينة مثال"
+],
+[
+"system prompt version",
+"إصدار أمر النظام"
+],
+[
+"temperature sweep",
+"مسح الحرارة"
+],
+[
+"token counter",
+"عداد التوكنز"
+],
+[
+"context packer",
+"حازم السياق"
+],
+[
+"chunk ranker",
+"مرتب الأجزاء"
+],
+[
+"source router",
+"موجه المصادر"
+],
+[
+"answer template",
+"قالب الإجابة"
+],
+[
+"summary length",
+"طول الملخص"
+],
+[
+"key point extraction",
+"استخراج النقاط"
+],
+[
+"action item detection",
+"كشف بنود العمل"
+],
+[
+"meeting summarizer",
+"ملخص الاجتماعات"
+],
+[
+"note taker",
+"مدون الملاحظات"
+],
+[
+"document qa",
+"أسئلة على المستند"
+],
+[
+"spreadsheet agent",
+"وكيل الجداول"
+],
+[
+"code assistant",
+"مساعد الكود"
+],
+[
+"test generator",
+"مولد الاختبارات"
+],
+[
+"translation quality",
+"جودة الترجمة"
+],
+[
+"style transfer",
+"نقل الأسلوب"
+],
+[
+"tone check",
+"فحص النبرة"
+],
+[
+"grammar fix",
+"تصحيح القواعد"
+],
+[
+"rewrite request",
+"طلب إعادة صياغة"
+],
+[
+"simplify text",
+"تبسيط النص"
+],
+[
+"expand draft",
+"توسيع المسودة"
+],
+[
+"outline builder",
+"بناء الهيكل"
+],
+[
+"title suggestion",
+"اقتراح عنوان"
+],
+[
+"tag suggestion",
+"اقتراح الوسوم"
+],
+[
+"entity link",
+"ربط الكيانات"
+],
+[
+"semantic search",
+"بحث دلالي"
+],
+[
+"query intent",
+"نية الاستعلام"
+],
+[
+"follow up question",
+"سؤال متابعة"
+],
+[
+"clarification request",
+"طلب توضيح"
+],
+[
+"assumption list",
+"قائمة الافتراضات"
+],
+[
+"limitation statement",
+"بيان القيود"
+],
+[
+"safety notice",
+"إشعار سلامة"
+],
+[
+"usage tip",
+"تلميح استخدام"
+],
+[
+"example output",
+"نموذج المخرجات"
+],
+[
+"few shot failure",
+"فشل الأمثلة"
+],
+[
+"prompt drift",
+"انحراف الأمر"
+],
+[
+"eval rubric",
+"معيار التقييم"
+],
+[
+"grading prompt",
+"أمر التصحيح"
+],
+[
+"pairwise comparison",
+"مقارنة زوجية"
+],
+[
+"preference label",
+"تسمية التفضيل"
+],
+[
+"annotation cost",
+"تكلفة التصنيف"
+],
+[
+"label agreement",
+"اتفاق التسميات"
+],
+[
+"dataset version",
+"إصدار البيانات"
+],
+[
+"data snapshot",
+"لقطة البيانات"
+],
+[
+"license check ai",
+"فحص ترخيص البيانات"
+],
+[
+"model license",
+"ترخيص الموديل"
+],
+[
+"attribution notice",
+"إشعار الإسناد"
+],
+[
+"acceptable use",
+"الاستخدام المقبول"
+],
+[
+"abuse detection",
+"كشف الإساءة"
+],
+[
+"rate abuse",
+"إساءة المعدل"
+],
+[
+"prompt firewall",
+"جدار حماية الأوامر"
+],
+[
+"output watermark",
+"علامة المخرجات"
 ]
 ]
