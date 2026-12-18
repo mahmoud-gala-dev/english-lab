@@ -36,8 +36,33 @@ export function azSave(key, region) {
 export function tpSave(key) {
   const s = store.state.settings;
   if (!s.keys) s.keys = {};
-  s.keys.toneperfect = { key: String(key || '').trim() };
+  const prev = s.keys.toneperfect || {};
+  s.keys.toneperfect = { key: String(key || '').trim(), state: prev.state || null };
   store.save();
+}
+
+/* the last answer TonePerfect gave for this key, kept so the card can show it again */
+function tpStateLine(st) {
+  if (!st) return { cls: 'idle', text: 'لسه ما اتفحصش — الصق المفتاح واضغط «اختبر المفتاح»' };
+  const at = st.at ? ' · ' + new Date(st.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '';
+  if (st.ok) return { cls: 'ok', text: `المفتاح مقبول ✓${st.credits != null ? ' · باقي ' + st.credits + ' تسجيل مجاني' : ''}${at}` };
+  if (st.reason === 'out-of-credits') return { cls: 'warn', text: 'المفتاح مقبول بس الخمسين تسجيل خلصوا' + at };
+  if (st.reason === 'network') return { cls: 'warn', text: 'مفيش اتصال بالخدمة — جرّب تاني' };
+  return { cls: 'bad', text: 'المفتاح مرفوض — انسخه تاني من داشبورد TonePerfect' + at };
+}
+function tpPaint() {
+  const el = $('tpState');
+  if (!el) return;
+  const tp = (store.state.settings.keys || {}).toneperfect || {};
+  const { cls, text } = tpStateLine(tp.state || null);
+  el.className = 'key-state ' + cls;
+  el.textContent = text;
+  const pill = $('tpPill');
+  if (pill) {
+    const on = !!tp.key && !(tp.state && tp.state.ok === false);
+    pill.className = 'pill' + (on ? ' ok' : '');
+    pill.textContent = on ? 'شغال' : 'مش متظبط';
+  }
 }
 
 /* ---------- record 16 kHz mono PCM and hand back a WAV blob ---------- */
@@ -233,7 +258,7 @@ export function initAzureSettings() {
     <div class="az-prov">
       <div class="row wrap" style="justify-content:space-between;align-items:center">
         <b>TonePerfect <span class="muted">— ٥٠ تقييم مجاني عند التسجيل، من غير كارت</span></b>
-        <span class="pill ${active === 'toneperfect' ? 'ok' : ''}">${active === 'toneperfect' ? 'شغال' : 'مش متظبط'}</span>
+        <span class="pill ${active === 'toneperfect' ? 'ok' : ''}" id="tpPill">${active === 'toneperfect' ? 'شغال' : 'مش متظبط'}</span>
       </div>
       <p class="muted" style="font-size:12px">الكريدت الواحد بيغطي تسجيل لحد ١٥ ثانية، وبعد الخمسين فيه خطة بـ ١٠ دولار شهريًا. المفتاح بيبدأ بـ tp_live_.</p>
       <div class="row wrap gap">
@@ -243,8 +268,13 @@ export function initAzureSettings() {
         </label>
         <button class="btn primary" id="tpSave">حفظ</button>
         <button class="btn" id="tpTest">اختبر المفتاح</button>
-        <a class="btn link" target="_blank" rel="noopener" href="https://api.toneperfect.app/signup">سجّل واخد ٥٠ مجانًا ↗</a>
+        <a class="btn link" target="_blank" rel="noopener" href="https://api.toneperfect.app/">افتح TonePerfect ↗</a>
       </div>
+      <p class="muted" style="font-size:12px; margin-top:6px">
+        من <a href="https://api.toneperfect.app/" target="_blank" rel="noopener">api.toneperfect.app</a> اعمل حساب مجاني:
+        <b>الحساب المجاني بيديك ٥٠ تسجيل من غير كارت</b>، والمفتاح بتلاقيه في الداشبورد بعد التسجيل.
+      </p>
+      <div class="row gap wrap mt"><span class="key-state idle" id="tpState">لسه ما اتفحصش</span></div>
       <div class="status mt" id="tpStatus"></div>
     </div>
 
@@ -270,6 +300,8 @@ export function initAzureSettings() {
 
     <p class="muted mt" style="font-size:12px">${active ? 'المحرّك الشغال دلوقتي: <b>' + (active === 'toneperfect' ? 'TonePerfect' : 'Azure') + '</b> — لو التنين متظبطين، TonePerfect هو اللي بيقيّم.' : 'مفيش مفتاح — التقييم بالسماع بس (من غير درجات نطق).'} المفاتيح بتتخزن في المتصفح ده بس، ومش بتتزامن ومش بتتبعت لأي مكان غير المزوّد نفسه.</p>`;
 
+  tpPaint();
+
   $('tpSave').onclick = () => {
     const k = ($('tpKey').value || '').trim();
     const st = $('tpStatus');
@@ -280,6 +312,7 @@ export function initAzureSettings() {
     $('tpKey').placeholder = 'محفوظ — اكتب مفتاح جديد لو عايز تغيّره';
     st.className = 'status ok';
     st.textContent = 'اتحفظ. دوس «اختبر المفتاح».';
+    tpPaint();
   };
 
   $('tpTest').onclick = async () => {
@@ -292,9 +325,17 @@ export function initAzureSettings() {
     st.textContent = 'بجرّب…';
     const silence = encodeWav([new Float32Array(4800)], 16000);
     const r = await tpAssess(silence, 'hello there');
+    const remember = (state) => {
+      const tp = (store.state.settings.keys || {}).toneperfect || {};
+      tp.state = Object.assign({ at: new Date().toISOString() }, state);
+      store.state.settings.keys.toneperfect = tp;
+      store.save();
+      tpPaint();
+    };
     if (r.ok) {
       st.className = 'status ok';
       st.textContent = `المفتاح شغال — رجّع درجة ${r.score}${r.credits != null ? ` · باقي ${r.credits} كريدت مجاني` : ''}.`;
+      remember({ ok: true, credits: r.credits == null ? null : r.credits });
       return;
     }
     const why = r.reason === 'bad-key' ? 'المفتاح مرفوض (401) — انسخه تاني من الداشبورد.'
@@ -303,6 +344,7 @@ export function initAzureSettings() {
       : 'مش شغال: ' + r.reason;
     st.className = 'status bad';
     st.textContent = why;
+    remember({ ok: false, reason: r.reason });
   };
 
   $('azSave').onclick = () => {
