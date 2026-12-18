@@ -3086,5 +3086,165 @@
 [
 "firmware version",
 "إصدار البرنامج الثابت"
+],
+[
+"smart bulb",
+"لمبة ذكية"
+],
+[
+"light strip",
+"شريط إضاءة ذكي"
+],
+[
+"wall switch",
+"مفتاح حائط"
+],
+[
+"socket outlet",
+"مخرج كهرباء"
+],
+[
+"extension cord",
+"وصلة كهرباء"
+],
+[
+"adapter plug",
+"محول قابس"
+],
+[
+"hdmi cable",
+"كابل HDMI"
+],
+[
+"display port",
+"منفذ DisplayPort"
+],
+[
+"audio jack",
+"مخرج الصوت"
+],
+[
+"optical cable",
+"كابل ضوئي"
+],
+[
+"patch cable",
+"كابل توصيل"
+],
+[
+"cable tie",
+"رباط كابل"
+],
+[
+"server rack",
+"رف سيرفر"
+],
+[
+"rail kit",
+"طقم تثبيت"
+],
+[
+"blanking panel",
+"لوح تغطية"
+],
+[
+"cable tray",
+"مجرى كابلات"
+],
+[
+"rack fan",
+"مروحة رف"
+],
+[
+"temperature sensor",
+"حساس حرارة"
+],
+[
+"humidity sensor",
+"حساس رطوبة"
+],
+[
+"smoke detector",
+"كاشف دخان"
+],
+[
+"fire suppression",
+"إطفاء حرائق"
+],
+[
+"access badge",
+"بطاقة دخول"
+],
+[
+"door controller",
+"وحدة تحكم الأبواب"
+],
+[
+"cctv recorder",
+"مسجل الكاميرات"
+],
+[
+"intercom unit",
+"وحدة الاتصال الداخلي"
+],
+[
+"public address system",
+"نظام النداء العام"
+],
+[
+"projector screen",
+"شاشة عرض"
+],
+[
+"conference mic",
+"ميكروفون اجتماعات"
+],
+[
+"video bar",
+"وحدة اجتماعات مرئية"
+],
+[
+"speakerphone",
+"مكبر مكالمات"
+],
+[
+"desk phone",
+"هاتف مكتبي"
+],
+[
+"headset stand",
+"حامل سماعة"
+],
+[
+"charging dock",
+"قاعدة شحن"
+],
+[
+"wireless charger",
+"شاحن لاسلكي"
+],
+[
+"car charger",
+"شاحن سيارة"
+],
+[
+"solar panel",
+"لوح شمسي"
+],
+[
+"inverter battery",
+"بطارية عاكس"
+],
+[
+"power meter",
+"عداد كهرباء"
+],
+[
+"smart meter",
+"عداد ذكي"
+],
+[
+"energy monitor",
+"مراقب الطاقة"
 ]
 ]

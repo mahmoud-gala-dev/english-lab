@@ -4598,5 +4598,205 @@
 [
 "pagination link",
 "رابط الصفحة التالية"
+],
+[
+"null check",
+"فحص القيمة الفارغة"
+],
+[
+"optional chaining",
+"تسلسل اختياري"
+],
+[
+"type guard",
+"حارس النوع"
+],
+[
+"generic constraint",
+"قيد النوع العام"
+],
+[
+"union type",
+"نوع اتحادي"
+],
+[
+"enum value",
+"قيمة التعداد"
+],
+[
+"readonly field",
+"حقل للقراءة فقط"
+],
+[
+"default parameter",
+"معامل افتراضي"
+],
+[
+"rest parameter",
+"معامل تجميعي"
+],
+[
+"spread operator",
+"معامل النشر"
+],
+[
+"destructuring pattern",
+"نمط التفكيك"
+],
+[
+"closure scope",
+"نطاق الإغلاق"
+],
+[
+"hoisting behavior",
+"سلوك الرفع"
+],
+[
+"prototype chain",
+"سلسلة النموذج"
+],
+[
+"promise chain",
+"سلسلة الوعود"
+],
+[
+"async iterator",
+"مكرر غير متزامن"
+],
+[
+"callback hell",
+"تكدس الاستدعاءات"
+],
+[
+"event loop tick",
+"نبضة حلقة الأحداث"
+],
+[
+"microtask queue",
+"طابور المهام الدقيقة"
+],
+[
+"web worker thread",
+"خيط عامل الويب"
+],
+[
+"shared buffer",
+"ذاكرة مشتركة"
+],
+[
+"serialization format",
+"صيغة التسلسل"
+],
+[
+"schema validation",
+"التحقق من المخطط"
+],
+[
+"parse error",
+"خطأ التحليل"
+],
+[
+"retry policy",
+"سياسة إعادة المحاولة"
+],
+[
+"backoff factor",
+"معامل التراجع"
+],
+[
+"circuit state",
+"حالة القاطع"
+],
+[
+"fallback value",
+"قيمة بديلة"
+],
+[
+"dependency audit",
+"تدقيق الاعتماديات"
+],
+[
+"license check",
+"فحص الترخيص"
+],
+[
+"vulnerability scan",
+"فحص الثغرات"
+],
+[
+"patch level",
+"مستوى الترقيع"
+],
+[
+"changelog format",
+"صيغة سجل التغييرات"
+],
+[
+"release tag",
+"وسم الإصدار"
+],
+[
+"branch protection",
+"حماية الفرع"
+],
+[
+"required check",
+"فحص إلزامي"
+],
+[
+"merge strategy",
+"استراتيجية الدمج"
+],
+[
+"squash commit",
+"التزام مضغوط"
+],
+[
+"code review note",
+"ملاحظة المراجعة"
+],
+[
+"pairing session",
+"جلسة عمل ثنائي"
+],
+[
+"onboarding doc",
+"مستند التأهيل"
+],
+[
+"api reference",
+"مرجع الواجهة"
+],
+[
+"example snippet",
+"مقطع مثال"
+],
+[
+"deprecation warning",
+"تحذير الإهمال"
+],
+[
+"migration guide",
+"دليل الترحيل"
+],
+[
+"breaking release",
+"إصدار كاسر"
+],
+[
+"version pin",
+"تثبيت الإصدار"
+],
+[
+"peer dependency",
+"اعتمادية زميلة"
+],
+[
+"workspace root",
+"جذر مساحة العمل"
+],
+[
+"package manifest",
+"بيان الحزمة"
 ]
 ]

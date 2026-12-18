@@ -2726,5 +2726,133 @@
 [
 "billing contact",
 "جهة الفوترة"
+],
+[
+"account owner",
+"مالك الحساب"
+],
+[
+"billing admin",
+"مسؤول الفوترة"
+],
+[
+"team member",
+"عضو الفريق"
+],
+[
+"role assignment",
+"إسناد الدور"
+],
+[
+"api token",
+"رمز الواجهة"
+],
+[
+"access key rotation",
+"تدوير مفتاح الوصول"
+],
+[
+"audit log export",
+"تصدير سجل التدقيق"
+],
+[
+"activity feed",
+"تغذية النشاط"
+],
+[
+"backup schedule",
+"جدول النسخ"
+],
+[
+"restore test",
+"اختبار الاستعادة"
+],
+[
+"offsite copy",
+"نسخة خارج الموقع"
+],
+[
+"snapshot retention",
+"احتفاظ اللقطات"
+],
+[
+"replication lag",
+"تأخر النسخ المتماثل"
+],
+[
+"failover test",
+"اختبار التبديل"
+],
+[
+"maintenance window",
+"نافذة الصيانة"
+],
+[
+"change request",
+"طلب تغيير"
+],
+[
+"rollback window",
+"نافذة التراجع"
+],
+[
+"release approval",
+"موافقة الإصدار"
+],
+[
+"environment variable set",
+"مجموعة متغيرات البيئة"
+],
+[
+"build command",
+"أمر البناء"
+],
+[
+"start command",
+"أمر التشغيل"
+],
+[
+"health endpoint",
+"نقطة فحص الحالة"
+],
+[
+"log drain",
+"تصريف السجلات"
+],
+[
+"metric export",
+"تصدير القياسات"
+],
+[
+"alert channel",
+"قناة التنبيه"
+],
+[
+"escalation policy",
+"سياسة التصعيد"
+],
+[
+"on call schedule",
+"جدول الطوارئ"
+],
+[
+"incident review",
+"مراجعة الحادث"
+],
+[
+"uptime percentage",
+"نسبة التشغيل"
+],
+[
+"response time target",
+"هدف زمن الاستجابة"
+],
+[
+"error rate target",
+"هدف معدل الأخطاء"
+],
+[
+"capacity headroom",
+"هامش السعة"
 ]
 ]

@@ -2402,5 +2402,149 @@
 [
 "usage policy check",
 "فحص سياسة الاستخدام"
+],
+[
+"prompt library",
+"مكتبة الأوامر"
+],
+[
+"system role",
+"دور النظام"
+],
+[
+"assistant persona",
+"شخصية المساعد"
+],
+[
+"guard prompt",
+"أمر الحماية"
+],
+[
+"input length cap",
+"حد طول المدخل"
+],
+[
+"output token cap",
+"حد توكنز المخرجات"
+],
+[
+"streaming cutoff",
+"قطع البث"
+],
+[
+"tool timeout",
+"مهلة الأداة"
+],
+[
+"fallback reply",
+"رد بديل"
+],
+[
+"clarifying question",
+"سؤال توضيحي"
+],
+[
+"disambiguation step",
+"خطوة إزالة الغموض"
+],
+[
+"assumption note",
+"ملاحظة الافتراض"
+],
+[
+"source citation",
+"استشهاد بالمصدر"
+],
+[
+"confidence threshold",
+"حد الثقة"
+],
+[
+"escalation path",
+"مسار التصعيد"
+],
+[
+"handoff summary",
+"ملخص التسليم"
+],
+[
+"session transcript",
+"نص الجلسة"
+],
+[
+"conversation replay",
+"إعادة تشغيل المحادثة"
+],
+[
+"feedback thumbs",
+"تقييم بالإعجاب"
+],
+[
+"error taxonomy",
+"تصنيف الأخطاء"
+],
+[
+"failure mode",
+"نمط الفشل"
+],
+[
+"mitigation plan",
+"خطة التخفيف"
+],
+[
+"capability probe",
+"فحص القدرات"
+],
+[
+"limitation notice",
+"إشعار القيود"
+],
+[
+"usage quota",
+"حصة الاستخدام"
+],
+[
+"spend limit",
+"حد الإنفاق"
+],
+[
+"model routing",
+"توجيه الموديل"
+],
+[
+"provider failover",
+"تبديل المزود"
+],
+[
+"cache of answers",
+"كاش الإجابات"
+],
+[
+"semantic cache",
+"كاش دلالي"
+],
+[
+"index rebuild",
+"إعادة بناء الفهرس"
+],
+[
+"retrieval score",
+"درجة الاسترجاع"
+],
+[
+"context budget split",
+"توزيع ميزانية السياق"
+],
+[
+"document priority",
+"أولوية المستند"
+],
+[
+"freshness check",
+"فحص الحداثة"
+],
+[
+"source allowlist",
+"قائمة مصادر مسموحة"
 ]
 ]

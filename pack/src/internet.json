@@ -2926,5 +2926,165 @@
 [
 "expiring link",
 "رابط منتهي الصلاحية"
+],
+[
+"web address",
+"عنوان الويب"
+],
+[
+"path segment",
+"مقطع المسار"
+],
+[
+"query string",
+"نص الاستعلام"
+],
+[
+"fragment identifier",
+"معرف المقطع"
+],
+[
+"url encoding",
+"ترميز الرابط"
+],
+[
+"redirect status",
+"حالة التحويل"
+],
+[
+"cache control",
+"التحكم في الكاش"
+],
+[
+"etag value",
+"قيمة ETag"
+],
+[
+"content type",
+"نوع المحتوى"
+],
+[
+"accept header",
+"ترويسة القبول"
+],
+[
+"user agent",
+"معرف المتصفح"
+],
+[
+"referrer header",
+"ترويسة المحيل"
+],
+[
+"cookie jar",
+"مخزن الكوكيز"
+],
+[
+"local storage",
+"تخزين محلي"
+],
+[
+"session storage",
+"تخزين الجلسة"
+],
+[
+"indexed table",
+"جدول مفهرس"
+],
+[
+"service endpoint",
+"نقطة الخدمة"
+],
+[
+"api gateway",
+"بوابة الواجهات"
+],
+[
+"webhook secret",
+"سر الويب هوك"
+],
+[
+"callback url",
+"رابط الاستدعاء"
+],
+[
+"sandbox key",
+"مفتاح تجريبي"
+],
+[
+"production key",
+"مفتاح الإنتاج"
+],
+[
+"rate limit error",
+"خطأ حد المعدل"
+],
+[
+"quota reset",
+"إعادة ضبط الحصة"
+],
+[
+"pagination token",
+"رمز الترقيم"
+],
+[
+"batch request",
+"طلب دفعي"
+],
+[
+"idempotency key",
+"مفتاح منع التكرار"
+],
+[
+"error envelope",
+"غلاف الخطأ"
+],
+[
+"status enum",
+"تعداد الحالة"
+],
+[
+"retry after header",
+"ترويسة إعادة المحاولة"
+],
+[
+"oauth callback",
+"رد OAuth"
+],
+[
+"scope list",
+"قائمة النطاقات"
+],
+[
+"token expiry",
+"انتهاء الرمز"
+],
+[
+"refresh flow",
+"مسار التجديد"
+],
+[
+"logout redirect",
+"تحويل الخروج"
+],
+[
+"deep link fallback",
+"بديل الرابط العميق"
+],
+[
+"universal link",
+"رابط شامل"
+],
+[
+"app association",
+"ربط التطبيق"
+],
+[
+"push payload",
+"حمولة الإشعار"
+],
+[
+"notification channel",
+"قناة الإشعار"
 ]
 ]
