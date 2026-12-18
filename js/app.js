@@ -2828,3 +2828,269 @@ document.addEventListener('click', (e) => {
   showView(b.dataset.guideGo);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+/* ================= right-click context menu =================
+   A Windows-style menu for every surface of the shell. One menu,
+   built per target, so the items always match what is under the
+   cursor. The browser's own menu never opens inside the app. */
+(function initContextMenu() {
+  let menu = null;
+  let items = [];
+  let idx = -1;
+  let openFor = null;
+
+  const host = () => {
+    if (menu) return menu;
+    menu = document.createElement('div');
+    menu.id = 'ctxMenu';
+    menu.className = 'ctx-menu';
+    menu.hidden = true;
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('tabindex', '-1');
+    document.body.appendChild(menu);
+    return menu;
+  };
+
+  function close() {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    menu.innerHTML = '';
+    items = []; idx = -1; openFor = null;
+    document.removeEventListener('keydown', onKey, true);
+  }
+
+  function paint() {
+    const m = host();
+    m.innerHTML = items.map((it, i) => (it.sep
+      ? '<div class="ctx-sep" role="separator"></div>'
+      : `<button class="ctx-item${i === idx ? ' on' : ''}" role="menuitem" data-i="${i}"${it.disabled ? ' disabled' : ''}>
+           <span class="ctx-label">${esc(it.label)}</span>${it.kbd ? `<span class="ctx-kbd">${esc(it.kbd)}</span>` : ''}
+         </button>`)).join('');
+  }
+
+  function open(x, y, list, target) {
+    const m = host();
+    items = list.filter(Boolean);
+    idx = -1;
+    openFor = target;
+    m.hidden = false;
+    paint();
+    const pad = 8;
+    const r = m.getBoundingClientRect();
+    let left = x; let top = y;
+    if (left + r.width > innerWidth - pad) left = Math.max(pad, x - r.width);
+    if (top + r.height > innerHeight - pad) top = Math.max(pad, y - r.height);
+    m.style.left = left + 'px';
+    m.style.top = top + 'px';
+    document.addEventListener('keydown', onKey, true);
+    const first = m.querySelector('.ctx-item:not([disabled])');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function run(i) {
+    const it = items[i];
+    if (!it || it.disabled || !it.run) return;
+    const target = openFor;
+    close();
+    it.run(target);
+  }
+
+  function step(dir) {
+    const usable = items.map((it, i) => (it.sep || it.disabled ? -1 : i)).filter((i) => i >= 0);
+    if (!usable.length) return;
+    const at = usable.indexOf(idx);
+    const next = at < 0 ? (dir > 0 ? 0 : usable.length - 1) : (at + dir + usable.length) % usable.length;
+    idx = usable[next];
+    paint();
+    const b = menu.querySelector(`[data-i="${idx}"]`);
+    if (b) b.focus({ preventScroll: true });
+  }
+
+  function onKey(e) {
+    if (!menu || menu.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); step(1); return; }
+    if (e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); step(-1); return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); run(idx); return; }
+    if (e.key === 'Home') { e.preventDefault(); idx = -1; step(1); return; }
+    if (e.key === 'End') { e.preventDefault(); idx = -1; step(-1); }
+  }
+
+  menu = null;
+  document.addEventListener('contextmenu', (e) => {
+    if (!e.target.closest('body')) return;
+    e.preventDefault();
+    const list = itemsFor(e.target);
+    if (!list || !list.length) return;
+    open(e.clientX, e.clientY, list, e.target);
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!menu || menu.hidden) return;
+    /* a right-click fires pointerdown around the same time as contextmenu,
+       so only a left click or a touch counts as "clicked outside" */
+    if (e.button !== 0) return;
+    if (e.target.closest('#ctxMenu')) return;
+    close();
+  }, true);
+  document.addEventListener('scroll', () => close(), true);
+  addEventListener('resize', () => close());
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('#ctxMenu .ctx-item');
+    if (!b) return;
+    e.preventDefault();
+    run(Number(b.dataset.i));
+  });
+
+  /* ---------- the items, per surface ---------- */
+  const themeLabel = () => (document.documentElement.dataset.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي');
+
+  function itemsFor(target) {
+    if (target.closest('input[type=checkbox], input[type=radio], input[type=file], input[type=range]')) return shellItems();
+    const field = target.closest('input, textarea, [contenteditable="true"]');
+    if (field) return fieldItems(field);
+    if (target.closest('.dock-app, [data-dock]')) return dockItems(target.closest('.dock-app, [data-dock]'));
+    if (target.closest('.secbar')) return windowItems();
+    /* the bank rows already have their own menu (js/nav.js), so let it own them */
+    if (target.closest('#bankList .entry')) return null;
+    if (target.closest('.rail-item')) return railItems(target.closest('.rail-item'));
+    return shellItems();
+  }
+
+  function shellItems() {
+    return [
+      { label: 'تحديث', kbd: 'F5', run: () => location.reload() },
+      { label: 'تغيير الخلفية', run: () => cycleWallpaper() },
+      { label: themeLabel(), run: () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark') },
+      { sep: true },
+      { label: 'ترتيب الأيقونات', run: () => { renderHome(); toast('اتظبطت أيقونات الشاشة'); } },
+      { label: 'الإعدادات', run: () => showView('settings') },
+      { sep: true },
+      { label: 'حول البرنامج', run: () => showAbout() },
+    ];
+  }
+
+  function windowItems() {
+    return [
+      { label: 'تصغير النافذة', run: () => { document.body.classList.toggle('win-min'); toast('اتصغرت'); } },
+      { label: document.body.classList.contains('win-max') ? 'استعادة الحجم' : 'تكبير النافذة', run: () => { document.body.classList.toggle('win-max'); } },
+      { sep: true },
+      { label: 'إغلاق', kbd: 'Esc', run: () => showView('launcher', { stack: false }) },
+    ];
+  }
+
+  function dockItems(app) {
+    const g = app.dataset.dock || app.dataset.g;
+    const pinned = (settings().pinned || []).includes(g);
+    return [
+      { label: 'فتح', run: () => showView(g) },
+      { label: 'فتح في نافذة جديدة', run: () => window.open(location.pathname + '#' + g, '_blank') },
+      { sep: true },
+      { label: pinned ? 'إزالة من الدوك' : 'تثبيت في الدوك', run: () => {
+        const list = new Set(settings().pinned || []);
+        if (pinned) list.delete(g); else list.add(g);
+        settings().pinned = [...list];
+        store.save();
+        document.querySelectorAll('.dock-app,[data-dock]').forEach((b) => {
+          const id = b.dataset.dock || b.dataset.g;
+          b.classList.toggle('pinned', list.has(id));
+        });
+        toast(pinned ? 'اتشالت من المثبت' : 'اتثبتت في الدوك');
+      } },
+      { label: 'إغلاق', run: () => showView('launcher', { stack: false }) },
+    ];
+  }
+
+  function railItems(item) {
+    const g = item.dataset.view || item.dataset.rail || item.dataset.dock;
+    return [
+      { label: 'فتح', run: () => g && showView(g) },
+      { label: 'نسخ اسم القسم', run: () => copyText((item.textContent || '').trim()) },
+    ];
+  }
+
+  function entryItems(card) {
+    const entry = store.state.bank.find((x) => x.id === card.dataset.id);
+    if (!entry) return shellItems();
+    const text = entry.kind === 'story' && entry.lines?.length
+      ? entry.lines.map((l) => `${l.en} — ${l.ar}`).join('\n')
+      : `${entry.en} — ${entry.ar}`;
+    return [
+      { label: 'فتح وتعديل', run: () => openEditEntry(entry) },
+      { sep: true },
+      { label: 'نسخ النص', kbd: 'Ctrl C', run: () => copyText(text) },
+      { label: 'نسخ الكلمة وترجمتها', run: () => copyText(`${entry.en} — ${entry.ar}`) },
+      { sep: true },
+      { label: 'إضافة للمراجعة', run: () => {
+        if (!store.state.srs || typeof store.state.srs !== 'object') store.state.srs = {};
+        store.state.srs[entry.id] = { stage: 'learning', due: new Date().toISOString().slice(0, 10), interval: 0, ease: 2.5, reps: 0, lapses: 0, last: '' };
+        store.save();
+        toast('ضفته لمراجعة النهاردة');
+      } },
+      { label: 'حذف', run: () => {
+        if (!confirm('تمسح العنصر ده؟')) return;
+        store.state.bank = store.state.bank.filter((x) => x.id !== entry.id);
+        store.save(); renderBank(); toast('اتمسح');
+      } },
+    ];
+  }
+
+  function fieldItems(field) {
+    return [
+      { label: 'قص', kbd: 'Ctrl X', run: () => document.execCommand('cut') },
+      { label: 'نسخ', kbd: 'Ctrl C', run: () => document.execCommand('copy') },
+      { label: 'لصق', kbd: 'Ctrl V', run: async () => {
+        try {
+          const t = await navigator.clipboard.readText();
+          if (document.activeElement !== field) field.focus();
+          document.execCommand('insertText', false, t);
+        } catch (err) {
+          toast('المتصفح مانع الوصول للحافظة — استخدم Ctrl+V');
+        }
+      } },
+      { sep: true },
+      { label: 'تحديد الكل', kbd: 'Ctrl A', run: () => { field.focus(); field.select ? field.select() : document.execCommand('selectAll'); } },
+    ];
+  }
+
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => toast('اتنسخ')).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('اتنسخ'); } catch (e) { toast('مقدرتش أنسخ'); }
+      ta.remove();
+    });
+  }
+
+  const WALLS = ['', 'wall-2', 'wall-3'];
+  function cycleWallpaper() {
+    const cur = document.documentElement.dataset.wall || '';
+    const next = WALLS[(WALLS.indexOf(cur) + 1) % WALLS.length];
+    if (next) document.documentElement.dataset.wall = next; else delete document.documentElement.dataset.wall;
+    settings().wall = next || '';
+    store.save();
+    toast('اتغيرت الخلفية');
+  }
+
+  function showAbout() {
+    const card = document.createElement('div');
+    card.className = 'modal ctx-about';
+    card.innerHTML = `<div class="modal-card">
+      <div class="row between"><b>English Lab</b><button class="btn sm" id="aboutClose">تمام</button></div>
+      <p class="muted">مصمم إنجليزيتك — تطبيق ويب شغال على جهازك، وكل بياناتك محفوظة عندك.</p>
+      <p class="muted">${esc(String(store.state.bank?.length || 0))} عنصر في المحصلة</p>
+    </div>`;
+    document.body.appendChild(card);
+    const done = () => card.remove();
+    card.querySelector('#aboutClose').onclick = done;
+    card.addEventListener('click', (e) => { if (e.target === card) done(); });
+  }
+
+  /* pinned apps keep their mark after a reload */
+  const pins = settings().pinned || [];
+  if (pins.length) {
+    document.querySelectorAll('.dock-app,[data-dock]').forEach((b) => {
+      const id = b.dataset.dock || b.dataset.g;
+      if (pins.includes(id)) b.classList.add('pinned');
+    });
+  }
+})();

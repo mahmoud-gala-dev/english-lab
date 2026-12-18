@@ -437,3 +437,67 @@ html[data-theme="light"] .ten-card{background:linear-gradient(120deg,#EEF2FF 0%,
   .hud .hud-mid{display:none}
   .hud .hud-chip{background:var(--os-surface-subtle); border:1px solid var(--os-panel-line); border-radius:999px; padding:4px 12px}
 }
+
+/* ===================== right-click context menu ===================== */
+.ctx-menu{
+  position:fixed; z-index:9999; min-width:232px; max-width:300px; padding:6px;
+  background:var(--card); border:1px solid var(--bd); border-radius:12px;
+  box-shadow:var(--shadow); color:var(--tx); direction:rtl;
+  font-family:Cairo,system-ui,sans-serif; font-size:13.5px;
+  backdrop-filter:blur(18px) saturate(1.2); -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  animation:ctxIn .12s ease both;
+}
+@keyframes ctxIn{from{opacity:0; transform:translateY(-4px) scale(.985)}to{opacity:1; transform:none}}
+.ctx-item{
+  display:flex; align-items:center; justify-content:space-between; gap:18px; width:100%;
+  padding:8px 11px; border:0; border-radius:8px; background:transparent; color:var(--tx);
+  font:inherit; text-align:start; cursor:pointer;
+}
+.ctx-item:hover, .ctx-item.on, .ctx-item:focus-visible{
+  background:color-mix(in srgb, var(--ac) 14%, transparent); outline:none;
+}
+.ctx-item[disabled]{opacity:.45; cursor:default}
+.ctx-kbd{font-size:11px; color:var(--mu); flex:none}
+.ctx-sep{height:1px; margin:5px 8px; background:var(--bd)}
+html[data-theme="light"] .ctx-menu{background:#FFFFFF; border-color:#E4E8F0; box-shadow:0 18px 44px rgba(23,34,66,.18)}
+html[data-theme="light"] .ctx-item:hover, html[data-theme="light"] .ctx-item.on{background:#EEF2FF}
+
+/* window controls from the title-bar menu */
+body.win-min main{display:none}
+body.win-max .rail{display:none}
+body.win-max .secbar, body.win-max #subTabs, body.win-max main{
+  margin-inline-start:16px !important; margin-inline-end:16px !important;
+}
+
+/* a pinned dock app keeps a small mark */
+.dock-app.pinned::before{
+  content:""; position:absolute; top:1px; inset-inline-end:1px;
+  width:6px; height:6px; border-radius:50%; background:var(--ac2);
+  box-shadow:0 0 6px color-mix(in srgb, var(--ac2) 70%, transparent);
+}
+
+/* the two extra wallpapers the context menu cycles through */
+html[data-wall="wall-2"] body{background-image:
+  linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px),
+  radial-gradient(720px circle at 82% 16%, rgba(155,140,255,.24), transparent 62%),
+  radial-gradient(680px circle at 12% 84%, rgba(255,158,196,.16), transparent 62%),
+  linear-gradient(150deg, #141024 0%, #0B0E14 60%, #08070F 100%)}
+html[data-theme="light"][data-wall="wall-2"] body{background-image:
+  linear-gradient(to right, rgba(17,24,39,.03) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(17,24,39,.03) 1px, transparent 1px),
+  radial-gradient(720px circle at 82% 16%, rgba(155,140,255,.16), transparent 62%),
+  radial-gradient(680px circle at 12% 84%, rgba(255,158,196,.12), transparent 62%),
+  linear-gradient(155deg, #F6F4FF 0%, #FBFAFF 60%, #FFFFFF 100%)}
+html[data-wall="wall-3"] body{background-image:
+  linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px),
+  radial-gradient(760px circle at 18% 20%, rgba(46,211,198,.22), transparent 64%),
+  radial-gradient(620px circle at 86% 78%, rgba(108,140,255,.20), transparent 62%),
+  linear-gradient(160deg, #07161A 0%, #0B0E14 58%, #070A0F 100%)}
+html[data-theme="light"][data-wall="wall-3"] body{background-image:
+  linear-gradient(to right, rgba(17,24,39,.03) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(17,24,39,.03) 1px, transparent 1px),
+  radial-gradient(760px circle at 18% 20%, rgba(14,154,154,.12), transparent 64%),
+  radial-gradient(620px circle at 86% 78%, rgba(59,91,253,.10), transparent 62%),
+  linear-gradient(160deg, #F1FAFA 0%, #F8FBFD 60%, #FFFFFF 100%)}
