@@ -2243,3 +2243,42 @@ body.welcome-open{ overflow:hidden }
   #practiceCard .btn:hover, #practiceCard .btn:active{ transform:none; box-shadow:none }
   #practiceCard .btn.pulse{ animation:none }
 }
+
+/* ---------- «اشرحها»: the meaning panel under the word ---------- */
+.pr-explain-row{ margin-top:2px }
+.pr-explain{
+  margin-top:10px; padding:14px 16px; border-radius:14px;
+  border:1px solid color-mix(in srgb, var(--ac) 32%, var(--bd));
+  background:color-mix(in srgb, var(--ac) 7%, var(--card));
+  display:grid; gap:7px; animation:prSlide .22s ease;
+}
+.pr-explain[hidden]{ display:none }
+.pr-explain-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.pr-engine{ font-size:.76rem; background:color-mix(in srgb, var(--ac) 16%, transparent); border-color:color-mix(in srgb, var(--ac) 40%, var(--bd)); color:var(--ac) }
+.pr-explain-word{ font-family:Inter,sans-serif; font-weight:700; font-size:.95rem; color:var(--tx) }
+.pr-explain-line{ font-size:.92rem; line-height:1.8; color:var(--tx) }
+.pr-explain-load{ display:flex; align-items:center; gap:8px; color:var(--mu); font-size:.9rem }
+.pr-dots{ width:8px; height:8px; border-radius:50%; background:var(--ac); animation:prBlink 1s ease-in-out infinite }
+@keyframes prBlink{ 0%,100%{ opacity:.25 } 50%{ opacity:1 } }
+@keyframes prSlide{ from{ opacity:0; transform:translateY(-4px) } to{ opacity:1; transform:none } }
+@media (prefers-reduced-motion: reduce){ .pr-explain{ animation:none } .pr-dots{ animation:none; opacity:.8 } }
+
+/* ---------- the session itself: one clear card, a bar that says how far he got ---------- */
+.pr-progress{ display:flex; align-items:center; gap:10px }
+.pr-progress .bulk-bar{ flex:1; height:10px; background:color-mix(in srgb, var(--ac) 10%, var(--card2)) }
+.pr-progress .bulk-bar i{ border-radius:99px; background:linear-gradient(90deg, var(--ac), color-mix(in srgb, var(--ac2) 70%, var(--ac))); transition:width .3s ease }
+.pr-pct{ font-size:.78rem; color:var(--mu); font-variant-numeric:tabular-nums; min-width:40px; text-align:end }
+.pr-card{ box-shadow:0 12px 30px rgba(8, 14, 34, .10) }
+[data-theme="dark"] .pr-card{ box-shadow:0 18px 42px rgba(0, 0, 0, .40) }
+.pr-ar{ font-size:1.62rem; line-height:1.35 }
+.pr-wordline{ padding-top:2px }
+.pr-lane{ margin-top:14px }
+#practiceCard .input{ min-height:52px; font-size:1.05rem }
+#practiceCard .pr-top .pill{ font-size:.8rem }
+@media (max-width:520px){
+  .pr-card{ padding:14px; border-radius:14px }
+  .pr-ar{ font-size:1.4rem }
+  .pr-target{ font-size:1.28rem }
+  .pr-explain{ padding:12px 13px }
+  #practiceCard .input{ min-height:48px }
+}

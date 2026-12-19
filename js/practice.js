@@ -4,6 +4,8 @@
 // target and the finished words all survive a reload, and a word can never be counted twice.
 import { store, esc, toast, speak } from './core.js';
 import { guide as guideKeyboard } from './keyboard.js';
+import { hasKey, chatText, providerLabel, currentConfig } from './ai.js';
+import { wordMeaning } from './translate.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -79,7 +81,7 @@ const DEFAULT = {
   target: 10, minutes: 0, queue: [], done: [], skipped: [],
   startedAt: 0, pausedAt: 0, pausedTotal: 0,
   ok: 0, miss: 0, fastest: null, finished: null, active: false,
-  activeMs: 0, lastKeyAt: 0, lastTick: 0, hidden: false,
+  activeMs: 0, lastKeyAt: 0, lastTick: 0, hidden: false, explain: {},
 };
 
 function st() {
@@ -216,6 +218,108 @@ function begin(target, minutes) {
   renderPractice();
 }
 
+/* ---------- «اشرحها»: what the word means and how it is used ----------
+   With a key saved the model writes it; with no key (or when the call fails) the
+   built-in dictionary answers instead, and the panel always says which one answered.
+   Answers are cached per word, so the second open is instant, and none of this ever
+   touches the typing field: it only fills the panel under it. */
+const EXPLAIN_WAIT_MS = 12000;
+
+function explainPrompt(word) {
+  return `Explain the English word "${word}" to an Arabic-speaking absolute beginner.
+Reply in Egyptian Arabic as plain text, exactly three short lines:
+المعنى: the meaning in a few words.
+مثال: one short English sentence with the word, then " = " and its Arabic translation.
+استعمال: one short line on when people use it.
+No title, no notes, no markdown.`;
+}
+
+async function fetchExplain(word) {
+  const p = st();
+  const key = String(word || '').toLowerCase().trim();
+  if (!key) return null;
+  if (p.explain && p.explain[key] && p.explain[key].text) return p.explain[key];
+  const entry = byId(p.queue[0]);
+  let out = null;
+  if (hasKey()) {
+    try {
+      const text = await Promise.race([
+        chatText(explainPrompt(word), {
+          system: 'You are a patient English teacher for Egyptian Arabic speakers. Short, simple, everyday language.',
+          maxTokens: 400,
+          temperature: 0.3,
+        }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), EXPLAIN_WAIT_MS)),
+      ]);
+      const clean = String(text || '').trim();
+      if (clean) out = { text: clean, engine: providerLabel(currentConfig().provider), at: Date.now() };
+    } catch (e) { out = null; }
+  }
+  if (!out) {
+    const wm = await wordMeaning(word).catch(() => ({ ar: '', engine: 'none' }));
+    const ar = (entry && entry.ar) || wm.ar || '';
+    const lines = [];
+    if (ar) lines.push('المعنى: ' + ar);
+    if (wm.ar && ar && wm.ar !== ar) lines.push('معنى تاني: ' + wm.ar);
+    if (entry && entry.example_en) {
+      lines.push('مثال: ' + entry.example_en + (entry.example_ar ? ' = ' + entry.example_ar : ''));
+    } else {
+      lines.push('مثال: مفيش مثال محفوظ للكلمة دي — اكتبها في جملة من عندك.');
+    }
+    if (!hasKey()) lines.push('الشرح الكامل (امتى تستعملها وفرقها عن اللي زيها) محتاج مفتاح AI من الإعدادات.');
+    out = { text: lines.join('\n'), engine: 'القاموس', at: Date.now() };
+  }
+  p.explain = p.explain || {};
+  p.explain[key] = out;
+  save();
+  return out;
+}
+
+function showExplain(word, data) {
+  const panel = $('prExplainPanel');
+  const btn = $('prExplain');
+  if (!panel || !data) return;
+  const body = String(data.text || '').split('\n').map((l) => l.trim()).filter(Boolean)
+    .map((l) => `<div class="pr-explain-line">${esc(l)}</div>`).join('');
+  panel.innerHTML = `<div class="pr-explain-head">
+      <span class="pill pr-engine" title="مين اللي جاوب">${esc(data.engine || 'القاموس')}</span>
+      <span class="pr-explain-word" dir="ltr">${esc(word)}</span>
+    </div>${body}`;
+  panel.hidden = false;
+  delete panel.dataset.loading;
+  if (btn) { btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on'); }
+  /* bring the answer into view without touching the typing field */
+  try { panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* older engines */ }
+}
+
+async function openExplain(word) {
+  const panel = $('prExplainPanel');
+  const btn = $('prExplain');
+  if (!panel || !btn) return;
+  if (!panel.hidden && !panel.dataset.loading) {
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.classList.remove('on');
+    return;
+  }
+  const cached = (st().explain || {})[String(word).toLowerCase().trim()];
+  if (cached && cached.text) { showExplain(word, cached); return; }
+  panel.hidden = false;
+  panel.dataset.loading = '1';
+  panel.innerHTML = '<div class="pr-explain-load"><span class="pr-dots"></span> بجيب الشرح…</div>';
+  btn.setAttribute('aria-expanded', 'true');
+  btn.classList.add('on');
+  const data = await fetchExplain(word);
+  if (!data) {
+    delete panel.dataset.loading;
+    panel.innerHTML = '<div class="pr-explain-load">مش قادر أجيب الشرح دلوقتي — جرّب تاني.</div>';
+    return;
+  }
+  /* he may have moved to another word while we waited: only paint this one if it is still up */
+  const nowWord = String((byId(st().queue[0]) || {}).en || '').toLowerCase().trim();
+  if (nowWord === String(word).toLowerCase().trim()) showExplain(word, data);
+}
+
 function renderSession(card, p) {
   const cur = byId(p.queue[0]);
   if (!cur) { finishSession(); return; }
@@ -235,7 +339,10 @@ function renderSession(card, p) {
         <button class="btn sm" id="prExit">↩ رجوع</button>
       </div>
     </div>
-    <div class="bulk-bar mt"><i id="prBar" style="width:${pct}%"></i></div>
+    <div class="pr-progress mt">
+      <span class="pr-pct" dir="ltr">${pct}%</span>
+      <div class="bulk-bar"><i id="prBar" style="width:${pct}%"></i></div>
+    </div>
     <div class="pr-card mt">
       <div class="pr-ar" dir="rtl">${esc(cur.ar)}</div>
       <div class="pr-meta">${cur.category ? `<span class="pill">${esc(cur.category)}</span>` : ''}<span class="pill">${esc(String(cur.en).length)} حرف</span>${ipaOf(cur.en) ? `<span class="pill pr-say-pill"><span class="pr-say">${esc(arabicPron(ipaOf(cur.en)))}</span></span>` : ''}</div>
@@ -252,6 +359,10 @@ function renderSession(card, p) {
         <button class="btn sm" id="prSkip">عدّيها</button>
       </div>
       <div class="status mt" id="prFb"></div>
+      <div class="row gap wrap mt pr-explain-row">
+        <button class="btn sm" id="prExplain" aria-expanded="false" aria-controls="prExplainPanel">💡 اشرحها</button>
+      </div>
+      <div class="pr-explain" id="prExplainPanel" hidden></div>
     </div>
     ${p.done.length ? `<div class="pr-lane mt">
       <div class="row between wrap"><span class="muted">خلصتها في الجلسة دي (دوس ✕ ترجّعها)</span></div>
@@ -283,6 +394,8 @@ function renderSession(card, p) {
     ipaBtn.setAttribute('aria-expanded', String(!wrap.hidden));
     ipaBtn.classList.toggle('on', !wrap.hidden);
   };
+  const exBtn = $('prExplain');
+  if (exBtn) exBtn.onclick = () => openExplain(cur.en);
   $('prCheck').onclick = check;
   $('prSkip').onclick = () => { const q = st().queue; q.push(q.shift()); save(); renderPractice(); };
   $('prPause').onclick = () => {
