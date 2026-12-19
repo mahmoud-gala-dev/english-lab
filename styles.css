@@ -2282,3 +2282,39 @@ body.welcome-open{ overflow:hidden }
   .pr-explain{ padding:12px 13px }
   #practiceCard .input{ min-height:48px }
 }
+
+/* ---------- «جملة»: three graded sentences, the parts, and his own sentence ---------- */
+.pr-sent{
+  margin-top:10px; padding:14px 16px; border-radius:14px; display:grid; gap:10px;
+  border:1px solid color-mix(in srgb, var(--ac2) 34%, var(--bd));
+  background:color-mix(in srgb, var(--ac2) 7%, var(--card));
+  animation:prSlide .22s ease;
+}
+.pr-sent[hidden]{ display:none }
+.pr-sent-item{
+  display:grid; gap:6px; text-align:start; width:100%; font:inherit; color:var(--tx); cursor:pointer;
+  background:var(--card); border:1.5px solid var(--bd); border-radius:12px; padding:11px 13px;
+  transition:border-color .16s ease, transform .16s ease, background .16s ease;
+}
+.pr-sent-item:hover{ border-color:color-mix(in srgb, var(--ac2) 55%, var(--bd)); transform:translateY(-1px) }
+.pr-sent-item.on{ border-color:var(--ac2); background:color-mix(in srgb, var(--ac2) 10%, var(--card)) }
+.pr-sent-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.pr-sent-level{ font-size:.74rem; color:var(--mu); background:color-mix(in srgb, var(--ac2) 14%, transparent); border:1px solid color-mix(in srgb, var(--ac2) 30%, var(--bd)); border-radius:99px; padding:2px 9px }
+.pr-sent-tick{ font-size:.74rem; color:var(--ac2); font-weight:700 }
+.pr-sent-en{ font-family:Inter,sans-serif; font-size:.98rem; line-height:1.5 }
+.pr-sent-ar{ font-size:.9rem; color:var(--mu) }
+.pr-parts{ display:flex; gap:6px; flex-wrap:wrap; margin-top:4px }
+.pr-part{ display:inline-flex; align-items:baseline; gap:5px; padding:3px 8px; border-radius:9px; background:color-mix(in srgb, var(--ac) 8%, transparent); border:1px solid color-mix(in srgb, var(--ac) 22%, var(--bd)) }
+.pr-part b{ font-family:Inter,sans-serif; font-size:.82rem; font-weight:600 }
+.pr-part i{ font-size:.72rem; color:var(--mu); font-style:normal }
+.pr-own{ border-top:1px dashed var(--bd); padding-top:10px; display:grid; gap:8px }
+.pr-own-lbl{ font-size:.84rem; color:var(--mu) }
+.pr-own .input{ min-height:46px }
+.pr-own-out{ font-size:.88rem; color:var(--tx); white-space:pre-line }
+.pr-chosen{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; padding:8px 11px; border-radius:11px;
+  background:color-mix(in srgb, var(--ac2) 9%, transparent); border:1px solid color-mix(in srgb, var(--ac2) 26%, var(--bd)) }
+.pr-chosen[hidden]{ display:none }
+.pr-chosen-lbl{ font-size:.74rem; color:var(--ac2); font-weight:700 }
+.pr-chosen-en{ font-family:Inter,sans-serif; font-size:.9rem }
+.pr-chosen-ar{ font-size:.84rem; color:var(--mu) }
+@media (prefers-reduced-motion: reduce){ .pr-sent{ animation:none } .pr-sent-item:hover{ transform:none } }

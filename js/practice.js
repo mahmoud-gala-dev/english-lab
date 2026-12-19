@@ -81,7 +81,7 @@ const DEFAULT = {
   target: 10, minutes: 0, queue: [], done: [], skipped: [],
   startedAt: 0, pausedAt: 0, pausedTotal: 0,
   ok: 0, miss: 0, fastest: null, finished: null, active: false,
-  activeMs: 0, lastKeyAt: 0, lastTick: 0, hidden: false, explain: {},
+  activeMs: 0, lastKeyAt: 0, lastTick: 0, hidden: false, explain: {}, sent: {}, pick: {}, own: {},
 };
 
 function st() {
@@ -320,6 +320,220 @@ async function openExplain(word) {
   if (nowWord === String(word).toLowerCase().trim()) showExplain(word, data);
 }
 
+/* ---------- «جملة»: three graded sentences, pick one, or write your own ----------
+   Words only. With a key the model writes three graded sentences and splits each into
+   parts; with no key the sentences he already has (his saved example, or any sentence in
+   his bank that uses the word) stand in, and the panel says which source answered.
+   Everything is cached per word, and the typing field is never touched. */
+const SENT_WAIT_MS = 20000;
+const SENT_LEVELS = ['سهلة', 'متوسطة', 'استعمال حقيقي'];
+
+function pickJSON(text) {
+  let t = String(text || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim();
+  const a = t.indexOf('{');
+  const z = t.lastIndexOf('}');
+  if (a >= 0 && z > a) t = t.slice(a, z + 1);
+  try { return JSON.parse(t); } catch (e) { return null; }
+}
+
+function sentPrompt(word, ar) {
+  return `Give three example sentences for the English word "${word}" (Arabic meaning: ${ar}) for an Egyptian Arabic speaker learning English.
+Easy first, then medium, then how people really say it.
+Reply with JSON only, no markdown, exactly this shape:
+{"items":[{"level":"سهلة","en":"...","ar":"...","parts":[{"en":"I","role":"فاعل"},{"en":"save","role":"فعل"}]},{"level":"متوسطة","en":"...","ar":"...","parts":[]},{"level":"استعمال حقيقي","en":"...","ar":"...","parts":[]}]}
+Every sentence must contain the word exactly as written. Parts must list every word of the sentence in order, with its role in Arabic (فاعل، فعل، مفعول به، حرف جر، صفة، ظرف، أداة، ضمير).`;
+}
+
+function normalItems(raw) {
+  const list = (raw && Array.isArray(raw.items) ? raw.items : []).filter((it) => it && it.en);
+  return list.slice(0, 3).map((it, i) => ({
+    level: String(it.level || SENT_LEVELS[i] || '').trim(),
+    en: String(it.en).trim(),
+    ar: String(it.ar || '').trim(),
+    parts: (Array.isArray(it.parts) ? it.parts : []).filter((p) => p && p.en).map((p) => ({ en: String(p.en), role: String(p.role || '') })),
+  }));
+}
+
+/* what he already has: his saved example, then any saved sentence that uses the word */
+function libraryItems(entry) {
+  const word = String(entry.en || '').toLowerCase();
+  const out = [];
+  if (entry.example_en) out.push({ level: 'من مكتبتك', en: entry.example_en, ar: entry.example_ar || '', parts: [] });
+  const re = new RegExp('(^|[^a-z])' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)', 'i');
+  for (const e of (store.state.bank || [])) {
+    if (out.length >= 3) break;
+    if (!e || e.id === entry.id || !e.en || !re.test(e.en)) continue;
+    if (e.kind !== 'sentence' && e.kind !== 'phrase') continue;
+    if (out.some((x) => x.en === e.en)) continue;
+    out.push({ level: 'من مكتبتك', en: e.en, ar: e.ar || '', parts: [] });
+  }
+  return out;
+}
+
+async function fetchSent(entry) {
+  const p = st();
+  const key = String(entry.en || '').toLowerCase().trim();
+  if (!key) return null;
+  if (p.sent && p.sent[key] && p.sent[key].items) return p.sent[key];
+  let out = null;
+  if (hasKey()) {
+    try {
+      const text = await Promise.race([
+        chatText(sentPrompt(entry.en, entry.ar || ''), {
+          system: 'You write example sentences for Egyptian Arabic learners of English. Plain JSON only.',
+          maxTokens: 900,
+          temperature: 0.4,
+        }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), SENT_WAIT_MS)),
+      ]);
+      const items = normalItems(pickJSON(text));
+      if (items.length) out = { items, engine: providerLabel(currentConfig().provider), at: Date.now() };
+    } catch (e) { out = null; }
+  }
+  if (!out) {
+    const items = libraryItems(entry);
+    out = { items, engine: 'من مكتبتك', at: Date.now(), empty: items.length === 0 };
+  }
+  p.sent = p.sent || {};
+  p.sent[key] = out;
+  save();
+  return out;
+}
+
+function chosenOf(entry) {
+  if (!entry) return null;
+  const key = String(entry.en || '').toLowerCase().trim();
+  const pack = (st().sent || {})[key];
+  if (!pack || !pack.items || !pack.items.length) return null;
+  const i = Number((st().pick || {})[key] || 0);
+  return pack.items[i] || pack.items[0];
+}
+
+function paintChosen(entry) {
+  const box = $('prChosen');
+  if (!box) return;
+  const s = chosenOf(entry);
+  if (!s) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = `<span class="pr-chosen-lbl">جملتك</span>
+    <span class="pr-chosen-en" dir="ltr">${esc(s.en)}</span>
+    ${s.ar ? `<span class="pr-chosen-ar">${esc(s.ar)}</span>` : ''}
+    <button class="btn sm ghost" id="prChosenSay" title="اسمع الجملة">🔊</button>`;
+  const say = $('prChosenSay');
+  if (say) say.onclick = () => speak(s.en);
+}
+
+function showSent(entry, data) {
+  const panel = $('prSentPanel');
+  const btn = $('prSentBtn');
+  if (!panel || !data) return;
+  const key = String(entry.en || '').toLowerCase().trim();
+  const picked = Number((st().pick || {})[key] || 0);
+  const items = (data.items || []).map((it, i) => `
+    <button class="pr-sent-item${i === picked ? ' on' : ''}" data-sent="${i}">
+      <span class="pr-sent-head"><span class="pr-sent-level">${esc(it.level || '')}</span>${i === picked ? '<span class="pr-sent-tick">✓ مختارة</span>' : ''}</span>
+      <span class="pr-sent-en" dir="ltr">${esc(it.en)}</span>
+      ${it.ar ? `<span class="pr-sent-ar">${esc(it.ar)}</span>` : ''}
+      ${it.parts && it.parts.length ? `<span class="pr-parts">${it.parts.map((p) => `<span class="pr-part"><b dir="ltr">${esc(p.en)}</b><i>${esc(p.role)}</i></span>`).join('')}</span>` : ''}
+    </button>`).join('');
+  const own = (st().own || {})[key];
+  panel.innerHTML = `<div class="pr-explain-head">
+      <span class="pill pr-engine" title="مين اللي كتب الجمل">${esc(data.engine || '')}</span>
+      <span class="pr-explain-word" dir="ltr">${esc(entry.en)}</span>
+    </div>
+    ${items || '<div class="pr-explain-line">مفيش جمل محفوظة للكلمة دي. حط مفتاح AI في الإعدادات وأنا هجيب ٣ جمل متدرجة، أو اكتب جملتك انت تحت.</div>'}
+    <div class="pr-own">
+      <div class="pr-own-lbl">أو اكتب جملتك انت:</div>
+      <div class="row gap wrap">
+        <input class="input grow" id="prOwnIn" dir="ltr" autocomplete="off" spellcheck="false" placeholder="اكتب جملة فيها الكلمة…" value="${own ? esc(own.text) : ''}">
+        <button class="btn sm" id="prOwnCheck">صحّحها</button>
+      </div>
+      <div class="pr-own-out" id="prOwnOut">${own && own.verdict ? esc(own.verdict) : ''}</div>
+    </div>`;
+  panel.hidden = false;
+  delete panel.dataset.loading;
+  if (btn) { btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on'); }
+  panel.querySelectorAll('[data-sent]').forEach((b) => {
+    b.onclick = () => {
+      const s = st();
+      s.pick = s.pick || {};
+      s.pick[key] = Number(b.dataset.sent) || 0;
+      save();
+      showSent(entry, data);
+      paintChosen(entry);
+    };
+  });
+  const ci = $('prOwnCheck');
+  if (ci) ci.onclick = () => checkOwn(entry);
+  /* the first sentence stands as his sentence until he picks another */
+  paintChosen(entry);
+  try { panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* older engines */ }
+}
+
+async function checkOwn(entry) {
+  const input = $('prOwnIn');
+  const out = $('prOwnOut');
+  if (!input || !out) return;
+  const text = input.value.trim();
+  const key = String(entry.en || '').toLowerCase().trim();
+  if (!text) { out.textContent = 'اكتب جملة الأول.'; return; }
+  if (!text.toLowerCase().includes(key)) { out.textContent = 'الجملة مفيهاش الكلمة (' + entry.en + ').'; return; }
+  const s = st();
+  s.own = s.own || {};
+  if (!hasKey()) {
+    s.own[key] = { text, verdict: 'الجملة اتخزنت. التصحيح بالـAI محتاج مفتاح من الإعدادات.', at: Date.now() };
+    save();
+    out.textContent = s.own[key].verdict;
+    return;
+  }
+  out.textContent = 'بصحّح…';
+  try {
+    const reply = await Promise.race([
+      chatText(`Correct this English sentence by an Arabic-speaking beginner: "${text}".
+Reply in Egyptian Arabic in two short lines: أولاً «صح» أو «فيها غلط» مع تصحيح مختصر لو محتاج، وتاني سطر الترجمة العربية للجملة.`, {
+        system: 'You are a patient English teacher for Egyptian Arabic speakers.', maxTokens: 300, temperature: 0.2,
+      }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000)),
+    ]);
+    const verdict = String(reply || '').trim();
+    s.own[key] = { text, verdict: verdict || 'مفيش رد.', at: Date.now() };
+    save();
+    out.textContent = s.own[key].verdict;
+  } catch (e) {
+    s.own[key] = { text, verdict: 'مش قادر أصحّح دلوقتي — الجملة اتخزنت زي ما هي.', at: Date.now() };
+    save();
+    out.textContent = s.own[key].verdict;
+  }
+}
+
+async function openSent(entry) {
+  const panel = $('prSentPanel');
+  const btn = $('prSentBtn');
+  if (!panel || !btn) return;
+  if (!panel.hidden && !panel.dataset.loading) {
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.classList.remove('on');
+    return;
+  }
+  const key = String(entry.en || '').toLowerCase().trim();
+  const cached = (st().sent || {})[key];
+  if (cached && cached.items) { showSent(entry, cached); return; }
+  panel.hidden = false;
+  panel.dataset.loading = '1';
+  panel.innerHTML = '<div class="pr-explain-load"><span class="pr-dots"></span> بجيب جمل…</div>';
+  btn.setAttribute('aria-expanded', 'true');
+  btn.classList.add('on');
+  const data = await fetchSent(entry);
+  if (!data) {
+    delete panel.dataset.loading;
+    panel.innerHTML = '<div class="pr-explain-load">مش قادر أجيب جمل دلوقتي.</div>';
+    return;
+  }
+  const nowWord = String((byId(st().queue[0]) || {}).en || '').toLowerCase().trim();
+  if (nowWord === key) showSent(entry, data);
+}
+
 function renderSession(card, p) {
   const cur = byId(p.queue[0]);
   if (!cur) { finishSession(); return; }
@@ -346,6 +560,7 @@ function renderSession(card, p) {
     <div class="pr-card mt">
       <div class="pr-ar" dir="rtl">${esc(cur.ar)}</div>
       <div class="pr-meta">${cur.category ? `<span class="pill">${esc(cur.category)}</span>` : ''}<span class="pill">${esc(String(cur.en).length)} حرف</span>${ipaOf(cur.en) ? `<span class="pill pr-say-pill"><span class="pr-say">${esc(arabicPron(ipaOf(cur.en)))}</span></span>` : ''}</div>
+      <div class="pr-chosen" id="prChosen" ${chosenOf(cur) ? '' : 'hidden'}></div>
       <div class="pr-wordline mt">
         <div class="pr-target" dir="ltr" id="prChars">${p.hidden ? '<span class="pr-mask">•••</span>' : charSpans(cur.en, '')}</div>
         <button class="btn sm" id="prToggle" title="اخفي الكلمة عشان تحفظها">${p.hidden ? '👁 أظهر الكلمة' : '🙈 اخفي الكلمة'}</button>
@@ -361,8 +576,10 @@ function renderSession(card, p) {
       <div class="status mt" id="prFb"></div>
       <div class="row gap wrap mt pr-explain-row">
         <button class="btn sm" id="prExplain" aria-expanded="false" aria-controls="prExplainPanel">💡 اشرحها</button>
+        ${cur.kind === 'word' ? '<button class="btn sm" id="prSentBtn" aria-expanded="false" aria-controls="prSentPanel">📝 جملة</button>' : ''}
       </div>
       <div class="pr-explain" id="prExplainPanel" hidden></div>
+      <div class="pr-sent" id="prSentPanel" hidden></div>
     </div>
     ${p.done.length ? `<div class="pr-lane mt">
       <div class="row between wrap"><span class="muted">خلصتها في الجلسة دي (دوس ✕ ترجّعها)</span></div>
@@ -396,6 +613,9 @@ function renderSession(card, p) {
   };
   const exBtn = $('prExplain');
   if (exBtn) exBtn.onclick = () => openExplain(cur.en);
+  const sBtn = $('prSentBtn');
+  if (sBtn) sBtn.onclick = () => openSent(cur);
+  paintChosen(cur);
   $('prCheck').onclick = check;
   $('prSkip').onclick = () => { const q = st().queue; q.push(q.shift()); save(); renderPractice(); };
   $('prPause').onclick = () => {
