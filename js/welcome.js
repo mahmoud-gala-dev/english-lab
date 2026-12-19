@@ -83,6 +83,10 @@ export function openWelcome() {
 
 export function maybeWelcome() {
   if (seen()) return;
+  /* a deep link is a request for one page: #settings must land on Settings, not behind
+     a dialog. It is not marked as seen, so a plain open still shows it once. */
+  const deep = String(location.hash || '').replace(/^#/, '').split(/[?&]/)[0];
+  if (deep && deep !== 'launcher') return;
   setTimeout(() => { if (!seen()) openWelcome(); }, 1200);
 }
 
