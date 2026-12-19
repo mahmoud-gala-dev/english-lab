@@ -34,6 +34,36 @@ function ipaOf(word) {
   if (got.some((x) => !x)) return '';
   return got.join(' ');
 }
+const AR_V = {
+  'iː': 'ي', 'i': 'ي', 'ɪ': 'ي', 'e': 'ي', 'ɛ': 'ي', 'eɪ': 'ي', 'æ': 'ا', 'a': 'ا', 'ɑː': 'ا', 'ɑ': 'ا',
+  'ʌ': 'ا', 'ə': 'ِ', 'ɜː': 'ر', 'ɜ': 'ر', 'ɝ': 'ر', 'ɚ': 'ر', 'ɒ': 'و', 'ɔː': 'و', 'ɔ': 'و', 'oʊ': 'و', 'o': 'و',
+  'uː': 'و', 'u': 'و', 'ʊ': 'و', 'aɪ': 'اي', 'aʊ': 'او', 'ɔɪ': 'وي', 'ɪə': 'ير', 'eə': 'ير', 'ʊə': 'ور',
+};
+const AR_C = {
+  p: 'پ', b: 'ب', t: 'ت', d: 'د', k: 'ك', 'ɡ': 'ج', g: 'ج', f: 'ف', v: 'ڤ', 'θ': 'ث', 'ð': 'ذ',
+  s: 'س', z: 'ز', 'ʃ': 'ش', 'ʒ': 'چ', 'tʃ': 'تش', 'dʒ': 'ج', m: 'م', n: 'ن', 'ŋ': 'نج', l: 'ل',
+  'ɹ': 'ر', r: 'ر', j: 'ي', w: 'و', h: 'ه', 'ʔ': 'ء',
+};
+const AR_KEYS = [...Object.keys(AR_V), ...Object.keys(AR_C)].sort((a, b) => b.length - a.length);
+
+/** The IPA in Arabic letters, the way he would say it out loud («براند»، «جاردريل»).
+    A reading aid built from the dictionary's own transcription; the IPA itself stays
+    behind a toggle for anyone who reads it. */
+export function arabicPron(ipa) {
+  const src = String(ipa || '').replace(/[/ˈˌ]/g, '').trim();
+  let out = '';
+  let i = 0;
+  while (i < src.length) {
+    const hit = AR_KEYS.find((k) => src.startsWith(k, i));
+    if (!hit) { i += 1; continue; }
+    out += AR_V[hit] || AR_C[hit];
+    i += hit.length;
+  }
+  out = out.replace(/ِ+/g, 'ِ').replace(/^ِ|ِ$/g, '');
+  out = out.replace(/(.)\1+/g, '$1');
+  return out;
+}
+
 async function ensureIpa() {
   if (ipaMap || ipaLoading) return;
   ipaLoading = true;
@@ -208,11 +238,13 @@ function renderSession(card, p) {
     <div class="bulk-bar mt"><i id="prBar" style="width:${pct}%"></i></div>
     <div class="pr-card mt">
       <div class="pr-ar" dir="rtl">${esc(cur.ar)}</div>
-      <div class="pr-meta">${cur.category ? `<span class="pill">${esc(cur.category)}</span>` : ''}<span class="pill">${esc(String(cur.en).length)} حرف</span>${ipaOf(cur.en) ? `<span class="pill"><span class="pr-ipa" dir="ltr">/${esc(ipaOf(cur.en))}/</span></span>` : ''}</div>
+      <div class="pr-meta">${cur.category ? `<span class="pill">${esc(cur.category)}</span>` : ''}<span class="pill">${esc(String(cur.en).length)} حرف</span>${ipaOf(cur.en) ? `<span class="pill pr-say-pill"><span class="pr-say">${esc(arabicPron(ipaOf(cur.en)))}</span></span>` : ''}</div>
       <div class="pr-wordline mt">
         <div class="pr-target" dir="ltr" id="prChars">${p.hidden ? '<span class="pr-mask">•••</span>' : charSpans(cur.en, '')}</div>
         <button class="btn sm" id="prToggle" title="اخفي الكلمة عشان تحفظها">${p.hidden ? '👁 أظهر الكلمة' : '🙈 اخفي الكلمة'}</button>
-        <button class="btn sm" id="prHear" title="اسمع الكلمة">🔊</button>
+        <button class="btn sm" id="prHear" title="اسمع الكلمة">🔊 اسمع</button>
+        ${ipaOf(cur.en) ? `<button class="btn sm ghost" id="prIpaToggle" aria-expanded="false" title="النطق الدولي المكتوب">النطق الدولي</button>
+        <span class="pr-ipa-wrap" id="prIpaWrap" hidden dir="ltr">/${esc(ipaOf(cur.en))}/</span>` : ''}
       </div>
       <div class="row gap wrap mt">
         <input class="input grow" id="prInput" data-kb="on" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة بالإنجليزي…">
@@ -243,6 +275,14 @@ function renderSession(card, p) {
   if (tg) tg.onclick = () => { const pp = st(); pp.hidden = !pp.hidden; save(); renderPractice(); const i2 = $('prInput'); if (i2) i2.focus(); };
   const hear = $('prHear');
   if (hear) hear.onclick = () => speak(cur.en);
+  const ipaBtn = $('prIpaToggle');
+  if (ipaBtn) ipaBtn.onclick = () => {
+    const wrap = $('prIpaWrap');
+    if (!wrap) return;
+    wrap.hidden = !wrap.hidden;
+    ipaBtn.setAttribute('aria-expanded', String(!wrap.hidden));
+    ipaBtn.classList.toggle('on', !wrap.hidden);
+  };
   $('prCheck').onclick = check;
   $('prSkip').onclick = () => { const q = st().queue; q.push(q.shift()); save(); renderPractice(); };
   $('prPause').onclick = () => {
@@ -306,6 +346,8 @@ function check() {
     if (!p.queue.length) { finishSession(); return; }
     renderPractice();
     const i2 = $('prInput'); if (i2) i2.focus();
+    const cb = $('prCheck');
+    if (cb) { cb.classList.add('pulse'); setTimeout(() => cb.classList.remove('pulse'), 400); }
     return;
   }
   p.miss += 1;
@@ -447,7 +489,7 @@ function renderList() {
     <p class="muted">دوس على أي كلمة تشوف معناها وتسمع نطقها.</p>
     <input class="input mt" id="prSearch" placeholder="دوّر على كلمة أو معنى…" value="${esc(listQuery)}">
     <div class="pr-list mt" id="prRows">
-      ${rows.map((e) => `<button class="pr-row" data-w="${esc(e.id)}"><b dir="ltr">${esc(e.en)}</b>${ipaOf(e.en) ? `<i class="pr-ipa" dir="ltr">/${esc(ipaOf(e.en))}/</i>` : ''}<span>${esc(e.ar)}</span></button>`).join('') || '<div class="muted">مفيش كلمة مطابقة.</div>'}
+      ${rows.map((e) => `<button class="pr-row" data-w="${esc(e.id)}"><b dir="ltr">${esc(e.en)}</b>${ipaOf(e.en) ? `<i class="pr-ipa">${esc(arabicPron(ipaOf(e.en)))}</i>` : ''}<span>${esc(e.ar)}</span></button>`).join('') || '<div class="muted">مفيش كلمة مطابقة.</div>'}
     </div>
     <div class="pr-word-panel" id="prWordPanel" hidden></div>`;
   const search = $('prSearch');
@@ -468,7 +510,8 @@ function showWord(id) {
     <div class="pr-panel-in">
       <div class="row between wrap">
         <div>
-          <div class="pr-panel-en" dir="ltr">${esc(e.en)}${ipaOf(e.en) ? `<i class="pr-ipa" dir="ltr">/${esc(ipaOf(e.en))}/</i>` : ''}</div>
+          <div class="pr-panel-en" dir="ltr">${esc(e.en)}</div>
+          ${ipaOf(e.en) ? `<div class="pr-panel-say">${esc(arabicPron(ipaOf(e.en)))} <span class="pr-ipa-mini" dir="ltr">/${esc(ipaOf(e.en))}/</span></div>` : ''}
           <div class="pr-panel-ar">${esc(e.ar)}</div>
         </div>
         <div class="row gap">

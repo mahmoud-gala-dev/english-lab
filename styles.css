@@ -2206,3 +2206,40 @@ body.welcome-open{ overflow:hidden }
 .pr-ch.next{ background:var(--ac); color:#fff; border-radius:6px; box-shadow:0 0 0 3px color-mix(in srgb, var(--ac) 30%, transparent) }
 .pr-ch.space{ min-width:10px }
 .pr-mask{ letter-spacing:.3em; color:var(--mu) }
+
+/* ---------- readable pronunciation instead of bare IPA ---------- */
+.pr-say-pill{ background:color-mix(in srgb, var(--ac) 12%, transparent); border-color:color-mix(in srgb, var(--ac) 35%, var(--bd)) }
+.pr-say{ font-size:.92rem; color:var(--ac); font-weight:600 }
+.pr-ipa-wrap{ font-family:Inter,sans-serif; font-size:.8rem; color:var(--mu); direction:ltr; unicode-bidi:isolate }
+.pr-ipa-wrap[hidden]{ display:none }
+.pr-ipa{ font-family:Inter,sans-serif; font-style:normal; color:var(--mu); font-size:.84rem }
+.pr-panel-say{ color:var(--ac); font-size:.9rem; margin-top:2px }
+.pr-ipa-mini{ font-family:Inter,sans-serif; font-size:.76rem; color:var(--mu); direction:ltr; unicode-bidi:isolate; margin-inline-start:6px }
+
+/* ---------- the session's controls: big enough to hit, and alive ---------- */
+#practiceCard .btn,
+#practiceCard .btn.sm{
+  min-height:44px; padding:10px 16px; border-radius:14px; font-size:.9rem;
+  transition:transform .16s cubic-bezier(.2,.9,.25,1.4), box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  will-change:transform;
+}
+#practiceCard .btn.primary{
+  background:linear-gradient(140deg, var(--ac), color-mix(in srgb, var(--ac2) 70%, var(--ac)));
+  color:#fff; border-color:transparent; box-shadow:0 8px 20px color-mix(in srgb, var(--ac) 30%, transparent);
+}
+#practiceCard .btn:not(.primary){
+  background:transparent; border:1.5px solid color-mix(in srgb, var(--ac) 35%, var(--bd)); color:var(--tx);
+}
+#practiceCard .btn:hover{ transform:translateY(-1px); box-shadow:0 10px 22px color-mix(in srgb, var(--ac) 22%, transparent) }
+#practiceCard .btn:active{ transform:scale(.96); box-shadow:0 4px 10px color-mix(in srgb, var(--ac) 18%, transparent) }
+#practiceCard .btn:focus-visible{ outline:2px solid var(--ac); outline-offset:2px }
+#practiceCard .btn.on{ background:color-mix(in srgb, var(--ac) 16%, transparent); border-color:var(--ac); color:var(--ac) }
+@keyframes prPulse{ 0%{ transform:scale(1) } 40%{ transform:scale(1.06) } 100%{ transform:scale(1) } }
+#practiceCard .btn.pulse{ animation:prPulse .38s ease }
+.pr-card{ padding:18px; gap:10px }
+.pr-wordline{ gap:12px; padding-block:6px }
+@media (prefers-reduced-motion: reduce){
+  #practiceCard .btn{ transition:none }
+  #practiceCard .btn:hover, #practiceCard .btn:active{ transform:none; box-shadow:none }
+  #practiceCard .btn.pulse{ animation:none }
+}
