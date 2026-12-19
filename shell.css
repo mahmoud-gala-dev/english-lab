@@ -102,9 +102,16 @@ body > .bg-art{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity
   position:sticky; top:0; z-index:35; height:var(--topbar);
   display:flex; align-items:center; gap:12px; padding:0 18px;
   border-bottom:1px solid var(--line);
-  background:color-mix(in srgb,var(--bg) 82%, transparent);
+  /* opaque enough that content can never read through it, blurred behind that */
+  background:color-mix(in srgb, var(--bg) 96%, transparent);
   backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:0 10px 24px color-mix(in srgb, #000 22%, transparent);
 }
+/* compact a little once he starts scrolling, so the bar costs less height on a phone */
+html.scrolled .top{ padding-block:0; }
+html.scrolled .top .hud-xptext,
+html.scrolled .top .hud-title{ display:none; }
 .top .brand{display:none}
 .tabs{display:none !important}
 .hud{display:flex; align-items:center; gap:8px; flex:1; max-width:none; margin:0}
@@ -128,10 +135,15 @@ body > .bg-art{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity
 .top .btn.icon:hover{border-color:var(--ac); color:var(--tx)}
 .tb-spacer{flex:none}
 
-/* the section bar becomes a breadcrumb row inside the work area */
+/* the section bar becomes a breadcrumb row inside the work area — and it stays
+   pinned right under the top bar so «رجوع / الرئيسية» is always reachable */
 .secbar{
+  position:sticky; top:var(--topbar); z-index:29;
   display:flex; align-items:center; gap:8px; max-width:1280px; margin:0 auto;
-  padding:14px 22px 0; width:100%;
+  padding:10px 22px 8px; width:100%;
+  background:color-mix(in srgb, var(--bg) 96%, transparent);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent);
 }
 .secbar b{font-family:Cairo,sans-serif; font-size:1.16rem; letter-spacing:-.2px}
 .secbar .btn{
@@ -180,7 +192,7 @@ h1 em, h2 em{opacity:.9}
 
 /* ================= sub tabs: segmented, sticky ================= */
 #subTabs{
-  position:sticky; top:var(--topbar); z-index:20; max-width:1280px; margin:0 auto; width:100%;
+  position:sticky; top:calc(var(--topbar) + var(--secbar-h, 0px)); z-index:20; max-width:1280px; margin:0 auto; width:100%;
   padding:10px 22px 8px; background:color-mix(in srgb,var(--bg) 88%, transparent);
   backdrop-filter:blur(14px); border-bottom:1px solid var(--line);
 }
@@ -1006,4 +1018,17 @@ html[data-theme="dark"] body{
   .secbar b{flex:1; text-align:start; font-size:1.05rem}
   main > .view.on{border-top-left-radius:0; border-top-right-radius:0}
   #subTabs{position:static; top:auto; background:color-mix(in srgb, var(--card) 88%, transparent); border-inline:1px solid #ffffff14}
+}
+
+
+/* ================= pinned bars: nothing lands under them ================= */
+:root{ --secbar-h:0px; --subtabs-h:0px; }
+.view, .view > *, .card, [id]:target, h1, h2, h3{
+  scroll-margin-top:calc(var(--topbar) + var(--secbar-h, 0px) + 14px);
+}
+@media (min-width:1024px){
+  main .view, main .view > *, main .card, main [id]:target, main h1, main h2, main h3{
+    scroll-margin-top:calc(var(--secbar-h, 0px) + var(--subtabs-h, 0px) + 14px);
+  }
+  .write-side{ position:sticky; top:calc(var(--secbar-h, 0px) + var(--subtabs-h, 0px) + 12px); }
 }

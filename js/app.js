@@ -164,6 +164,9 @@ function showView(name, opts = {}) {
   if (name === 'play') { renderHome(); initMore(); }
   if (name === 'launcher') renderLauncher();
   window.scrollTo({ top: 0, behavior: 'auto' });
+  /* on a wide screen the work area is its own window and it scrolls, not the page */
+  const scroller = document.querySelector('main');
+  if (scroller && scroller.scrollHeight > scroller.clientHeight + 4) scroller.scrollTop = 0;
   maybeTour(name);
 }
 
@@ -3159,6 +3162,39 @@ function renderDock() {
   });
 }
 renderDock();
+
+/* ================= the pinned bars ================= */
+/* The top bar and the «رجوع / الرئيسية» row stay put while the work area moves.
+   Two things need measuring for that: how tall the pinned rows actually are (so the
+   sub-tabs can sit right under them) and whether he has started scrolling (so the
+   bar can tighten up on a phone). */
+(function pinBars() {
+  const root = document.documentElement;
+  const bar = document.getElementById('secbar');
+  const tabs = document.getElementById('subTabs');
+  const measure = () => {
+    if (bar && !bar.hidden) root.style.setProperty('--secbar-h', Math.round(bar.getBoundingClientRect().height) + 'px');
+    else root.style.setProperty('--secbar-h', '0px');
+    if (tabs && !tabs.hidden) root.style.setProperty('--subtabs-h', Math.round(tabs.getBoundingClientRect().height) + 'px');
+    else root.style.setProperty('--subtabs-h', '0px');
+  };
+  const onScroll = (el) => {
+    const y = el ? el.scrollTop : window.scrollY;
+    root.classList.toggle('scrolled', y > 36);
+  };
+  window.addEventListener('scroll', () => onScroll(null), { passive: true });
+  const mainEl = document.querySelector('main');
+  if (mainEl) mainEl.addEventListener('scroll', () => onScroll(mainEl), { passive: true });
+  document.addEventListener('el:view', () => { measure(); requestAnimationFrame(measure); });
+  window.addEventListener('resize', measure, { passive: true });
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(measure);
+    if (bar) ro.observe(bar);
+    if (tabs) ro.observe(tabs);
+  }
+  measure();
+  setTimeout(measure, 400);
+})();
 
 const hashView = location.hash.slice(1);
 if (hashView && SEC_TITLES[hashView]) showView(hashView, { stack: false });
