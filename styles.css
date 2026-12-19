@@ -2318,3 +2318,8 @@ body.welcome-open{ overflow:hidden }
 .pr-chosen-en{ font-family:Inter,sans-serif; font-size:.9rem }
 .pr-chosen-ar{ font-size:.84rem; color:var(--mu) }
 @media (prefers-reduced-motion: reduce){ .pr-sent{ animation:none } .pr-sent-item:hover{ transform:none } }
+
+/* ---------- a way out of a panel that needs a key: straight to the settings ---------- */
+.pr-needkey{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:.88rem; color:var(--mu); line-height:1.7 }
+.pr-go-settings{ border-color:color-mix(in srgb, var(--ac) 55%, var(--bd)) !important; color:var(--ac) !important }
+.pr-go-settings::after{ content:'↗'; margin-inline-start:6px; font-size:.8em }

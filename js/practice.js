@@ -266,8 +266,7 @@ async function fetchExplain(word) {
     } else {
       lines.push('مثال: مفيش مثال محفوظ للكلمة دي — اكتبها في جملة من عندك.');
     }
-    if (!hasKey()) lines.push('الشرح الكامل (امتى تستعملها وفرقها عن اللي زيها) محتاج مفتاح AI من الإعدادات.');
-    out = { text: lines.join('\n'), engine: 'القاموس', at: Date.now() };
+    out = { text: lines.join('\n'), engine: 'القاموس', at: Date.now(), needsKey: !hasKey() };
   }
   p.explain = p.explain || {};
   p.explain[key] = out;
@@ -284,9 +283,11 @@ function showExplain(word, data) {
   panel.innerHTML = `<div class="pr-explain-head">
       <span class="pill pr-engine" title="مين اللي جاوب">${esc(data.engine || 'القاموس')}</span>
       <span class="pr-explain-word" dir="ltr">${esc(word)}</span>
-    </div>${body}`;
+    </div>${body}
+    ${data.needsKey ? '<div class="pr-needkey"><span>الشرح الكامل (امتى تستعملها وفرقها عن اللي زيها) محتاج مفتاح AI.</span><button class="btn sm pr-go-settings" data-go="settings">افتح الإعدادات</button></div>' : ''}`;
   panel.hidden = false;
   delete panel.dataset.loading;
+  wireSettings(panel);
   if (btn) { btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on'); }
   /* bring the answer into view without touching the typing field */
   try { panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* older engines */ }
@@ -441,7 +442,7 @@ function showSent(entry, data) {
       <span class="pill pr-engine" title="مين اللي كتب الجمل">${esc(data.engine || '')}</span>
       <span class="pr-explain-word" dir="ltr">${esc(entry.en)}</span>
     </div>
-    ${items || '<div class="pr-explain-line">مفيش جمل محفوظة للكلمة دي. حط مفتاح AI في الإعدادات وأنا هجيب ٣ جمل متدرجة، أو اكتب جملتك انت تحت.</div>'}
+    ${items || `<div class="pr-needkey"><span>مفيش جمل محفوظة للكلمة دي. حط مفتاح AI وأنا هجيب ٣ جمل متدرجة، أو اكتب جملتك انت تحت.</span><button class="btn sm pr-go-settings" data-go="settings">افتح الإعدادات</button></div>`}
     <div class="pr-own">
       <div class="pr-own-lbl">أو اكتب جملتك انت:</div>
       <div class="row gap wrap">
@@ -465,6 +466,7 @@ function showSent(entry, data) {
   });
   const ci = $('prOwnCheck');
   if (ci) ci.onclick = () => checkOwn(entry);
+  wireSettings(panel);
   /* the first sentence stands as his sentence until he picks another */
   paintChosen(entry);
   try { panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* older engines */ }
@@ -481,9 +483,16 @@ async function checkOwn(entry) {
   const s = st();
   s.own = s.own || {};
   if (!hasKey()) {
-    s.own[key] = { text, verdict: 'الجملة اتخزنت. التصحيح بالـAI محتاج مفتاح من الإعدادات.', at: Date.now() };
+    s.own[key] = { text, verdict: 'الجملة اتخزنت. التصحيح بالـAI محتاج مفتاح.', at: Date.now() };
     save();
-    out.textContent = s.own[key].verdict;
+    out.innerHTML = '';
+    out.append(s.own[key].verdict + ' ');
+    const go = document.createElement('button');
+    go.className = 'btn sm pr-go-settings';
+    go.dataset.go = 'settings';
+    go.textContent = 'افتح الإعدادات';
+    out.appendChild(go);
+    wireSettings(out);
     return;
   }
   out.textContent = 'بصحّح…';
@@ -532,6 +541,17 @@ async function openSent(entry) {
   }
   const nowWord = String((byId(st().queue[0]) || {}).en || '').toLowerCase().trim();
   if (nowWord === key) showSent(entry, data);
+}
+
+/* ---------- one way to reach the settings from anywhere inside the panels ---------- */
+function wireSettings(scope) {
+  if (!scope) return;
+  scope.querySelectorAll('[data-go="settings"]').forEach((b) => {
+    b.onclick = () => {
+      if (window.__showView) window.__showView('settings');
+      else location.hash = 'settings';
+    };
+  });
 }
 
 function renderSession(card, p) {
